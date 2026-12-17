@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Digital You · Module 0 (Thailand) · Demo</title>
+<style>
+  @font-face { font-family: "PJS"; src: url("pretest/fonts/pjs0.woff2") format("woff2"); font-weight: 400 500; }
+  @font-face { font-family: "PJS"; src: url("pretest/fonts/pjs1.woff2") format("woff2"); font-weight: 600 700; }
+  @font-face { font-family: "PJS"; src: url("pretest/fonts/pjs2.woff2") format("woff2"); font-weight: 800 900; }
+  html, body { margin: 0; height: 100%; background: #000; font-family: "PJS", "Plus Jakarta Sans", system-ui, sans-serif; }
+  #frame { position: fixed; left: 0; right: 0; top: 0; bottom: 0; width: 100%; height: 100%; border: 0; background: #fff; display: none; }
+  #home, #done { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
+    background: linear-gradient(180deg, #fff 0%, #B2EBE1 60%, #91E1F6 100%); color: #212121; text-align: center; padding: 24px; box-sizing: border-box; }
+  h1 { margin: 0; color: #650093; font-size: clamp(28px, 5vw, 52px); }
+  p { margin: 0; max-width: 640px; color: #404040; font-size: clamp(16px, 2.2vw, 20px); line-height: 1.5; }
+  ol { margin: 0; padding: 0; list-style: none; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  ol li { background: #F0E5F4; color: #650093; border-radius: 999px; padding: 8px 18px; font-weight: 700; }
+  button { font: inherit; cursor: pointer; border-radius: 999px; border: 2px solid #650093; }
+  .cta { background: #650093; color: #fff; font-size: 22px; font-weight: 700; padding: 14px 44px; }
+  .opts { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+  .opts label { display: flex; gap: 8px; align-items: center; background: #fff; border: 1px solid #D0D0D0; border-radius: 12px; padding: 8px 14px; color: #404040; }
+  select { font: inherit; border: 0; background: transparent; color: #650093; font-weight: 700; }
+  #bar { position: fixed; left: 8px; bottom: 8px; display: none; gap: 6px; z-index: 5; align-items: center; }
+  #bar > :not(#dot) { display: none; }
+  #bar:hover > *, #bar:focus-within > *, #bar.open > * { display: inline-block; }
+  #dot { width: 26px; height: 26px; padding: 0 !important; opacity: .35; }
+  #bar button, #bar select { background: rgba(255,255,255,.92); color: #650093; font-size: 13px; font-weight: 700; padding: 6px 12px; border: 1px solid #650093; border-radius: 999px; }
+  #done { display: none; }
+</style>
+</head>
+<body>
+<section id="home">
+  <h1>Digital You · Module 0</h1>
+  <p>Demo of the full Thailand course: pre-test, lesson and post-test in one run. Nothing is tracked or saved to an LMS.</p>
+  <ol><li>1 · Pre-test</li><li>2 · Lesson</li><li>3 · Post-test</li></ol>
+  <div class="opts">
+    <label>Captions <select id="ccSel"><option value="off">Off</option><option value="en">English</option><option value="th">ไทย</option></select></label>
+    <label>Audio <select id="auSel"><option value="off">Off</option><option value="en">English</option><option value="th">ไทย</option></select></label>
+  </div>
+  <button class="cta" id="start">Start full screen</button>
+</section>
+
+<section id="done">
+  <h1>That’s the whole module</h1>
+  <p>Pre-test → lesson → post-test, end to end.</p>
+  <button class="cta" id="again">Start again</button>
+</section>
+
+<iframe id="frame" title="Course" allow="autoplay; fullscreen"></iframe>
+
+<div id="bar" role="toolbar" aria-label="Demo controls">
+  <button id="dot" title="Demo controls" aria-label="Demo controls">⋯</button>
+  <button id="prev" title="Previous part">◀ Part</button>
+  <button id="next" title="Next part">Part ▶</button>
+  <select id="ccBar" aria-label="Captions"><option value="off">CC off</option><option value="en">CC EN</option><option value="th">CC TH</option></select>
+  <select id="auBar" aria-label="Audio"><option value="off">Audio off</option><option value="en">Audio EN</option><option value="th">Audio TH</option></select>
+  <button id="fs" title="Full screen">⛶</button>
+</div>
+
+<script>
+(function () {
+  const PARTS = [
+    { src: "pretest/index.html",  exit: "PretestExit" },
+    { src: "lesson/index.html",   exit: "LessonExit" },
+    { src: "posttest/index.html", exit: "PosttestExit" }
+  ];
+  const $ = id => document.getElementById(id);
+  const frame = $("frame"), vars = { CCLang: "off", AudioLang: "off" };
+  let part = -1;
+
+  /* Stand-in for the Articulate player. The web objects look for window.GetPlayer()
+     up the frame chain; here it only routes the "Exit" variables to the next part. */
+  window.GetPlayer = () => ({
+    GetVar: n => vars[n],
+    SetVar: (n, v) => {
+      vars[n] = v;
+      const i = PARTS.findIndex(p => p.exit === n);
+      if (i > -1 && v && i === part) setTimeout(() => go(part + 1), 50);
+    }
+  });
+
+  function clearProgress() {
+    try { Object.keys(localStorage).filter(k => /tdwi|m0y|L1State/i.test(k)).forEach(k => localStorage.removeItem(k)); } catch (e) {}
+  }
+  function go(i) {
+    if (i < 0) i = 0;
+    if (i >= PARTS.length) { frame.style.display = "none"; frame.src = "about:blank"; $("bar").style.display = "none"; $("done").style.display = "flex"; part = PARTS.length; return; }
+    part = i; vars[PARTS[i].exit] = false;
+    $("home").style.display = "none"; $("done").style.display = "none";
+    frame.style.display = "block"; $("bar").style.display = "flex";
+    frame.src = PARTS[i].src; frame.focus();
+  }
+  function fullscreen() {
+    const d = document.documentElement;
+    try { if (!document.fullscreenElement) (d.requestFullscreen || d.webkitRequestFullscreen || function(){}).call(d); else document.exitFullscreen(); } catch (e) {}
+  }
+  function setLang(k, v) { vars[k] = v; [k === "CCLang" ? "ccSel" : "auSel", k === "CCLang" ? "ccBar" : "auBar"].forEach(id => $(id).value = v); }
+
+  $("ccSel").onchange = e => setLang("CCLang", e.target.value);
+  $("auSel").onchange = e => setLang("AudioLang", e.target.value);
+  $("ccBar").onchange = e => setLang("CCLang", e.target.value);
+  $("auBar").onchange = e => setLang("AudioLang", e.target.value);
+  $("start").onclick = () => { clearProgress(); fullscreen(); go(0); };
+  $("again").onclick = () => { clearProgress(); go(0); };
+  $("prev").onclick = () => go(part - 1);
+  $("next").onclick = () => go(part + 1);
+  $("fs").onclick = fullscreen;
+  $("dot").onclick = () => $("bar").classList.toggle("open");
+  const p = new URLSearchParams(location.search).get("part");
+  if (p) go(+p - 1);
+})();
+</script>
+</body>
+</html>
