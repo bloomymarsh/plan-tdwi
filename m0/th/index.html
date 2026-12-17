@@ -10,7 +10,7 @@
   @font-face { font-family: "PJS"; src: url("pretest/fonts/pjs1.woff2") format("woff2"); font-weight: 600 700; }
   @font-face { font-family: "PJS"; src: url("pretest/fonts/pjs2.woff2") format("woff2"); font-weight: 800 900; }
   html, body { margin: 0; height: 100%; background: #000; font-family: "PJS", "Plus Jakarta Sans", system-ui, sans-serif; }
-  #frame { position: fixed; left: 0; right: 0; top: 0; bottom: 0; width: 100%; height: 100%; border: 0; background: #fff; display: none; }
+  #frame { position: fixed; left: 0; top: 0; width: 100%; height: calc(100% - 48px); border: 0; background: #fff; display: none; }
   #home, #done { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
     background: linear-gradient(180deg, #fff 0%, #B2EBE1 60%, #91E1F6 100%); color: #212121; text-align: center; padding: 24px; box-sizing: border-box; }
   h1 { margin: 0; color: #650093; font-size: clamp(28px, 5vw, 52px); }
@@ -22,23 +22,27 @@
   .opts { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
   .opts label { display: flex; gap: 8px; align-items: center; background: #fff; border: 1px solid #D0D0D0; border-radius: 12px; padding: 8px 14px; color: #404040; }
   select { font: inherit; border: 0; background: transparent; color: #650093; font-weight: 700; }
-  #bar { position: fixed; left: 8px; bottom: 8px; display: none; gap: 6px; z-index: 5; align-items: center; }
-  #bar > :not(#dot) { display: none; }
-  #bar:hover > *, #bar:focus-within > *, #bar.open > * { display: inline-block; }
-  #dot { width: 26px; height: 26px; padding: 0 !important; opacity: .35; }
-  #bar button, #bar select { background: rgba(255,255,255,.92); color: #650093; font-size: 13px; font-weight: 700; padding: 6px 12px; border: 1px solid #650093; border-radius: 999px; }
+  #bar { position: fixed; left: 0; right: 0; bottom: 0; height: 48px; display: none; align-items: center; gap: 8px; padding: 0 12px; box-sizing: border-box;
+    background: #fff; border-top: 1px solid #D0D0D0; z-index: 5; font-size: 14px; color: #404040; }
+  #bar #title { font-weight: 800; color: #650093; white-space: nowrap; }
+  #bar #partName { color: #696969; white-space: nowrap; }
+  #bar .sp { flex: 1; }
+  #bar button { background: #fff; color: #650093; font-size: 14px; font-weight: 700; padding: 6px 12px; border: 1px solid #650093; border-radius: 999px; }
+  #bar button b { font-weight: 800; }
+  .menu { position: relative; }
+  .pop { position: absolute; bottom: 42px; right: 0; display: none; flex-direction: column; background: #fff; border: 1px solid #D0D0D0; border-radius: 12px; padding: 6px; box-shadow: 0 6px 20px rgba(0,0,0,.15); min-width: 120px; }
+  .pop.open { display: flex; }
+  .pop button { border: 0 !important; text-align: left; border-radius: 8px !important; }
+  .pop button[aria-checked="true"] { background: #F0E5F4; }
+  @media (max-width: 640px) { #bar #title, #bar #partName { display: none; } }
   #done { display: none; }
 </style>
 </head>
 <body>
 <section id="home">
   <h1>Digital You · Module 0</h1>
-  <p>Demo of the full Thailand course: pre-test, lesson and post-test in one run. Nothing is tracked or saved to an LMS.</p>
+  <p>Demo of the full Thailand course: pre-test, lesson and post-test in one run. Captions and audio are in the player bar. Nothing is tracked or saved to an LMS.</p>
   <ol><li>1 · Pre-test</li><li>2 · Lesson</li><li>3 · Post-test</li></ol>
-  <div class="opts">
-    <label>Captions <select id="ccSel"><option value="off">Off</option><option value="en">English</option><option value="th">ไทย</option></select></label>
-    <label>Audio <select id="auSel"><option value="off">Off</option><option value="en">English</option><option value="th">ไทย</option></select></label>
-  </div>
   <button class="cta" id="start">Start full screen</button>
 </section>
 
@@ -50,13 +54,17 @@
 
 <iframe id="frame" title="Course" allow="autoplay; fullscreen"></iframe>
 
-<div id="bar" role="toolbar" aria-label="Demo controls">
-  <button id="dot" title="Demo controls" aria-label="Demo controls">⋯</button>
-  <button id="prev" title="Previous part">◀ Part</button>
-  <button id="next" title="Next part">Part ▶</button>
-  <select id="ccBar" aria-label="Captions"><option value="off">CC off</option><option value="en">CC EN</option><option value="th">CC TH</option></select>
-  <select id="auBar" aria-label="Audio"><option value="off">Audio off</option><option value="en">Audio EN</option><option value="th">Audio TH</option></select>
-  <button id="fs" title="Full screen">⛶</button>
+<div id="bar" role="toolbar" aria-label="Player controls">
+  <span id="title">Digital You · Module 0</span>
+  <span id="partName"></span>
+  <span class="sp"></span>
+  <button id="prev" aria-label="Previous part">◀</button>
+  <button id="next" aria-label="Next part">▶</button>
+  <div class="menu"><button id="ccBtn" aria-haspopup="true" aria-expanded="false">CC <b id="ccLbl">Off</b></button>
+    <div class="pop" id="ccPop" role="menu"><button data-k="CCLang" data-v="off" role="menuitemradio">Off</button><button data-k="CCLang" data-v="en" role="menuitemradio">English</button><button data-k="CCLang" data-v="th" role="menuitemradio">ไทย</button></div></div>
+  <div class="menu"><button id="auBtn" aria-haspopup="true" aria-expanded="false">Audio <b id="auLbl">Off</b></button>
+    <div class="pop" id="auPop" role="menu"><button data-k="AudioLang" data-v="off" role="menuitemradio">Off</button><button data-k="AudioLang" data-v="en" role="menuitemradio">English</button><button data-k="AudioLang" data-v="th" role="menuitemradio">ไทย</button></div></div>
+  <button id="fs" aria-label="Full screen">⛶</button>
 </div>
 
 <script>
@@ -91,23 +99,25 @@
     $("home").style.display = "none"; $("done").style.display = "none";
     frame.style.display = "block"; $("bar").style.display = "flex";
     frame.src = PARTS[i].src; frame.focus();
+    $("partName").textContent = ["Pre-test", "Lesson", "Post-test"][i];
   }
   function fullscreen() {
     const d = document.documentElement;
     try { if (!document.fullscreenElement) (d.requestFullscreen || d.webkitRequestFullscreen || function(){}).call(d); else document.exitFullscreen(); } catch (e) {}
   }
-  function setLang(k, v) { vars[k] = v; [k === "CCLang" ? "ccSel" : "auSel", k === "CCLang" ? "ccBar" : "auBar"].forEach(id => $(id).value = v); }
-
-  $("ccSel").onchange = e => setLang("CCLang", e.target.value);
-  $("auSel").onchange = e => setLang("AudioLang", e.target.value);
-  $("ccBar").onchange = e => setLang("CCLang", e.target.value);
-  $("auBar").onchange = e => setLang("AudioLang", e.target.value);
+  const NAMES = { off: "Off", en: "EN", th: "TH" };
+  function setLang(k, v) { vars[k] = v; $(k === "CCLang" ? "ccLbl" : "auLbl").textContent = NAMES[v];
+    document.querySelectorAll(`.pop button[data-k="${k}"]`).forEach(b => b.setAttribute("aria-checked", String(b.dataset.v === v))); }
+  function closePops() { document.querySelectorAll(".pop").forEach(p => p.classList.remove("open")); $("ccBtn").setAttribute("aria-expanded", "false"); $("auBtn").setAttribute("aria-expanded", "false"); }
+  [["ccBtn", "ccPop"], ["auBtn", "auPop"]].forEach(([b, p]) => $(b).onclick = e => { e.stopPropagation(); const o = !$(p).classList.contains("open"); closePops(); if (o) { $(p).classList.add("open"); $(b).setAttribute("aria-expanded", "true"); } });
+  document.querySelectorAll(".pop button").forEach(b => b.onclick = () => { setLang(b.dataset.k, b.dataset.v); closePops(); });
+  document.addEventListener("click", closePops);
+  setLang("CCLang", "off"); setLang("AudioLang", "off");
   $("start").onclick = () => { clearProgress(); fullscreen(); go(0); };
   $("again").onclick = () => { clearProgress(); go(0); };
   $("prev").onclick = () => go(part - 1);
   $("next").onclick = () => go(part + 1);
   $("fs").onclick = fullscreen;
-  $("dot").onclick = () => $("bar").classList.toggle("open");
   const p = new URLSearchParams(location.search).get("part");
   if (p) go(+p - 1);
 })();
