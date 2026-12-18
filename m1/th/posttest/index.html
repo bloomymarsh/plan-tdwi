@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>(function(){const ce=document.createElement.bind(document);document.createElement=function(t,o){const e=ce(t,o);if(String(t).toLowerCase()==="img"){e.loading="lazy";e.decoding="async";}return e;};})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M0 Post-test – Thailand</title>
+<script>
+/* =========================== EDIT CONTENT HERE =========================== */
+const CONFIG = { lang: "en" };
+const COURSE_TITLE = "Vibe Checking the Web";   // page language for screen readers (e.g. "th" for Thai)
+const STORY = ["Mopi, 15, lives with his grandparents in [Udon Thani] while his parents work in [Bangkok]. Tonight he starts his homework and keeps [LINE] on for [Mae]’s voice messages.", "His phone buzzes: “Your energy is full! Play now.” Then a video app: “Your friend just posted!” He picks it up, just to check.", "One quick match turns into three. It’s past 11 pm, his homework isn’t finished, and [Mae]’s voice message is buried under game alerts.", "“Still on that phone?” [Ta] asks. Mopi sighs. He feels tired and annoyed, but he can’t say why. He only meant to check once."];
+// Text alternative for each story picture (read by screen readers)
+const STORY_ALT = ["Story 1/4 – Mopi typing homework at a desk.", "Story 2/4 – Phone showing a game reward screen.", "Story 3/4 – Mopi stuck on his phone at night.", "Story 4/4 – Mopi scrolling late at night."];
+// Panels and thought bubble shown on the story slides (animated). Edit the text here.
+const STORY_UI = {"slides": [[], [], [], []]};
+const K = {"question": "What happened to Mopi?", "options": [{"score": 2, "text": "Game and video notifications kept pulling his attention away from homework."}, {"score": 0, "text": "Mopi wasn’t trying hard enough to stay focused on finishing his homework."}, {"score": 1, "text": "His phone is the problem, so he should switch off every single alert it gets."}], "feedback": {"2": {"pill": "That’s right!", "head": "You spotted the design.", "body": "Each alert was designed to get him to open the app. One “just to check” turned into a whole evening. That’s design at work, not a flaw in Mopi."}, "1": {"pill": "Almost", "head": "Look again: is every alert the problem?", "body": "You spotted the alerts. But switching off every alert would also block [Mae]’s voice messages. It’s the game and video alerts that pulled him away."}, "0": {"pill": "Not quite", "head": "Look again at what the app did.", "body": "Mopi wanted to finish his homework and hear from [Mae]. The game and video alerts kept calling him back."}}};
+// A part 1 (link signals) + A part 2 (if–then plan): A = 1 only if every link is accepted (one “Not sure” allowed) AND the valid plan is picked
+// P part 1 (setting card) + P part 2 (phone simulation, ids: r<row>, r<row>b<button>, hr header action, hb back, n<nav>, i<icon>): P = 1 if the right card AND done with ≤ 2 wrong taps
+const VALUES = [];
+const A_LINK = {};
+const A_PLAN = {};
+const P_CARDS = {};
+const P_GOAL = {};
+const STEPS = {};
+const P_MSG = {"pill": "Answer saved", "head": "Thanks for sharing your thinking.", "body": "There’s no grade here. Thanks for helping Mopi take back his evenings."};
+const A_FEEL = {"title": "How do these moments make you feel?", "hint": "Tap a sentence, then tap a feeling (or drag a feeling onto it). There are no right or wrong feelings, and you can reuse one.", "feats": ["Infinite scroll", "Autoplay", "Notifications", "Engagement bait", "Recommendations"], "sentences": ["When I look up and realise I’ve scrolled for an hour, I feel…", "When I meant to watch one video but three have played, I feel…", "When my phone buzzes during homework, I feel…", "When a video ends with “Tag 3 friends who need this!”, I feel…", "When my feed suddenly fills with one kind of video, I feel…"], "feelings": ["Curious", "Interested", "Excited", "Happy", "Calm", "Indifferent", "Distracted", "Overwhelmed", "Anxious", "Irritated", "Tired", "Pressured", "Not sure"], "art": "aff"};
+const P_PRAC = {"title": "Which of these would you use, or think about using, next time?", "options": ["Silence notifications for a while (Do Not Disturb)", "Turn off autoplay", "Tap “Not interested”", "Report harmful content", "Set a daily screen-time limit", "Turn off notifications for one app", "Turn on Bedtime mode", "I don’t usually do anything"], "art": "prac"};
+const FINISH = {"head": "You’ve finished Module 1!", "body": "Look how far you’ve come."};
+/* ===================== (no edits needed below this line) ===================== */
+</script>
+<style>
+@font-face { font-family: "PJS"; src: url("fonts/pjs0.woff2") format("woff2"); font-weight: 400 500; }
+@font-face { font-family: "PJS"; src: url("fonts/pjs1.woff2") format("woff2"); font-weight: 600 700; }
+@font-face { font-family: "PJS"; src: url("fonts/pjs2.woff2") format("woff2"); font-weight: 800 900; }
+:root { --P:#650093; --aP:#F0E5F4; --aB:#E3F7FD; --g1:#212121; --g2:#404040; --g3:#696969; --g4:#D0D0D0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #91E1F6; font-family: "PJS", Arial, sans-serif; color: var(--g1); }
+#backdrop { position: fixed; inset: 0; background-size: cover; background-position: center; }
+#backdrop.blur { filter: blur(24px) brightness(.85); transform: scale(1.1); }
+#stripeFull { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,.7); display: none; }
+#stage { position: absolute; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; }
+.screen { position: absolute; inset: 0; display: none; }
+.screen.on { display: block; }
+.grad { background: linear-gradient(180deg, #FFFFFF 0%, #B2EBE1 55%, #91E1F6 100%); }
+.lav { background: var(--aP); }
+.abs { position: absolute; }
+button { font-family: inherit; cursor: pointer; border: 0; padding: 0; }
+button:focus-visible, textarea:focus-visible { outline: 5px solid #1EA7E8; outline-offset: 4px; }
+[data-focus]:focus { outline: none; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+.btn { position: absolute; border-radius: 999px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 12px; }
+.btn.primary { background: var(--P); color: #fff; }
+.btn.white { background: #fff; color: var(--g1); }
+.btn:disabled { background: #E3E3E3; color: #8A8A8A; cursor: default; }
+/* story */
+.bgimg { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; }
+.stripe { position: absolute; left: 0; top: 750px; width: 1920px; height: 330px; background: rgba(0,0,0,.7); }
+.narr { position: absolute; left: 60px; bottom: -6px; height: 440px; }
+.ntext { position: absolute; left: 470px; top: 772px; width: 1390px; height: 190px; display: flex; align-items: center; color: #fff; font-size: 40px; line-height: 1.15; margin: 0; }
+/* question */
+.qcard { left: 94px; top: 108px; width: 1744px; height: 877px; background: #fff; border-radius: 60px; }
+.qtitle { left: 270px; top: 200px; width: 1400px; height: 150px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 46px; font-weight: 800; color: var(--P); margin: 0; }
+.opt { position: absolute; left: 253px; width: 1416px; height: 140px; border-radius: 70px; background: var(--aP); color: var(--g2); font-size: 34px; text-align: left; padding: 0 44px; line-height: 1.2; }
+.opt.sel { box-shadow: inset 0 0 0 14px var(--P); }
+/* feedback */
+.pill { position: absolute; height: 56px; padding: 0 30px; border-radius: 28px; display: flex; align-items: center; font-size: 26px; font-weight: 700; color: #fff; transform: translateX(-50%); }
+.fhead { position: absolute; width: 1016px; height: 203px; top: 200px; background: #fff; border-radius: 50px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 50px; font-size: 46px; font-weight: 800; color: var(--P); margin: 0; }
+.fbody { position: absolute; width: 996px; top: 440px; text-align: center; font-size: 34px; font-weight: 700; color: var(--P); line-height: 1.25; margin: 0; }
+.ch { position: absolute; bottom: 0; }
+/* sort */
+.stitle { left: 60px; top: 26px; width: 1150px; font-size: 36px; font-weight: 800; color: var(--P); margin: 0; min-height: 110px; display: flex; align-items: center; }
+.shint { left: 60px; top: 136px; font-size: 20px; color: var(--g2); margin: 0; }
+.scard { position: absolute; width: 560px; height: 104px; border-radius: 20px; background: #fff; box-shadow: inset 0 0 0 2px var(--g4); display: flex; align-items: center; gap: 16px; padding: 0 44px 0 22px; text-align: left; font-size: 20px; color: var(--g1); line-height: 1.3; }
+.scard img { width: 84px; height: 84px; border-radius: 14px; flex: none; }
+.scard.sel { background: var(--aP); box-shadow: inset 0 0 0 5px var(--P); }
+.scard.used { background: #F4F4F4; box-shadow: inset 0 0 0 2px var(--g4); justify-content: center; color: var(--g3); font-weight: 700; cursor: default; padding: 0; }
+.grip { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); width: 18px; height: 34px;
+  background: radial-gradient(circle, var(--g4) 3.5px, transparent 4px) 0 0 / 10px 12px; }
+.panel { left: 1240px; top: 40px; width: 630px; height: 1000px; background: #fff; border-radius: 40px; box-shadow: 0 10px 30px rgba(0,0,0,.06); }
+.slotnum { position: absolute; width: 48px; height: 48px; border-radius: 50%; background: var(--aP); color: var(--P); font-weight: 800; font-size: 24px; display: flex; align-items: center; justify-content: center; }
+.slotnum.on { background: var(--P); color: #fff; }
+.slot { position: absolute; left: 1346px; width: 492px; height: 120px; border-radius: 20px; background: #FAFAFA; border: 3px dashed var(--g4); color: var(--g3); font-size: 22px; font-weight: 700; }
+.slot.ready { background: var(--aB); border-color: var(--P); color: var(--P); }
+.slot.over { background: var(--aP); }
+.slot.full { background: var(--aP); border: 3px solid var(--P); display: flex; align-items: center; gap: 14px; padding: 0 50px 0 14px; text-align: left; font-size: 18px; font-weight: 500; color: var(--g1); line-height: 1.3; }
+.slot.full img { width: 92px; height: 92px; border-radius: 14px; flex: none; }
+.slot .rm { position: absolute; right: 8px; top: 8px; width: 44px; height: 44px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 2px var(--g3); color: var(--g2); font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+/* A message */
+.vframe { left: 110px; top: 190px; width: 780px; height: 600px; background: #fff; border-radius: 44px; }
+.vimg { left: 150px; top: 230px; width: 700px; height: 372px; border-radius: 30px; object-fit: cover; object-position: center bottom; }
+.vname { left: 150px; top: 630px; width: 700px; text-align: center; font-size: 44px; font-weight: 800; color: var(--P); margin: 0; }
+/* planner */
+.chip { position: absolute; top: 230px; width: 330px; height: 112px; border-radius: 20px; background: #fff; box-shadow: inset 0 0 0 2px var(--g4); display: flex; align-items: center; gap: 16px; padding: 12px; text-align: left; }
+.chip img { width: 88px; height: 88px; border-radius: 14px; }
+.chip b { display: block; font-size: 22px; } .chip small { display: block; font-size: 18px; color: var(--g3); font-weight: 700; margin-top: 4px; }
+.chip.sel { background: var(--aP); box-shadow: inset 0 0 0 5px var(--P); }
+.chip.used { background: #F4F4F4; justify-content: center; color: var(--g3); font-weight: 700; font-size: 20px; cursor: default; }
+.day { position: absolute; top: 420px; width: 330px; height: 560px; background: #fff; border-radius: 28px; overflow: hidden; }
+.day h3 { margin: 0; height: 80px; background: var(--P); color: #fff; font-size: 26px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.dslot { position: absolute; left: 20px; top: 104px; width: 290px; height: 436px; border-radius: 20px; border: 3px dashed var(--g4); background: #FAFAFA; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; color: var(--g3); font-size: 22px; font-weight: 700; }
+.dslot.ready { border-color: var(--P); background: var(--aB); color: var(--P); }
+.dslot.over { background: var(--aP); }
+.plus { width: 60px; height: 60px; border-radius: 50%; background: var(--g4); color: #fff; font-size: 40px; display: flex; align-items: center; justify-content: center; }
+.dslot.ready .plus { background: var(--P); }
+.dfull { position: absolute; left: 20px; top: 104px; width: 290px; height: 436px; border-radius: 20px; border: 3px solid var(--P); background: var(--aP); padding: 20px 16px; text-align: center; }
+.dfull { display: flex; flex-direction: column; align-items: center; padding-top: 34px !important; }
+.dfull img { width: 190px; height: 190px; border-radius: 22px; }
+.dfull .rk { margin: 0 0 12px; padding: 4px 16px; border-radius: 16px; background: var(--P); color: #fff; font-size: 17px; font-weight: 800; }
+.dfull .vs { margin: 0; font-size: 18px; line-height: 1.35; color: var(--g2); text-align: center; }
+.dfull .vn { font-size: 26px; font-weight: 800; color: var(--P); margin: 12px 0 8px; }
+.dfull label { display: block; text-align: left; font-size: 18px; font-weight: 700; color: var(--g2); margin-bottom: 8px; }
+.dfull textarea { width: 100%; height: 110px; border-radius: 14px; border: 2px solid var(--g4); padding: 10px 12px; font: 500 18px "PJS", Arial, sans-serif; resize: none; }
+.dfull .rm { position: absolute; right: 6px; top: 6px; width: 44px; height: 44px; font-size: 18px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 2px var(--g3); font-weight: 800; color: var(--g2); }
+/* story overlays + animation */
+.ov { position: absolute; }
+.chat { background: #fff; border-radius: 36px; box-shadow: 0 12px 30px rgba(0,0,0,.12); overflow: hidden; }
+.chat .hd { height: 82px; border-bottom: 2px solid var(--g4); display: flex; align-items: center; justify-content: space-between; padding: 0 30px; }
+.chat .hd b { font-size: 26px; font-weight: 800; } .chat .hd span { font-size: 20px; font-weight: 700; color: var(--g3); }
+.row { position: absolute; }
+.bub { display: inline-flex; align-items: center; height: 50px; padding: 0 22px; border-radius: 25px; font-size: 24px; font-weight: 600; white-space: nowrap; }
+.bars { position: absolute; display: flex; align-items: center; gap: 5px; height: 34px; }
+.bars i { width: 7px; border-radius: 3px; background: #2E9E7E; display: block; }
+.voice { display: inline-flex; align-items: center; gap: 6px; height: 46px; padding: 0 14px 0 16px; border-radius: 23px; background: var(--aB); }
+.voice .play { width: 0; height: 0; border-left: 14px solid var(--P); border-top: 9px solid transparent; border-bottom: 9px solid transparent; margin-right: 6px; }
+.voice i { width: 6px; border-radius: 3px; background: var(--P); display: block; }
+.voice small { font-size: 16px; color: var(--g3); font-weight: 700; margin-left: 6px; }
+.thought { background: #fff; border-radius: 70px; box-shadow: 0 12px 30px rgba(0,0,0,.12); display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 150px; font-size: 32px; font-weight: 800; line-height: 1.45; text-wrap: balance; }
+.dot { position: absolute; border-radius: 50%; background: #fff; box-shadow: 0 6px 16px rgba(0,0,0,.12); }
+.rbcard { background: #fff; border-radius: 30px; box-shadow: 0 12px 30px rgba(0,0,0,.12); display: flex; align-items: center; gap: 15px; padding: 0 25px; }
+.rbcard .chipg { width: 120px; height: 60px; border-radius: 16px; background: var(--g4); color: var(--g3); font-size: 20px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.rbcard .st { font-size: 24px; font-weight: 700; color: var(--g2); margin-left: 5px; }
+@keyframes popIn { from { opacity: 0; transform: translateY(18px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes shake { 0%,100% { transform: none; } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+@keyframes talk { 0%,100% { transform: scaleY(.45); } 50% { transform: scaleY(1); } }
+.anim .a { opacity: 0; animation: popIn .45s cubic-bezier(.2,.8,.3,1.2) forwards; }
+.anim .a.hit { animation: popIn .45s cubic-bezier(.2,.8,.3,1.2) forwards, shake .35s ease-in-out .5s; animation-delay: inherit; }
+.anim .bars i, .anim .voice.playing i { animation: talk .9s ease-in-out infinite; transform-origin: center; }
+@media (prefers-reduced-motion: reduce) { .anim .a { opacity: 1; animation: none !important; } .anim .bars i, .anim .voice i { animation: none !important; } }
+.thumb { position: absolute; left: 24px; top: 24px; width: 572px; height: 330px; border-radius: 24px; background: var(--aP); }
+@keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+.anim .pulse { animation: popIn .45s cubic-bezier(.2,.8,.3,1.2) forwards, pulse 1.6s ease-in-out 2.6s infinite; }
+@media (prefers-reduced-motion: reduce) { .anim .pulse { animation: none !important; opacity: 1; } }
+/* drag */
+.ghost { position: absolute; z-index: 50; pointer-events: none; box-shadow: 0 16px 40px rgba(0,0,0,.25) !important; transform: rotate(-1.5deg); }
+.dragging-src { background: #E6E6E6 !important; box-shadow: inset 0 0 0 2px var(--g4) !important; }
+.dragging-src > * { visibility: hidden; }
+.slot.over, .dslot.over, .dfull.over { box-shadow: 0 0 0 5px #1EA7E8; }
+/* finish */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* v3: header band with course title, drag hardening */
+#stage { height: 1152px !important; }
+.screen { inset: auto !important; left: 0 !important; top: 72px !important; width: 1920px !important; height: 1080px !important; }
+.screen.grad, .screen.lav { background: transparent !important; }
+.btn.outline { background: #fff; color: var(--P); box-shadow: inset 0 0 0 4px var(--P); }
+#ctitle { position: absolute; left: 36px; top: 12px; height: 48px; padding: 0 22px; border-radius: 24px; background: rgba(255,255,255,.9); color: #650093; font: 800 24px "PJS", Arial, sans-serif; display: flex; align-items: center; z-index: 20; box-shadow: 0 2px 10px rgba(0,0,0,.06); white-space: nowrap; }
+.drag-src-el, .scard, .chip, .mpick { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+#stage img { -webkit-user-drag: none; user-select: none; }
+.btn.locked, .opt[aria-disabled="true"] { cursor: default; }
+.opt[aria-disabled="true"]:not(.sel) { opacity: .55; }
+[data-id]:focus-visible { outline: 4px solid #1EA7E8; outline-offset: -4px; }
+.opt .lt { font-weight: 800; color: var(--P); margin-right: 14px; }
+</style>
+</head>
+<body>
+<div id="backdrop" aria-hidden="true"></div>
+<div id="stripeFull" aria-hidden="true"></div>
+<main id="stage"></main>
+<div class="sr" role="status" aria-live="polite" id="live"></div>
+<script>
+const IMG = {"fb0l": "img/fb0l.webp", "fb0r": "img/fb0r.webp", "fb1l": "img/fb1l.webp", "fb1r": "img/fb1r.webp", "fb2l": "img/fb2l.webp", "nar": "img/nar.webp", "s1": "img/s1.webp", "s2": "img/s2.webp", "s3": "img/s3.webp", "s4": "img/s4.webp", "aff": "img/aff.webp", "prac": "img/prac.webp"};
+</script>
+<script>
+(function () {
+  document.documentElement.lang = CONFIG.lang || "en";
+  const stage = document.getElementById("stage"), backdrop = document.getElementById("backdrop");
+  const S = { k: null, a: 0, p: 0, ranks: [null, null, null, null, null], pickedCard: null, plan: {}, notes: {}, pickedChip: null };
+  const byKey = k => VALUES.find(v => v.key === k);
+  const say = t => { const l = document.getElementById("live"); l.textContent = ""; setTimeout(() => l.textContent = t, 30); };
+  const el = (tag, cls, css, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (css) e.style.cssText = css; if (html !== undefined) e.innerHTML = html; return e; };
+  const txt = (tag, cls, css, t) => { const e = el(tag, cls, css); e.textContent = t; return e; };
+  const px = n => n + "px";
+
+  /* ---------- fit: 16:9 content, background fills the whole window ---------- */
+  let scale = 1;
+  const VH = () => innerHeight - (window.__capH || 0);
+  function fit() { scale = Math.min(innerWidth / 1920, VH() / 1152);
+    const T = (VH() - 1152 * scale) / 2;
+    stage.style.transform = `scale(${scale})`; stage.style.left = px((innerWidth - 1920 * scale) / 2); stage.style.top = px(T);
+    const sf = document.getElementById("stripeFull"); sf.style.top = px(T + 822 * scale); sf.style.bottom = (window.__capH || 0) + "px"; }
+  addEventListener("resize", fit); fit();
+  const BG = { grad: "linear-gradient(180deg,#FFFFFF 0%,#B2EBE1 55%,#91E1F6 100%)", lav: "#F0E5F4" };
+  function setBackdrop(s) { backdrop.className = "";
+    const sf = document.getElementById("stripeFull");
+    if (s._bgImg) { backdrop.style.background = `center / cover no-repeat url(${s._bgImg})`; sf.style.display = "block"; }
+    else { backdrop.style.background = BG[s._bg] || "#fff"; sf.style.display = "none"; } }
+
+  /* ---------- Storyline bridge (the only reporting route) ---------- */
+  function player() { let w = window;
+    for (let i = 0; i < 6; i++) { try { if (typeof w.GetPlayer === "function") return w.GetPlayer(); } catch (e) {} if (w === w.parent) break; w = w.parent; }
+    return null; }
+  function setSL(n, v) { const p = player(); if (!p) return false; try { p.SetVar(n, v); return true; } catch (e) { return false; } }
+  const total = () => (S.k || 0) + S.a + S.p;
+  function pushTotal() { setSL("totalposttest", total()); }
+
+  /* ---------- pointer drag (mouse, touch, pen) with a ghost that follows the pointer ---------- */
+  function draggable(node, key, dropSel, onDrop) {
+    let st = null;
+    node.addEventListener("dragstart", e => e.preventDefault());
+    node.querySelectorAll("img").forEach(i => { i.draggable = false; });
+    const clear = () => stage.querySelectorAll(".over").forEach(n => n.classList.remove("over"));
+    const end = drop => { if (!st) return; const s = st; st = null;
+      try { if (node.hasPointerCapture && node.hasPointerCapture(s.id)) node.releasePointerCapture(s.id); } catch (e) {}
+      if (!s.on) return;
+      node._justDragged = true; setTimeout(() => node._justDragged = false, 50);
+      if (s.g) s.g.remove(); node.classList.remove("dragging-src"); clear();
+      if (drop && s.hit && document.body.contains(s.hit)) onDrop(key, s.hit); };
+    node.addEventListener("pointerdown", e => { if (st || (e.pointerType === "mouse" && e.button !== 0)) return;
+      st = { x: e.clientX, y: e.clientY, on: false, id: e.pointerId };
+      try { node.setPointerCapture(e.pointerId); } catch (err) {} });
+    node.addEventListener("pointermove", e => { if (!st || e.pointerId !== st.id) return;
+      if (!st.on) { if (Math.hypot(e.clientX - st.x, e.clientY - st.y) < 8) return;
+        st.on = true; const r = node.getBoundingClientRect();
+        st.dx = (st.x - r.left) / scale; st.dy = (st.y - r.top) / scale;
+        st.g = node.cloneNode(true); st.g.classList.add("ghost"); st.g.classList.remove("sel"); st.g.setAttribute("aria-hidden", "true"); st.g.removeAttribute("id");
+        st.g.style.width = px(r.width / scale); st.g.style.height = px(r.height / scale); stage.appendChild(st.g); node.classList.add("dragging-src"); }
+      e.preventDefault();
+      const sr = stage.getBoundingClientRect();
+      st.g.style.left = px((e.clientX - sr.left) / scale - st.dx); st.g.style.top = px((e.clientY - sr.top) / scale - st.dy);
+      const hit = document.elementsFromPoint(e.clientX, e.clientY).map(n => n.closest && n.closest(dropSel)).find(n => n && n.closest("section.on"));
+      stage.querySelectorAll(".over").forEach(n => n !== hit && n.classList.remove("over")); if (hit) hit.classList.add("over"); st.hit = hit; });
+    node.addEventListener("pointerup", e => { if (st && e.pointerId === st.id) end(true); });
+    node.addEventListener("pointercancel", () => end(false));
+    node.addEventListener("lostpointercapture", () => { if (st && st.on) end(true); else st = null; });
+    node.addEventListener("keydown", e => { if (e.key === "Escape" && st) end(false); });
+  }
+
+  { const ct = document.createElement("div"); ct.id = "ctitle"; ct.textContent = COURSE_TITLE; stage.appendChild(ct); }
+  /* ---------- navigation ---------- */
+  const screens = {};
+  function go(id) { Object.values(screens).forEach(s => { s.classList.remove("on"); s.setAttribute("aria-hidden", "true"); });
+    const s = screens[id]; s.classList.add("on"); s.removeAttribute("aria-hidden"); setBackdrop(s);
+    if (s._enter) s._enter(); const h = s.querySelector("[data-focus]"); if (h) h.focus({ preventScroll: true }); }
+  function screen(id, bg, label) { const s = el("section", "screen" + (bg && !bg.startsWith("img") ? " " + bg : "")); s.id = id; s._bg = bg;
+    s.setAttribute("aria-label", label); stage.appendChild(s); screens[id] = s; return s; }
+  function focusable(node) { node.tabIndex = -1; node.setAttribute("data-focus", ""); return node; }
+  function nextBtn(parent, x, y, w, h, kind, label, fn, size) { const b = el("button", "btn " + kind, `left:${x}px;top:${y}px;width:${w}px;height:${h}px;font-size:${size || Math.round(h * .4)}px`);
+    if (kind.includes("back")) { b.innerHTML = `<span aria-hidden="true">←</span><span></span>`; b.lastChild.textContent = label; }
+    else { b.innerHTML = `<span></span><span aria-hidden="true">→</span>`; b.firstChild.textContent = label; }
+    b.addEventListener("click", fn); parent.appendChild(b); return b; }
+
+  /* ---------- 1–3 story ---------- */
+  /* ---------- animated story overlays ---------- */
+  const D = (n, d) => { n.classList.add("a"); n.style.animationDelay = d + "s"; return n; };
+  // Generic story overlay renderer (Indonesia version). Each slide = list of items.
+  function drawSpec(ov, items) {
+    const mk = (tag, css, html) => { const n = document.createElement(tag); if (css) n.style.cssText = css; if (html != null) n.innerHTML = html; return n; };
+    const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    const A = (n, d) => { n.classList.add("a"); n.style.animationDelay = d + "s"; return n; };
+    const card = "position:absolute;background:#fff;border-radius:36px;box-shadow:0 12px 30px rgba(0,0,0,.15);overflow:hidden;font-family:inherit;color:#212121";
+    items.forEach(it => {
+      const d0 = it.d || .2;
+      if (it.t === "tags") it.items.forEach(([t, x, y], k) => ov.appendChild(A(mk("div", `position:absolute;left:${x}px;top:${y}px;padding:10px 24px;border-radius:26px;background:#fff;font-size:26px;font-weight:800;box-shadow:0 8px 20px rgba(0,0,0,.15);white-space:nowrap;color:#212121`, esc(t)), d0 + k * .45)));
+      if (it.t === "chat") {
+        const c = A(mk("div", `${card};left:${it.x}px;top:${it.y}px;width:${it.w}px;height:${it.h}px`), d0); ov.appendChild(c);
+        c.appendChild(mk("div", "height:82px;border-bottom:2px solid #D0D0D0;display:flex;align-items:center;justify-content:space-between;padding:0 30px", `<b style="font-size:26px;font-weight:800">${esc(it.title)}</b><span style="font-size:20px;font-weight:700;color:#696969">${esc(it.app || "")}</span>`));
+        let y = 104;
+        it.rows.forEach((r, k) => {
+          const rh = r.photo ? 300 : 100;
+          const row = A(mk("div", `position:absolute;left:0;top:${y}px;width:${it.w}px;height:${rh}px`), d0 + .5 + k * .55);
+          if (r.av) { const im = mk("img", "position:absolute;left:26px;top:4px;width:76px;height:76px"); im.src = IMG[r.av]; im.alt = ""; row.appendChild(im); }
+          else row.appendChild(mk("div", "position:absolute;left:34px;top:12px;width:60px;height:60px;border-radius:50%;background:#D0D0D0"));
+          row.appendChild(mk("div", "position:absolute;left:120px;top:4px;font-size:20px;font-weight:800;color:#404040", esc(r.who)));
+          if (r.photo) {
+            const f = mk("div", "position:absolute;left:120px;top:38px;width:300px;height:236px;border-radius:20px;overflow:hidden;background:#F0E5F4");
+            const im = mk("img", "position:absolute;left:30px;top:-10px;height:280px;transform:scaleX(1.55) scaleY(.82) rotate(-8deg);filter:saturate(1.6) hue-rotate(25deg)"); im.src = IMG[r.photo]; im.alt = ""; f.appendChild(im);
+            f.appendChild(mk("div", "position:absolute;right:12px;bottom:6px;font-size:64px", "😂"));
+            row.appendChild(f);
+            if (r.react) row.appendChild(A(mk("div", "position:absolute;left:440px;top:220px;padding:6px 16px;border-radius:20px;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.15);font-size:24px;font-weight:800", esc(r.react)), d0 + 1.6));
+          } else row.appendChild(mk("div", `position:absolute;left:120px;top:36px;display:inline-flex;align-items:center;height:48px;padding:0 20px;border-radius:24px;font-size:22px;font-weight:600;white-space:nowrap;background:${r.bad ? "#E3F7FD" : r.me ? "#F0E5F4" : "#ECFAF7"}`, esc(r.msg)));
+          c.appendChild(row); y += rh + 12; });
+        if (it.note) c.appendChild(A(mk("div", `position:absolute;left:30px;top:${it.h - 150}px;width:${it.w - 60}px;height:120px;border-radius:24px;background:#F0E5F4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px`, `<div style="font-size:22px;font-weight:800;color:#650093">${esc(it.note[0])}</div><div style="font-size:26px;font-weight:800">${esc(it.note[1])}</div>`), d0 + 2.6));
+      }
+      if (it.t === "thought") {
+        (it.dots || []).forEach(([x, y, s], k) => ov.appendChild(A(mk("div", `position:absolute;left:${x}px;top:${y}px;width:${s}px;height:${s}px;border-radius:50%;background:#fff;box-shadow:0 6px 16px rgba(0,0,0,.12)`), d0 + k * .3)));
+        ov.appendChild(A(mk("div", `position:absolute;left:${it.x}px;top:${it.y}px;width:${it.w}px;height:${it.h}px;padding:0 70px;box-sizing:border-box;background:#fff;border-radius:70px;box-shadow:0 12px 30px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;text-align:center;font-size:32px;font-weight:800;line-height:1.4;color:#212121`, esc(it.text)), d0 + .7));
+      }
+      if (it.t === "pill") {
+        const c = A(mk("div", `${card};left:${it.x}px;top:${it.y}px;width:${it.w}px;height:${it.h || 110}px;border-radius:30px;display:flex;align-items:center;gap:18px;padding:0 26px;box-sizing:border-box`), d0);
+        c.appendChild(mk("div", "font-size:42px", it.icon || ""));
+        c.appendChild(mk("div", "", `<div style="font-size:25px;font-weight:800">${esc(it.l1)}</div>${it.l2 ? `<div style="font-size:21px;font-weight:700;color:${it.warn ? "#C62828" : "#696969"}">${esc(it.l2)}</div>` : ""}`));
+        ov.appendChild(c);
+      }
+      if (it.t === "btns") {
+        const c = A(mk("div", `${card};left:${it.x}px;top:${it.y}px;width:${it.w}px;height:110px;border-radius:30px;display:flex;align-items:center;gap:15px;padding:0 25px;box-sizing:border-box`), d0);
+        it.buttons.forEach(b => c.appendChild(mk("div", "min-width:120px;padding:0 14px;height:60px;border-radius:16px;background:#D0D0D0;color:#696969;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center;white-space:nowrap", esc(b))));
+        c.appendChild(mk("div", "font-size:24px;font-weight:700;color:#404040;margin-left:5px;white-space:nowrap", esc(it.status)));
+        ov.appendChild(c);
+      }
+    });
+  }
+  
+  const buildOverlay = STORY_UI.slides.map(sp => ov => drawSpec(ov, sp));
+  function replay(ov) { ov.classList.remove("anim"); void ov.offsetWidth; ov.classList.add("anim"); }
+
+  STORY.forEach((t, i) => { const s = screen("story" + (i + 1), null, "Story, part " + (i + 1) + " of " + STORY.length); s._bgImg = IMG["s" + (i + 1)];
+    const ov = el("div", "ov", "inset:0"); ov.setAttribute("aria-hidden", "true"); s.appendChild(ov); buildOverlay[i](ov); s._ov = ov;
+    const alt = el("span", "sr"); alt.setAttribute("role", "img"); alt.setAttribute("aria-label", STORY_ALT[i] || ""); s.appendChild(alt);
+    const n = el("img", "narr"); n.src = IMG.nar; n.alt = ""; s.appendChild(n);
+    s.appendChild(focusable(txt("p", "ntext", t.length > 190 ? "font-size:34px" : null, t)));
+    if (i > 0) nextBtn(s, 1380, 975, 240, 80, "white back", "Back", () => go("story" + i), 32);
+    nextBtn(s, 1640, 975, 240, 80, "white", "Next", () => go(i < STORY.length - 1 ? "story" + (i + 2) : "kq"), 32);
+    s._enter = () => replay(ov); });
+
+  /* ---------- 4 K question (radio group) ---------- */
+  { const s = screen("kq", "grad", "Question"); s.appendChild(el("div", "abs qcard"));
+    const q = focusable(txt("h1", "abs qtitle", null, K.question)); q.id = "kqTitle"; s.appendChild(q);
+    const grp = el("div", null, null); grp.setAttribute("role", "radiogroup"); grp.setAttribute("aria-labelledby", "kqTitle"); s.appendChild(grp);
+    nextBtn(s, 700, 935, 230, 84, "outline back", "Back", () => go("story4"), 34);
+    const note = txt("p", "abs", "left:253px;top:356px;width:1416px;margin:0;text-align:center;font-size:22px;font-weight:700;color:var(--g3)", ""); s.appendChild(note);
+    const opts = [], nb = nextBtn(s, 990, 935, 230, 84, "primary", "Next", () => { S.kDone = true; setSL("K_post", S.k); pushTotal(); go("kfb" + S.k); }, 34);
+    nb.disabled = true;
+    function pick(i) { if (S.kDone) return; S.k = K.options[i].score; S.kIdx = i; opts.forEach((x, j) => { x.classList.toggle("sel", j === i); x.setAttribute("aria-checked", j === i); x.tabIndex = j === i ? 0 : -1; }); nb.disabled = false; }
+    K.options.forEach((o, i) => { const b = el("button", "opt", `top:${404 + i * 172}px`); b.appendChild(txt("span", "lt", null, "ABCD"[i] + ". ")); b.appendChild(document.createTextNode(o.text)); b.setAttribute("role", "radio"); b.setAttribute("aria-checked", "false"); b.tabIndex = i ? -1 : 0;
+      b.addEventListener("click", () => pick(i));
+      b.addEventListener("keydown", e => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+        if (d) { e.preventDefault(); const j = (i + d + opts.length) % opts.length; pick(j); opts[j].focus(); } });
+      opts.push(b); grp.appendChild(b); });
+    s._enter = () => { if (!S.kDone) return; opts.forEach((x, j) => { x.setAttribute("aria-disabled", "true"); x.classList.toggle("sel", j === S.kIdx); x.setAttribute("aria-checked", j === S.kIdx); });
+      note.textContent = "Your answer is saved. Select Next to read the feedback again."; nb.disabled = false; }; }
+
+  /* ---------- 5–7 K feedback, 11 P message ---------- */
+  function fbScreen(id, f, ok, x0, chars, onNext, back) { const s = screen(id, "lav", f.pill);
+    chars.forEach(c => { const im = el("img", "ch", c.right ? "right:0" : `left:${c.x}px`); im.src = IMG[c.img]; im.alt = ""; im.style.height = px(c.h); s.appendChild(im); });
+    const cx = x0 + 508; s.appendChild(txt("div", "pill", `left:${cx}px;top:120px;background:${ok ? "var(--P)" : "var(--g3)"}`, f.pill));
+    s.appendChild(focusable(txt("h1", "fhead", `left:${x0}px`, f.head))); s.appendChild(txt("p", "fbody", `left:${x0 + 10}px`, f.body));
+    if (back) { nextBtn(s, cx - 245, 884, 230, 84, "outline back", "Back", () => go(back), 34); nextBtn(s, cx + 15, 884, 230, 84, "primary", "Next", onNext, 34); }
+    else nextBtn(s, cx - 115, 884, 230, 84, "primary", "Next", onNext, 34); }
+  fbScreen("kfb0", K.feedback[0], false, 452, [{ img: "fb0l", x: 0, h: 757 }, { img: "fb0r", right: 1, h: 696 }], () => go("afeel"), "kq");
+  fbScreen("kfb1", K.feedback[1], false, 452, [{ img: "fb1l", x: 19, h: 677 }, { img: "fb1r", right: 1, h: 593 }], () => go("afeel"), "kq");
+  fbScreen("kfb2", K.feedback[2], true, 803, [{ img: "fb2l", x: 37, h: 1061 }], () => go("afeel"), "kq");
+
+  /* ===== M1 kit: icons, hand-held phone simulator, signal-link picker (shared by pre-test, lesson, post-test) ===== */
+const M1K = (function () {
+  const svg = (body, bg) => "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="60" fill="${bg || "#650093"}"/>${body}</svg>`);
+  const W = 'stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+  const IC = {
+    scroll: svg(`<rect x="38" y="22" width="44" height="76" rx="8" ${W}/><path d="M50 44h20M50 58h20M50 72h20" ${W}/><path d="M60 100v8M54 102l6 7 6-7" ${W}/>`),
+    autoplay: svg(`<path d="M44 36l36 24-36 24z" fill="#fff"/><path d="M30 92a42 42 0 0 1 0-64" ${W}/>`),
+    bell: svg(`<path d="M38 78V56a22 22 0 0 1 44 0v22l8 8H30z" ${W}/><path d="M52 92a8 8 0 0 0 16 0" ${W}/><circle cx="84" cy="34" r="10" fill="#FF6B6B"/>`),
+    bait: svg(`<path d="M28 52l40-16v48L28 68z" ${W}/><path d="M68 44c10 2 16 8 16 16s-6 14-16 16" ${W}/><path d="M36 70l6 20h10l-4-18" ${W}/>`),
+    recs: svg(`<path d="M60 26l8 20 22 2-17 14 5 22-18-12-18 12 5-22-17-14 22-2z" fill="#fff"/>`)
+  };
+  const mk = (tag, css, html) => { const n = document.createElement(tag); if (css) n.style.cssText = css; if (html != null) n.innerHTML = html; return n; };
+  const tx = (tag, css, t) => { const n = mk(tag, css); n.textContent = t; return n; };
+
+  /* ---- hand-held phone: studio image + an HTML screen laid on top (screen 425 x 907 px at height 1000) ---- */
+  const SX = 74 / 500, SY = 26 / 730, SW = 310 / 500, SH = 662 / 730;
+  function toggle(on, os) { const t = mk("span", `position:absolute;right:22px;top:50%;margin-top:-19px;width:66px;height:38px;border-radius:19px;background:${on ? (os === "ios" ? "#34C759" : "#0B57D0") : "#C9C9CE"}`);
+    t.appendChild(mk("span", `position:absolute;top:3px;${on ? "right:3px" : "left:3px"};width:32px;height:32px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25)`)); return t; }
+  /* step = { k: "list"|"yt_home"|"yt_you", os, title, back, rows, right, tgt, note }   tap(id) is called with the tapped id */
+  function phone(parent, x, y, step, tap, opts) {
+    opts = opts || {}; const H = 1000, Wd = Math.round(H * 500 / 730);
+    const wrap = mk("div", `position:absolute;left:${x}px;top:${y}px;width:${Wd}px;height:${H}px`); parent.appendChild(wrap);
+    const im = mk("img", `position:absolute;left:0;top:0;width:${Wd}px;height:${H}px`); im.src = IMG.phone_hand; im.alt = ""; wrap.appendChild(im);
+    const os = step.os, ios = os === "ios";
+    const sc = mk("div", `position:absolute;left:${Math.round(Wd * SX)}px;top:${Math.round(H * SY)}px;width:${Math.round(Wd * SW)}px;height:${Math.round(H * SH)}px;border-radius:40px;overflow:hidden;background:${ios && step.k === "list" ? "#F2F2F7" : "#FFFFFF"};font-family:${ios ? "-apple-system,'PJS',Arial,sans-serif" : "'PJS',Roboto,Arial,sans-serif"};color:#1C1B1F`);
+    sc.setAttribute("role", "group"); sc.setAttribute("aria-label", "Phone screen: " + (step.title || "")); wrap.appendChild(sc);
+    const SWp = Math.round(Wd * SW);
+    sc.appendChild(tx("div", "position:absolute;left:30px;top:16px;font-size:20px;font-weight:700", "9:41"));
+    sc.appendChild(tx("div", "position:absolute;right:30px;top:16px;font-size:18px;font-weight:700;letter-spacing:2px", "▮▮▮ ◔"));
+    const B = (id, css, label, inner) => { const b = mk("button", "position:absolute;background:transparent;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;" + css, inner);
+      b.dataset.id = id; if (id === step.tgt) b.dataset.target = "1"; b.setAttribute("aria-label", label);
+      b.addEventListener("click", e => { e.stopPropagation(); tap(id, b); }); sc.appendChild(b); return b; };
+    let y0 = 60;
+    if (step.k === "list") {
+      if (step.back) B("hb", `left:18px;top:${y0}px;height:44px;font-size:${ios ? 22 : 30}px;color:${ios ? "#007AFF" : "#1C1B1F"};font-weight:${ios ? 500 : 400}`, "Back", ios ? "‹ " + step.back : "←");
+      if (step.right) B("hr", `right:20px;top:${y0}px;height:44px;font-size:22px;font-weight:700;color:#007AFF`, step.right, "").textContent = step.right;
+      y0 += 50;
+      sc.appendChild(tx("div", `position:absolute;left:24px;top:${y0}px;width:${SWp - 48}px;font-size:${ios ? 32 : 30}px;font-weight:${ios ? 800 : 500};line-height:1.15`, step.title));
+      y0 += step.title.length > 22 ? 96 : 60;
+      if (step.note) { sc.appendChild(tx("div", `position:absolute;left:24px;top:${y0}px;width:${SWp - 48}px;font-size:17px;line-height:1.35;color:#6B6B70`, step.note)); y0 += 74; }
+      let gTop = y0, inGroup = false;
+      const rowH = r => (r.t && r.t.length > 28 ? 108 : r.s ? 84 : 66);
+      step.rows.forEach((r, i) => {
+        if (r.sec) { sc.appendChild(tx("div", `position:absolute;left:${ios ? 36 : 24}px;top:${y0 + 8}px;font-size:16px;font-weight:700;color:${ios ? "#6B6B70" : "#0B57D0"};text-transform:${ios ? "uppercase" : "none"}`, r.sec)); y0 += 40; return; }
+        if (r.btns) { r.btns.forEach((t, j) => { const w = 120; B("r" + i + "b" + j, `left:${SWp - 30 - (r.btns.length - j) * (w + 12)}px;top:${y0 + 10}px;width:${w}px;height:54px;border-radius:27px;text-align:center;font-size:21px;font-weight:700;${j === r.btns.length - 1 ? "background:#0B57D0;color:#fff" : "color:#0B57D0"}`, t, "").textContent = t; }); y0 += 80; return; }
+        const h = rowH(r), L = ios ? 16 : 0, Wr = SWp - 2 * L;
+        if (ios && !inGroup) { gTop = y0; inGroup = true; }
+        const b = B("r" + i, `left:${L}px;top:${y0}px;width:${Wr}px;height:${h}px;${ios ? "background:#fff" : ""}`, r.t + (r.s ? ", " + r.s : "") + (r.v ? ", " + r.v : "") + (r.tog !== undefined ? (r.tog ? ", on" : ", off") : ""), "");
+        if (ios) { if (i === 0 || (step.rows[i - 1] && step.rows[i - 1].sec)) b.style.borderRadius = "16px 16px 0 0"; const nx = step.rows[i + 1]; if (!nx || nx.sec || nx.btns) { b.style.borderRadius = b.style.borderRadius ? "16px" : "0 0 16px 16px"; inGroup = false; } }
+        let tl = ios ? 18 : 24;
+        if (r.ic) { b.appendChild(tx("span", ios ? `position:absolute;left:14px;top:${(h - 38) / 2}px;width:38px;height:38px;border-radius:9px;background:${r.icbg || "#8E8E93"};display:flex;align-items:center;justify-content:center;font-size:21px`
+          : `position:absolute;left:18px;top:${(h - 46) / 2}px;width:46px;height:46px;border-radius:50%;background:${r.icbg || "#E8DEF8"};display:flex;align-items:center;justify-content:center;font-size:23px`, r.ic)); tl = ios ? 66 : 82; }
+        if (r.radio !== undefined) { b.appendChild(mk("span", `position:absolute;left:22px;top:${(h - 30) / 2}px;width:30px;height:30px;border-radius:50%;box-sizing:border-box;border:3px solid ${r.radio ? "#0B57D0" : "#79747E"};${r.radio ? "box-shadow:inset 0 0 0 5px #fff;background:#0B57D0" : ""}`)); tl = 72; }
+        if (r.check !== undefined) { b.appendChild(tx("span", `position:absolute;left:16px;top:${(h - 30) / 2}px;width:30px;height:30px;border-radius:50%;background:${r.check ? "#007AFF" : "#fff"};box-shadow:inset 0 0 0 2px ${r.check ? "#007AFF" : "#C7C7CC"};color:#fff;font-size:18px;font-weight:800;display:flex;align-items:center;justify-content:center`, r.check ? "✓" : "")); tl = Math.max(tl, 58); }
+        const rr = r.tog !== undefined ? 100 : r.v ? 130 : 36;
+        const two = r.t.length > 28; b.appendChild(tx("span", `position:absolute;left:${tl}px;top:${two ? 10 : r.s ? 12 : (h - 30) / 2}px;width:${Wr - tl - rr}px;font-size:21px;font-weight:${r.b ? 700 : 500};line-height:1.25;${two ? "" : "white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"}color:${r.blue ? "#007AFF" : "#1C1B1F"}`, r.t));
+        if (r.s) b.appendChild(tx("span", `position:absolute;left:${tl}px;top:${r.t.length > 28 ? 68 : 44}px;width:${Wr - tl - rr}px;font-size:16px;color:#6B6B70;white-space:nowrap;overflow:hidden;text-overflow:ellipsis`, r.s));
+        if (r.v) b.appendChild(tx("span", `position:absolute;right:${ios ? 34 : 22}px;top:${(h - 26) / 2}px;font-size:18px;color:#6B6B70;white-space:nowrap`, r.v));
+        if (r.tog !== undefined) b.appendChild(toggle(r.tog, os));
+        else if (ios && r.check === undefined && !r.blue && !r.v) b.appendChild(tx("span", `position:absolute;right:14px;top:${(h - 30) / 2}px;font-size:26px;color:#C7C7CC`, "›"));
+        if (ios && step.rows[i + 1] && !step.rows[i + 1].sec && !step.rows[i + 1].btns) b.appendChild(mk("span", `position:absolute;left:${tl}px;right:0;bottom:0;height:1px;background:#E5E5EA`));
+        y0 += h + (ios ? 0 : 4); if (ios && !inGroup) y0 += 18;
+      });
+    } else if (step.k === "yt_home") {
+      sc.appendChild(tx("div", "position:absolute;left:22px;top:58px;font-size:26px;font-weight:800", "▶ YouTube"));
+      [0, 1].forEach(j => { sc.appendChild(mk("div", `position:absolute;left:0;top:${118 + j * 330}px;width:${SWp}px;height:236px;background:${j ? "#DCD3E6" : "#CFE7F2"}`));
+        sc.appendChild(tx("div", `position:absolute;left:18px;top:${364 + j * 330}px;width:${SWp - 36}px;font-size:19px;font-weight:700;line-height:1.3`, j ? "Shading in 60 seconds" : "How to draw hands, step by step")); });
+      const nav = ["Home", "Shorts", "+", "Subscriptions", "You"], nw = SWp / 5;
+      sc.appendChild(mk("div", `position:absolute;left:0;bottom:0;width:${SWp}px;height:92px;background:#fff;border-top:1px solid #E5E5EA`));
+      nav.forEach((t, j) => { const b = B("n" + j, `left:${j * nw}px;bottom:8px;width:${nw}px;height:78px;text-align:center;font-size:14px;font-weight:600`, t === "You" ? "You (profile picture)" : t === "+" ? "Create" : t, "");
+        b.appendChild(tx("span", "display:block;font-size:26px;line-height:34px", ["⌂", "⚡", "⊕", "▤", "●"][j])); b.appendChild(tx("span", "display:block", t === "+" ? "" : t)); });
+    } else if (step.k === "yt_you") {
+      ["📺", "🔔", "🔍", "⚙️"].forEach((t, j) => { B("i" + j, `left:${SWp - 4 * 58 - 10 + j * 58}px;top:56px;width:52px;height:52px;border-radius:26px;text-align:center;font-size:26px`, ["Cast", "Notifications", "Search", "Settings"][j], "").textContent = t; });
+      sc.appendChild(tx("div", "position:absolute;left:22px;top:128px;width:96px;height:96px;border-radius:50%;background:#650093;color:#fff;font-size:44px;font-weight:800;display:flex;align-items:center;justify-content:center", "Y"));
+      sc.appendChild(tx("div", "position:absolute;left:136px;top:140px;font-size:26px;font-weight:800", "You"));
+      sc.appendChild(tx("div", "position:absolute;left:136px;top:178px;font-size:17px;color:#6B6B70", "@you · View channel ›"));
+      ["History", "Playlists", "Your videos", "Downloads"].forEach((t, j) => sc.appendChild(tx("div", `position:absolute;left:22px;top:${270 + j * 70}px;font-size:22px;font-weight:600`, t)));
+    }
+    if (step.done) sc.appendChild(tx("div", "position:absolute;left:24px;right:24px;bottom:28px;padding:14px 18px;border-radius:18px;background:#1C1B1F;color:#fff;font-size:18px;font-weight:600;text-align:center", step.done));
+    return { wrap, sc };
+  }
+
+  /* ---- signal-link picker: tap a signal, then tap what caused it ---- */
+  function linker(parent, cfg, state, onChange, say) {
+    const box = mk("div", "position:absolute;inset:0"); parent.appendChild(box); let cur = null;
+    function render() { box.innerHTML = "";
+      box.appendChild(tx("div", `position:absolute;left:${cfg.x}px;top:${cfg.y}px;font-size:24px;font-weight:800;color:#696969`, cfg.colA || "Signals"));
+      cfg.signals.forEach((s, i) => { const y = cfg.y + 44 + i * (cfg.rh + 16), ch = state[i];
+        const b = mk("button", `position:absolute;left:${cfg.x}px;top:${y}px;width:${cfg.w}px;height:${cfg.rh}px;border-radius:24px;background:${cur === i ? "#F0E5F4" : "#fff"};box-shadow:inset 0 0 0 ${cur === i ? 5 : 2}px ${cur === i ? "#650093" : "#D0D0D0"};text-align:left;padding:0 24px;font:inherit;color:#212121`);
+        b.appendChild(tx("span", `position:absolute;left:24px;top:${ch != null ? 14 : (cfg.rh - 30) / 2}px;width:${cfg.w - 48}px;font-size:${cfg.fs || 24}px;font-weight:700;line-height:1.25`, s.t || s));
+        if (ch != null) b.appendChild(tx("span", `position:absolute;left:24px;bottom:12px;padding:4px 16px;border-radius:16px;background:#650093;color:#fff;font-size:19px;font-weight:800;white-space:nowrap`, "→ " + cfg.choices[ch]));
+        b.setAttribute("aria-pressed", cur === i); b.setAttribute("aria-label", (s.t || s) + (ch != null ? ". Linked to " + cfg.choices[ch] : ". Not linked yet"));
+        b.addEventListener("click", () => { cur = cur === i ? null : i; render(); if (cur != null && say) say("Now choose what caused it."); }); box.appendChild(b); });
+      const cx = cfg.cx, cw = cfg.cw;
+      box.appendChild(tx("div", `position:absolute;left:${cx}px;top:${cfg.y}px;font-size:24px;font-weight:800;color:#696969`, cfg.colB || "What caused it?"));
+      cfg.choices.forEach((c, j) => { const b = mk("button", `position:absolute;left:${cx}px;top:${cfg.y + 44 + j * (cfg.ch || 84)}px;width:${cw}px;height:${(cfg.ch || 84) - 14}px;border-radius:35px;background:${cur != null ? "#E3F7FD" : "#fff"};box-shadow:inset 0 0 0 2px ${cur != null ? "#650093" : "#D0D0D0"};font:inherit;font-size:22px;font-weight:700;color:${cur != null ? "#650093" : "#696969"}`);
+        b.textContent = c; b.disabled = cur == null; b.setAttribute("aria-label", c + (cur == null ? " (pick a signal first)" : ""));
+        b.addEventListener("click", () => { if (cur == null) return; state[cur] = j; const n = cfg.signals.length, done = state.filter(v => v != null).length; if (say) say("Linked to " + c + ". " + done + " of " + n + " linked.");
+          const nx = state.findIndex(v => v == null); cur = nx >= 0 ? nx : null; render(); onChange(); }); box.appendChild(b); }); }
+    render(); return { render };
+  }
+  return { IC, phone, linker, mk, tx };
+})();
+
+/* ---------- 8 A: match a feeling to each moment (1 point for completing, any feelings) ---------- */
+  const SLV = {"A": "A_post", "P": "P_post", "total": "totalposttest", "done": "PosttestDone"};
+  const pimg = (k, css) => { const i = el("img", null, css); i.src = IMG[k]; i.alt = ""; return i; };
+  { const s = screen("afeel", "grad", A_FEEL.title); S.feel = A_FEEL.sentences.map(() => null); let cur = 0;
+    s.appendChild(el("div", "abs", "left:0;top:0;width:560px;height:1080px;overflow:hidden")).appendChild(pimg(A_FEEL.art, "position:absolute;left:0;top:0;width:560px;height:1080px;object-fit:cover"));
+    s.appendChild(focusable(txt("h1", "abs", "left:620px;top:40px;width:1100px;margin:0;font-size:44px;font-weight:800;color:var(--P)", A_FEEL.title)));
+    s.appendChild(txt("p", "abs", "left:620px;top:104px;width:1240px;margin:0;font-size:22px;color:var(--g3)", A_FEEL.hint));
+    const box = el("div"); s.appendChild(box);
+    const nb = nextBtn(s, 1580, 960, 280, 84, "primary", "Next", () => { S.a = 1; setSL(SLV.A, 1); pushTotal(); go("pract"); }, 34);
+    function render() { box.innerHTML = ""; nb.disabled = S.feel.some(v => v == null);
+      A_FEEL.sentences.forEach((t, i) => { const y = 170 + i * 158, on = cur === i, v = S.feel[i];
+        const b = el("button", null, `position:absolute;left:620px;top:${y}px;width:840px;height:140px;border-radius:28px;background:${on ? "var(--aP)" : "#fff"};box-shadow:inset 0 0 0 ${on ? 5 : 2}px ${on ? "var(--P)" : "var(--g4)"};font:inherit;color:var(--g1);text-align:left`);
+        b.appendChild(txt("span", null, "position:absolute;left:28px;top:16px;font-size:16px;font-weight:800;color:var(--P);letter-spacing:1px", A_FEEL.feats[i].toUpperCase()));
+        b.appendChild(txt("span", null, "position:absolute;left:28px;top:44px;width:540px;font-size:23px;font-weight:600;line-height:1.3", t));
+        b.appendChild(txt("span", null, `position:absolute;right:24px;top:40px;width:220px;height:60px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;${v == null ? "border:3px dashed var(--g4);color:var(--g4)" : "background:var(--P);color:#fff"}`, v == null ? "…" : A_FEEL.feelings[v]));
+        b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", t + (v == null ? " Not filled yet." : " " + A_FEEL.feelings[v]));
+        b.addEventListener("click", () => { cur = i; render(); say("Now tap a feeling."); });
+        b.addEventListener("dragover", e => e.preventDefault()); b.addEventListener("drop", e => { e.preventDefault(); S.feel[i] = +e.dataTransfer.getData("text"); next(); });
+        box.appendChild(b); });
+      box.appendChild(txt("div", "abs", "left:1500px;top:170px;font-size:22px;font-weight:800;color:var(--g3)", "Feelings"));
+      A_FEEL.feelings.forEach((f, j) => { const c = txt("button", null, `position:absolute;left:${1500 + (j % 2) * 190}px;top:${210 + Math.floor(j / 2) * 98}px;width:176px;height:78px;border-radius:20px;background:var(--aB);font:inherit;font-size:21px;font-weight:700;color:var(--g1)`, f);
+        c.draggable = true; c.addEventListener("dragstart", e => e.dataTransfer.setData("text", String(j)));
+        c.addEventListener("click", () => { S.feel[cur] = j; say(A_FEEL.feats[cur] + ": " + f); next(); }); box.appendChild(c); }); }
+    function next() { const n = S.feel.findIndex(v => v == null); cur = n < 0 ? cur : n; render(); }
+    s._enter = render; }
+
+  /* ---------- 9 P: which of these do you do? (1 point for completing, any choice) ---------- */
+  { const s = screen("pract", "grad", P_PRAC.title); S.prac = [];
+    s.appendChild(el("div", "abs", "left:0;top:0;width:560px;height:1080px;overflow:hidden")).appendChild(pimg(P_PRAC.art, "position:absolute;left:0;top:0;width:560px;height:1080px;object-fit:cover"));
+    s.appendChild(focusable(txt("h1", "abs", "left:620px;top:40px;width:1240px;margin:0;font-size:40px;font-weight:800;color:var(--P);line-height:1.2", P_PRAC.title)));
+    s.appendChild(txt("p", "abs", "left:620px;top:150px;width:1200px;margin:0;font-size:22px;color:var(--g3)", "Choose all that apply."));
+    const box = el("div"); box.setAttribute("role", "group"); box.setAttribute("aria-label", P_PRAC.title); s.appendChild(box);
+    const nb = nextBtn(s, 1580, 960, 280, 84, "primary", "Next", () => { S.p = 1; setSL(SLV.P, 1); pushTotal(); setSL(SLV.total, total()); setSL(SLV.done, true); go("finish"); }, 34);
+    const NONE = P_PRAC.options.length - 1;
+    function render() { box.innerHTML = ""; nb.disabled = !S.prac.length;
+      P_PRAC.options.forEach((t, i) => { const on = S.prac.includes(i), x = 620 + (i % 2) * 630, y = 210 + Math.floor(i / 2) * 175;
+        const b = el("button", null, `position:absolute;left:${x}px;top:${y}px;width:600px;height:150px;border-radius:28px;background:${on ? "var(--aP)" : "#fff"};box-shadow:inset 0 0 0 ${on ? 5 : 2}px ${on ? "var(--P)" : "var(--g4)"};font:inherit;color:var(--g1);text-align:left`);
+        b.appendChild(txt("span", null, `position:absolute;left:28px;top:51px;width:48px;height:48px;border-radius:12px;box-shadow:inset 0 0 0 4px var(--P);background:${on ? "var(--P)" : "#fff"};color:#fff;font-size:30px;font-weight:800;display:flex;align-items:center;justify-content:center`, on ? "✓" : ""));
+        b.appendChild(txt("span", null, `position:absolute;left:100px;top:20px;width:470px;height:110px;display:flex;align-items:center;font-size:24px;font-weight:${i === NONE ? 800 : 600};line-height:1.25`, t));
+        b.setAttribute("role", "checkbox"); b.setAttribute("aria-checked", on);
+        b.addEventListener("click", () => { const k = S.prac.indexOf(i); if (k >= 0) S.prac.splice(k, 1); else if (i === NONE) S.prac = [i]; else { S.prac = S.prac.filter(v => v !== NONE); S.prac.push(i); } render(); });
+        box.appendChild(b); }); }
+    s._enter = render; }
+
+
+/* ---------- 12 finish ---------- */
+  { const s = screen("finish", "grad", "Finished");
+    const im = el("img", "abs", "left:60px;bottom:0;height:900px"); im.src = IMG.fb2l; im.alt = ""; s.appendChild(im);
+    s.appendChild(focusable(txt("h1", "abs", "left:620px;top:330px;width:1200px;margin:0;font-size:56px;font-weight:800;color:var(--P);text-align:center", FINISH.head)));
+    s.appendChild(txt("p", "abs", "left:620px;top:430px;width:1200px;margin:0;font-size:32px;color:var(--g2);text-align:center", FINISH.body));
+    const sc = txt("p", "abs", "left:620px;top:510px;width:1200px;margin:0;font-size:36px;font-weight:800;color:var(--P);text-align:center", ""); s.appendChild(sc);
+    s._enter = () => { sc.textContent = "Post-test score: " + total() + " / 4"; };
+    nextBtn(s, 1105, 640, 230, 84, "primary", "Next", () => {
+      say("Closing…"); if (!setSL("PosttestExit", true)) { try { window.top.close(); } catch (e) {} }
+    }, 34); }
+
+  window.__go = go; go("story1");
+})();
+</script>
+<!-- ============ CC + AUDIO + READ-ALOUD (controlled by Storyline, no buttons in this page) ============
+     Storyline Text variables read by this page:
+       CCLang    = "Off" | "English" | "Thai"     (captions)
+       AudioLang = "Off" | "English" | "Thai"     (voice-over and read-aloud)
+     Screen voice-over: audio/en/<clip>.mp3 and audio/th/<clip>.mp3.
+     Read-aloud (when audio is on): every pop-up, revealed card, announcement, keyboard-focused item and tapped text
+     is spoken. Recorded lines live in audio/<lang>/r/<id>.mp3; a line without a recording uses the device's own voice.
+     Testing outside Storyline: add ?cc=th&audio=th to the page address. -->
+<style>
+#mCap { position: fixed; left: 0; right: 0; bottom: 0; z-index: 800; background: #111; color: #fff; display: none; align-items: center; justify-content: center; text-align: center; padding: 0 6vw; font-family: "PJS", "Noto Sans Thai", "Leelawadee UI", "Leelawadee", "Tahoma", Arial, sans-serif; font-weight: 600; line-height: 1.3; box-sizing: border-box; }
+#mCap.on { display: flex; }
+#mCap span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+</style>
+<div id="mCap" aria-hidden="true"><span></span></div>
+<script>
+(function () {
+  const NARR = {"story1": {"en": "Mopi, 15, lives with his grandparents in [Udon Thani] while his parents work in [Bangkok]. Tonight he starts his homework and keeps [LINE] on for [Mae]’s voice messages.", "th": ""}, "story2": {"en": "His phone buzzes: “Your energy is full! Play now.” Then a video app: “Your friend just posted!” He picks it up, just to check.", "th": ""}, "story3": {"en": "One quick match turns into three. It’s past 11 pm, his homework isn’t finished, and [Mae]’s voice message is buried under game alerts.", "th": ""}, "story4": {"en": "“Still on that phone?” [Ta] asks. Mopi sighs. He feels tired and annoyed, but he can’t say why. He only meant to check once.", "th": ""}};
+  const FILES = {"en": [], "th": []};        // { en: [clips with a file], th: [...] }
+  const RD = {"tr": {"+ what value would you add": "คุณอยากเพิ่มค่านิยมอะไร?", "what value would you add": "คุณอยากเพิ่มค่านิยมอะไร?", "12:30 am": "เที่ยงคืนครึ่ง", "1:40 am · still awake": "ตีหนึ่งสี่สิบนาที ยังไม่ได้นอน", "21%–55%": "ร้อยละ 21 ถึง 55", "3d diamond: “blue diamond – free giveaway” by kugatsu tsukai 3d models hub (sketchfab), cc by 4.0": "เพชรสามมิติ “Blue Diamond – Free Giveaway” โดย Kugatsu Tsukai 3D Models Hub จาก Sketchfab สัญญาอนุญาต CC BY 4.0", "66 days": "66 วัน", "a card shows n’ arm gaming with the sound on at 12:30 am": "การ์ดแสดงว่าน้องอาร์มกำลังเล่นเกมโดยเปิดเสียงตอนเที่ยงคืนครึ่ง", "a guild voice chat shows tilo: let’s push mid": "ห้องแชตเสียงของกิลด์ ทิโลพูดว่า บุกเลนกลางกัน!", "a note says: next cover goes up tomorrow, 1:40 am, still awake": "โน้ตเขียนว่า คลิปคัฟเวอร์ถัดไปลงพรุ่งนี้ ตีหนึ่งสี่สิบนาที ยังไม่ได้นอน", "a phone shows a post: look at everything i bought!, with shopping bags and new shoes": "มือถือแสดงโพสต์ว่า ดูของที่ฉันซื้อสิ! พร้อมถุงช้อปปิ้งและรองเท้าคู่ใหม่", "a post titled my guitar cover has 128 likes": "โพสต์ชื่อ คลิปคัฟเวอร์กีตาร์ของฉัน มี 128 ไลก์", "a": "ตัวเลือก A", "b": "ตัวเลือก B", "c": "ตัวเลือก C", "about 1 in 2": "ประมาณ 1 ใน 2", "about 20 minutes": "ใช้เวลาประมาณ 20 นาที", "about 66 days on average in one study, and anywhere from 18 to 254 days": "ในงานวิจัยหนึ่ง ใช้เวลาเฉลี่ยประมาณ 66 วัน และอาจอยู่ระหว่าง 18 ถึง 254 วัน", "accepting myself for who i am, looking after my mental health and self-confidence": "ยอมรับตัวเองในแบบที่เป็น ดูแลสุขภาพจิตและความมั่นใจในตัวเอง", "almost": "เกือบแล้ว", "answer saved": "บันทึกคำตอบแล้ว", "appreciating the life and things i have": "เห็นคุณค่าของชีวิตและสิ่งที่ฉันมี", "apps are designed to keep you using them, and each one can help or harm": "แอปถูกออกแบบมาให้คุณใช้ต่อไปเรื่อย ๆ และแต่ละแอปอาจช่วยหรือทำร้ายคุณได้", "apps built to keep you scrolling": "แอปที่ถูกสร้างมาให้คุณเลื่อนไม่หยุด", "apps, games, feeds": "แอป เกม ฟีด", "ask mae for a quiet time after 10 pm": "ขอแม่ให้ตั้งเวลาเงียบหลังสี่ทุ่ม", "back": "ย้อนกลับ", "back from the market": "กลับจากตลาด", "bank": "แบงก์", "bank: hahaha nice one": "แบงก์: ฮ่า ๆ ๆ เยี่ยมเลย", "bank: play [song] next": "แบงก์: เล่นเพลงนี้ต่อเลย!", "being considerate, helpful and caring, to myself and others": "ใส่ใจ ช่วยเหลือ และดูแลทั้งตัวเองและผู้อื่น", "being intentional about my time and focus": "ตั้งใจเลือกว่าจะใช้เวลาและความสนใจไปกับอะไร", "being myself, being genuine, knowing who i am": "เป็นตัวของตัวเอง จริงใจ และรู้ว่าตัวเองเป็นใคร", "being present in the moment, giving people my full attention": "อยู่กับปัจจุบัน ให้ความสนใจกับคนตรงหน้าอย่างเต็มที่", "being willing to consider new ideas, listen to others, learn and grow": "เปิดรับความคิดใหม่ ๆ รับฟังผู้อื่น เรียนรู้และเติบโต", "between 1 in 5 (philippines, 21%) and more than half (thailand, 55%)": "ตั้งแต่ 1 ใน 5 คน (ฟิลิปปินส์ ร้อยละ 21) ไปจนถึงมากกว่าครึ่ง (ไทย ร้อยละ 55)", "block": "บล็อก", "bro this is so good": "พี่ เพราะมากเลย!", "building and keeping close relationships, being there for friends and family, making new friends": "สร้างและรักษาความสัมพันธ์ที่ใกล้ชิด อยู่เคียงข้างเพื่อนและครอบครัว และหาเพื่อนใหม่", "by the end, you’ll be able to look at a teen’s situation, see how these things work together, and tell which choices help them thrive and which don’t": "เมื่อเรียนจบ คุณจะมองสถานการณ์ของวัยรุ่นคนหนึ่ง เห็นว่าสิ่งเหล่านี้ส่งผลต่อกันอย่างไร และบอกได้ว่าทางเลือกไหนช่วยให้เขาเติบโต และทางเลือกไหนไม่ช่วย", "can you tell which are true": "คุณบอกได้ไหมว่าข้อไหนจริง?", "card 1 answer: 21%–55%": "คำตอบการ์ดใบที่ 1: ร้อยละ 21 ถึง 55", "card 2 answer: about 1 in 2": "คำตอบการ์ดใบที่ 2: ประมาณ 1 ใน 2", "card 3 answer: not enough": "คำตอบการ์ดใบที่ 3: ยังไม่พอ", "card 4 answer: 66 days": "คำตอบการ์ดใบที่ 4: 66 วัน", "card 1: in a 2021 study of teens in indonesia, malaysia, the philippines and thailand, how many said something online had upset them in the past year": "การ์ดใบที่ 1: งานวิจัยปี 2021 กับวัยรุ่นในอินโดนีเซีย มาเลเซีย ฟิลิปปินส์ และไทย มีวัยรุ่นกี่คนที่บอกว่า มีเรื่องบนโลกออนไลน์ทำให้ไม่สบายใจในปีที่ผ่านมา?", "card 2: how many of those teens knew how to report, block or call a helpline": "การ์ดใบที่ 2: วัยรุ่นกลุ่มนั้นกี่คนที่รู้วิธีรายงาน บล็อก หรือโทรหาสายด่วน?", "card 3: did those teens feel they had enough guidance online": "การ์ดใบที่ 3: วัยรุ่นกลุ่มนั้นรู้สึกว่าได้รับคำแนะนำเรื่องออนไลน์มากพอไหม?", "card 4: how long does a new habit take to feel automatic": "การ์ดใบที่ 4: นิสัยใหม่ต้องใช้เวลานานแค่ไหนจึงจะกลายเป็นเรื่องอัตโนมัติ?", "in a 2021 study of teens in indonesia, malaysia, the philippines and thailand, how many said something online had upset them in the past year": "งานวิจัยปี 2021 กับวัยรุ่นในอินโดนีเซีย มาเลเซีย ฟิลิปปินส์ และไทย มีวัยรุ่นกี่คนที่บอกว่า มีเรื่องบนโลกออนไลน์ทำให้ไม่สบายใจในปีที่ผ่านมา?", "how many of those teens knew how to report, block or call a helpline": "วัยรุ่นกลุ่มนั้นกี่คนที่รู้วิธีรายงาน บล็อก หรือโทรหาสายด่วน?", "did those teens feel they had enough guidance online": "วัยรุ่นกลุ่มนั้นรู้สึกว่าได้รับคำแนะนำเรื่องออนไลน์มากพอไหม?", "how long does a new habit take to feel automatic": "นิสัยใหม่ต้องใช้เวลานานแค่ไหนจึงจะกลายเป็นเรื่องอัตโนมัติ?", "challenges": "สิ่งที่เป็นปัญหา", "challenges mark (!)": "เครื่องหมายสิ่งที่เป็นปัญหา (เครื่องหมายตกใจ)", "challenges picked": "เลือกเครื่องหมายสิ่งที่เป็นปัญหาแล้ว", "challenges: these cost you sleep, focus or confidence, or pull you away from people around you": "สิ่งที่เป็นปัญหา: สิ่งเหล่านี้ทำให้คุณเสียการนอน สมาธิ หรือความมั่นใจ หรือดึงคุณออกห่างจากคนรอบตัว", "these cost you sleep, focus or confidence, or pull you away from people around you": "สิ่งเหล่านี้ทำให้คุณเสียการนอน สมาธิ หรือความมั่นใจ หรือดึงคุณออกห่างจากคนรอบตัว", "check my answers": "ตรวจคำตอบ", "classmates sharing tips in line": "เพื่อนร่วมชั้นแชร์เทคนิคกันในไลน์", "click each layer to find out": "คลิกแต่ละชั้นเพื่อดูคำตอบ", "close": "ปิด", "close-up of mopi looking bored": "ภาพใกล้ของโมปี้ที่ดูเบื่อ ๆ", "close-up of tilo looking worried at her phone": "ภาพใกล้ของทิโลที่มองมือถืออย่างกังวล", "comments": "คอมเมนต์", "comments from an anonymous account: stop, your voice is a crime": "คอมเมนต์จากบัญชีนิรนาม: หยุดเถอะ เสียงนายมันอาชญากรรม", "comments: p’ shone: bro this is so good": "คอมเมนต์: พี่โชน: พี่ เพราะมากเลย!", "congratulations": "ยินดีด้วย!", "connection (replying to friends) and physical health (getting enough sleep) can clash": "ความสัมพันธ์กับผู้อื่น (การตอบแชตเพื่อน) กับสุขภาพกาย (การนอนให้พอ) อาจขัดกันได้", "continue": "ไปต่อ", "creativity": "ความคิดสร้างสรรค์", "dead weight again": "ถ่วงทีมอีกแล้ว", "did you know": "รู้หรือไม่?", "done": "เสร็จแล้ว", "drag a value onto a day, or tap it and then tap a day": "ลากค่านิยมไปวางบนวัน หรือแตะค่านิยม แล้วแตะวันที่ต้องการ", "drag one into a slot, or tap it and then tap a slot": "ลากค่านิยมไปวางในช่อง หรือแตะค่านิยม แล้วแตะช่องที่ต้องการ", "drop a statement here": "วางข้อความตรงนี้", "drop a value here": "วางค่านิยมตรงนี้", "every evening she plays [rov] with her guild friends, p’ fah and bank": "ทุกเย็นเธอเล่น อาร์โอวี กับเพื่อนในกิลด์ คือพี่ฟ้าและแบงก์", "every layer plays a different part": "แต่ละชั้นมีบทบาทต่างกัน", "fact": "เรื่องจริง", "myth": "ความเชื่อผิด ๆ", "false": "ไม่จริง", "true": "จริง", "family rules": "กฎของครอบครัว", "family, friends, teachers": "ครอบครัว เพื่อน ครู", "family, friends and teachers, especially trusted adults, can support you or add pressure": "ครอบครัว เพื่อน และครู โดยเฉพาะผู้ใหญ่ที่ไว้ใจได้ อาจช่วยสนับสนุนคุณ หรือเพิ่มแรงกดดันให้คุณก็ได้", "feed that makes him compare his life": "ฟีดที่ทำให้เขาเอาชีวิตตัวเองไปเปรียบเทียบ", "feelings, body, values": "ความรู้สึก ร่างกาย ค่านิยม", "filter": "กรองคอมเมนต์", "filter, report and block buttons, marked never used": "ปุ่มกรองคอมเมนต์ รายงาน และบล็อก มีป้ายว่า ไม่เคยใช้", "report and block buttons, marked never used": "ปุ่มรายงานและบล็อก มีป้ายว่า ไม่เคยใช้", "find out why your teen years are the perfect time to build good digital habits": "ดูว่าทำไมช่วงวัยรุ่นจึงเป็นเวลาที่ดีที่สุดในการสร้างนิสัยดิจิทัลที่ดี", "finished": "เสร็จแล้ว", "flip four cards to find out what teens across southeast asia say about life online": "พลิกการ์ดสี่ใบ เพื่อดูว่าวัยรุ่นทั่วเอเชียตะวันออกเฉียงใต้พูดถึงชีวิตออนไลน์ว่าอย่างไร", "for the past few weeks, an anonymous account has kept writing cruel comments (“stop, your voice is a crime”) and sharing his clips to another account to laugh at him": "หลายสัปดาห์ที่ผ่านมา มีบัญชีนิรนามบัญชีหนึ่งเขียนคอมเมนต์ใจร้ายไม่หยุด เช่น “หยุดเถอะ เสียงนายมันอาชญากรรม” และแชร์คลิปของเขาไปอีกบัญชีเพื่อหัวเราะเยาะ", "four things people often say about technology": "สี่เรื่องที่คนมักพูดถึงเกี่ยวกับเทคโนโลยี", "friends’ habits": "นิสัยของเพื่อน ๆ", "fun facts": "เรื่องน่ารู้", "gg": "จีจี!", "go back to playing house, girl": "กลับไปเล่นขายของเถอะ ยัยหนู", "great teamwork": "ทีมเวิร์กเยี่ยมมาก!", "guild voice chat": "แชตเสียงของกิลด์", "hahaha nice one": "ฮ่า ๆ ๆ เยี่ยมเลย", "having boundaries, respecting others’ boundaries, protecting myself": "มีขอบเขตของตัวเอง เคารพขอบเขตของผู้อื่น และปกป้องตัวเอง", "here are the answers: supports": "นี่คือเฉลย: สิ่งที่ช่วย", "here are the answers": "นี่คือเฉลย", "here’s how to tell them apart": "วิธีแยกความแตกต่าง", "his mother is back from the market, tired": "แม่ของเขากลับมาจากตลาดด้วยความเหนื่อย", "home, school, community": "บ้าน โรงเรียน ชุมชน", "hover over or tap the icons on the left to see what influences our digital wellbeing, including mopi’s and yours": "ชี้หรือแตะไอคอนทางซ้าย เพื่อดูว่าอะไรส่งผลต่อสุขภาวะดิจิทัลของเรา ทั้งของโมปี้และของคุณ", "how you feel, how you sleep and what matters to you shape how you use technology, and technology shapes them back": "ความรู้สึก การนอน และสิ่งที่สำคัญกับคุณ ส่งผลต่อวิธีที่คุณใช้เทคโนโลยี และเทคโนโลยีก็ส่งผลกลับมาที่สิ่งเหล่านี้ด้วย", "in mopi’s case, mae is the adult he could turn to, and n’ arm’s late-night gaming keeps him awake": "ในกรณีของโมปี้ แม่คือผู้ใหญ่ที่เขาพึ่งได้ และการเล่นเกมดึก ๆ ของน้องอาร์มทำให้เขานอนไม่หลับ", "in mopi’s case, his feed keeps showing older students’ new outfits and trips, so he compares his life with theirs": "ในกรณีของโมปี้ ฟีดของเขาเอาแต่โชว์ชุดใหม่และทริปของรุ่นพี่ เขาเลยเอาชีวิตตัวเองไปเปรียบเทียบ", "in mopi’s case, scrolling makes him feel his life is boring, and late nights leave him tired": "ในกรณีของโมปี้ การเลื่อนฟีดทำให้เขารู้สึกว่าชีวิตตัวเองน่าเบื่อ และการนอนดึกทำให้เขาเหนื่อย", "in mopi’s case, the school phone ban pushes n’ arm’s gaming to the night, and kreng jai stops mopi from asking mae for help": "ในกรณีของโมปี้ การห้ามใช้มือถือที่โรงเรียนทำให้น้องอาร์มต้องเล่นเกมตอนกลางคืน และความเกรงใจทำให้โมปี้ไม่กล้าขอความช่วยเหลือจากแม่", "in mopi’s case, the small room he shares at home is where the late-night noise happens": "ในกรณีของโมปี้ ห้องเล็ก ๆ ที่เขาใช้ร่วมกับน้องคือที่ที่มีเสียงดังตอนดึก", "in thailand, about 1 in 4": "ในประเทศไทย ประมาณ 1 ใน 4", "in-game chat": "แชตในเกม", "in-game chat: player_x: noob girl, uninstall": "แชตในเกม: ผู้เล่น X: ยัยนูบ ลบเกมไปเลย", "keyboard: press enter on a statement to pick it up, then press enter on a rank to place it": "แป้นพิมพ์: กด Enter ที่ข้อความเพื่อหยิบขึ้นมา แล้วกด Enter ที่อันดับเพื่อวาง", "kreng jai stops him from asking for help": "ความเกรงใจทำให้เขาไม่กล้าขอความช่วยเหลือ", "laws & age limits": "กฎหมายและการจำกัดอายุ", "leaning into my faith, spirituality and/or enlightenment": "ใกล้ชิดกับความศรัทธา จิตวิญญาณ หรือการรู้แจ้งของตัวเอง", "lesson overview": "ภาพรวมบทเรียน", "let’s push mid": "บุกเลนกลางกัน!", "locked": "ยังล็อกอยู่", "mae malee": "แม่มาลี", "many said they lacked the guidance to navigate the online world safely": "หลายคนบอกว่ายังขาดคำแนะนำในการใช้ชีวิตบนโลกออนไลน์อย่างปลอดภัย", "map mopi’s ecosystem": "ทำแผนที่ระบบนิเวศของโมปี้", "mark every use: ★ or": "ทำเครื่องหมายทุกการใช้งาน: ดาว หรือ เครื่องหมายตกใจ", "me": "ตัวเรา", "me layer": "ชั้นตัวเรา", "mopi": "โมปี้", "tilo": "ทิโล", "mopi lies awake on his bed at night, looking at his phone": "โมปี้นอนลืมตาอยู่บนเตียงตอนกลางคืน และมองมือถือ", "mopi looks at you and says: okay, my week’s sorted": "โมปี้มองมาที่คุณแล้วพูดว่า โอเค สัปดาห์ของผมจัดการเรียบร้อยแล้ว", "now it’s your turn": "ทีนี้ถึงตาคุณแล้ว!", "mopi sits in a dark room at night looking at his phone": "โมปี้นั่งอยู่ในห้องมืดตอนกลางคืน และมองมือถือ", "mopi sits on a beanbag, chin in hand, thinking, phone in his other hand": "โมปี้นั่งบนบีนแบ็ก เท้าคางคิดอะไรบางอย่าง อีกมือถือโทรศัพท์", "mopi sits on the sofa": "โมปี้นั่งอยู่บนโซฟา", "mopi smiles at his laptop, ready to improve things": "โมปี้ยิ้มให้แล็ปท็อป พร้อมจะทำให้ทุกอย่างดีขึ้น", "mopi stands between his younger brother n’ arm and his mother mae malee in their living room": "โมปี้ยืนอยู่ระหว่างน้องอาร์มกับแม่มาลีในห้องนั่งเล่น", "mopi stands in a living room smiling, holding an electric guitar": "โมปี้ยืนยิ้มอยู่ในห้องนั่งเล่น ถือกีตาร์ไฟฟ้า", "mopi, 15, lives in a shophouse in [nonthaburi] with his mother, mae malee, and his younger brother, n’ arm": "โมปี้ อายุ 15 ปี อาศัยอยู่ในตึกแถวที่นนทบุรี กับแม่มาลี และน้องชาย น้องอาร์ม", "mopi’s top 5 values": "ห้าค่านิยมแรกของโมปี้", "most important": "สำคัญที่สุด", "my guitar cover · [song]": "คลิปคัฟเวอร์กีตาร์ของฉัน เพลงหนึ่ง", "my top 5 values": "ห้าค่านิยมแรกของฉัน", "your top 5 values": "ห้าค่านิยมแรกของคุณ", "myth or fact": "เรื่องจริงหรือความเชื่อผิด ๆ?", "myth or fact, question 1": "เรื่องจริงหรือความเชื่อผิด ๆ ข้อที่ 1", "myth or fact, question 2": "เรื่องจริงหรือความเชื่อผิด ๆ ข้อที่ 2", "myth or fact, question 3": "เรื่องจริงหรือความเชื่อผิด ๆ ข้อที่ 3", "myth or fact, question 4": "เรื่องจริงหรือความเชื่อผิด ๆ ข้อที่ 4", "never used": "ไม่เคยใช้", "next": "ถัดไป", "next cover goes up tomorrow": "คลิปคัฟเวอร์ถัดไปลงพรุ่งนี้", "nice try": "พยายามได้ดี!", "no diamonds this time, but you’ve learned something new": "รอบนี้ยังไม่ได้เพชร แต่คุณได้เรียนรู้สิ่งใหม่แล้ว", "nobody wants to hear this": "ไม่มีใครอยากฟังหรอก", "not enough": "ยังไม่พอ", "not quite": "ยังไม่ใช่", "okay, my week’s sorted ✅": "โอเค สัปดาห์ของผมจัดการเรียบร้อยแล้ว", "only about half": "แค่ประมาณครึ่งหนึ่ง", "open details": "เปิดดูรายละเอียด", "people": "คนรอบตัว", "people layer": "ชั้นคนรอบตัว", "phone-free lessons, more talk at lunch": "เรียนแบบไม่มีมือถือ ได้คุยกันมากขึ้นตอนพักกลางวัน", "phone-free lessons": "เรียนแบบไม่มีมือถือ", "more talk at lunch": "ได้คุยกันมากขึ้นตอนพักกลางวัน", "pick a mark": "เลือกเครื่องหมาย", "pick what’s true for you, not what you think others want to see": "เลือกสิ่งที่จริงสำหรับคุณ ไม่ใช่สิ่งที่คุณคิดว่าคนอื่นอยากเห็น", "places": "สถานที่", "places layer": "ชั้นสถานที่", "plan five days": "วางแผนห้าวัน", "platforms": "แพลตฟอร์ม", "platforms layer": "ชั้นแพลตฟอร์ม", "play [song] next": "เล่นเพลงนี้ต่อเลย!", "post-test score: 4 / 4": "คะแนนแบบทดสอบหลังเรียน: 4 จาก 4", "pre-test score: 4 / 4": "คะแนนแบบทดสอบก่อนเรียน: 4 จาก 4", "press to mark challenges": "กดเพื่อทำเครื่องหมายว่าเป็นปัญหา", "press to mark supports": "กดเพื่อทำเครื่องหมายว่าช่วย", "p’ fah": "พี่ฟ้า", "p’ fah: gg": "พี่ฟ้า: จีจี!", "p’ shone": "พี่โชน", "question": "คำถาม", "rank five values": "เรียงห้าค่านิยม", "ranking your values helps you decide which comes first in the moment": "การเรียงลำดับค่านิยมช่วยให้คุณตัดสินใจได้ว่าอะไรควรมาก่อนในตอนนั้น", "report": "รายงาน", "report her for trolling lol": "รายงานยัยนี่ข้อหาป่วนเกมเลย 555", "rules & culture": "กฎและวัฒนธรรม", "rules & culture layer": "ชั้นกฎและวัฒนธรรม", "rules and customs shape what feels ok to do": "กฎและธรรมเนียมเป็นตัวกำหนดว่าอะไรที่รู้สึกว่าทำได้", "start: know yourself": "START: รู้จักตัวเอง", "start: know yourself – post test": "START: รู้จักตัวเอง แบบทดสอบหลังเรียน", "start: know yourself – pre test": "START: รู้จักตัวเอง แบบทดสอบก่อนเรียน", "school phone rules": "กฎการใช้มือถือของโรงเรียน", "school rules, laws, customs": "กฎโรงเรียน กฎหมาย ธรรมเนียม", "section: lesson overview": "ส่วน: ภาพรวมบทเรียน", "see feedback": "ดูคำอธิบาย", "see summary": "ดูสรุป", "shared room, noise late at night": "ห้องที่ใช้ร่วมกัน มีเสียงดังตอนดึก", "shared room": "ห้องที่ใช้ร่วมกัน", "noise late at night": "มีเสียงดังตอนดึก", "shared your video: lol listen": "แชร์คลิปของคุณ: ฟังสิ 555", "shared your video: “lol listen”": "แชร์คลิปของคุณ: “ฟังสิ 555”", "small steps count": "ก้าวเล็ก ๆ ก็มีความหมาย", "so you rank what matters right now": "คุณจึงเรียงลำดับสิ่งที่สำคัญในตอนนี้", "source: galla et al., 2021": "ที่มา: Galla และคณะ, 2021", "source: hirshberg et al., 2025": "ที่มา: Hirshberg และคณะ, 2025", "source: lally et al., 2010": "ที่มา: Lally และคณะ, 2010", "source: unicef eapro, 2021": "ที่มา: UNICEF ภูมิภาคเอเชียตะวันออกและแปซิฟิก, 2021", "standing up for what is right and fair": "ยืนหยัดเพื่อสิ่งที่ถูกต้องและยุติธรรม", "start": "เริ่ม", "start here": "เริ่มตรงนี้", "statements": "ข้อความ", "stop feeding": "เลิกป้อนให้ศัตรูได้แล้ว", "story, part 1": "เรื่องราว ตอนที่ 1", "story, part 2": "เรื่องราว ตอนที่ 2", "story, part 3": "เรื่องราว ตอนที่ 3", "story, part 4": "เรื่องราว ตอนที่ 4", "story, part 5": "เรื่องราว ตอนที่ 5", "story, part 1 of 3": "เรื่องราว ตอนที่ 1 จาก 3", "story, part 2 of 3": "เรื่องราว ตอนที่ 2 จาก 3", "story, part 3 of 3": "เรื่องราว ตอนที่ 3 จาก 3", "striving academically, taking steps toward my future career": "ตั้งใจเรียน และก้าวไปสู่อาชีพในอนาคต", "supports": "สิ่งที่ช่วย", "supports mark (★)": "เครื่องหมายสิ่งที่ช่วย (ดาว)", "supports picked": "เลือกเครื่องหมายสิ่งที่ช่วยแล้ว", "supports: these help you learn, connect or rest, and you feel better afterwards": "สิ่งที่ช่วย: สิ่งเหล่านี้ช่วยให้คุณได้เรียนรู้ ได้เชื่อมต่อกับผู้อื่น หรือได้พักผ่อน และคุณรู้สึกดีขึ้นหลังจากนั้น", "these help you learn, connect or rest, and you feel better afterwards": "สิ่งเหล่านี้ช่วยให้คุณได้เรียนรู้ ได้เชื่อมต่อกับผู้อื่น หรือได้พักผ่อน และคุณรู้สึกดีขึ้นหลังจากนั้น", "taking care of myself physically, including sleep, food and movement": "ดูแลร่างกายของตัวเอง ทั้งการนอน อาหาร และการเคลื่อนไหว", "tap true or false": "แตะ จริง หรือ ไม่จริง", "tap each + to find out three things about your values": "แตะเครื่องหมายบวกแต่ละอัน เพื่อดูสามเรื่องเกี่ยวกับค่านิยมของคุณ", "tap ○ to choose it": "แตะวงกลมเพื่อเลือก", "tap a card to see what it means": "แตะการ์ดเพื่อดูความหมาย", "thanks": "ขอบคุณ!", "that’s admirable": "น่าชื่นชมมาก!", "that’s ambitious": "มุ่งมั่นมาก!", "that’s beautiful": "งดงามมาก!", "that’s bold": "กล้ามาก!", "that’s great": "ยอดเยี่ยม!", "that’s healthy": "ดีต่อสุขภาพมาก!", "that’s important": "สำคัญมาก!", "that’s lovely": "น่ารักมาก!", "that’s meaningful": "มีความหมายมาก!", "that’s refreshing": "สดใหม่มาก!", "that’s right": "ถูกต้อง!", "that’s smart": "ฉลาดมาก!", "that’s thoughtful": "ใส่ใจมาก!", "that’s wise": "รอบคอบมาก!", "that’s wonderful": "วิเศษมาก!", "the problem is the older players, not [rov] itself": "ปัญหาคือผู้เล่นรุ่นพี่กลุ่มนั้น ไม่ใช่ตัวเกม อาร์โอวี", "they can change": "ค่านิยมเปลี่ยนได้", "they can pull in different directions": "ค่านิยมอาจดึงคุณไปคนละทาง", "they’re yours": "ค่านิยมเป็นของคุณเอง", "thing 1 about your values": "เรื่องที่ 1 เกี่ยวกับค่านิยมของคุณ", "thing 2 about your values": "เรื่องที่ 2 เกี่ยวกับค่านิยมของคุณ", "thing 3 about your values": "เรื่องที่ 3 เกี่ยวกับค่านิยมของคุณ", "thinking for myself, making my own decisions": "คิดเองและตัดสินใจเอง", "thought bubble: boys shouldn’t make a big deal of it": "ความคิดในใจ: ผู้ชายไม่ควรทำเป็นเรื่องใหญ่", "thought bubble: mae, can we set a quiet time at night": "ความคิดในใจ: แม่ครับ เราตั้งเวลาเงียบตอนกลางคืนได้ไหม?", "tilo lies on her bed playing a game on her phone": "ทิโลนอนเล่นเกมบนมือถืออยู่บนเตียง", "tilo stands in a living room, thinking, phone in hand": "ทิโลยืนคิดอยู่ในห้องนั่งเล่น มือถือโทรศัพท์", "tired": "เหนื่อย", "to see the whole picture of mopi’s digital life, map his digital wellbeing ecosystem": "เพื่อให้เห็นภาพรวมชีวิตดิจิทัลของโมปี้ มาทำแผนที่ระบบนิเวศสุขภาวะดิจิทัลของเขากัน", "type a value that matters to you": "พิมพ์ค่านิยมที่สำคัญกับคุณ", "values are the things that matter most to you, like connection, kindness or spirituality": "ค่านิยมคือสิ่งที่สำคัญที่สุดสำหรับคุณ เช่น ความสัมพันธ์กับผู้อื่น ความมีน้ำใจ หรือความศรัทธาและจิตวิญญาณ", "video-editing tutorial for his project": "คลิปสอนตัดต่อวิดีโอสำหรับโปรเจกต์ของเขา", "what matters most during exams may not matter most during the holidays": "สิ่งที่สำคัญที่สุดช่วงสอบ อาจไม่ใช่สิ่งที่สำคัญที่สุดช่วงปิดเทอม", "where you are changes how and when you use your phone": "ที่ที่คุณอยู่ เปลี่ยนวิธีและเวลาที่คุณใช้มือถือ", "why": "ทำไม?", "you marked it ★": "คุณทำเครื่องหมายว่าเป็นดาว", "you marked it": "คุณทำเครื่องหมายว่าเป็นเครื่องหมายตกใจ", "you marked it differently": "คุณทำเครื่องหมายไว้ต่างจากนี้", "your #1 value": "ค่านิยมอันดับ 1 ของคุณ", "your number 1 value": "ค่านิยมอันดับ 1 ของคุณ", "your values may be different from your friends’ or your parents’": "ค่านิยมของคุณอาจต่างจากของเพื่อน หรือของพ่อแม่", "you’re at the centre": "คุณอยู่ตรงกลาง", "you’re not alone": "คุณไม่ได้อยู่คนเดียว", "[rov]": "อาร์โอวี", "[rov] itself has become bad for tilo, so the game is what’s making her feel sick": "ตัวเกม อาร์โอวี เองกลายเป็นสิ่งที่ไม่ดีต่อทิโล เกมจึงเป็นสาเหตุที่ทำให้เธอรู้สึกไม่สบาย", "[tiktok]": "ติ๊กต็อก", "[anon_account]": "บัญชีนิรนาม", "lol so bad": "555 แย่มาก", "player_x": "ผู้เล่น X", "player_y": "ผู้เล่น Y", "player_z": "ผู้เล่น Z", "player_x: lol so bad": "ผู้เล่น X: 555 แย่มาก", "player_y: dead weight again": "ผู้เล่น Y: ถ่วงทีมอีกแล้ว", "player_y: report her for trolling lol": "ผู้เล่น Y: รายงานยัยนี่ข้อหาป่วนเกมเลย 555", "player_z: go back to playing house, girl": "ผู้เล่น Z: กลับไปเล่นขายของเถอะ ยัยหนู", "“boys shouldn’t make a big deal of it.”": "“ผู้ชายไม่ควรทำเป็นเรื่องใหญ่”", "“ignoring them is the mature thing to do.”": "“ทำเป็นไม่สนใจ คือสิ่งที่คนเป็นผู้ใหญ่เขาทำกัน”", "“mae, can we set a quiet time at night…?”": "“แม่ครับ เราตั้งเวลาเงียบตอนกลางคืนได้ไหม…?”", "★ your turn": "ถึงตาคุณแล้ว", "♥ 128": "128 ไลก์", "♥ 2.4k": "2,400 ไลก์", "✈ holiday in [japan]": "เที่ยววันหยุดที่ญี่ปุ่น", "✓ completed · tap to revisit": "เสร็จแล้ว แตะเพื่อกลับไปดูอีกครั้ง", "⟳ tap to flip": "แตะเพื่อพลิก", "🎮 gaming · 🔊 sound on": "กำลังเล่นเกม เปิดเสียงอยู่", "👟 new outfit haul": "อวดชุดใหม่ที่เพิ่งซื้อ", "📍 [nonthaburi], thailand": "นนทบุรี ประเทศไทย", "n’ arm": "น้องอาร์ม", "choose this value": "เลือกค่านิยมนี้", "remove this value": "เอาค่านิยมนี้ออก", "add your own value": "เพิ่มค่านิยมของคุณเอง", "add value": "เพิ่มค่านิยม", "your answer is saved": "บันทึกคำตอบของคุณแล้ว", "your answer is saved. select next to read the feedback again": "บันทึกคำตอบของคุณแล้ว กด ถัดไป เพื่ออ่านคำอธิบายอีกครั้ง", "select next to read the feedback again": "กด ถัดไป เพื่ออ่านคำอธิบายอีกครั้ง", "nice work! you’ve flipped all four cards": "เก่งมาก! คุณพลิกการ์ดครบทั้งสี่ใบแล้ว", "tap each card to find out": "แตะการ์ดแต่ละใบเพื่อดูคำตอบ", "closing": "กำลังปิด", "choose a card": "เลือกการ์ด", "choose a day": "เลือกวัน", "choose a rank": "เลือกอันดับ", "give each value a day": "ให้แต่ละค่านิยมหนึ่งวัน", "give each of your values a day": "ให้ค่านิยมแต่ละข้อของคุณหนึ่งวัน", "welcome back": "ยินดีต้อนรับกลับมา!", "start over": "เริ่มใหม่", "nothing is really wrong": "ไม่มีอะไรผิดปกติจริง ๆ", "trash talk is normal in games, and tilo just needs to toughen up": "การพูดจาแรง ๆ ในเกมเป็นเรื่องปกติ ทิโลแค่ต้องเข้มแข็งขึ้น", "her guild helps, but the older players are hurting her, and ignoring them isn’t working": "กิลด์ของเธอช่วยได้ แต่ผู้เล่นรุ่นพี่กำลังทำร้ายเธอ และการทำเป็นไม่สนใจก็ไม่ได้ผล", "mean comments are normal online, and mopi just needs to toughen up": "คอมเมนต์แรง ๆ เป็นเรื่องปกติบนโลกออนไลน์ โมปี้แค่ต้องเข้มแข็งขึ้น", "tiktok itself has become bad for mopi, so posting covers is what’s keeping him awake": "ตัว TikTok เองกลายเป็นสิ่งที่ไม่ดีต่อโมปี้ การโพสต์คลิปคัฟเวอร์จึงเป็นสาเหตุที่ทำให้เขานอนไม่หลับ", "his friends help, but the anonymous account is hurting him, and ignoring it isn’t working": "เพื่อน ๆ ของเขาช่วยได้ แต่บัญชีนิรนามกำลังทำร้ายเขา และการทำเป็นไม่สนใจก็ไม่ได้ผล", "digital wellbeing simply means less screen time": "สุขภาวะดิจิทัลคือการใช้หน้าจอให้น้อยลงเท่านั้น", "spending hours online doesn’t automatically mean you’re addicted": "การออนไลน์หลายชั่วโมงไม่ได้แปลว่าติดเสมอไป", "strict rules and bans are all teens need to stay safe online": "กฎเข้มงวดและการห้ามคือทุกอย่างที่วัยรุ่นต้องมีเพื่อความปลอดภัยบนโลกออนไลน์", "knowing your values can help you make good choices online, even when no adult is watching": "การรู้จักค่านิยมของตัวเองช่วยให้คุณเลือกสิ่งที่ดีบนโลกออนไลน์ได้ แม้ในตอนที่ไม่มีผู้ใหญ่คอยดู", "true or false": "จริงหรือไม่จริง?", "i’m being myself, being genuine, and i know who i am": "ฉันเป็นตัวของตัวเอง จริงใจ และรู้ว่าตัวเองเป็นใคร", "i am intentional about my time and focus": "ฉันตั้งใจเลือกว่าจะใช้เวลาและความสนใจไปกับอะไร", "i build close relationships, i’m there for friends and family, and i make new friends": "ฉันสร้างความสัมพันธ์ที่ใกล้ชิด อยู่เคียงข้างเพื่อนและครอบครัว และหาเพื่อนใหม่", "i accept myself for who i am and look after my mental health and confidence": "ฉันยอมรับตัวเองในแบบที่เป็น และดูแลสุขภาพจิตกับความมั่นใจของตัวเอง", "i appreciate the life and the things i have": "ฉันเห็นคุณค่าของชีวิตและสิ่งที่ฉันมี", "i work hard at school and take steps toward my future career": "ฉันตั้งใจเรียน และก้าวไปทีละขั้นสู่อาชีพในอนาคต", "i think for myself and make my own decisions": "ฉันคิดเองและตัดสินใจเอง", "i stand up for what is right and fair": "ฉันยืนหยัดเพื่อสิ่งที่ถูกต้องและยุติธรรม", "i am considerate, helpful and caring, to myself and to others": "ฉันใส่ใจ ช่วยเหลือ และดูแลทั้งตัวเองและผู้อื่น", "i consider new ideas, listen to others, and keep learning and growing": "ฉันเปิดรับความคิดใหม่ ๆ รับฟังผู้อื่น และเรียนรู้เติบโตอยู่เสมอ", "i take care of my body, including sleep, food and movement": "ฉันดูแลร่างกาย ทั้งการนอน อาหาร และการเคลื่อนไหว", "i am present in the moment and give people my full attention": "ฉันอยู่กับปัจจุบัน และให้ความสนใจกับคนตรงหน้าอย่างเต็มที่", "i keep my boundaries, respect other people’s, and protect myself": "ฉันรักษาขอบเขตของตัวเอง เคารพขอบเขตของผู้อื่น และปกป้องตัวเอง", "i lean into my faith, spirituality or enlightenment": "ฉันใกล้ชิดกับความศรัทธา จิตวิญญาณ หรือการรู้แจ้งของตัวเอง"}, "vt": {"Authenticity": "ความเป็นตัวของตัวเอง", "Balance": "ความสมดุล", "Connection": "ความสัมพันธ์กับผู้อื่น", "Emotional Health": "สุขภาพทางอารมณ์", "Gratitude": "ความรู้สึกขอบคุณ", "Hard Work": "ความขยันหมั่นเพียร", "Independence": "ความเป็นอิสระ", "Justice": "ความยุติธรรม", "Kindness": "ความมีน้ำใจ", "Open-Mindedness": "การเปิดใจ", "Physical Health": "สุขภาพกาย", "Presence": "การอยู่กับปัจจุบัน", "Privacy": "ความเป็นส่วนตัว", "Spirituality": "ความศรัทธาและจิตวิญญาณ"}, "en": {"9c6288f8": 1, "8568b807": 1, "4a3fd27c": 1, "7440dfc9": 1, "d2ccb934": 1, "cfbcf1c0": 1, "c3a9daec": 1, "c772e9a4": 1, "0767be62": 1, "1392519b": 1, "95546796": 1, "280095e6": 1, "33f4c9d9": 1, "e1d506b7": 1, "0e8661d3": 1, "72ba176f": 1, "994ca45c": 1, "92f25e46": 1, "1dd13037": 1, "13fd793f": 1, "0d21e9e1": 1, "9b1eee26": 1, "82a258b0": 1, "5bb421a2": 1, "cedd2e03": 1, "989a92eb": 1, "3b952e97": 1, "9a1ea2ff": 1, "199483e7": 1, "35cc4ca3": 1, "24b8b4d2": 1, "bd168f12": 1, "b559974d": 1, "7a851607": 1, "41fcf3e1": 1, "eb0cbd62": 1, "b4cd6a65": 1, "af67728c": 1, "0a6b2f6f": 1, "c1f5bf1a": 1, "31fa48fe": 1, "32e3ab24": 1, "325da5ad": 1, "2fd689d1": 1, "f72ca8c7": 1, "452eccd8": 1, "b9882937": 1, "79072b86": 1, "182771c9": 1, "92496fc6": 1, "15f60be8": 1, "86fabe04": 1, "df1f1a0d": 1, "27cb3b23": 1, "e0489e04": 1, "3d78d2b3": 1, "5886d2d7": 1, "eb11d0f6": 1, "62ff362d": 1, "145ba714": 1, "38b99ed9": 1, "1fbf4b3f": 1, "b1727e44": 1, "4964abd3": 1, "c2ce8761": 1, "19f7380e": 1, "f7a57254": 1, "26f38071": 1, "c8f260b9": 1, "ea25fe1c": 1, "ede251d7": 1, "11ac9bc8": 1, "e9dee571": 1, "026b603f": 1, "0b069958": 1, "b11891f2": 1, "3f97d499": 1, "c452f96c": 1, "73d85d06": 1, "cbd75dda": 1, "c7e16877": 1, "0da3310b": 1, "c145a3ad": 1, "ade176a3": 1, "856af14a": 1, "f480c462": 1, "095f3723": 1, "49b74432": 1, "b136caf0": 1, "b6647419": 1, "3a206ab3": 1, "3c835d63": 1, "4d341728": 1, "46e75626": 1, "1e597ab0": 1, "e892284f": 1, "3787ca01": 1, "f00cd813": 1, "744e72ab": 1, "4a46e6bf": 1, "1af640f6": 1, "36ea3e9f": 1, "6c874e71": 1, "9c331494": 1, "ba3d78db": 1, "0cd012d2": 1, "1e607868": 1, "cd2a8cce": 1, "3e110d49": 1, "a4b87d5f": 1, "034a61b1": 1, "5f87b5ac": 1, "43a8e78b": 1, "a9d5c307": 1, "9928fa53": 1, "dd5c74bf": 1, "b414bfe2": 1, "3e1b27af": 1, "ae84d384": 1, "399a7b42": 1, "fbccadb7": 1, "aa0aa6a1": 1, "4bb9e48c": 1, "4b300c0c": 1, "ce164093": 1, "9a25e1b7": 1, "7a76ffaa": 1, "8cefaea8": 1, "d961428c": 1, "71b6f36e": 1, "682e2aa7": 1, "0a7278b6": 1, "4cfa1739": 1, "18511042": 1, "41d98179": 1, "9ee84b32": 1, "85dc5b29": 1, "fe2fb38f": 1, "b8271a6e": 1, "616f2c1d": 1, "85cbb205": 1, "e62edfb3": 1, "6a5880f9": 1, "57433650": 1, "5ad6f15c": 1, "b97e76dc": 1, "5178febb": 1, "bf7c4a0a": 1, "e9b49ad9": 1, "e6b49620": 1, "e7b497b3": 1, "ecb49f92": 1, "b1a3e24a": 1, "5cb68de8": 1, "4970c69f": 1, "7b52eefd": 1, "70d4abc1": 1, "112d92d2": 1, "ee94d296": 1, "d38abfb0": 1, "b8980ee2": 1, "66a1adf1": 1, "464a71d7": 1, "8c81598b": 1, "cc31f8b2": 1, "963335ee": 1, "89b06e67": 1, "3084415f": 1, "4674dd46": 1, "0a7c2ee4": 1, "ed1ec47b": 1, "b831971d": 1, "409ecf68": 1, "85386b39": 1, "53cde5d3": 1, "76615992": 1, "cf39f8b7": 1, "90cb8d4f": 1, "78c089b6": 1, "8cd34f84": 1, "9f6d06bc": 1, "7ea66847": 1, "8e01da21": 1, "305a8481": 1, "88fd632f": 1, "06d5a845": 1, "4dce4215": 1, "691bbcc5": 1, "19bb34eb": 1, "ac838161": 1, "f44cf5bb": 1, "d67a5f1c": 1, "92386a01": 1, "4203d2b9": 1, "7b6b977b": 1, "365288a8": 1, "751f8f49": 1, "c50e33c2": 1, "939acc31": 1, "ff02d86d": 1, "6ad44257": 1, "9ad4b5b8": 1, "fa24323c": 1, "596e85a0": 1, "10de7b2c": 1, "6a9e3198": 1, "25ba0578": 1, "29d83a07": 1, "a5bc6e8f": 1, "da0b9988": 1, "0230c07a": 1, "ded030aa": 1, "652b04df": 1, "4201c743": 1, "64a335ff": 1, "3a18a50d": 1, "f1f24d3c": 1, "99927a24": 1, "f4f251f5": 1, "e2af963f": 1, "f3f25062": 1, "b824bff2": 1, "eef24883": 1, "edf246f0": 1, "ad70e0a5": 1, "ddc0bc01": 1, "459ee168": 1, "515686a7": 1, "ee2f4566": 1, "217c0493": 1, "b5d2e4ec": 1, "a8b0a291": 1, "3346bd2a": 1, "beed41b0": 1, "ba580063": 1, "5d29c9f1": 1, "c6023cef": 1, "8427caa7": 1, "869ba631": 1, "025d46d9": 1, "d62d62ca": 1, "af057e7b": 1, "e08cc10e": 1, "839e1591": 1, "b6db9706": 1, "cef0c535": 1, "af30eb54": 1, "63eee60c": 1, "332463b2": 1, "6ffd50fb": 1, "bdb18453": 1, "7bfc9488": 1, "f04466f3": 1, "48588df6": 1, "cdf81c0b": 1, "899df1f4": 1, "bd44592c": 1, "b115af06": 1, "4d42981e": 1, "121ee9b7": 1, "773a863b": 1, "b0f51e4e": 1, "ef231a9c": 1, "720c3fd5": 1, "e875a41e": 1, "4db211e5": 1, "26285d10": 1, "1afe7244": 1, "1995ed5e": 1, "132df58b": 1, "c39645d7": 1, "c6186db2": 1, "012bf433": 1, "63aca917": 1, "d8b7210c": 1, "18f40e39": 1, "250df3c2": 1, "1749efc7": 1, "528bd3b1": 1, "09701ad4": 1, "0a4e60c8": 1, "89dccfc7": 1, "96ac00ec": 1, "d503fdcc": 1, "54040fc7": 1, "573bbae7": 1, "f0aa6f83": 1, "66e72599": 1, "9aeb0baf": 1, "10881671": 1, "99eb0a1c": 1, "84ef1fb8": 1, "bf93fcea": 1, "9ceb0ed5": 1, "0a51dc95": 1, "b5432bcf": 1, "496763da": 1, "08cb9096": 1, "17ab32dd": 1, "99ed19ce": 1, "06c076e1": 1, "f24c8c4d": 1, "dd0a42a4": 1, "aa9a18ac": 1, "f6d0108f": 1, "c37a81fc": 1, "7d8ffa04": 1, "594bb880": 1, "047c142d": 1, "3b815651": 1, "db2c5feb": 1, "398b5199": 1, "92b37aef": 1, "386eb75c": 1, "ca25c32e": 1, "b890be3e": 1, "0647a14b": 1, "0bf235d5": 1, "b4af7b5d": 1, "c16b3670": 1, "3612b952": 1, "8f66dca5": 1, "a515b656": 1, "6a0db0d0": 1, "76391348": 1, "81baba73": 1, "cfaed19d": 1, "849adc7b": 1, "9a004435": 1, "165e219b": 1, "9cb395a1": 1, "859ade0e": 1, "97003f7c": 1, "175e232e": 1, "99b390e8": 1, "869adfa1": 1, "9800410f": 1, "185e24c1": 1, "9ab3927b": 1, "879ae134": 1, "95003c56": 1, "195e2654": 1, "9fb39a5a": 1, "889ae2c7": 1, "96003de9": 1, "1a5e27e7": 1, "a0b39bed": 1, "2f1bbb4a": 1, "700b65c4": 1, "5ae51a2e": 1, "313e372c": 1, "dbfd4682": 1, "b2444313": 1, "4e57c08d": 1, "a470ea61": 1, "50c2a4fa": 1, "3eed407c": 1, "e835288e": 1, "4907fd89": 1, "9732c223": 1, "0f3c489c": 1, "9acd0d41": 1, "0b12e833": 1, "60062851": 1, "112fad9c": 1, "02790176": 1, "a0cfb04e": 1, "e2e81d6a": 1, "f57ab108": 1, "8752f570": 1, "9fcfaebb": 1, "e1e81bd7": 1, "f87ab5c1": 1, "8a52fa29": 1, "9ecfad28": 1, "e0e81a44": 1, "f77ab42e": 1, "8952f896": 1, "a5cfb82d": 1, "dfe818b1": 1, "fa7ab8e7": 1, "8c52fd4f": 1, "a4cfb69a": 1, "dee8171e": 1, "f97ab754": 1, "8b52fbbc": 1, "2dccf538": 1, "a3793678": 1, "8f6e1bde": 1, "6e969710": 1, "e2838198": 1, "648ffb09": 1, "53ea5313": 1, "f4acd93f": 1, "499133e0": 1, "c92dd4fa": 1, "20698a64": 1, "c3b3f807": 1, "21dead89": 1, "0148fd9a": 1, "21ab7dc7": 1, "2b899d41": 1, "e2dd10ef": 1, "41254222": 1, "b2d5bd9c": 1, "89073558": 1, "76bb82cc": 1, "848e2d6a": 1, "8cd2a226": 1, "8c073a11": 1, "79bb8785": 1, "838e2bd7": 1, "8bd2a093": 1, "8b07387e": 1, "78bb85f2": 1, "828e2a44": 1, "8ad29f00": 1, "8e073d37": 1, "73bb7e13": 1, "818e28b1": 1, "91d2aa05": 1, "8d073ba4": 1, "72bb7c80": 1, "808e271e": 1, "90d2a872": 1, "9d8de0fe": 1, "2626e966": 1, "5438e4b4": 1, "6bd65a2e": 1, "389baf7e": 1, "93544f57": 1, "793ca155": 1, "f7d79865": 1, "24d16866": 1, "396fc504": 1, "526c49c2": 1, "b520a1d5": 1, "8833b4db": 1, "99bec060": 1, "c0a4644d": 1, "7a5cc4fb": 1, "0030e10d": 1, "dc1d18f0": 1, "f9ccb0be": 1, "24f7d33a": 1, "a64820b6": 1, "e512ef30": 1, "cf6890ac": 1, "23f7d1a7": 1, "a5481f23": 1, "e812f3e9": 1, "d2689565": 1, "22f7d014": 1, "a4481d90": 1, "e712f256": 1, "d16893d2": 1, "21f7ce81": 1, "ab482895": 1, "ea12f70f": 1, "cc688bf3": 1, "20f7ccee": 1, "aa482702": 1, "e912f57c": 1, "cb688a60": 1, "7d386d65": 1, "e02a820b": 1, "3e735c29": 1, "333feee3": 1, "9f84b957": 1, "2fcd0674": 1, "393c3a7a": 1, "55084666": 1, "46f410e3": 1, "fbaef199": 1, "5d6dafd5": 1, "6b1a1138": 1, "e567db76": 1, "a703de4d": 1, "7a7834ce": 1, "5d870954": 1, "e84d82f0": 1, "8ffe25cb": 1, "ce1adaa9": 1, "a8581bb3": 1, "c138676d": 1, "1e9d4f5f": 1, "7b941489": 1, "a9581d46": 1, "be3862b4": 1, "1f9d50f2": 1, "78940fd0": 1, "aa581ed9": 1, "bf386447": 1, "209d5285": 1, "79941163": 1, "ab58206c": 1, "bc385f8e": 1, "199d4780": 1, "7e941942": 1, "ac5821ff": 1, "bd386121": 1, "1a9d4913": 1, "7f941ad5": 1, "c0a72ae0": 1, "8d0ceb92": 1, "07ed9c24": 1, "48f9e6aa": 1, "2f0b1610": 1, "5815fa51": 1, "1d97e557": 1, "df0d3d37": 1, "c14c35a8": 1, "cd368a66": 1, "1234b40c": 1, "232a783f": 1, "3ccf93d5": 1, "eec805d2": 1, "4333390f": 1, "d7d8ea4d": 1, "bebcb2a7": 1, "5a25aa8a": 1, "6660aef0": 1, "60686920": 1, "dc60aa74": 1, "308bb6b6": 1, "f13f2cbe": 1, "63686dd9": 1, "df60af2d": 1, "2f8bb523": 1, "f03f2b2b": 1, "62686c46": 1, "de60ad9a": 1, "2e8bb390": 1, "ef3f2998": 1, "656870ff": 1, "d960a5bb": 1, "358bbe95": 1, "f63f349d": 1, "64686f6c": 1, "d860a428": 1, "348bbd02": 1, "f53f330a": 1, "65688726": 1, "87499586": 1, "a83b3c80": 1, "a744d3de": 1, "e19f2db6": 1, "22fe689f": 1, "567e2441": 1, "690fd19d": 1, "303f4fae": 1, "689a2b98": 1, "143b2eea": 1, "1ef90a6d": 1, "63fef40f": 1, "c3794cb8": 1, "7bae1215": 1, "e1d11cff": 1, "de7f7c05": 1, "1a78fd18": 1, "9503639a": 1, "29a11ee2": 1, "b8f7323e": 1, "f6a05904": 1, "b3296fa4": 1, "28a11d4f": 1, "b7f730ab": 1, "f9a05dbd": 1, "b629745d": 1, "27a11bbc": 1, "b6f72f18": 1, "f8a05c2a": 1, "b52972ca": 1, "26a11a29": 1, "bdf73a1d": 1, "f3a0544b": 1, "b0296aeb": 1, "25a11896": 1, "bcf7388a": 1, "f2a052b8": 1, "af296958": 1, "0f889caf": 1, "e1fdc29d": 1, "a9921797": 1, "44031085": 1, "fae78601": 1, "da446146": 1, "9a934a14": 1, "7d401a58": 1, "acc0586d": 1, "77845b03": 1, "7620fccf": 1, "fdb4481a": 1, "32340758": 1, "b3b939bf": 1, "521d6288": 1, "4b1f9b6e": 1, "a8f8e15a": 1, "96513eb5": 1, "fac4696b": 1, "215a4279": 1, "72c48753": 1, "454b600d": 1, "19d15183": 1, "1e5a3dc0": 1, "73c488e6": 1, "424b5b54": 1, "1ad15316": 1, "1f5a3f53": 1, "74c48a79": 1, "434b5ce7": 1, "1bd154a9": 1, "245a4732": 1, "75c48c0c": 1, "404b582e": 1, "1cd1563c": 1, "255a48c5": 1, "76c48d9f": 1, "414b59c1": 1, "1dd157cf": 1, "e2f88e29": 1, "9d7be769": 1, "660c4367": 1, "d08110c1": 1, "8c3da733": 1, "a2e8d718": 1, "1f69a836": 1, "e516309a": 1, "543271bf": 1, "2ecea91d": 1, "19014329": 1, "29e216e4": 1, "d134926a": 1, "7ccbde61": 1, "e0980f1a": 1, "8ee68b38": 1, "56d217bc": 1, "a342666f": 1, "1c49f685": 1, "95757f9f": 1, "5239bf09": 1, "467ebaa3": 1, "46b075f5": 1, "96758132": 1, "4f39ba50": 1, "477ebc36": 1, "43b0713c": 1, "977582c5": 1, "5039bbe3": 1, "487ebdc9": 1, "44b072cf": 1, "907577c0": 1, "5539c3c2": 1, "497ebf5c": 1, "41b06e16": 1, "91757953": 1, "5639c555": 1, "4a7ec0ef": 1, "42b06fa9": 1, "5a3afd1f": 1, "78efb37d": 1, "3f86be93": 1, "18f9a775": 1, "be393b11": 1, "be76a216": 1, "28f036a8": 1, "c8518468": 1, "94754b7d": 1, "4ae5240f": 1, "1acc0dff": 1, "5d8cfbca": 1, "ced2e354": 1, "efd08ecf": 1, "3436fa18": 1, "c92204aa": 1, "6790ae4a": 1, "91924865": 1, "8c1257df": 1, "6c706069": 1, "da0a4603": 1, "b29093b9": 1, "875c50b3": 1, "69705bb0": 1, "db0a4796": 1, "af908f00": 1, "885c5246": 1, "6a705d43": 1, "dc0a4929": 1, "b0909093": 1, "895c53d9": 1, "6f706522": 1, "dd0a4abc": 1, "b5909872": 1, "8a5c556c": 1, "707066b5": 1, "de0a4c4f": 1, "b6909a05": 1, "8b5c56ff": 1, "234f533b": 1, "de99ecb9": 1, "8ec5e12f": 1, "99aabb51": 1, "b0de6a35": 1, "ad132b02": 1, "f96a3e1c": 1, "51543564": 1, "49e79fe1": 1, "9473020b": 1, "fb20d43b": 1, "c3649a0e": 1, "1b994830": 1, "b972e6db": 1, "091c011c": 1, "62100416": 1, "b8e1c39e": 1, "311c0cd1": 1, "403bd833": 1, "5aa1b71d": 1, "6cf987e7": 1, "ecb028f5": 1, "eb4c0fa7": 1, "57a1b264": 1, "6df9897a": 1, "e9b0243c": 1, "ec4c113a": 1, "58a1b3f7": 1, "6ef98b0d": 1, "eab025cf": 1, "ed4c12cd": 1, "55a1af3e": 1, "67f98008": 1, "e7b02116": 1, "e64c07c8": 1, "56a1b0d1": 1, "68f9819b": 1, "e8b022a9": 1, "e74c095b": 1, "7f00ea29": 1, "2091a20d": 1, "324f6cbf": 1, "be119915": 1, "cd2cfb33": 1, "dbaa1318": 1, "8a338b92": 1, "1dd76c9a": 1, "ac63e5bf": 1, "10832671": 1, "eedadf29": 1, "cf72aae4": 1, "82d8643e": 1, "d4fd5261": 1, "b671ab1a": 1, "0bae832c": 1, "97c16bbc": 1, "dc03a26f": 1, "5bdf05c1": 1, "1eb7b39f": 1, "8afafb09": 1, "b9b32597": 1, "9e3409f5": 1, "1fb7b532": 1, "87faf650": 1, "bab3272a": 1, "9b34053c": 1, "20b7b6c5": 1, "88faf7e3": 1, "bbb328bd": 1, "9c3406cf": 1, "19b7abc0": 1, "8dfaffc2": 1, "b4b31db8": 1, "99340216": 1, "1ab7ad53": 1, "8efb0155": 1, "b5b31f4b": 1, "9a3403a9": 1, "3b5e308e": 1, "a39a8930": 1, "41c31382": 1, "b9dbb198": 1, "2e61216e": 1, "4e027b87": 1, "74286bb1": 1, "b173c415": 1, "a69c3e56": 1, "92551488": 1, "2d0e9192": 1, "ba10b525": 1, "9bb85d1f": 1, "3736e010": 1, "b8d9fbfd": 1, "4570fe6f": 1, "1824a4dd": 1, "d81bb6c0": 1, "36cc93ea": 1, "fb9f144a": 1, "36420986": 1, "0cc7b954": 1, "6cbe31bc": 1, "fa9f12b7": 1, "354207f3": 1, "0fc7be0d": 1, "6fbe3675": 1, "f99f1124": 1, "34420660": 1, "0ec7bc7a": 1, "6ebe34e2": 1, "f89f0f91": 1, "3b421165": 1, "09c7b49b": 1, "69be2d03": 1, "f79f0dfe": 1, "3a420fd2": 1, "08c7b308": 1, "68be2b70": 1, "e9a82807": 1, "7b50c467": 1, "a4228681": 1, "c22f25ef": 1, "9d25fa09": 1, "f999fa3e": 1, "50afdc34": 1, "5db1a0e0": 1, "9d8b8f25": 1, "040395a3": 1, "52f2ad07": 1, "fb906982": 1, "2edcf5f8": 1, "d0b714c7": 1, "46f61220": 1, "d76a138e": 1, "79bb4122": 1, "dcf649cd": 1, "df98e28b": 1, "4119cf91": 1, "0bf0354b": 1, "6357a82d": 1, "48b23f4b": 1, "3e19cad8": 1, "0cf036de": 1, "6057a374": 1, "49b240de": 1, "3f19cc6b": 1, "0df03871": 1, "6157a507": 1, "4ab24271": 1, "4419d44a": 1, "0ef03a04": 1, "5e57a04e": 1, "4bb24404": 1, "4519d5dd": 1, "0ff03b97": 1, "5f57a1e1": 1, "4cb24597": 1, "384334b7": 1, "03eb47e0": 1, "83743740": 1, "a4a7a4d6": 1, "f2f09033": 1, "30f91683": 1, "392bb5ad": 1, "7bdc96c2": 1, "722cd616": 1, "c6b29844": 1, "711bb9b5": 1, "e0085531": 1, "76c04753": 1, "b25ab5a4": 1, "24f32a54": 1, "b31180d2": 1, "56c226d7": 1, "984e26f7": 1, "d2892f41": 1, "bc580a6a": 1, "413ce3d3": 1, "2dcde914": 1, "1ddbdbcd": 1, "54915b92": 1, "991736f6": 1, "98a19f4d": 1, "1b6f06c0": 1, "a7b8b6a0": 1, "13efe503": 1, "e2090129": 1, "e3d42167": 1, "7bb1eb87": 1, "24e53f96": 1, "e40c292c": 1, "e70c2de5": 1, "e60c2c52": 1, "6bf07cac": 1, "be1ce526": 1, "dfba98b6": 1, "4d6263a7": 1, "59226638": 1, "dc30e4dd": 1, "a121b9b6": 1, "df53c10a": 1, "e7f251b0": 1, "d2e416e8": 1, "7462b981": 1, "ad335573": 1, "5fcb09b5": 1, "626be0aa": 1, "4c5b4f22": 1, "341ae635": 1, "698559cb": 1, "86db153d": 1, "8a375363": 1, "35930244": 1, "39822a86": 1, "b4fabf47": 1, "9057a8a0": 1, "ec5adba0": 1, "46f6d6c9": 1, "db847217": 1, "40e4863a": 1, "8f7c22b9": 1, "3d9e04f8": 1, "77c560a4": 1, "62c60cbe": 1, "5c0cc683": 1, "980f18f9": 1, "1b66bd1d": 1, "6371c35c": 1, "84897570": 1, "d4818f5a": 1, "cade05eb": 1, "04bd9f98": 1, "29b1427b": 1, "08daaf73": 1, "ea132062": 1, "cd7e9e0a": 1, "3976e0c1": 1, "c51a34f1": 1, "438b9698": 1, "faa81b1a": 1, "038aa38a": 1, "ccde9d68": 1, "b6ad9dbe": 1, "ae90816a": 1, "6fd460ce": 1, "cf72334a": 1, "da6b25e3": 1, "554013ec": 1, "cb505f67": 1, "1b337855": 1, "3531dd7c": 1, "d374d7a6": 1, "6e1b39b8": 1, "e91ae1b5": 1, "cbff6a4b": 1, "e18146e1": 1, "7d254c93": 1, "caa623cd": 1, "08011208": 1}, "th": {}};            // { tr: { normalised English line: Thai line }, en: { id: 1 }, th: { id: 1 } }
+  const cap = document.getElementById("mCap"), capT = cap.firstChild;
+  const audio = new Audio(); audio.preload = "auto";
+  const ra = new Audio(); ra.preload = "auto";
+  const norm = v => { v = String(v == null ? "" : v).trim().toLowerCase();
+    return /^(en|eng|english)$/.test(v) ? "en" : /^(th|thai|ไทย|ภาษาไทย)$/.test(v) ? "th" : "off"; };
+  const Q = new URLSearchParams(location.search);
+  let cc = norm(Q.get("cc")), au = norm(Q.get("audio")), key = null, segs = [], seg = -1, t0 = 0, timer = null, screenAt = 0;
+
+  function player() { let w = window; for (let i = 0; i < 6; i++) { try { if (typeof w.GetPlayer === "function") return w.GetPlayer(); } catch (e) {} if (w === w.parent) break; w = w.parent; } return null; }
+  function readVars() { const p = player(); if (!p || typeof p.GetVar !== "function") return;
+    let c, a; try { c = p.GetVar("CCLang"); a = p.GetVar("AudioLang"); } catch (e) { return; }
+    const nc = c === undefined || c === null || c === "" ? cc : norm(c), na = a === undefined || a === null || a === "" ? au : norm(a);
+    if (nc !== cc || na !== au) { const audioChanged = na !== au; cc = nc; au = na; layout(); start(audioChanged); } }
+
+  function capH() { return cc === "off" ? 0 : Math.max(64, Math.round(innerHeight * 0.11)); }
+  function layout() { const h = capH(); if (h !== (window.__capH || 0)) { window.__capH = h; dispatchEvent(new Event("resize")); }
+    cap.style.height = h + "px"; cap.style.fontSize = Math.max(16, Math.round(h * 0.26)) + "px"; cap.classList.toggle("on", cc !== "off"); }
+  addEventListener("resize", () => { if (capH() !== (window.__capH || 0)) layout(); else { cap.style.height = capH() + "px"; } });
+
+  function split(text, lang) { const t = text.replace(/\s+/g, " ").trim(), max = lang === "th" ? 80 : 115, out = [];
+    const bits = lang === "th" ? t.split(" ") : (t.match(/[^.!?]+[.!?]+["”’)]?\s*|[^.!?]+$/g) || [t]);
+    bits.forEach(b => { b = b.trim(); if (!b) return; if (out.length && (out[out.length - 1] + " " + b).length <= max) out[out.length - 1] += " " + b; else out.push(b); });
+    return out; }
+  function show(i) { if (i === seg || i < 0 || i >= segs.length) return; seg = i; capT.textContent = segs[i]; capT.lang = cc; }
+  function progress(f) { if (!segs.length) return; const tot = segs.reduce((a, s) => a + s.length, 0); let acc = 0;
+    for (let i = 0; i < segs.length; i++) { acc += segs[i].length; if (f * tot < acc) return show(Math.max(i, seg)); } show(segs.length - 1); }
+
+  /* ---------- device voice (used only for lines that have no recording yet) ---------- */
+  const SS = window.speechSynthesis; let voices = [];
+  const loadVoices = () => { try { voices = SS ? SS.getVoices() : []; } catch (e) { voices = []; } };
+  loadVoices(); if (SS && "onvoiceschanged" in SS) SS.onvoiceschanged = loadVoices;
+  function voiceFor(lang) { if (!voices.length) loadVoices(); const L = voices.filter(v => (v.lang || "").toLowerCase().replace("_", "-").startsWith(lang));
+    return L.find(v => /premium|enhanced|natural|google|neural/i.test(v.name)) || L[0] || null; }
+  function synth(text, lang, done) { if (!SS || !text) { if (done) done(); return; } const v = voiceFor(lang);
+    if (!v) { if (done) done(); return; }
+    try { const u = new SpeechSynthesisUtterance(text); u.voice = v; u.lang = v.lang; u.rate = lang === "th" ? 0.95 : 1;
+      let fin = false; const end = () => { if (fin) return; fin = true; if (done) done(); };
+      u.onend = end; u.onerror = end; SS.speak(u); } catch (e) { if (done) done(); } }
+
+  /* ---------- screen voice-over ---------- */
+  function keyFor(sec) { const id = sec.id;
+    if (id === "amsg" && typeof VALUES !== "undefined") { const t = sec.textContent; const v = VALUES.find(v => v.body && t.includes(v.body)); return v ? "amsg_" + v.key : null; }
+    if (id === "hub") { const n = sec.querySelectorAll(".hbox.done").length; return n === 0 ? "hub" : n < 3 ? "hub2" : "hub3"; }
+    return id; }
+  function hasFile(lang, k) { return (FILES[lang] || []).indexOf(k) >= 0; }
+  let narrSynth = false;
+  function start(restartAudio) { clearInterval(timer); const n = key && NARR[key];
+    segs = []; seg = -1; capT.textContent = "";
+    if (n && cc !== "off" && n[cc]) { segs = split(n[cc], cc); show(0); }
+    if (restartAudio !== false) { stopRead(); audio.pause(); if (narrSynth) { try { SS.cancel(); } catch (e) {} narrSynth = false; }
+      if (n && au !== "off") {
+        if (hasFile(au, key)) { audio.src = "audio/" + au + "/" + key + ".mp3"; audio.currentTime = 0; audio.play().catch(() => {}); }
+        else if (n[au]) { narrSynth = true; synth(n[au], au, () => { narrSynth = false; }); } } }
+    const playing = () => !audio.paused && audio.src.indexOf("/" + key + ".mp3") >= 0 && au === cc;
+    t0 = Date.now(); const est = n && n[cc] ? Math.max(3, n[cc].length / (cc === "th" ? 9 : 14)) * 1000 : 0;
+    timer = setInterval(() => { if (!segs.length) return clearInterval(timer);
+      if (playing() && audio.duration) progress(audio.currentTime / audio.duration); else progress(Math.min(.999, (Date.now() - t0) / est)); }, 200); }
+
+  function check() { const sec = document.querySelector("#stage section.on"); if (!sec) return; const k = keyFor(sec);
+    if (k !== key) { key = k; screenAt = Date.now(); start(true); } }
+  let q = false; new MutationObserver(() => { if (q) return; q = true; requestAnimationFrame(() => { q = false; check(); scanDialogs(); }); })
+    .observe(document.getElementById("stage"), { subtree: true, attributes: true, attributeFilter: ["class", "style", "hidden"], childList: true, characterData: true });
+
+  /* ---------- read-aloud ---------- */
+  const normS = s => String(s || "").replace(/\s+/g, " ").trim().replace(/[\s.!?…:;,]+$/, "").toLowerCase();
+  function h32(s) { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return ("0000000" + h.toString(16)).slice(-8); }
+  const sents = t => String(t).replace(/\s+/g, " ").trim().replace(/([.!?…]["”’)]*)\s+/g, "$1\u0001").split("\u0001").map(x => x.trim()).filter(Boolean);
+  const bits = s => s.replace(/([,:;])\s+/g, "$1\u0001").split("\u0001").map(x => x.trim()).filter(Boolean);
+  let rTok = 0, lastRead = "", lastAt = 0; const MISS = window.__readMiss = [];
+  function stopRead() { rTok++; ra.pause(); try { if (SS && !narrSynth) SS.cancel(); } catch (e) {} }
+  const VT = RD.vt || {}, DT = { Monday: "วันจันทร์", Tuesday: "วันอังคาร", Wednesday: "วันพุธ", Thursday: "วันพฤหัสบดี", Friday: "วันศุกร์" };
+  const vn = x => VT[x] || x, CNT = { chosen: "เลือกแล้ว", found: "เจอแล้ว", placed: "วางแล้ว", explored: "สำรวจแล้ว" };
+  const PAT = [
+    [/^(.+) chosen$/, m => "เลือก" + vn(m[1]) + "แล้ว"], [/^(.+) removed$/, m => "เอา" + vn(m[1]) + "ออกแล้ว"], [/^(.+) picked up$/, m => "หยิบ" + vn(m[1]) + "แล้ว"],
+    [/^(.+) placed at rank (\d)$/, m => "วาง" + vn(m[1]) + "ไว้ที่อันดับ " + m[2]], [/^(.+) planned for (\w+day)$/, m => "วาง" + vn(m[1]) + "ไว้ที่" + DT[m[2]]],
+    [/^(.+) removed from (\w+day)$/, m => "เอา" + vn(m[1]) + "ออกจาก" + DT[m[2]]], [/^(.+) removed from rank (\d)$/, m => "เอา" + vn(m[1]) + "ออกจากอันดับ " + m[2]],
+    [/^Remove (.+) from (\w+day)$/, m => "เอา" + vn(m[1]) + "ออกจาก" + DT[m[2]]], [/^Remove (.+) from rank (\d)$/, m => "เอา" + vn(m[1]) + "ออกจากอันดับ " + m[2]],
+    [/^Choose (.+)$/, m => "เลือก" + vn(m[1])], [/^(.+) Rank (\d)$/, m => vn(m[1]) + " อันดับ " + m[2]],
+    [/^(\d+) of (\d+) (chosen|found|placed|explored)$/, m => CNT[m[3]] + " " + m[1] + " จาก " + m[2]], [/^(\d+) of 6 correct$/, m => "ถูก " + m[1] + " จาก 6 ข้อ"],
+    [/^You got (\d+) of 6 right$/, m => "คุณตอบถูก " + m[1] + " จาก 6 ข้อ"], [/^Rank (\d), most important, empty$/, m => "อันดับ " + m[1] + " สำคัญที่สุด ยังว่างอยู่"],
+    [/^Rank (\d), empty$/, m => "อันดับ " + m[1] + " ยังว่างอยู่"], [/^Rank (\d)$/, m => "อันดับ " + m[1]], [/^rank (\d)$/, m => "อันดับ " + m[1]],
+    [/^Press to place (.+)$/, m => "กดเพื่อวาง" + vn(m[1])], [/^Press to plan (.+)$/, m => "กดเพื่อวางแผน" + vn(m[1])],
+    [/^(\w+day), empty$/, m => DT[m[1]] + " ยังว่างอยู่"], [/^Diamonds: (\d+)$/, m => "เพชร " + m[1] + " เม็ด"],
+    [/^You got (\d+) diamonds?$/, m => "คุณได้เพชร " + m[1] + " เม็ด!"], [/^Lesson progress (\d+)%$/, m => "ความคืบหน้า ร้อยละ " + m[1]],
+    [/^Card (\d) answer$/, m => "คำตอบการ์ดใบที่ " + m[1]], [/^Card (\d)$/, m => "การ์ดใบที่ " + m[1]],
+    [/^marked (Supports|Challenges)$/, m => "ทำเครื่องหมายว่า" + (m[1] === "Supports" ? "ช่วย" : "เป็นปัญหา")], [/^not marked$/, () => "ยังไม่ได้ทำเครื่องหมาย"],
+    [/^(Supports|Challenges)$/, m => m[1] === "Supports" ? "สิ่งที่ช่วย" : "สิ่งที่เป็นปัญหา"], [/^Section$/, () => "ส่วน"]];
+  function thOne(s) { const n = normS(s); if (RD.tr[n]) return RD.tr[n]; const s0 = s.replace(/[\s.!?…:;,]+$/, "").trim();
+    if (VT[s0]) return VT[s0]; if (DT[s0]) return DT[s0]; for (const [rx, f] of PAT) { const m = s0.match(rx); if (m) return f(m); } return null; }
+  function thOf(s) { const one = thOne(s); if (one) return one;
+    const ci = s.indexOf(": "); if (ci > 0) { const a = thOne(s.slice(0, ci)), b = thOne(s.slice(ci + 2)); if (a && b) return a + ": " + b; }
+    const b = bits(s); if (b.length > 1) { const tb = b.map(thOne); if (tb.every(Boolean)) return tb.join(" "); }
+    if (/[\u0E00-\u0E7F]/.test(s)) return s; MISS.push(s); return null; }
+  function units(text) { const out = [];
+    sents(text).forEach(s => {
+      if (au === "en") { const id = h32(normS(s)); if (RD.en[id]) { out.push({ f: "audio/en/r/" + id + ".mp3" }); return; }
+        const b = bits(s), ids = b.map(x => h32(normS(x))); if (b.length > 1 && ids.every(i => RD.en[i])) { ids.forEach(i => out.push({ f: "audio/en/r/" + i + ".mp3" })); return; }
+        MISS.push(s); out.push({ t: s, l: "en" }); }
+      else { const th = thOf(s); if (!th) return; const id = h32(normS(th)); out.push(RD.th[id] ? { f: "audio/th/r/" + id + ".mp3" } : { t: th, l: "th" }); } });
+    return out; }
+  function capRead(text) { if (cc === "off") return; const c = cc === "th" ? sents(text).map(thOf).filter(Boolean).join(" ") : text; if (!c) return;
+    clearInterval(timer); segs = split(c, cc); seg = -1; show(0); const est = Math.max(2, c.length / (cc === "th" ? 9 : 14)) * 1000, s0 = Date.now();
+    timer = setInterval(() => progress(Math.min(.999, (Date.now() - s0) / est)), 200); }
+  function inNarr(text) { const n = key && NARR[key]; if (!n || !n.en) return false; const a = normS(n.en).replace(/[“”"’']/g, ""), b = normS(text).replace(/[“”"’']/g, ""); return b.length > 12 && a.indexOf(b) >= 0; }
+  function speak(text, opt) { text = String(text || "").replace(/\s+/g, " ").trim(); if (!text) return;
+    const covered = () => sents(text).every(x => au === "en" ? (RD.en[h32(normS(x))] || bits(x).every(b => RD.en[h32(normS(b))])) : !!thOf(x));
+    if (inNarr(text) && (opt === "tap" || !covered())) { if (au !== "off" || cc !== "off") start(true); return; }
+    const now = Date.now(); if (text === lastRead && now - lastAt < 1500) return; lastRead = text; lastAt = now;
+    window.__readLog && window.__readLog.push(text);
+    if (opt !== "nocap") capRead(text);
+    if (au === "off") return;
+    stopRead(); audio.pause(); if (narrSynth) { try { SS.cancel(); } catch (e) {} narrSynth = false; }
+    const tok = rTok, list = units(text);
+    (function next() { if (tok !== rTok || !list.length) return; const u = list.shift();
+      if (u.f) { ra.src = u.f; ra.onended = next; ra.onerror = next; ra.play().catch(next); } else synth(u.t, u.l, next); })(); }
+  window.__read = speak;
+  const visible = n => !!(n && n.getClientRects().length) && getComputedStyle(n).visibility !== "hidden";
+  const SYM = /^[\s★!✓✕+→←⟳·○●]+$/;
+  function textOf(n) { const parts = []; let lastP = null; const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x;
+    while ((x = w.nextNode())) { const p = x.parentElement; if (!p || p.closest("button, [aria-hidden='true'], .sr-skip")) continue;
+      const s = x.textContent.replace(/\s+/g, " ").trim(); if (!s || SYM.test(s)) continue;
+      if (parts.length && /^[:;,.!?]/.test(s)) { parts[parts.length - 1] += s; lastP = p; continue; }
+      if (parts.length && p !== lastP && !/[.!?:…]["”’)]*$/.test(parts[parts.length - 1])) parts[parts.length - 1] += ".";
+      parts.push(s); lastP = p; }
+    let t = parts.join(" "); if (!t) t = n.getAttribute("aria-label") || ""; return t.replace(/\s+/g, " ").trim(); }
+  function nameOf(n) { if (!n || !n.getAttribute) return "";
+    const al = n.getAttribute("aria-label"); if (al) return al;
+    const lb = n.getAttribute("aria-labelledby"); if (lb) return lb.split(" ").map(i => { const e = document.getElementById(i); return e ? e.textContent : ""; }).join(" ");
+    const parts = []; const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x;
+    while ((x = w.nextNode())) { const p = x.parentElement; if (p && p !== n && p.closest("[aria-hidden='true']") && n.contains(p.closest("[aria-hidden='true']"))) continue; const t = x.textContent.trim(); if (t && !SYM.test(t)) parts.push(t); }
+    return parts.join(" ").replace(/\s+/g, " ").replace(/\s+([.,:;!?])/g, "$1").trim(); }
+  // 1. announcements made by the page (what a screen reader would hear)
+  const live = document.getElementById("live");
+  if (live) new MutationObserver(() => { const t = live.textContent.trim(); if (t) speak(t); }).observe(live, { childList: true, characterData: true, subtree: true });
+  // 2. pop-ups and changing panels: read as soon as they appear or change
+  const dlgText = new WeakMap();
+  function scanDialogs() { document.querySelectorAll("#stage [role=dialog], #stage [aria-live]:not(#live)").forEach(d => {
+      if (!visible(d) || !d.closest("#stage")) { dlgText.delete(d); return; }
+      const t = textOf(d); if (t && dlgText.get(d) !== t) { dlgText.set(d, t); setTimeout(() => { if (visible(d) && textOf(d) === t) speak(t); }, 120); } }); }
+  // 3. keyboard: read whatever gets focus
+  let kb = false;
+  addEventListener("keydown", e => { if (e.key === "Tab" || e.key.indexOf("Arrow") === 0) kb = true; }, true);
+  addEventListener("pointerdown", () => { kb = false; }, true);
+  document.addEventListener("focusin", e => { const t = e.target; if (!kb || !t || t === document.body) return;
+    if (t.hasAttribute && t.hasAttribute("data-focus") && Date.now() - screenAt < 800) return;
+    speak(nameOf(t), "nocap"); }, true);
+  // 4. tapping or clicking any text reads it
+  document.addEventListener("click", e => { const t = e.target; if (!t || !t.closest || !t.closest("#stage")) return;
+    if (t.closest("button, [role=button], a, input, textarea, select, label, svg, .flip")) return;
+    let n = t; while (n && n !== document.body && !(n.matches && n.matches("p, h1, h2, h3, h4, li, blockquote")) && !Array.from(n.childNodes).some(c => c.nodeType === 3 && c.textContent.trim())) n = n.parentElement;
+    if (!n || n === document.body || n.id === "stage" || n.matches("section")) return;
+    const s = (n.innerText || n.textContent || "").replace(/\s+/g, " ").trim(); if (s && s.length < 900) speak(s, "tap"); }, true);
+
+  readVars(); layout(); check(); setInterval(readVars, 400);
+  window.__media = { get state() { return { cc, au, key, src: audio.src, paused: audio.paused, cap: capT.textContent, read: ra.src }; } };
+})();
+</script>
+<!-- ======================= END CC + AUDIO + READ-ALOUD ======================= -->
+
+<script>(function(){function go(){const L=Object.values(typeof IMG==="object"?IMG:{});let i=0;(function nx(){if(i>=L.length)return;const im=new Image();im.onload=im.onerror=()=>setTimeout(nx,60);im.src=L[i++];})();}addEventListener("load",()=>setTimeout(go,1500));})();</script>
+</body>
+</html>
