@@ -271,7 +271,7 @@ button:focus-visible, textarea:focus-visible, input:focus-visible, [role="button
 <main id="stage"></main>
 <div class="sr" role="status" aria-live="polite" id="live"></div>
 <script>
-const IMG = {"ic_myth": "img/ic_myth.webp", "mfb_1_ok": "img/mfb_1_ok.webp", "needle": "img/needle.webp", "why_1": "img/why_1.webp", "ff_2": "img/ff_2.webp", "big_tilo": "img/big_tilo.webp", "ff_3": "img/ff_3.webp", "ff_1": "img/ff_1.webp", "ic_why": "img/ic_why.webp", "mfb_4_ok": "img/mfb_4_ok.webp", "ic_ff": "img/ic_ff.webp", "mfb_3_ok": "img/mfb_3_ok.webp", "mfb_4_no": "img/mfb_4_no.webp", "mfb_2_no": "img/mfb_2_no.webp", "mfb_1_no": "img/mfb_1_no.webp", "big_mopi": "img/big_mopi.webp", "mfb_3_no": "img/mfb_3_no.webp", "duo_walk": "img/duo_walk.webp", "mfb_2_ok": "img/mfb_2_ok.webp", "why_3": "img/why_3.webp", "ff_4": "img/ff_4.webp", "diamond": "img/diamond.webp", "gem_strip": "img/gem_strip.webp", "why_2": "img/why_2.webp", "phone_hand": "img/phone_hand.webp", "con1": "img/con1.webp", "con2": "img/con2.webp", "con3": "img/con3.webp", "lo3": "img/lo3.webp", "c_nar": "img/c_nar.webp", "c_fist": "img/c_fist.webp", "f_scroll": "img/f_scroll.webp", "e_scroll": "img/e_scroll.webp", "f_auto": "img/f_auto.webp", "e_auto": "img/e_auto.webp", "f_notif": "img/f_notif.webp", "e_notif": "img/e_notif.webp", "f_bait": "img/f_bait.webp", "e_bait": "img/e_bait.webp", "f_recs": "img/f_recs.webp", "e_recs": "img/e_recs.webp"};
+const IMG = {"ic_myth": "img/ic_myth.webp", "mfb_1_ok": "img/mfb_1_ok.webp", "needle": "img/needle.webp", "why_1": "img/why_1.webp", "ff_2": "img/ff_2.webp", "big_tilo": "img/big_tilo.webp", "ff_3": "img/ff_3.webp", "ff_1": "img/ff_1.webp", "ic_why": "img/ic_why.webp", "mfb_4_ok": "img/mfb_4_ok.webp", "ic_ff": "img/ic_ff.webp", "mfb_3_ok": "img/mfb_3_ok.webp", "mfb_4_no": "img/mfb_4_no.webp", "mfb_2_no": "img/mfb_2_no.webp", "mfb_1_no": "img/mfb_1_no.webp", "big_mopi": "img/big_mopi.webp", "mfb_3_no": "img/mfb_3_no.webp", "duo_walk": "img/duo_walk.webp", "mfb_2_ok": "img/mfb_2_ok.webp", "why_3": "img/why_3.webp", "ff_4": "img/ff_4.webp", "diamond": "img/diamond.webp", "gem_strip": "img/gem_strip.webp", "why_2": "img/why_2.webp", "phone_hand": "img/phone_hand.webp", "con1": "img/con1.webp", "con2": "img/con2.webp", "con3": "img/con3.webp", "lo3": "img/lo3.webp", "c_nar": "img/c_nar.webp", "c_fist": "img/c_fist.webp", "f_scroll": "img/f_scroll.webp", "f_auto": "img/f_auto.webp", "f_notif": "img/f_notif.webp", "f_bait": "img/f_bait.webp", "f_recs": "img/f_recs.webp"};
 </script>
 <script>
 (function () {
@@ -597,7 +597,7 @@ const M1K = (function () {
 
   /* ============ M1 LESSON: story → 5 features (spot + feel) → quick check → tools hub → wrap ============ */
   const MARKS = [], markState = { checked: false }; const chosen = { mopi: [], me: [] }, custom = { mopi: null, me: null }, plans = { mopi: {}, me: {} }, notes = { mopi: {}, me: {} };
-  const M1S = { refl: {}, feel: {}, chk: FEATS.map(() => null), tdone: TOOLS.map(() => false), tstep: TOOLS.map(() => 0), wrap: null };
+  const M1S = { refl: {}, fd: {}, feel: {}, chk: FEATS.map(() => null), tdone: TOOLS.map(() => false), tstep: TOOLS.map(() => 0), wrap: null };
   const H1 = (s, t, x, y, w) => s.appendChild(focusable(txt("h1", "abs", `left:${x || 120}px;top:${y || 40}px;width:${w || 1680}px;margin:0;font-size:46px;font-weight:800;color:var(--P);line-height:1.2`, t)));
   const P1 = (s, t, x, y, w, fs) => s.appendChild(txt("p", "abs", `left:${x || 120}px;top:${y || 110}px;width:${w || 1680}px;margin:0;font-size:${fs || 26}px;color:var(--g2);line-height:1.4`, t));
   const coverImg = (s, k, css) => { const box = el("div", "abs", "overflow:hidden;" + css); box.appendChild(img(k, null, "width:100%;height:100%;object-fit:cover")); s.appendChild(box); return box; };
@@ -617,41 +617,65 @@ const M1K = (function () {
     btn(s, 1380, 975, 240, 80, "white back", "Back", () => go(i ? "st" + i : "hub"), 32);
     btn(s, 1640, 975, 240, 80, "white", "Next", () => go(i < STORY.length - 1 ? "st" + (i + 2) : "fover"), 32); });
 
-  /* ---- overview of the 5 designs ---- */
-  { const s = screen("fover", "grad", OVERVIEW.title); H1(s, OVERVIEW.title, 120, 80); P1(s, OVERVIEW.body, 120, 150);
-    FEATS.forEach((f, i) => { const x = 120 + i * 340; const c = el("div", "abs", `left:${x}px;top:260px;width:310px;height:560px;border-radius:36px;background:#fff;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.08)`);
-      c.appendChild(img(f.img, null, "width:310px;height:420px;object-fit:cover;display:block")); c.appendChild(txt("p", null, "margin:0;padding:30px 24px;font-size:28px;font-weight:800;color:var(--P);line-height:1.2", (i + 1) + ". " + f.name)); s.appendChild(c); });
-    btn(s, 1320, 950, 230, 84, "outline back", "Back", () => go("st" + STORY.length), 34); btn(s, 1580, 950, 280, 84, "primary", "Start", () => go("f1"), 34); }
+  /* ---- five designs menu: one feature at a time, back here after each (same flow as the tools hub) ---- */
 
-  /* ---- each feature: spot it (LO1) then how it might feel (LO2) ---- */
-  FEATS.forEach((f, i) => { const n = i + 1;
-    { const s = screen("f" + n, "grad", f.name); coverImg(s, f.img, "left:0;top:0;width:760px;height:1080px");
-      s.appendChild(txt("p", "abs", "left:840px;top:70px;margin:0;font-size:22px;font-weight:800;letter-spacing:2px;color:var(--g3)", "FEATURE " + n + " OF 5"));
-      H1(s, f.name, 840, 110, 1000); P1(s, f.def, 840, 200, 980, 30);
-      const box = el("div", "abs", "left:840px;top:380px;width:980px;height:250px;border-radius:30px;background:#fff;padding:30px 36px;box-sizing:border-box;box-shadow:0 8px 24px rgba(0,0,0,.06)"); s.appendChild(box);
-      box.appendChild(txt("p", null, "margin:0 0 18px;font-size:24px;line-height:1.4;color:var(--g1)", "You see it in: " + f.see));
-      box.appendChild(txt("p", null, "margin:0;font-size:24px;line-height:1.4;color:var(--g1)", "How it pulls you: " + f.pull));
-      s.appendChild(txt("p", "abs", "left:840px;top:670px;margin:0;font-size:26px;font-weight:800;color:var(--P)", f.q));
-      chips(s, 840, 720, f.chips, "f" + n, false, "Thanks!");
-      btn(s, 1320, 950, 230, 84, "outline back", "Back", () => go(i ? "e" + i : "fover"), 34);
-      btn(s, 1580, 950, 280, 84, "primary", "Next", () => give("f" + n, 1, () => go("e" + n)), 34); }
-    { const s = screen("e" + n, "grad", f.name + ": how might it feel?"); coverImg(s, f.eimg, "left:0;top:0;width:760px;height:1080px");
-      s.appendChild(txt("p", "abs", "left:840px;top:70px;margin:0;font-size:22px;font-weight:800;letter-spacing:2px;color:var(--g3)", "FEATURE " + n + " OF 5 · HOW MIGHT IT FEEL?"));
-      H1(s, f.name, 840, 110, 1000);
-      [["Some people feel…", f.some], ["Others feel…", f.others]].forEach(([h, l], j) => { const c = el("div", "abs", `left:${840 + j * 500}px;top:200px;width:470px;height:190px;border-radius:30px;background:${j ? "var(--aB)" : "var(--aP)"};padding:26px 30px;box-sizing:border-box`); s.appendChild(c);
-        c.appendChild(txt("p", null, "margin:0 0 18px;font-size:24px;font-weight:800;color:var(--g2)", h)); l.forEach(t => c.appendChild(txt("span", null, "display:inline-block;margin:0 12px 10px 0;padding:10px 22px;border-radius:24px;background:#fff;font-size:24px;font-weight:800;color:var(--P)", t))); });
-      P1(s, LO2.note, 840, 420, 980, 24);
-      s.appendChild(txt("p", "abs", "left:840px;top:560px;margin:0;font-size:26px;font-weight:800;color:var(--P)", LO2.q));
-      chips(s, 840, 610, LO2.chips, "e" + n, true, "Noticing it is the first step.");
-      btn(s, 1320, 950, 230, 84, "outline back", "Back", () => go("f" + n), 34);
-      btn(s, 1580, 950, 280, 84, "primary", "Next", () => give("e" + n, 1, () => go(n < 5 ? "f" + (n + 1) : "check")), 34); } });
+  const NOTIF = "🔔 [Game] · Your energy is full! Play now";
+  function featArt(s, f, i) { coverImg(s, f.img, "left:0;top:0;width:960px;height:1080px");
+    if (i === 2) [0, 1, 2].forEach(k => s.appendChild(txt("div", "abs", `left:${70 + k * 18}px;top:${40 + k * 96}px;padding:14px 26px;border-radius:22px;background:rgba(255,255,255,.95);box-shadow:0 8px 20px rgba(0,0,0,.15);font-size:24px;font-weight:700;color:var(--g1);transform:rotate(-4deg)`, NOTIF)));
+    if (i === 4) s.appendChild(txt("div", "abs", "left:150px;top:110px;padding:12px 30px;border-radius:30px;background:var(--P);color:#fff;font-size:28px;font-weight:800", "✨ Suggested for you")); }
+  const greyChips = (s, x, y, list, key, multi, msg) => { const st = M1S.refl[key] = M1S.refl[key] || []; const wrap = el("div"); s.appendChild(wrap);
+    const note = txt("p", "abs", `left:${x}px;top:${y + Math.ceil(list.length / 3) * 86 + 10}px;margin:0;font-size:22px;font-weight:700;color:var(--ok);display:none`, msg); s.appendChild(note);
+    function render() { wrap.innerHTML = ""; note.style.display = st.length ? "block" : "none";
+      list.forEach((t, j) => { const on = st.includes(j);
+        const b = txt("button", null, `position:absolute;left:${x + (j % 3) * 276}px;top:${y + Math.floor(j / 3) * 86}px;width:260px;height:72px;border-radius:14px;font:inherit;font-size:22px;font-weight:600;line-height:1.15;background:${on ? "var(--P)" : "#F0F0F0"};color:${on ? "#fff" : "var(--g2)"};box-shadow:inset 0 0 0 2px ${on ? "var(--P)" : "var(--g4)"}`, t);
+        b.setAttribute("aria-pressed", on); b.addEventListener("click", () => { const k = st.indexOf(j); if (k >= 0) st.splice(k, 1); else { if (!multi) st.length = 0; st.push(j); } render(); say(msg); }); wrap.appendChild(b); }); }
+    render(); };
+  { const s = screen("fover", "grad", OVERVIEW.title);
+    s.appendChild(el("div", "abs", "left:80px;top:110px;width:1760px;height:900px;border-radius:44px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.06)"));
+    s.appendChild(focusable(txt("h1", "abs", "left:80px;top:160px;width:1760px;margin:0;text-align:center;font-size:56px;font-weight:800;color:var(--P)", OVERVIEW.title)));
+    s.appendChild(txt("p", "abs", "left:80px;top:250px;width:1760px;margin:0;text-align:center;font-size:28px;color:var(--g3)", OVERVIEW.body));
+    const wrap = el("div"); s.appendChild(wrap);
+    const nb = btn(s, 820, 870, 280, 84, "primary", "Start", () => { const n = FEATS.findIndex((f, i) => !M1S.fd[i]); go(n < 0 ? "check" : "f" + (n + 1)); }, 32);
+    btn(s, 160, 870, 230, 84, "outline back", "Back", () => go("st" + STORY.length), 32);
+    s._enter = () => { wrap.innerHTML = ""; const nx = FEATS.findIndex((f, i) => !M1S.fd[i]);
+      nb.firstChild.textContent = nx < 0 ? "Next" : nx === 0 ? "Start" : "Continue";
+      FEATS.forEach((f, i) => { const x = 170 + i * 324, done = !!M1S.fd[i], cur = i === nx, locked = !done && !cur;
+        const c = el("button", null, `position:absolute;left:${x}px;top:340px;width:290px;height:440px;border-radius:24px;background:#fff;padding:0;font:inherit;text-align:center;opacity:${locked ? .5 : 1};box-shadow:${cur ? "0 0 0 6px var(--P),0 16px 40px rgba(101,0,147,.25)" : done ? "0 0 0 4px var(--ok)" : "none"};${cur ? "animation:breathe 1.6s ease-in-out infinite" : ""}`);
+        c.appendChild(img(f.img, null, "width:290px;height:330px;object-fit:cover;display:block;border-radius:20px 20px 0 0"));
+        c.appendChild(txt("span", null, "display:block;margin-top:16px;font-size:26px;font-weight:800;color:var(--P)", (i + 1) + ". " + f.name));
+        c.appendChild(txt("span", null, `display:block;margin-top:6px;font-size:19px;font-weight:800;color:${done ? "#1E7F5C" : "var(--P)"}`, done ? "✓ Done · Tap to revisit" : cur ? (i ? "Next up" : "Start here") : "Locked"));
+        c.setAttribute("aria-label", (i + 1) + ". " + f.name + (done ? ". Done" : cur ? ". Next up" : ". Locked"));
+        if (locked) c.setAttribute("aria-disabled", "true"); else c.addEventListener("click", () => go("f" + (i + 1)));
+        wrap.appendChild(c); }); }; }
+
+  /* ---- each feature: spot it (LO1) then how it might feel (LO2); both use the same picture ---- */
+  FEATS.forEach((f, i) => { const n = i + 1, X = 1040, W = 800;
+    { const s = screen("f" + n, null, f.name); s._bgCss = "#fff"; featArt(s, f, i);
+      s.appendChild(txt("p", "abs", `left:${X}px;top:80px;margin:0;font-size:20px;font-weight:700;letter-spacing:1px;color:var(--g3)`, "FEATURE " + n + " OF 5"));
+      H1(s, f.name, X, 200, W); P1(s, f.def, X, 290, W, 26);
+      P1(s, "You see it in: " + f.see, X, 410, W, 26); P1(s, "How it pulls you: " + f.pull, X, f.see.length > 70 ? 520 : 485, W, 26);
+      s.appendChild(txt("p", "abs", `left:${X}px;top:${f.pull.length > 120 ? 700 : 660}px;margin:0;font-size:26px;font-weight:800;color:var(--g1)`, f.q));
+      greyChips(s, X, f.pull.length > 120 ? 750 : 715, f.chips, "f" + n, false, "Thanks!");
+      btn(s, X, 960, 230, 84, "outline back", "Back", () => go("fover"), 32);
+      btn(s, 1640, 960, 200, 84, "primary", "Next", () => give("f" + n, 1, () => go("e" + n)), 32); }
+    { const s = screen("e" + n, null, f.name + ": how might it feel?"); s._bgCss = "#fff"; featArt(s, f, i);
+      s.appendChild(txt("p", "abs", `left:${X}px;top:60px;margin:0;font-size:20px;font-weight:700;letter-spacing:1px;color:var(--g3)`, "FEATURE " + n + " OF 5 · HOW MIGHT IT FEEL?"));
+      H1(s, f.name, X, 100, W);
+      [["Some people feel…", f.some, "#ECFAF7"], ["Others feel…", f.others, "#F0E5F4"]].forEach(([h, l, bg], j) => { const x = X + j * 440;
+        s.appendChild(txt("p", "abs", `left:${x}px;top:190px;margin:0;font-size:22px;font-weight:700;color:var(--g2)`, h));
+        l.forEach((t, k) => s.appendChild(txt("span", "abs", `left:${x + k * 180}px;top:236px;width:166px;height:56px;border-radius:12px;background:${bg};display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:600;color:var(--g1)`, t))); });
+      P1(s, LO2.note, X, 330, W, 24);
+      s.appendChild(txt("p", "abs", `left:${X}px;top:450px;margin:0;font-size:26px;font-weight:800;color:var(--g1)`, LO2.q));
+      greyChips(s, X, 505, LO2.chips, "e" + n, true, "Noticing it is the first step.");
+      btn(s, X, 960, 230, 84, "outline back", "Back", () => go("f" + n), 32);
+      btn(s, 1640, 960, 200, 84, "primary", "Next", () => give("e" + n, 1, () => { M1S.fd[i] = true; go("fover"); }), 32); } });
 
   /* ---- quick check: put the name on each phone (practice, not scored) ---- */
   { const s = screen("check", "grad", CHECK.title); H1(s, CHECK.title, 120, 40); P1(s, CHECK.hint, 120, 108);
     const order = [3, 0, 4, 1, 2]; const wrap = el("div"); s.appendChild(wrap); let pick = null;
     const hint = txt("div", "abs", "left:560px;top:930px;width:800px;height:70px;border-radius:35px;background:var(--g3);color:#fff;font-size:26px;font-weight:800;display:none;align-items:center;justify-content:center", ""); hint.setAttribute("role", "status"); s.appendChild(hint);
     const nb = btn(s, 1580, 950, 280, 84, "primary", "Next", () => give("check", 5, () => go("lo3")), 34);
-    btn(s, 1320, 950, 230, 84, "outline back", "Back", () => go("e5"), 34);
+    btn(s, 1320, 950, 230, 84, "outline back", "Back", () => go("fover"), 34);
     function place(j, i) { if (j !== i) { hint.textContent = "Not quite. " + FEATS[i].hint; hint.style.display = "flex"; say(hint.textContent); clearTimeout(hint._t); hint._t = setTimeout(() => hint.style.display = "none", 2200); return; }
       M1S.chk[i] = j; pick = null; say(FEATS[j].name + " placed."); render(); }
     function render() { wrap.innerHTML = ""; nb.disabled = M1S.chk.some(v => v == null);
