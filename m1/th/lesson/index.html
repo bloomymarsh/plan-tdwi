@@ -652,14 +652,16 @@ const M1K = (function () {
   FEATS.forEach((f, i) => { const n = i + 1, X = 1040, W = 800;
     { const s = screen("f" + n, null, f.name); s._bgCss = "#fff"; featArt(s, f, i);
       s.appendChild(txt("p", "abs", `left:${X}px;top:80px;margin:0;font-size:20px;font-weight:700;letter-spacing:1px;color:var(--g3)`, "FEATURE " + n + " OF 5"));
+      s.appendChild(txt("div", "abs", "left:1440px;top:972px;width:180px;text-align:center;font-size:24px;font-weight:800;color:var(--g3);line-height:60px", "1 / 2"));
       H1(s, f.name, X, 200, W); P1(s, f.def, X, 290, W, 26);
       P1(s, "You see it in: " + f.see, X, 410, W, 26); P1(s, "How it pulls you: " + f.pull, X, f.see.length > 70 ? 520 : 485, W, 26);
       s.appendChild(txt("p", "abs", `left:${X}px;top:${f.pull.length > 120 ? 700 : 660}px;margin:0;font-size:26px;font-weight:800;color:var(--g1)`, f.q));
       greyChips(s, X, f.pull.length > 120 ? 750 : 715, f.chips, "f" + n, false, "Thanks!");
       btn(s, X, 960, 230, 84, "outline back", "Back", () => go("fover"), 32);
-      btn(s, 1640, 960, 200, 84, "primary", "Next", () => give("f" + n, 1, () => go("e" + n)), 32); }
+      btn(s, 1640, 960, 200, 84, "primary", "Next", () => go("e" + n), 32); }
     { const s = screen("e" + n, null, f.name + ": how might it feel?"); s._bgCss = "#fff"; featArt(s, f, i);
       s.appendChild(txt("p", "abs", `left:${X}px;top:60px;margin:0;font-size:20px;font-weight:700;letter-spacing:1px;color:var(--g3)`, "FEATURE " + n + " OF 5 · HOW MIGHT IT FEEL?"));
+      s.appendChild(txt("div", "abs", "left:1440px;top:972px;width:180px;text-align:center;font-size:24px;font-weight:800;color:var(--g3);line-height:60px", "2 / 2"));
       H1(s, f.name, X, 100, W);
       [["Some people feel…", f.some, "#ECFAF7"], ["Others feel…", f.others, "#F0E5F4"]].forEach(([h, l, bg], j) => { const x = X + j * 440;
         s.appendChild(txt("p", "abs", `left:${x}px;top:190px;margin:0;font-size:22px;font-weight:700;color:var(--g2)`, h));
@@ -668,7 +670,7 @@ const M1K = (function () {
       s.appendChild(txt("p", "abs", `left:${X}px;top:450px;margin:0;font-size:26px;font-weight:800;color:var(--g1)`, LO2.q));
       greyChips(s, X, 505, LO2.chips, "e" + n, true, "Noticing it is the first step.");
       btn(s, X, 960, 230, 84, "outline back", "Back", () => go("f" + n), 32);
-      btn(s, 1640, 960, 200, 84, "primary", "Next", () => give("e" + n, 1, () => { M1S.fd[i] = true; go("fover"); }), 32); } });
+      btn(s, 1640, 960, 200, 84, "primary", "Next", () => give("feat" + n, 2, () => { M1S.fd[i] = true; go("fover"); }), 32); } });
 
   /* ---- quick check: put the name on each phone (practice, not scored) ---- */
   { const s = screen("check", "grad", CHECK.title); H1(s, CHECK.title, 120, 40); P1(s, CHECK.hint, 120, 108);
