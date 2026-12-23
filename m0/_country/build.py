@@ -137,7 +137,7 @@ def main():
             (d / "audio/th/r").mkdir(parents=True, exist_ok=True)
             for k in [*narr_en(part), *(["st4"] if part == "lesson" else [])]: (d / "audio/en" / f"{k}.mp3").unlink(missing_ok=True)   # Thai-story recordings no longer match
         for name, src in IMGS[part].items():   # scenes: existing pictures (m0/...) or local edits in m0/<cc>/_src/scenes/
-            src = M0 / CC / "_src/scenes" / src if not src.startswith("m0/") else ROOT / src
+            src = M0 / CC / "_src/scenes" / src if "/" not in src else ROOT / src
             if src.suffix == ".webp": shutil.copy(src, d / "img" / (name + ".webp"))
             else: __import__("PIL.Image").Image.open(src).convert("RGB").save(d / "img" / (name + ".webp"), quality=82)
         s = P.orig(part); s = P.common(s)

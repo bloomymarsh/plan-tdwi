@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>(function(){const ce=document.createElement.bind(document);document.createElement=function(t,o){const e=ce(t,o);if(String(t).toLowerCase()==="img"){e.loading="lazy";e.decoding="async";}return e;};})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M0 Lesson 1 – Foundations of Digital Wellbeing (Thailand)</title>
+<script>
+/* =========================== EDIT CONTENT HERE =========================== */
+const CONFIG = { lang: "en" };
+const COURSE_TITLE = "START: Know Yourself";
+const HUB = {
+  title: "Foundations of Digital Wellbeing",
+  intro: "In this lesson, you’ll look at everything that shapes how technology makes you feel: you, the people around you, the places you go, the apps you use, and the rules you live with.",
+  boxes: [
+    { id: "ff",   icon: "ic_ff",   title: "Fun Facts",     text: "Flip four cards to find out what teens across Southeast Asia say about life online." },
+    { id: "why",  icon: "ic_why",  title: "Why?",          text: "Find out why your teen years are the perfect time to build good digital habits." },
+    { id: "myth", icon: "ic_myth", title: "Myth or Fact?", text: "Four things people often say about technology. Can you tell which are true?" }
+  ]
+};
+const FUNFACTS = [
+  { q: "In a 2021 study of teens in Indonesia, Malaysia, the Philippines and Thailand, how many said something online had upset them in the past year?",
+    big: "21%–55%", a: "Between 1 in 5 (Philippines, 21%) and more than half (Thailand, 55%). You’re not alone.", src: "Source: UNICEF EAPRO, 2021" },
+  { q: "How many of those teens knew how to report, block or call a helpline?",
+    big: "About 1 in 2", a: "Only about half. In Thailand, about 1 in 4.", src: "Source: UNICEF EAPRO, 2021" },
+  { q: "Did those teens feel they had enough guidance online?",
+    big: "Not enough", a: "Many said they lacked the guidance to navigate the online world safely.", src: "Source: UNICEF EAPRO, 2021" },
+  { q: "How long does a new habit take to feel automatic?",
+    big: "66 days", a: "About 66 days on average in one study, and anywhere from 18 to 254 days. Small steps count.", src: "Source: Lally et al., 2010" }
+];
+const WHY = [
+  { title: "Your habits are being built right now", body: "Right now, your brain is being shaped by what you do every day, and the patterns it sets now can last into adulthood. Scientists call the teen years a time of “enhanced risk, but also opportunity.” That’s why your choices right now matter.", src: "Source: Hirshberg et al., 2025", panel: "#F0E5F4", ink: "#650093", text: "#212121" },
+  { title: "Rules can’t follow you everywhere", body: "Teens in Indonesia, Malaysia, the Philippines and Thailand say they lack the guidance they need to navigate the online world safely and effectively. And no rule can see your private chats, your games or your phone at midnight. In those moments, only your own values can guide you.", src: "Source: UNICEF EAPRO, 2021", panel: "#E3F7FD", ink: "#650093", text: "#212121" },
+  { title: "Values work better than warnings", body: "In a study of 2,733 US teens, messages about living by their own values motivated teens to control their social media use more than warnings about risks did. Your values are the tool that still works when no one is watching.", src: "Source: Galla et al., 2021", panel: "#650093", ink: "#FFFFFF", text: "#FFFFFF" }
+];
+const MYTH = {
+  title: "Myth or fact?", intro: "You’ll see 4 things people often say about technology. Decide if each one is true or false.",
+  items: [
+    { st: "Digital wellbeing simply means less screen time.", fact: false, who: "mopi",
+      body: "Time is only one signal, and a weak one. How, why and with whom you use technology matters more, and whether it fits your values and your offline life." },
+    { st: "Spending hours online doesn’t automatically mean you’re addicted.", fact: true, who: "tilo",
+      body: "A lot of use is normal at your age. A real problem means losing control, letting it push out other things that matter, and carrying on even when it clearly hurts you, for a long time." },
+    { st: "Strict rules and bans are all teens need to stay safe online.", fact: false, who: "mopi",
+      body: "Rules can help, but on their own they don’t build skills or trust. Studies in many countries found teens with very strict rules had weaker digital skills, and weren’t much safer." },
+    { st: "Knowing your values can help you make good choices online, even when no adult is watching.", fact: true, who: "tilo",
+      body: "Rules work while someone checks. Your values come with you into private chats, games and late nights. Teens in one study were more motivated by their values than by warnings." }
+  ]
+};
+const STORY = [{"text": "Mopi, 16, lives in [Quezon City] and wants to make his school’s basketball team. He learns new drills from [YouTube].", "alt": "Mopi stands on a school field watching a drill video on his phone. Cards show: 📍 Quezon City, Philippines, basketball tryouts, and new drills on YouTube."}, {"text": "Every night he takes his phone to bed “just to check one thing.” One video autoplays into the next, and suddenly it’s past 1 am.", "alt": "Mopi lies on his bed at night scrolling his phone. Cards say: Next video in 3…, and 1:10 am."}, {"text": "At morning practice he misses easy shots, and the coach benches him. “I have no discipline,” Mopi tells himself.", "alt": "Mopi sits at his desk with his head in his hand. A card says: Benched at practice. Mopi thinks: I have no discipline."}, {"text": "His mother says, “Just stop using the phone.” He deletes the app. Two days later, it’s back.", "alt": "Mopi sits on the sofa with his phone while his mother leans over. She says: Just stop using the phone. Cards say: App deleted, and two days later, the app is back."}];
+const BRIDGE = "Now that you’ve helped Mopi map and understand what makes his digital wellbeing ecosystem, let’s see what he can do to improve it!";
+const WEB = {
+  title: "Many things shape our digital life",
+  body: "Hover over or tap the icons to see what influences our digital wellbeing, including Mopi’s and yours.",
+  cta: "",
+  btn: "Map Mopi’s ecosystem",
+  nodes: [ { icon: "ic_phone", label: "Apps built to keep you scrolling" }, { icon: "ic_house", label: "Family rules" }, { icon: "ic_people", label: "Friends’ habits" },
+           { icon: "ic_scale", label: "Laws & age limits" }, { icon: "ic_school", label: "School phone rules" } ]
+};
+const RINGS = {
+  title: "What makes our Digital Wellbeing Ecosystem?", hint: "Hover over the layers, then click each one to see what’s in it.",
+  defTitle: "", defBody: "",
+  layers: [
+    { id: "me", name: "Me", title: "Feelings, Body, Values",
+      body: "You’re at the centre. How you feel, how you sleep and what matters to you shape how you use technology, and technology shapes them back.",
+      mopi: "In Mopi’s case, he wants to make the team, but late nights leave him tired and he blames himself." },
+    { id: "people", name: "People", title: "Family, Friends, Teachers",
+      body: "Family, friends and teachers, especially trusted adults, can support you or add pressure.",
+      mopi: "In Mopi’s case, his coach benches him, and his mother tells him to just stop using the phone." },
+    { id: "places", name: "Places", title: "Home, School, Community",
+      body: "Where you are changes how and when you use your phone.",
+      mopi: "In Mopi’s case, he takes his phone to bed, where one more video keeps him up past 1 am." },
+    { id: "platforms", name: "Platforms", title: "Apps, Games, Feeds",
+      body: "Apps are designed to keep you using them, and each one can help or harm.",
+      mopi: "In Mopi’s case, YouTube teaches him drills, but autoplay rolls one video into the next." },
+    { id: "rules", name: "Rules & culture", title: "School rules, Laws, Customs",
+      body: "Rules and customs shape what feels OK to do.",
+      mopi: "In Mopi’s case, deleting the app is the only rule at home, and it lasts two days." }
+  ]
+};
+const MARK = {
+  title: "Support ★ or Challenge ⚠︎?", hint: "Click the star symbol and put it on the circle of a card that shows how technology supports Mopi’s wellbeing. Click the exclamation mark symbol and put it on the circle of a card that shows how technology challenges Mopi’s wellbeing.",
+  cards: [{"t": "Basketball drills on YouTube", "a": "star"}, {"t": "Learning new skills for tryouts", "a": "star"}, {"t": "His mother notices he’s tired", "a": "star"}, {"t": "Autoplay rolling into the next video", "a": "bang"}, {"t": "Phone in bed past 1 am", "a": "bang"}, {"t": "Missing easy shots at practice", "a": "bang"}],
+  popTitle: "Here’s how to tell them apart",
+  popStar: "Supports: these help you learn, connect or rest, and you feel better afterwards.",
+  popBang: "Challenges: these cost you sleep, focus or confidence, or pull you away from people around you."
+};
+const VALUES = [
+  { key: "authenticity", name: "Authenticity", text: "Being myself, being genuine, knowing who I am." },
+  { key: "balance", name: "Balance", text: "Being intentional about my time and focus." },
+  { key: "connection", name: "Connection", text: "Building and keeping close relationships, being there for friends and family, making new friends." },
+  { key: "emotional_health", name: "Emotional Health", text: "Accepting myself for who I am, looking after my mental health and self-confidence." },
+  { key: "gratitude", name: "Gratitude", text: "Appreciating the life and things I have." },
+  { key: "hard_work", name: "Hard Work", text: "Striving academically, taking steps toward my future career." },
+  { key: "independence", name: "Independence", text: "Thinking for myself, making my own decisions." },
+  { key: "justice", name: "Justice", text: "Standing up for what is right and fair." },
+  { key: "kindness", name: "Kindness", text: "Being considerate, helpful and caring, to myself and others." },
+  { key: "open_mindedness", name: "Open-Mindedness", text: "Being willing to consider new ideas, listen to others, learn and grow." },
+  { key: "physical_health", name: "Physical Health", text: "Taking care of myself physically, including sleep, food and movement." },
+  { key: "presence", name: "Presence", text: "Being present in the moment, giving people my full attention." },
+  { key: "privacy", name: "Privacy", text: "Having boundaries, respecting others’ boundaries, protecting myself." },
+  { key: "spirituality", name: "Spirituality", text: "Leaning into my faith, spirituality and/or enlightenment." }
+];
+const PICK = {
+  mopi: { title: "Pick the five values that matter most to Mopi in his situation", hint: "Tap a card to see what it means. There are no right or wrong answers." },
+  me:   { title: "Now it’s your turn: pick the five values that matter most to you", hint: "This one is about you, not Mopi. There are no right or wrong answers." },
+  addTitle: "What value would you add?", addHint: "Type a value that matters to you", addPlaceholder: "e.g. Creativity"
+};
+const EMPTY_PLAN = { mopi: "We don’t have any values to plan for Mopi’s week yet. Go back to the previous screen and choose his values.", me: "We don’t have any values to plan for your week yet. Go back to the previous screen and choose your values." };
+const PLAN = {
+  mopi: { title: "What would these values look like in Mopi’s next 5 days?", hint: "Give each value a day.",
+          tray: "Mopi’s top 5 values", whatDo: "What could Mopi do?", ph: "e.g. Turn off autoplay and charge my phone outside my room" },
+  me:   { title: "What would your values look like in your next 5 days?", hint: "Give each of your values a day.",
+          tray: "My top 5 values", whatDo: "What will you do?", ph: "Type one small action…" },
+  days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
+};
+const COMPASS = {
+  title: "Just like Mopi, your values are your compass",
+  body: "You’ve helped Mopi. Now let’s turn to you.",
+  hint: "Tap each + to find out three things about your values.",
+  cards: ["kindness", "physical_health", "balance", "connection"],
+  points: [
+    { h: "They’re yours.", b: "Your values may be different from your friends’ or your parents’. Pick what’s true for you, not what you think others want to see." },
+    { h: "They can change.", b: "What matters most during exams may not matter most during the holidays. So you rank what matters right now." },
+    { h: "They can pull in different directions.", b: "Connection (replying to friends) and Physical Health (getting enough sleep) can clash. Ranking your values helps you decide which comes first in the moment." }
+  ]
+};
+const FINISH = { head: "You’ve finished Lesson 1!", body: "You mapped Mopi’s digital life, and planned a week around your own values." };
+/* ===================== (no edits needed below this line) ===================== */
+</script>
+<style>
+@font-face { font-family: "PJS"; src: url("fonts/pjs0.woff2") format("woff2"); font-weight: 400 500; }
+@font-face { font-family: "PJS"; src: url("fonts/pjs1.woff2") format("woff2"); font-weight: 600 700; }
+@font-face { font-family: "PJS"; src: url("fonts/pjs2.woff2") format("woff2"); font-weight: 800 900; }
+:root { --P:#650093; --aP:#F0E5F4; --aB:#E3F7FD; --aG:#ECFAF7; --g1:#212121; --g2:#404040; --g3:#696969; --g4:#D0D0D0; --ok:#2E9E7E; --bad:#D32F2F; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #91E1F6; font-family: "PJS", Arial, sans-serif; color: var(--g1); }
+#backdrop { position: fixed; inset: 0; }
+#stripeFull { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,.7); display: none; }
+#stage { position: absolute; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; }
+.screen { position: absolute; inset: 0; display: none; }
+.screen.on { display: block; }
+.grad { background: linear-gradient(180deg,#FFFFFF 0%,#B2EBE1 55%,#91E1F6 100%); }
+.lav { background: var(--aP); }
+.abs { position: absolute; }
+svg[aria-hidden="true"] { pointer-events: none; }
+h1, h2, h3, p { margin: 0; }
+button { font-family: inherit; cursor: pointer; border: 0; padding: 0; color: inherit; }
+button:disabled { cursor: default; }
+button:focus-visible, textarea:focus-visible, input:focus-visible, [role="button"]:focus-visible { outline: 5px solid #1EA7E8; outline-offset: 4px; }
+[data-focus]:focus { outline: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.btn { position: absolute; border-radius: 999px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 12px; }
+.btn.primary { background: var(--P); color: #fff; }
+.btn.white { background: #fff; color: var(--g1); }
+.btn.outline { background: #fff; color: var(--P); box-shadow: inset 0 0 0 4px var(--P); }
+.btn:disabled { background: #E3E3E3 !important; color: #8A8A8A !important; box-shadow: none; }
+.card { background: #fff; border-radius: 40px; box-shadow: 0 10px 30px rgba(0,0,0,.06); }
+/* counter */
+#counter { position: absolute; right: 40px; top: 34px; height: 80px; padding: 0 30px 0 90px; border-radius: 40px; background: var(--aB); display: flex; align-items: center; font-size: 36px; font-weight: 800; z-index: 65; box-shadow: 0 4px 14px rgba(0,0,0,.08); }
+#counter img { position: absolute; left: 6px; top: -6px; width: 92px; }
+#counter.bump { animation: bump .4s ease; }
+@keyframes bump { 50% { transform: scale(1.15); } }
+/* story */
+.stripe { position: absolute; left: 0; top: 750px; width: 1920px; height: 330px; background: rgba(0,0,0,.7); }
+.narr { position: absolute; left: 60px; bottom: -6px; height: 440px; }
+.ntext { position: absolute; left: 470px; top: 772px; width: 1390px; height: 190px; display: flex; align-items: center; color: #fff; font-size: 40px; line-height: 1.15; }
+/* hub */
+.hbox { position: absolute; top: 470px; width: 520px; height: 420px; border-radius: 40px; background: #fff; text-align: left; padding: 50px 46px; box-shadow: 0 10px 30px rgba(0,0,0,.08); transition: box-shadow .2s; }
+.hbox img.ic { width: 120px; height: 95px; object-fit: contain; }
+.hbox h2 { font-size: 34px; font-weight: 800; color: var(--P); margin: 24px 0 14px; }
+.hbox p { font-size: 22px; line-height: 1.4; color: var(--g2); }
+.hbox .gem { position: absolute; right: -10px; top: -22px; width: 76px; }
+.hbox .state { position: absolute; left: 46px; bottom: 36px; font-size: 20px; font-weight: 800; color: var(--P); }
+.hbox.next { animation: breathe 1.6s ease-in-out infinite; box-shadow: 0 0 0 6px var(--P), 0 16px 40px rgba(101,0,147,.25); }
+.hbox.locked { opacity: .55; }
+.hbox.done .state { color: #1E7F5C; }
+.hbox.done { box-shadow: 0 0 0 4px var(--ok), 0 10px 30px rgba(0,0,0,.06); }
+@keyframes breathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.045); } }
+/* flip cards */
+.flip { position: absolute; top: 190px; width: 418px; height: 720px; perspective: 1600px; background: none; }
+.flip .in { position: absolute; inset: 0; transition: transform .6s; transform-style: preserve-3d; }
+.flip.flipped .in { transform: rotateY(180deg); }
+.flip .f, .flip .b { position: absolute; inset: 0; border-radius: 34px; backface-visibility: hidden; overflow: hidden; }
+.flip .f { background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px; text-align: center; font-size: 30px; font-weight: 700; line-height: 1.4; }
+.flip .f .n { position: absolute; left: 26px; top: 26px; width: 52px; height: 52px; border-radius: 50%; background: var(--aP); color: var(--P); font-size: 26px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.flip .f .tap { position: absolute; bottom: 36px; left: 0; right: 0; font-size: 26px; color: var(--P); }
+.flip .b { background: var(--P); color: #fff; transform: rotateY(180deg); text-align: center; }
+.flip .b img { width: 100%; height: 260px; object-fit: cover; display: block; }
+.flip .b .big { font-size: 52px; font-weight: 800; margin: 30px 0 16px; }
+.flip .b .a { font-size: 25px; line-height: 1.5; padding: 0 30px; }
+.flip .b .s { position: absolute; bottom: 30px; left: 0; right: 0; font-size: 20px; opacity: .9; }
+/* myth */
+.tfbtn { position: absolute; top: 790px; width: 300px; height: 96px; border-radius: 48px; background: #fff; color: var(--P); font-size: 36px; font-weight: 800; box-shadow: inset 0 0 0 4px var(--P); }
+.pill { position: absolute; height: 56px; padding: 0 30px; border-radius: 28px; display: flex; align-items: center; font-size: 26px; font-weight: 700; color: #fff; white-space: nowrap; }
+.fhead { position: absolute; background: #fff; border-radius: 50px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 50px; font-size: 46px; font-weight: 800; color: var(--P); }
+.fbody { position: absolute; text-align: center; font-size: 34px; font-weight: 700; color: var(--P); line-height: 1.3; }
+.sumrow { position: absolute; left: 260px; width: 1400px; height: 140px; border-radius: 30px; background: #fff; display: flex; align-items: center; gap: 40px; padding: 0 40px; font-size: 30px; font-weight: 700; box-shadow: 0 8px 20px rgba(0,0,0,.05); }
+.tag { width: 140px; height: 52px; border-radius: 26px; color: #fff; font-size: 24px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex: none; }
+/* story overlays */
+.ov { position: absolute; }
+.chat { background: #fff; border-radius: 36px; box-shadow: 0 12px 30px rgba(0,0,0,.15); }
+.bub { display: inline-flex; align-items: center; height: 50px; padding: 0 22px; border-radius: 25px; font-size: 24px; font-weight: 600; white-space: nowrap; }
+.tagname { position: absolute; padding: 10px 24px; border-radius: 26px; background: #fff; font-size: 26px; font-weight: 800; box-shadow: 0 8px 20px rgba(0,0,0,.15); white-space: nowrap; transform: translateX(-50%); }
+.tagname::after { content: ""; position: absolute; left: 50%; bottom: -12px; margin-left: -12px; border: 12px solid transparent; border-bottom: 0; border-top-color: #fff; }
+.thought { background: #fff; border-radius: 70px; box-shadow: 0 12px 30px rgba(0,0,0,.12); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 32px; font-weight: 800; line-height: 1.45; }
+.dot { position: absolute; border-radius: 50%; background: #fff; box-shadow: 0 6px 16px rgba(0,0,0,.12); }
+.bars { display: flex; align-items: center; gap: 6px; height: 44px; }
+.bars i { width: 8px; border-radius: 4px; background: var(--P); display: block; }
+@keyframes popIn { from { opacity: 0; transform: translateY(18px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes slideIn { from { opacity: 0; transform: translateX(120px) rotate(4deg); } to { opacity: 1; transform: none; } }
+@keyframes talk { 0%,100% { transform: scaleY(.4); } 50% { transform: scaleY(1); } }
+@keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+.anim .a { opacity: 0; animation: popIn .45s cubic-bezier(.2,.8,.3,1.2) forwards; }
+.anim .slide { opacity: 0; animation: slideIn .7s cubic-bezier(.2,.8,.3,1) forwards; }
+.anim .bars i { animation: talk .8s ease-in-out infinite; }
+.tagname.a { transform: none; }
+/* web */
+.node { position: absolute; width: 172px; height: 172px; border-radius: 50%; border: 8px solid #fff; display: flex; align-items: center; justify-content: center; transition: transform .2s, box-shadow .2s; }
+.node img { width: 120px; height: 120px; }
+.node:hover, .node:focus-visible, .node.show { transform: scale(1.08); box-shadow: 0 0 0 6px var(--P); }
+.cap { position: absolute; padding: 12px 24px; border-radius: 24px; background: #fff; font-size: 24px; font-weight: 800; text-align: center; box-shadow: 0 8px 20px rgba(0,0,0,.08); opacity: 0; transform: translateY(8px); transition: opacity .25s, transform .25s; pointer-events: none; line-height: 1.25; }
+.cap.show { opacity: 1; transform: none; }
+.seen-mark { position: absolute; right: -6px; top: -6px; width: 44px; height: 44px; border-radius: 50%; background: var(--ok); color: #fff; font-size: 24px; font-weight: 800; display: none; align-items: center; justify-content: center; border: 4px solid #fff; }
+.node.seen .seen-mark { display: flex; }
+/* rings */
+.ring { cursor: pointer; transition: filter .15s; }
+.ring:hover, .ring:focus-visible { filter: brightness(.93) drop-shadow(0 0 0 #650093); }
+.ring.hl circle.edge { stroke: var(--P); stroke-width: 8; }
+.ring:focus-visible { outline: none; }
+.ring:focus-visible circle.edge { stroke: #1EA7E8; stroke-width: 8; }
+/* mark */
+.mcard { position: absolute; width: 560px; height: 285px; border-radius: 30px; background: #fff; box-shadow: inset 0 0 0 2px var(--g4); }
+.mcard.right { box-shadow: inset 0 0 0 7px var(--ok); } .mcard.wrong { box-shadow: inset 0 0 0 7px var(--bad); }
+.mcirc { position: absolute; left: 34px; top: 96px; width: 92px; height: 92px; border-radius: 50%; background: var(--aB); box-shadow: inset 0 0 0 3px var(--g3); border: 0; font-size: 44px; font-weight: 800; color: #fff; display: flex; align-items: center; justify-content: center; }
+.mcirc.ready { box-shadow: inset 0 0 0 4px var(--P); background: #fff; }
+.mcirc.over { box-shadow: 0 0 0 5px #1EA7E8; }
+.mcirc.star { background: var(--P); box-shadow: none; } .mcirc.bang { background: var(--g1); box-shadow: none; }
+.mpick { position: absolute; top: 210px; width: 320px; height: 76px; border-radius: 38px; background: #91E1F6; color: var(--P); font-size: 30px; font-weight: 800; display: flex; align-items: center; gap: 16px; padding-left: 14px; }
+.mpick .o { width: 56px; height: 56px; border-radius: 50%; color: #fff; font-size: 30px; display: flex; align-items: center; justify-content: center; }
+.mpick[aria-pressed="true"] { box-shadow: 0 0 0 6px var(--P); background: #fff; }
+/* pick grid */
+.vcard { position: absolute; width: 332px; height: 232px; border-radius: 26px; background: #fff; box-shadow: inset 0 0 0 2px var(--g4), 0 8px 18px rgba(0,0,0,.05); padding: 10px; text-align: center; }
+.vcard.on { background: var(--aP); box-shadow: inset 0 0 0 6px var(--P); }
+.vcard img, .vcard .ph { width: 312px; height: 170px; object-fit: cover; object-position: center bottom; border-radius: 18px; display: block; }
+.vcard .nm { display: block; margin-top: 10px; font-size: 25px; font-weight: 700; }
+.vcard.add { background: rgba(255,255,255,.6); box-shadow: inset 0 0 0 3px var(--P); border: 0; }
+.ph { background: linear-gradient(135deg,#F0E5F4,#E3F7FD); display: flex !important; align-items: center; justify-content: center; font-size: 72px; font-weight: 800; color: var(--P); }
+.chk { position: absolute; width: 52px; height: 52px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 3px var(--g4); color: transparent; font-size: 26px; font-weight: 800; display: flex; align-items: center; justify-content: center; z-index: 2; }
+.chk.on { background: var(--P); color: #fff; box-shadow: inset 0 0 0 3px #fff; }
+.chk:disabled { opacity: .4; }
+.dim { position: absolute; inset: 0; background: rgba(33,33,33,.55); display: flex; align-items: center; justify-content: center; z-index: 40; }
+.dim.hidden { display: none; }
+.pop { position: relative; width: 820px; background: #fff; border-radius: 44px; padding: 40px 60px 46px; text-align: center; }
+.pop img, .pop .ph { width: 560px; height: 300px; object-fit: cover; object-position: center bottom; border-radius: 24px; margin: 0 auto; }
+.pop h2 { margin: 22px 0 10px; font-size: 48px; font-weight: 800; color: var(--P); }
+.pop p { margin: 0 0 30px; font-size: 30px; line-height: 1.35; }
+.pop .x { position: absolute; right: 24px; top: 20px; width: 60px; height: 60px; background: transparent; font-size: 40px; color: var(--g3); }
+.pop .pbtn { position: relative; display: inline-flex; height: 84px; padding: 0 50px; font-size: 32px; }
+.pop input { width: 100%; height: 76px; border-radius: 20px; border: 3px solid var(--g4); font: 600 30px "PJS", Arial; padding: 0 24px; margin-bottom: 30px; }
+/* plan */
+.chip { position: absolute; top: 230px; width: 330px; height: 112px; border-radius: 20px; background: #fff; box-shadow: inset 0 0 0 2px var(--g4); display: flex; align-items: center; gap: 16px; padding: 12px; text-align: left; }
+.chip img, .chip .ph { width: 88px; height: 88px; border-radius: 14px; object-fit: cover; flex: none; font-size: 40px; }
+.chip b { display: block; font-size: 22px; } .chip small { display: block; font-size: 18px; color: var(--g3); font-weight: 700; margin-top: 4px; }
+.chip.sel { background: var(--aP); box-shadow: inset 0 0 0 5px var(--P); }
+.chip.used { background: #F4F4F4; justify-content: center; color: var(--g3); font-weight: 700; font-size: 20px; }
+.day { position: absolute; top: 420px; width: 330px; height: 560px; background: #fff; border-radius: 28px; overflow: hidden; }
+.day h3 { height: 80px; background: var(--P); color: #fff; font-size: 26px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.dslot { position: absolute; left: 20px; top: 104px; width: 290px; height: 436px; border-radius: 20px; border: 3px dashed var(--g4); background: #FAFAFA; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; color: var(--g3); font-size: 22px; font-weight: 700; }
+.dslot.ready { border-color: var(--P); background: var(--aB); color: var(--P); }
+.plus { width: 60px; height: 60px; border-radius: 50%; background: var(--g4); color: #fff; font-size: 40px; display: flex; align-items: center; justify-content: center; }
+.dslot.ready .plus { background: var(--P); }
+.dfull { position: absolute; left: 20px; top: 104px; width: 290px; height: 436px; border-radius: 20px; border: 3px solid var(--P); background: var(--aP); padding: 20px 16px; text-align: center; }
+.dfull { display: flex; flex-direction: column; align-items: center; padding-top: 34px !important; }
+.dfull img, .dfull .ph { width: 190px; height: 190px; border-radius: 22px; object-fit: cover; margin: 0 auto; font-size: 70px; }
+.dfull .rk { margin: 0 0 12px; padding: 4px 16px; border-radius: 16px; background: var(--P); color: #fff; font-size: 17px; font-weight: 800; }
+.dfull .vs { margin: 0; font-size: 18px; line-height: 1.35; color: var(--g2); text-align: center; }
+.dfull .vn { font-size: 26px; font-weight: 800; color: var(--P); margin: 12px 0 8px; }
+.dfull label { display: block; text-align: left; font-size: 18px; font-weight: 700; color: var(--g2); margin-bottom: 8px; }
+.dfull textarea { width: 100%; height: 110px; border-radius: 14px; border: 2px solid var(--g4); padding: 10px 12px; font: 500 18px "PJS", Arial; resize: none; }
+.rm { position: absolute; right: 6px; top: 6px; width: 44px; height: 44px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 2px var(--g3); font-weight: 800; font-size: 18px; color: var(--g2); }
+.ghost { position: absolute; z-index: 50; pointer-events: none; box-shadow: 0 16px 40px rgba(0,0,0,.25) !important; transform: rotate(-1.5deg); }
+.dragging-src { background: #E6E6E6 !important; box-shadow: inset 0 0 0 2px var(--g4) !important; }
+.dragging-src > * { visibility: hidden; }
+.over { box-shadow: 0 0 0 5px #1EA7E8 !important; }
+/* compass */
+.cplus { position: absolute; width: 64px; height: 64px; border-radius: 50%; background: var(--P); color: #fff; font-size: 44px; font-weight: 800; border: 5px solid #fff; display: flex; align-items: center; justify-content: center; z-index: 3; animation: breathe 1.6s ease-in-out infinite; }
+.cplus.seen { background: var(--g3); animation: none; }
+.ccard { position: absolute; width: 230px; height: 240px; border-radius: 24px; background: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.08); text-align: center; padding-top: 14px; }
+.ccard img { width: 170px; height: 170px; border-radius: 18px; object-fit: cover; }
+.ccard div { font-size: 22px; font-weight: 800; margin-top: 6px; }
+/* award */
+.award { position: absolute; inset: 0; z-index: 60; background: rgba(33,33,33,.6); display: none; align-items: center; justify-content: center; }
+.award.on { display: flex; }
+.award .box { width: 900px; padding: 60px 60px 56px; border-radius: 50px; background: #fff; text-align: center; animation: popIn .5s cubic-bezier(.2,.8,.3,1.3); }
+.award .gemBig { width: 260px; animation: spinIn 1s cubic-bezier(.2,.8,.3,1.2); }
+.award h2 { font-size: 56px; font-weight: 800; color: var(--P); margin: 20px 0 10px; }
+.award p { font-size: 34px; font-weight: 700; color: var(--g2); margin-bottom: 40px; }
+.award .abtn { position: relative; display: inline-flex; height: 84px; padding: 0 56px; font-size: 32px; }
+@keyframes spinIn { from { transform: scale(.2) rotate(-30deg); opacity: 0; } 70% { transform: scale(1.15) rotate(6deg); opacity: 1; } to { transform: none; } }
+.flygem { position: absolute; width: 70px; z-index: 70; pointer-events: none; transition: transform .8s cubic-bezier(.5,0,.3,1), opacity .8s; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .anim .a, .anim .slide { opacity: 1; }
+}
+
+/* v3: header band with course title, drag hardening */
+#stage { height: 1152px !important; }
+.screen { inset: auto !important; left: 0 !important; top: 72px !important; width: 1920px !important; height: 1080px !important; }
+.screen.grad, .screen.lav { background: transparent !important; }
+.btn.outline { background: #fff; color: var(--P); box-shadow: inset 0 0 0 4px var(--P); }
+#ctitle { position: absolute; left: 36px; top: 12px; height: 48px; padding: 0 22px; border-radius: 24px; background: rgba(255,255,255,.9); color: #650093; font: 800 24px "PJS", Arial, sans-serif; display: flex; align-items: center; z-index: 20; box-shadow: 0 2px 10px rgba(0,0,0,.06); white-space: nowrap; }
+.drag-src-el, .scard, .chip, .mpick { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+#stage img { -webkit-user-drag: none; user-select: none; }
+.btn.locked, .opt[aria-disabled="true"] { cursor: default; }
+.opt[aria-disabled="true"]:not(.sel) { opacity: .55; }
+.opt .lt { font-weight: 800; color: var(--P); margin-right: 14px; }
+
+#counter { top: 6px !important; right: 36px !important; height: 60px !important; padding: 0 26px 0 78px !important; font-size: 30px !important; }
+.gem { display: inline-block; background-repeat: no-repeat; background-size: 2400% 100%; animation: gemspin var(--spin, 2.4s) steps(23) infinite; }
+@keyframes gemspin { from { background-position: 0 0; } to { background-position: 100% 0; } }
+#counter .gem { position: absolute; left: 2px; top: -8px; width: 76px; height: 76px; --spin: 4s; }
+.award .gemBig { width: 300px; height: 300px; --spin: 1.6s; display: block; margin: 0 auto; }
+.award .gemWrap { display: inline-block; animation: spinIn 1s cubic-bezier(.2,.8,.3,1.2); filter: drop-shadow(0 18px 30px rgba(30,120,220,.35)); }
+.hbox .gem { position: absolute; right: -10px; top: -26px; width: 86px; height: 86px; --spin: 5s; }
+.flygem { width: 80px; height: 80px; --spin: .8s; }
+.shine { position: absolute; width: 26px; height: 26px; pointer-events: none; background: radial-gradient(circle, #fff 0 18%, rgba(255,255,255,0) 60%); animation: twinkle 1.4s ease-in-out infinite; }
+.shine::before, .shine::after { content: ""; position: absolute; left: 50%; top: 0; width: 2px; height: 100%; margin-left: -1px; background: linear-gradient(transparent, #fff, transparent); }
+.shine::after { transform: rotate(90deg); }
+@keyframes twinkle { 0%,100% { transform: scale(.2); opacity: 0; } 50% { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .gem { animation: none !important; } .shine { display: none; } }
+
+/* v4 */
+#ctitle { left: 56px !important; top: 12px !important; }
+#counter { top: 12px !important; right: 56px !important; height: 48px !important; padding: 0 24px 0 68px !important; font-size: 28px !important; }
+#counter .gem { left: 6px !important; top: -4px !important; width: 56px !important; height: 56px !important; }
+#prog { position: absolute; left: 610px; top: 12px; width: 700px; height: 48px; border-radius: 24px; background: rgba(255,255,255,.9); box-shadow: 0 2px 10px rgba(0,0,0,.06); display: flex; align-items: center; gap: 16px; padding: 0 22px; z-index: 20; font: 700 20px "PJS", Arial, sans-serif; color: var(--g2); white-space: nowrap; }
+#prog .pl { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+#prog .pt { width: 240px; height: 14px; border-radius: 7px; background: #E6DDEB; overflow: hidden; flex: none; }
+#prog .pt i { display: block; height: 100%; width: 0; border-radius: 7px; background: var(--P); transition: width .5s; }
+#prog .pp { font-weight: 800; color: var(--P); width: 56px; text-align: right; flex: none; }
+.chip { top: 300px !important; } .day { top: 448px !important; }
+.kc { width: 470px; height: 112px; border-radius: 22px; background: #fff; box-shadow: inset 0 0 0 5px var(--ok); display: flex; align-items: center; gap: 18px; padding: 0 22px; text-align: left; font-size: 22px; font-weight: 800; line-height: 1.25; position: relative; }
+.kc .o { width: 64px; height: 64px; border-radius: 50%; color: #fff; font-size: 32px; display: flex; align-items: center; justify-content: center; flex: none; }
+.kc small { display: block; margin-top: 4px; font-size: 17px; font-weight: 700; color: var(--bad); }
+.krow { display: flex; gap: 22px; justify-content: center; margin: 14px 0 26px; }
+.khead { display: flex; align-items: center; gap: 18px; font-size: 25px; line-height: 1.35; }
+.khead .o { width: 52px; height: 52px; border-radius: 50%; color: #fff; font-size: 28px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex: none; }
+.yt { position: absolute; padding: 10px 28px; border-radius: 30px; background: var(--P); color: #fff; font-size: 28px; font-weight: 800; letter-spacing: .04em; transform: rotate(-3deg); box-shadow: 0 8px 20px rgba(101,0,147,.3); }
+.sbub { position: absolute; background: #fff; border-radius: 40px; padding: 26px 34px; font-size: 32px; font-weight: 800; color: var(--P); line-height: 1.3; box-shadow: 0 12px 30px rgba(0,0,0,.12); }
+.sbub::after { content: ""; position: absolute; left: -22px; bottom: 40px; border: 18px solid transparent; border-right: 28px solid #fff; border-left: 0; }
+.welcome { position: absolute; inset: 0; z-index: 80; background: rgba(33,33,33,.6); display: flex; align-items: center; justify-content: center; }
+.welcome .box { width: 960px; padding: 56px 64px 52px; border-radius: 50px; background: #fff; text-align: center; animation: popIn .45s cubic-bezier(.2,.8,.3,1.2); }
+.welcome h2 { font-size: 54px; font-weight: 800; color: var(--P); margin-bottom: 14px; }
+.welcome p { font-size: 30px; line-height: 1.4; color: var(--g2); }
+.welcome .bar { height: 22px; border-radius: 11px; background: #E6DDEB; margin: 30px 60px 10px; overflow: hidden; }
+.welcome .bar i { display: block; height: 100%; background: var(--P); border-radius: 11px; }
+.welcome .row { display: flex; gap: 24px; justify-content: center; margin-top: 40px; }
+.welcome .btn { position: relative; height: 84px; padding: 0 46px; font-size: 32px; }
+</style>
+</head>
+<body>
+<div id="backdrop" aria-hidden="true"></div>
+<div id="stripeFull" aria-hidden="true"></div>
+<main id="stage"></main>
+<div class="sr" role="status" aria-live="polite" id="live"></div>
+<script>
+const IMG = {"ic_myth": "img/ic_myth.webp", "mfb_1_ok": "img/mfb_1_ok.webp", "needle": "img/needle.webp", "why_1": "img/why_1.webp", "ff_2": "img/ff_2.webp", "mopi_center": "img/mopi_center.webp", "ic_school": "img/ic_school.webp", "big_tilo": "img/big_tilo.webp", "ic_house": "img/ic_house.webp", "st3": "img/st3.webp", "ff_3": "img/ff_3.webp", "st2_phone": "img/st2_phone.webp", "ff_1": "img/ff_1.webp", "ic_phone": "img/ic_phone.webp", "ic_why": "img/ic_why.webp", "st2": "img/st2.webp", "mfb_4_ok": "img/mfb_4_ok.webp", "head_mopi": "img/head_mopi.webp", "ic_scale": "img/ic_scale.webp", "ic_ff": "img/ic_ff.webp", "mfb_3_ok": "img/mfb_3_ok.webp", "mfb_4_no": "img/mfb_4_no.webp", "st1": "img/st1.webp", "mfb_2_no": "img/mfb_2_no.webp", "nar_mopi": "img/nar_mopi.webp", "mfb_1_no": "img/mfb_1_no.webp", "nar_tilo": "img/nar_tilo.webp", "av_bank2": "img/av_bank2.webp", "av_tilo": "img/av_tilo.webp", "st4": "img/st4.webp", "big_mopi": "img/big_mopi.webp", "mfb_3_no": "img/mfb_3_no.webp", "duo_walk": "img/duo_walk.webp", "ic_people": "img/ic_people.webp", "mfb_2_ok": "img/mfb_2_ok.webp", "why_3": "img/why_3.webp", "mopi_wk": "img/mopi_wk.webp", "ff_4": "img/ff_4.webp", "diamond": "img/diamond.webp", "st5": "img/st5.webp", "gem_strip": "img/gem_strip.webp", "why_2": "img/why_2.webp", "wd_authenticity": "img/wd_authenticity.webp", "sq_authenticity": "img/sq_authenticity.webp", "wd_balance": "img/wd_balance.webp", "sq_balance": "img/sq_balance.webp", "wd_connection": "img/wd_connection.webp", "sq_connection": "img/sq_connection.webp", "wd_emotional_health": "img/wd_emotional_health.webp", "sq_emotional_health": "img/sq_emotional_health.webp", "wd_gratitude": "img/wd_gratitude.webp", "sq_gratitude": "img/sq_gratitude.webp", "wd_hard_work": "img/wd_hard_work.webp", "sq_hard_work": "img/sq_hard_work.webp", "wd_independence": "img/wd_independence.webp", "sq_independence": "img/sq_independence.webp", "wd_justice": "img/wd_justice.webp", "sq_justice": "img/sq_justice.webp", "wd_kindness": "img/wd_kindness.webp", "sq_kindness": "img/sq_kindness.webp", "wd_open_mindedness": "img/wd_open_mindedness.webp", "sq_open_mindedness": "img/sq_open_mindedness.webp", "wd_physical_health": "img/wd_physical_health.webp", "sq_physical_health": "img/sq_physical_health.webp", "wd_presence": "img/wd_presence.webp", "sq_presence": "img/sq_presence.webp", "wd_privacy": "img/wd_privacy.webp", "sq_privacy": "img/sq_privacy.webp", "wd_spirituality": "img/wd_spirituality.webp", "sq_spirituality": "img/sq_spirituality.webp"};
+</script>
+<script>
+(function () {
+  document.documentElement.lang = CONFIG.lang || "en";
+  const stage = document.getElementById("stage"), backdrop = document.getElementById("backdrop"), sf = document.getElementById("stripeFull");
+  const el = (tag, cls, css, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (css) e.style.cssText = css; if (html !== undefined) e.innerHTML = html; return e; };
+  const txt = (tag, cls, css, t) => { const e = el(tag, cls, css); e.textContent = t; return e; };
+  const img = (src, cls, css, alt) => { const e = el("img", cls, css); e.src = IMG[src] || src; e.alt = alt || ""; return e; };
+  const px = n => n + "px";
+  const say = t => { const l = document.getElementById("live"); l.textContent = ""; setTimeout(() => l.textContent = t, 30); };
+  const byKey = k => VALUES.find(v => v.key === k);
+  const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- fit ---------- */
+  let scale = 1;
+  const VH = () => innerHeight - (window.__capH || 0);
+  function fit() { scale = Math.min(innerWidth / 1920, VH() / 1152);
+    const L = (innerWidth - 1920 * scale) / 2, T = (VH() - 1152 * scale) / 2;
+    stage.style.transform = `scale(${scale})`; stage.style.left = px(L); stage.style.top = px(T); sf.style.top = px(T + 822 * scale); sf.style.bottom = (window.__capH || 0) + "px"; }
+  addEventListener("resize", fit); fit();
+  const BG = { grad: "linear-gradient(180deg,#FFFFFF 0%,#B2EBE1 55%,#91E1F6 100%)", lav: "#F0E5F4" };
+  function setBackdrop(s) { if (s._bgImg) { backdrop.style.background = `center / cover no-repeat url(${s._bgImg})`; sf.style.display = "block"; }
+    else { backdrop.style.background = s._bgCss || BG[s._bg] || "#fff"; sf.style.display = "none"; } }
+
+  /* ---------- Storyline bridge ---------- */
+  function player() { let w = window; for (let i = 0; i < 6; i++) { try { if (typeof w.GetPlayer === "function") return w.GetPlayer(); } catch (e) {} if (w === w.parent) break; w = w.parent; } return null; }
+  function setSL(n, v) { const p = player(); if (!p) return false; try { p.SetVar(n, v); return true; } catch (e) { return false; } }
+
+  const gem = (cls, css) => { const g = el("span", "gem " + (cls || ""), css); g.style.backgroundImage = `url(${IMG.gem_strip})`; g.setAttribute("aria-hidden", "true"); return g; };
+  { const ct = el("div"); ct.id = "ctitle"; ct.textContent = COURSE_TITLE; stage.appendChild(ct); }
+  const progEl = el("div", null, null, `<span class="pl"></span><span class="pt"><i></i></span><span class="pp">0%</span>`); progEl.id = "prog"; progEl.setAttribute("role", "status"); stage.appendChild(progEl);
+  /* ---------- score + counter ---------- */
+  let total = 0; const awarded = {};
+  const counter = el("div", null, null); counter.id = "counter"; counter.setAttribute("aria-label", "Diamonds: 0");
+  counter.appendChild(gem()); const cnum = txt("span", null, null, "0"); cnum.setAttribute("aria-hidden", "true"); counter.appendChild(cnum); stage.appendChild(counter);
+  function showCount() { cnum.textContent = total; counter.setAttribute("aria-label", "Diamonds: " + total); counter.classList.remove("bump"); void counter.offsetWidth; counter.classList.add("bump"); }
+
+  const award = el("div", "award"); award.setAttribute("role", "dialog"); award.setAttribute("aria-modal", "true"); award.setAttribute("aria-labelledby", "awH");
+  award.innerHTML = `<div class="box"><span class="gemWrap"></span><h2 id="awH"></h2><p></p><button class="btn primary abtn"><span>Continue</span><span aria-hidden="true">→</span></button></div>`;
+  award.querySelector(".gemWrap").appendChild(gem("gemBig")); [[18, 30], [78, 18], [70, 70], [24, 76]].forEach(([x, y], i) => { const sh = el("span", "shine", `left:${x}%;top:${y}%;animation-delay:${i * .35}s`); award.querySelector(".gemWrap").appendChild(sh); });
+  award.querySelector(".gemWrap").style.position = "relative"; stage.appendChild(award);
+  function give(key, n, then) {
+    if (awarded[key] !== undefined) { then(); return; }
+    awarded[key] = n;
+    award.querySelector("h2").textContent = n ? "Congratulations!" : "Nice try!";
+    award.querySelector("p").textContent = n ? `You got ${n} diamond${n > 1 ? "s" : ""}!` : "No diamonds this time, but you’ve learned something new.";
+    const b = award.querySelector("button"); b.disabled = true; award.classList.add("on"); b.focus();
+    say(award.querySelector("h2").textContent + " " + award.querySelector("p").textContent);
+    const gw = award.querySelector(".gemWrap"); gw.style.animation = "none"; void gw.offsetWidth; gw.style.animation = "";
+    const start = total; total += n; setSL("totalscore", total); saveSoon();
+    const done = () => { b.disabled = false; b.focus(); };
+    if (RM || !n) { showCount(); done(); }
+    else {
+      const from = award.querySelector(".gemWrap").getBoundingClientRect(), to = counter.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+      for (let i = 0; i < n; i++) setTimeout(() => {
+        const g = gem("flygem"); const x0 = (from.left + from.width / 2 - sr.left) / scale - 40, y0 = (from.top + from.height / 2 - sr.top) / scale - 40;
+        g.style.position = "absolute"; g.style.zIndex = 70; g.style.left = px(x0); g.style.top = px(y0); g.style.transition = "transform .8s cubic-bezier(.5,0,.3,1)"; stage.appendChild(g);
+        requestAnimationFrame(() => requestAnimationFrame(() => { g.style.transform = `translate(${(to.left - sr.left) / scale + 10 - x0}px, ${(to.top - sr.top) / scale + 4 - y0}px) scale(.8)`; }));
+        setTimeout(() => { g.remove(); cnum.textContent = start + i + 1; counter.classList.remove("bump"); void counter.offsetWidth; counter.classList.add("bump"); if (i === n - 1) { showCount(); done(); } }, 820);
+      }, 900 + i * 180);
+    }
+    b.onclick = () => { award.classList.remove("on"); then(); };
+  }
+
+  /* ---------- navigation ---------- */
+  const screens = {};
+  function go(id) { Object.values(screens).forEach(s => { s.classList.remove("on"); s.setAttribute("aria-hidden", "true"); });
+    const s = screens[id]; s.classList.add("on"); s.removeAttribute("aria-hidden"); setBackdrop(s);
+    counter.style.display = s._noCounter ? "none" : "flex";
+    if (id === "hub" && lastScreen && lastScreen !== "hub" && !/^st\d/.test(lastScreen)) hubPrev = lastScreen; lastScreen = id; if (s._enter) s._enter(); onGo(id); const h = s.querySelector("[data-focus]"); if (h) h.focus({ preventScroll: true }); }
+  function screen(id, bg, label) { const s = el("section", "screen" + (bg ? " " + bg : "")); s.id = id; s._bg = bg; s.setAttribute("aria-label", label); stage.insertBefore(s, counter); screens[id] = s; return s; }
+  const focusable = n => { n.tabIndex = -1; n.setAttribute("data-focus", ""); return n; };
+  function btn(parent, x, y, w, h, kind, label, fn, size) { const b = el("button", "btn " + kind, `left:${x}px;top:${y}px;width:${w}px;height:${h}px;font-size:${size || Math.round(h * .4)}px`);
+    if (kind.includes("back")) { b.innerHTML = `<span aria-hidden="true">←</span><span></span>`; b.lastChild.textContent = label; }
+    else { b.innerHTML = `<span></span><span aria-hidden="true">→</span>`; b.firstChild.textContent = label; }
+    Object.defineProperty(b, "disabled", { get: () => false, set: () => {} });   // every screen can be skipped
+    b.addEventListener("click", fn); parent.appendChild(b); return b; }
+  const D = (n, d) => { n.classList.add("a"); n.style.animationDelay = d + "s"; return n; };
+  const replay = ov => { ov.classList.remove("anim"); void ov.offsetWidth; ov.classList.add("anim"); };
+  function vimg(v, cls, css) { if (v.key && IMG["wd_" + v.key]) return img("wd_" + v.key, cls, css); const d = txt("div", "ph " + (cls || ""), css, (v.name || "?").charAt(0).toUpperCase()); d.setAttribute("aria-hidden", "true"); return d; }
+  function simg(v, cls, css) { if (v.key && IMG["sq_" + v.key]) return img("sq_" + v.key, cls, css); const d = txt("div", "ph " + (cls || ""), css, (v.name || "?").charAt(0).toUpperCase()); d.setAttribute("aria-hidden", "true"); return d; }
+
+  /* ---------- pointer drag (ghost follows pointer) ---------- */
+  function draggable(node, key, dropSel, onDrop) {
+    let st = null;
+    node.addEventListener("dragstart", e => e.preventDefault());
+    node.querySelectorAll("img").forEach(i => { i.draggable = false; });
+    const clear = () => stage.querySelectorAll(".over").forEach(n => n.classList.remove("over"));
+    const end = drop => { if (!st) return; const s = st; st = null;
+      try { if (node.hasPointerCapture && node.hasPointerCapture(s.id)) node.releasePointerCapture(s.id); } catch (e) {}
+      if (!s.on) return;
+      node._justDragged = true; setTimeout(() => node._justDragged = false, 50);
+      if (s.g) s.g.remove(); node.classList.remove("dragging-src"); clear();
+      if (drop && s.hit && document.body.contains(s.hit)) onDrop(key, s.hit); };
+    node.addEventListener("pointerdown", e => { if (st || (e.pointerType === "mouse" && e.button !== 0)) return;
+      st = { x: e.clientX, y: e.clientY, on: false, id: e.pointerId };
+      try { node.setPointerCapture(e.pointerId); } catch (err) {} });
+    node.addEventListener("pointermove", e => { if (!st || e.pointerId !== st.id) return;
+      if (!st.on) { if (Math.hypot(e.clientX - st.x, e.clientY - st.y) < 8) return;
+        st.on = true; const r = node.getBoundingClientRect();
+        st.dx = (st.x - r.left) / scale; st.dy = (st.y - r.top) / scale;
+        st.g = node.cloneNode(true); st.g.classList.add("ghost"); st.g.classList.remove("sel"); st.g.setAttribute("aria-hidden", "true"); st.g.removeAttribute("id");
+        st.g.style.width = px(r.width / scale); st.g.style.height = px(r.height / scale); stage.appendChild(st.g); node.classList.add("dragging-src"); }
+      e.preventDefault();
+      const sr = stage.getBoundingClientRect();
+      st.g.style.left = px((e.clientX - sr.left) / scale - st.dx); st.g.style.top = px((e.clientY - sr.top) / scale - st.dy);
+      const hit = document.elementsFromPoint(e.clientX, e.clientY).map(n => n.closest && n.closest(dropSel)).find(n => n && n.closest("section.on"));
+      stage.querySelectorAll(".over").forEach(n => n !== hit && n.classList.remove("over")); if (hit) hit.classList.add("over"); st.hit = hit; });
+    node.addEventListener("pointerup", e => { if (st && e.pointerId === st.id) end(true); });
+    node.addEventListener("pointercancel", () => end(false));
+    node.addEventListener("lostpointercapture", () => { if (st && st.on) end(true); else st = null; });
+    node.addEventListener("keydown", e => { if (e.key === "Escape" && st) end(false); });
+  }
+
+  /* ============ HUB ============ */
+  const hubDone = {};
+  { const s = screen("hub", "grad", "Lesson overview");
+    s.appendChild(focusable(txt("h1", "abs", "left:200px;top:120px;width:1520px;text-align:center;font-size:56px;font-weight:800;color:var(--P)", HUB.title)));
+    s.appendChild(txt("p", "abs", "left:240px;top:215px;width:1440px;text-align:center;font-size:28px;line-height:1.45;color:var(--g2)", HUB.intro));
+    const hst = txt("p", "abs", "left:240px;top:330px;width:1440px;text-align:center;font-size:30px;font-weight:800;color:var(--P)", ""); s.appendChild(hst);
+    const boxes = HUB.boxes.map((b, i) => { const x = 200 + i * 540;
+      const bx = el("button", "hbox", `left:${x}px`); bx.appendChild(img(b.icon, "ic")); bx.appendChild(txt("h2", null, null, b.title)); bx.appendChild(txt("p", null, null, b.text));
+      bx.appendChild(gem()); const st = txt("span", "state", null, ""); bx.appendChild(st); bx._st = st;
+      bx.addEventListener("click", () => { if (bx.getAttribute("aria-disabled") === "true") return; go(b.id === "ff" ? "ff" : b.id === "why" ? "why1" : "mythIntro"); });
+      s.appendChild(bx); return bx; });
+    const nb = btn(s, 1580, 950, 280, 84, "primary", "Next", () => go("st1"), 34);
+    const hb = btn(s, 1320, 950, 230, 84, "outline back", "Back", () => { if (hubPrev) go(hubPrev); }, 34);
+    s._enter = () => { let nextSet = false; hb.style.display = hubPrev ? "" : "none";
+      HUB.boxes.forEach((b, i) => { const bx = boxes[i]; bx.className = "hbox"; const done = hubDone[b.id];
+        if (done) { bx.classList.add("done"); bx.removeAttribute("aria-disabled"); bx._st.textContent = "✓ Completed · Tap to revisit"; }
+        else if (!nextSet) { nextSet = true; bx.classList.add("next"); bx.removeAttribute("aria-disabled"); bx._st.textContent = "Start here"; }
+        else { bx.removeAttribute("aria-disabled"); bx._st.textContent = "Not started"; }
+        bx.setAttribute("aria-label", b.title + ". " + b.text + " " + bx._st.textContent); });
+      const nd = HUB.boxes.filter(b => hubDone[b.id]).length;   // same three lines as the hub voice-over (hub, hub2, hub3)
+      hst.textContent = nd === 0 ? "Start with Fun Facts." : nd < 3 ? "Well done! Choose the next box to continue." : "You’ve finished all three. Select Next to continue.";
+      nb.disabled = !HUB.boxes.every(b => hubDone[b.id]); };
+  }
+  const backToHub = id => () => { hubDone[id] = true; go("hub"); };
+  var hubPrev = null, lastScreen = null;
+
+  /* ============ FUN FACTS ============ */
+  { const s = screen("ff", "lav", "Did you know?"); const flipped = new Set();
+    s.appendChild(focusable(txt("h1", "abs", "left:0;top:50px;width:1920px;text-align:center;font-size:58px;font-weight:800;color:var(--P)", "Did you know?")));
+    const sub = txt("p", "abs", "left:0;top:124px;width:1920px;text-align:center;font-size:30px;color:var(--g2)", "Tap each card to find out."); s.appendChild(sub);
+    const nb = btn(s, 845, 950, 230, 84, "primary", "Next", () => give("ff", flipped.size, backToHub("ff")), 34);
+    FUNFACTS.forEach((f, i) => { const c = el("button", "flip", `left:${70 + i * 454}px`); c.setAttribute("aria-pressed", "false");
+      c.innerHTML = `<div class="in"><div class="f"><span class="n">${i + 1}</span><span class="q"></span><span class="tap">⟳ Tap to flip</span></div><div class="b"><img alt=""><div class="big"></div><div class="a"></div><div class="s"></div></div></div>`;
+      c.querySelector(".q").textContent = f.q; c.querySelector(".b img").src = IMG["ff_" + (i + 1)]; c.querySelector(".big").textContent = f.big; c.querySelector(".a").textContent = f.a; c.querySelector(".s").textContent = f.src;
+      c.setAttribute("aria-label", "Card " + (i + 1) + ": " + f.q);
+      c.addEventListener("click", () => { const on = c.classList.toggle("flipped"); c.setAttribute("aria-pressed", on);
+        c.setAttribute("aria-label", on ? "Card " + (i + 1) + " answer: " + f.big + ". " + f.a + " " + f.src : "Card " + (i + 1) + ": " + f.q);
+        flipped.add(i); if (on) say(f.big + ". " + f.a);
+        if (flipped.size === FUNFACTS.length) { nb.disabled = false; sub.textContent = "Nice work! You’ve flipped all four cards."; } });
+      s.appendChild(c); });
+    s._enter = () => { nb.disabled = flipped.size !== FUNFACTS.length; }; }
+
+  /* ============ WHY (3) ============ */
+  WHY.forEach((w, i) => { const s = screen("why" + (i + 1), null, w.title); s._bgCss = w.panel;
+    s.appendChild(img("why_" + (i + 1), "abs", "left:56px;top:20px;width:800px;height:1012px;object-fit:cover;border-radius:40px;box-shadow:0 14px 36px rgba(0,0,0,.14)"));
+        s.appendChild(txt("div", "abs", "left:86px;top:950px;padding:14px 26px;border-radius:34px;background:#fff;font-size:28px;font-weight:700", (i + 1) + "/" + WHY.length));
+    const col = el("div", "abs", "left:950px;top:40px;width:880px;height:820px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:30px;text-align:center"); s.appendChild(col);
+    col.appendChild(focusable(txt("h1", null, `margin:0;font-size:56px;font-weight:800;line-height:1.15;color:${w.ink}`, w.title)));
+    col.appendChild(txt("p", null, `margin:0;font-size:31px;line-height:1.5;color:${w.text}`, w.body));
+    if (w.src) col.appendChild(txt("p", "src", `margin:0;font-size:23px;font-style:italic;opacity:.85;color:${w.text}`, w.src));
+    const last = i === WHY.length - 1;
+    if (i > 0) btn(s, 1100, 900, 230, 84, w.ink === "#FFFFFF" ? "white back" : "outline back", "Back", () => go("why" + i), 34);
+    btn(s, i > 0 ? 1360 : 1275, 900, last ? 320 : 230, 84, w.ink === "#FFFFFF" ? "white" : "primary", last ? "Done" : "Next", () => last ? give("why", WHY.length, backToHub("why")) : go("why" + (i + 2)), 34); });
+
+  /* ============ MYTH OR FACT ============ */
+  let mythScore = 0; const mythAns = [], mythPick = [];
+  { const s = screen("mythIntro", "grad", MYTH.title);
+    s.appendChild(img("duo_walk", "abs", "left:220px;bottom:0;height:820px"));
+    s.appendChild(focusable(txt("h1", "abs", "left:760px;top:330px;width:960px;text-align:center;font-size:72px;font-weight:800;color:var(--P)", MYTH.title)));
+    s.appendChild(txt("p", "abs", "left:860px;top:440px;width:760px;text-align:center;font-size:32px;line-height:1.45;color:var(--g2)", MYTH.intro));
+    btn(s, 975, 600, 230, 84, "outline back", "Back", () => go("hub"), 34);
+    btn(s, 1235, 600, 270, 84, "primary", "Start", () => { mythScore = 0; go("m1"); }, 34); }
+  MYTH.items.forEach((m, i) => { const n = i + 1;
+    const s = screen("m" + n, "grad", "Myth or fact, question " + n);
+    s.appendChild(img("big_" + m.who, "abs", "left:230px;bottom:-40px;height:880px"));
+    s.appendChild(txt("div", "pill", "left:860px;top:150px;background:var(--P);font-size:22px;font-weight:800", `Myth or fact? · ${n} of ${MYTH.items.length}`));
+    s.appendChild(el("div", "abs card", "left:860px;top:230px;width:980px;height:500px;border-radius:44px"));
+    s.appendChild(txt("div", "abs", "left:920px;top:280px;font-size:24px;font-weight:800;color:var(--g3)", "TRUE OR FALSE?"));
+    s.appendChild(focusable(txt("h1", "abs", "left:940px;top:330px;width:820px;height:360px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:46px;font-weight:800;line-height:1.3", m.st)));
+    const tfb = [];
+    [["True", true], ["False", false]].forEach(([lab, v], k) => { const b = txt("button", "tfbtn", `left:${1030 + k * 340}px`, lab); b._v = v; tfb.push(b);
+      b.addEventListener("click", () => { if (mythAns[i] !== undefined) return; const ok = v === m.fact; mythAns[i] = ok; mythPick[i] = v; go("mf" + n + (ok ? "ok" : "no")); }); s.appendChild(b); });
+    const seeFb = btn(s, 1540, 975, 300, 76, "primary", "See feedback", () => go("mf" + n + (mythAns[i] ? "ok" : "no")), 28); seeFb.style.display = "none";
+    btn(s, 860, 975, 230, 76, "outline back", "Back", () => go(n === 1 ? "mythIntro" : mythAns[i - 1] === undefined ? "m" + (n - 1) : "mf" + (n - 1) + (mythAns[i - 1] ? "ok" : "no")), 28);
+    const skp = btn(s, 1610, 975, 230, 76, "outline skip", "Skip", () => go(n < MYTH.items.length ? "m" + (n + 1) : "mythSum"), 28);
+    s._enter = () => { if (mythAns[i] === undefined) return; tfb.forEach(b => { const me = b._v === mythPick[i]; b.setAttribute("aria-disabled", "true"); b.style.cursor = "default";
+        b.style.background = me ? "var(--P)" : "#fff"; b.style.color = me ? "#fff" : "var(--g3)"; b.style.opacity = me ? "1" : ".55"; b.setAttribute("aria-pressed", me); });
+      hintP.textContent = "Your answer is saved."; hintP.style.top = "880px"; seeFb.style.display = "flex"; skp.style.display = "none"; tfb.forEach(b => b.style.top = "760px"); };
+    const hintP = txt("p", "abs", "left:860px;top:940px;width:980px;text-align:center;font-size:24px;color:var(--g3)", ""); s.appendChild(hintP);
+    [true, false].forEach(ok => { const f = screen("mf" + n + (ok ? "ok" : "no"), "lav", ok ? "That’s right" : "Not quite");
+      f.appendChild(img(`mfb_${n}_${ok ? "ok" : "no"}`, "abs", "left:0;top:0;width:900px;height:1080px"));
+      f.appendChild(txt("div", "pill", `left:1300px;top:170px;transform:translateX(-50%);background:${ok ? "var(--P)" : "var(--g3)"}`, ok ? "That’s right!" : "Not quite"));
+      const head = (ok ? "Right, that’s a " : "Actually, that’s a ") + (m.fact ? "fact." : "myth.");
+      f.appendChild(focusable(txt("h1", "fhead", "left:810px;top:250px;width:980px;height:160px", head)));
+      f.appendChild(txt("p", "fbody", "left:840px;top:450px;width:920px", m.body));
+      btn(f, 1055, 860, 230, 84, "outline back", "Back", () => go("m" + n), 32);
+      btn(f, 1315, 860, n < MYTH.items.length ? 230 : 300, 84, "primary", n < MYTH.items.length ? "Next" : "See summary", () => go(n < MYTH.items.length ? "m" + (n + 1) : "mythSum"), 32); }); });
+  { const s = screen("mythSum", "grad", "What you found out");
+    s.appendChild(focusable(txt("h1", "abs", "left:0;top:90px;width:1920px;text-align:center;font-size:52px;font-weight:800;color:var(--P)", "What you found out")));
+    MYTH.items.forEach((m, i) => { const r = el("div", "sumrow", `top:${190 + i * 160}px`);
+      r.appendChild(txt("span", "tag", `background:${m.fact ? "var(--P)" : "var(--g3)"}`, m.fact ? "FACT" : "MYTH")); r.appendChild(txt("span", null, null, m.st)); s.appendChild(r); });
+    btn(s, 695, 860, 230, 84, "outline back", "Back", () => { const L = MYTH.items.length, a = mythAns[L - 1]; go(a === undefined ? "m" + L : "mf" + L + (a ? "ok" : "no")); }, 34);
+    btn(s, 955, 860, 300, 84, "primary", "Continue", () => give("myth", mythAns.filter(Boolean).length, backToHub("myth")), 34); }
+
+  /* ============ STORY (4) + bridge ============ */
+const IDC = (ov, x, y, w, d, items) => { const c = D(el("div", "ov", `left:${x}px;top:${y}px;width:${w}px;background:#fff;border-radius:32px;box-shadow:0 12px 30px rgba(0,0,0,.15);padding:24px 28px;display:flex;flex-direction:column;gap:14px;box-sizing:border-box`), d); ov.appendChild(c);
+    items.forEach((it, k) => { const r = D(el("div", null, "display:flex;align-items:center;gap:16px"), d + .5 + k * .6);
+      if (it.av) { const a = el("img", null, "width:72px;height:72px;border-radius:50%;flex:none;object-fit:cover"); a.src = IMG[it.av]; a.alt = ""; r.appendChild(a); }
+      if (it.icon) r.appendChild(txt("div", null, "font-size:44px;flex:none;width:72px;text-align:center", it.icon));
+      const t = el("div", null, "display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0");
+      if (it.who) t.appendChild(txt("div", null, "font-size:22px;font-weight:800;color:var(--g3)", it.who));
+      if (it.msg) t.appendChild(txt("div", null, `font-size:26px;font-weight:${it.big ? 800 : 600};line-height:1.3;padding:10px 20px;border-radius:22px;background:${it.bg || "#ECFAF7"};color:${it.fg || "#212121"}`, it.msg));
+      r.appendChild(t); c.appendChild(r); }); return c; };
+  const IDT = (ov, x, y, w, d, text) => ov.appendChild(D(txt("div", "ov thought", `left:${x}px;top:${y}px;width:${w}px;height:150px;padding:0 50px;box-sizing:border-box`, text), d));
+  const overlays = [
+    ov => { ov.appendChild(D(txt("div", "tagname", "left:430px;top:60px", "📍 Quezon City, Philippines"), .1));
+            IDC(ov, 1260, 60, 600, .4, [{ icon: "🏀", msg: "Basketball tryouts", big: 1, bg: "#F0E5F4", fg: "var(--P)" }, { icon: "▶", msg: "New drills on YouTube", bg: "#ECFAF7" }]); },
+    ov => IDC(ov, 1260, 60, 600, .2, [{ icon: "▶", msg: "Next video in 3…", bg: "#F4F4F4" }, { icon: "🕐", msg: "1:10 am", big: 1, bg: "#FFEBEE", fg: "#C62828" }]),
+    ov => { IDC(ov, 1260, 60, 600, .3, [{ icon: "🏀", msg: "Benched at practice", big: 1, bg: "#FFEBEE", fg: "#C62828" }]);
+            IDT(ov, 1200, 300, 660, 1.4, "“I have no discipline.”"); },
+    ov => { IDC(ov, 1260, 60, 600, .3, [{ icon: "👩", who: "Mother", msg: "Just stop using the phone.", bg: "#F0E5F4" }]);
+            IDC(ov, 1260, 290, 600, 1.6, [{ icon: "🗑", msg: "App deleted", bg: "#F4F4F4" }, { icon: "📲", msg: "2 days later: the app is back", bg: "#FFEBEE", fg: "#C62828" }]); },
+    () => {}
+  ];
+  const storyIds = ["st1", "st2", "st3", "st4", "st5"];
+  [...STORY, { text: BRIDGE, alt: "Mopi smiles at his laptop, ready to improve things." }].forEach((t, i) => {
+    const s = screen(storyIds[i], null, "Story, part " + (i + 1)); s._bgImg = IMG["st" + (i + 1)];
+    const alt = el("span", "sr"); alt.setAttribute("role", "img"); alt.setAttribute("aria-label", t.alt); s.appendChild(alt);
+    const ov = el("div", "ov", i === 1 ? "left:0;top:0;width:1920px;height:750px;overflow:hidden" : "inset:0"); ov.setAttribute("aria-hidden", "true"); s.appendChild(ov); overlays[i](ov);
+    s.appendChild(img("nar_tilo", "narr")); s.appendChild(focusable(txt("p", "ntext", t.text.length > 190 ? "font-size:34px" : null, t.text)));
+    btn(s, 1380, 975, 240, 80, "white back", "Back", () => go(i === 0 ? "hub" : i === 4 ? "mark" : storyIds[i - 1]), 32);
+    btn(s, 1640, 975, 240, 80, "white", "Next", () => go(i < 3 ? storyIds[i + 1] : i === 3 ? "web" : "pickMopi"), 32);
+    s._enter = () => replay(ov); });
+
+  /* ============ WEB (influences) ============ */
+  { const s = screen("web", "grad", WEB.title); const seen = new Set(); const C0 = [560, 560];
+    const pos = [[560, 230, "#F0E5F4", 560, 70], [250, 455, "#E3F7FD", 250, 300], [870, 455, "#E3F7FD", 870, 300], [370, 820, "#F0E5F4", 370, 935], [750, 820, "#ECFAF7", 750, 935]];
+    const svg = `<svg class="abs" style="left:0;top:0" width="1100" height="1080" aria-hidden="true">${pos.map(p => `<line x1="${C0[0]}" y1="${C0[1]}" x2="${p[0]}" y2="${p[1]}" stroke="#A88CC0" stroke-width="4" stroke-dasharray="10 10"/>`).join("")}</svg>`;
+    s.insertAdjacentHTML("beforeend", svg);
+    const ctr = el("div", "abs", "left:410px;top:410px;width:300px;height:300px;border-radius:50%;background:var(--aP);box-shadow:inset 0 0 0 12px var(--P);overflow:hidden");
+    ctr.appendChild(img("mopi_center", null, "position:absolute;left:50px;top:20px;height:300px")); s.appendChild(ctr);
+    WEB.nodes.forEach((n, i) => { const [x, y, bg, cx, cy] = pos[i];
+      const cap = txt("div", "cap", `left:${cx - 150}px;top:${cy - (i === 0 ? 40 : 30)}px;width:300px`, n.label); cap.setAttribute("aria-hidden", "true");
+      const b = el("button", "node", `left:${x - 86}px;top:${y - 86}px;background:${bg}`); b.appendChild(img(n.icon)); b.appendChild(txt("span", "seen-mark", null, "✓"));
+      b.setAttribute("aria-label", n.label); b.setAttribute("aria-describedby", "webHint");
+      const show = () => { stage.querySelectorAll("#web .cap.show").forEach(c => c !== cap && c.classList.remove("show")); stage.querySelectorAll("#web .node.show").forEach(c => c !== b && c.classList.remove("show"));
+        cap.classList.add("show"); b.classList.add("show"); if (!seen.has(i)) { seen.add(i); b.classList.add("seen"); say(n.label + ". " + seen.size + " of " + WEB.nodes.length + " found."); } nb.disabled = seen.size !== WEB.nodes.length; };
+      b.addEventListener("mouseenter", show); b.addEventListener("focus", show); b.addEventListener("click", show);
+      b.addEventListener("mouseleave", () => { if (document.activeElement !== b) { cap.classList.remove("show"); b.classList.remove("show"); } });
+      b.addEventListener("blur", () => { cap.classList.remove("show"); b.classList.remove("show"); });
+      s.appendChild(b); s.appendChild(cap); });
+    s.appendChild(el("div", "abs card", "left:1140px;top:150px;width:680px;height:868px;border-radius:50px"));
+    const nb = btn(s, 1382, 880, 370, 84, "primary", WEB.btn, () => give("web", seen.size, () => go("rings")), 24);
+    s.appendChild(focusable(txt("h1", "abs", "left:1180px;top:200px;width:600px;text-align:center;font-size:48px;font-weight:800;color:var(--P);line-height:1.2", WEB.title)));
+    const h = txt("p", "abs", "left:1200px;top:380px;width:560px;text-align:center;font-size:28px;font-style:italic;line-height:1.45;color:var(--g2)", WEB.body); h.id = "webHint"; s.appendChild(h);
+    s.appendChild(txt("p", "abs", "left:1200px;top:640px;width:560px;text-align:center;font-size:28px;font-weight:800;line-height:1.4;color:var(--P)", WEB.cta));
+    s._enter = () => { nb.disabled = seen.size !== WEB.nodes.length; }; }
+
+  /* ============ RINGS ============ */
+  { const s = screen("rings", "grad", RINGS.title); const seen = new Set(); const CX = 590, CY = 558;
+    const R = [["rules", 488, "#FFFFFF"], ["platforms", 405, "#ECFAF7"], ["places", 318, "#E3F7FD"], ["people", 230, "#F0E5F4"], ["me", 140, "#650093"]];
+    const ns = "http://www.w3.org/2000/svg"; const sv = document.createElementNS(ns, "svg"); sv.setAttribute("width", "1180"); sv.setAttribute("height", "1080"); sv.setAttribute("class", "abs"); sv.style.cssText = "left:0;top:0";
+    const lab = { rules: 92, platforms: 176, places: 263, people: 352 };
+    const groups = {};
+    R.forEach(([id, r, fill]) => { const L = RINGS.layers.find(l => l.id === id); const g = document.createElementNS(ns, "g"); g.setAttribute("class", "ring"); g.setAttribute("tabindex", "0"); g.setAttribute("role", "button");
+      g.setAttribute("aria-label", L.name + " layer"); g.setAttribute("aria-describedby", "ringHint");
+      const c = document.createElementNS(ns, "circle"); c.setAttribute("cx", CX); c.setAttribute("cy", CY); c.setAttribute("r", r); c.setAttribute("fill", fill); c.setAttribute("class", "edge"); c.setAttribute("stroke", "#D0D0D0"); c.setAttribute("stroke-width", "3"); g.appendChild(c);
+      const t = document.createElementNS(ns, "text"); t.setAttribute("x", CX); t.setAttribute("text-anchor", "middle"); t.setAttribute("font-weight", "800"); t.setAttribute("font-family", "PJS, Arial");
+      if (id === "me") { t.setAttribute("y", CY + 13); t.setAttribute("fill", "#fff"); t.setAttribute("font-size", "40"); } else { t.setAttribute("y", lab[id] + 30); t.setAttribute("fill", "#212121"); t.setAttribute("font-size", "30"); }
+      t.textContent = L.name; g.appendChild(t);
+      const ck = document.createElementNS(ns, "text"); ck.setAttribute("x", CX + (id === "me" ? 0 : 0)); ck.setAttribute("y", id === "me" ? CY + 60 : lab[id] + 30); ck.setAttribute("dx", id === "me" ? 0 : (L.name.length * 9 + 26)); ck.setAttribute("text-anchor", "middle"); ck.setAttribute("fill", id === "me" ? "#fff" : "#2E9E7E"); ck.setAttribute("font-size", "30"); ck.setAttribute("font-weight", "800"); ck.style.display = "none"; ck.textContent = "✓"; g.appendChild(ck); g._ck = ck;
+      g.addEventListener("click", e => { e.stopPropagation(); pick(id); }); g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(id); } });
+      sv.appendChild(g); groups[id] = g; });
+    s.appendChild(sv);
+    s.appendChild(el("div", "abs card", "left:1160px;top:150px;width:698px;height:868px;border-radius:50px"));
+    s.appendChild(focusable(txt("h1", "abs", "left:1200px;top:200px;width:618px;text-align:center;font-size:42px;font-weight:800;color:var(--P);line-height:1.2", RINGS.title)));
+    const hint = txt("p", "abs", "left:1200px;top:330px;width:618px;text-align:center;font-size:24px;font-weight:700", RINGS.hint); hint.id = "ringHint"; s.appendChild(hint);
+    const box = el("div", "abs", "left:1220px;top:400px;width:578px;height:460px;border-radius:30px;background:var(--aP);box-shadow:inset 0 0 0 4px var(--P);padding:30px 34px;text-align:center"); box.setAttribute("aria-live", "polite");
+    const bl = txt("div", null, "font-size:22px;font-weight:800;color:var(--P)", ""), bt = txt("div", null, "font-size:36px;font-weight:800;margin:8px 0 16px;line-height:1.2", RINGS.defTitle),
+          bb = txt("p", null, "font-size:23px;line-height:1.45;color:var(--g2)", RINGS.defBody), bm = txt("p", null, "font-size:23px;line-height:1.45;color:var(--P);font-weight:700;margin-top:16px", "");
+    [bl, bt, bb, bm].forEach(n => box.appendChild(n)); s.appendChild(box); box.style.visibility = "hidden";
+    const prog = txt("div", "abs", "left:1200px;top:875px;width:618px;text-align:center;font-size:22px;color:var(--g3);font-weight:700", "0 of 5 explored"); s.appendChild(prog);
+    const nb = btn(s, 1394, 920, 230, 80, "primary", "Next", () => give("rings", seen.size, () => go("mark")), 32);
+    function pick(id) { box.style.visibility = ""; const L = RINGS.layers.find(l => l.id === id); Object.values(groups).forEach(g => g.classList.remove("hl")); groups[id].classList.add("hl");
+      bl.textContent = L.name; bt.textContent = L.title; bb.textContent = L.body; bm.textContent = L.mopi; seen.add(id); groups[id]._ck.style.display = "";
+      prog.textContent = seen.size + " of 5 explored"; nb.disabled = seen.size !== 5; }
+    s._enter = () => { nb.disabled = seen.size !== 5; }; }
+
+  /* ============ ★ / ! ============ */
+  const MARKS = MARK.cards.map(() => null), markState = { checked: false };
+  { const s = screen("mark", "grad", MARK.title); let picked = null; const marks = MARKS;
+    s.appendChild(focusable(txt("h1", "abs", "left:300px;top:24px;width:1320px;text-align:center;font-size:46px;font-weight:800;color:var(--P)", MARK.title)));
+    s.appendChild(txt("p", "abs", "left:200px;top:94px;width:1520px;text-align:center;font-size:21px;line-height:1.35;color:var(--g3)", MARK.hint));
+    s.appendChild(el("div", "abs", "left:510px;top:196px;width:900px;height:104px;border-radius:52px;background:#fff"));
+    s.appendChild(txt("div", "abs", "left:556px;top:234px;font-size:22px;color:var(--g3)", "Pick a mark"));
+    const P = {}; [["star", "Supports", "★", "var(--P)", 720], ["bang", "Challenges", "!", "var(--g1)", 1060]].forEach(([k, l, sym, c, x]) => {
+      const b = el("button", "mpick", `left:${x}px`, `<span class="o" style="background:${c}">${sym}</span><span></span>`); b.lastChild.textContent = l; b.setAttribute("aria-pressed", "false");
+      b.setAttribute("aria-label", l + " mark (" + sym + ")"); b.addEventListener("click", () => { picked = picked === k ? null : k; render(); if (picked) say(l + " picked. Choose a card."); });
+      draggable(b, k, ".mcirc", (key, hit) => { picked = key; setMark(Number(hit.dataset.i)); }); P[k] = b; s.appendChild(b); });
+    const wrap = el("div"); s.appendChild(wrap);
+    const chk = btn(s, 740, 958, 440, 84, "primary", "Check my answers", () => s._checked ? go("st5") : check(), 30);
+    const cards = MARK.cards.map((c, i) => { const x = [90, 680, 1270][i % 3], y = i < 3 ? 318 : 624;
+      const d = el("div", "mcard", `left:${x}px;top:${y}px`); const b = el("button", "mcirc"); b.dataset.i = i; d.appendChild(b);
+      d.appendChild(txt("div", null, "position:absolute;left:150px;top:40px;width:380px;height:205px;display:flex;align-items:center;font-size:28px;font-weight:800;line-height:1.3", c.t));
+      b.addEventListener("click", () => setMark(i)); wrap.appendChild(d); return { d, b }; });
+    function setMark(i) { if (!picked || s._checked) return; marks[i] = picked; say(MARK.cards[i].t + ": " + (picked === "star" ? "Supports" : "Challenges")); render(); }
+    function render() { Object.entries(P).forEach(([k, b]) => b.setAttribute("aria-pressed", picked === k));
+      cards.forEach(({ b }, i) => { const m = marks[i]; b.className = "mcirc" + (m ? " " + m : (picked ? " ready" : "")); b.textContent = m === "star" ? "★" : m === "bang" ? "!" : "";
+        b.setAttribute("aria-label", MARK.cards[i].t + (m ? ", marked " + (m === "star" ? "Supports" : "Challenges") : ", not marked") + (picked && !s._checked ? ". Press to mark " + (picked === "star" ? "Supports" : "Challenges") : "")); });
+      chk.disabled = !s._checked && marks.some(m => !m); if (s._checked) chk.firstChild.textContent = "Next"; }
+    let correct = 0;
+    function check(silent) { s._checked = true; markState.checked = true; correct = 0; cards.forEach(({ d, b }, i) => { const ok = marks[i] === MARK.cards[i].a; if (ok) correct++; d.classList.add(ok ? "right" : "wrong"); b.disabled = true;
+        b.setAttribute("aria-label", MARK.cards[i].t + ": " + (ok ? "correct" : "not quite, it " + (MARK.cards[i].a === "star" ? "supports" : "challenges"))); });
+      Object.values(P).forEach(b => b.disabled = true); render(); say(correct + " of " + MARK.cards.length + " correct.");
+      if (silent) return; fillKey(); setTimeout(() => { pop.classList.remove("hidden"); pop.querySelector("button").focus(); }, RM ? 0 : 1200); }
+    const pop = el("div", "dim hidden"); pop.innerHTML = `<div class="pop" role="dialog" aria-modal="true" aria-labelledby="mkH" style="width:1580px;padding:40px 50px 44px;text-align:left">
+      <h2 id="mkH" style="text-align:center;margin:0 0 6px"></h2><p id="mkR" style="text-align:center;font-size:26px;color:var(--g2);margin:0 0 22px"></p>
+      <div class="khead"><span class="o" style="background:var(--P)">★</span><span id="mkS"></span></div><div class="krow" id="mkSR"></div>
+      <div class="khead"><span class="o" style="background:var(--g1)">!</span><span id="mkB"></span></div><div class="krow" id="mkBR"></div>
+      <div style="text-align:center"><button class="btn primary pbtn"><span>Next</span><span aria-hidden="true">→</span></button></div></div>`;
+    pop.querySelector("#mkH").textContent = MARK.popTitle;
+    const bold = (n, rest) => { const f = document.createDocumentFragment(); f.appendChild(txt("b", null, null, n)); f.appendChild(document.createTextNode(rest)); return f; };
+    pop.querySelector("#mkS").appendChild(bold("Supports", MARK.popStar.replace(/^Supports/, ""))); pop.querySelector("#mkB").appendChild(bold("Challenges", MARK.popBang.replace(/^Challenges/, "")));
+    function fillKey() { pop.querySelector("#mkR").textContent = "You got " + correct + " of " + MARK.cards.length + " right. Here are the answers:";
+      [["star", "#mkSR", "★", "var(--P)"], ["bang", "#mkBR", "!", "var(--g1)"]].forEach(([a, sel, sym, c]) => { const row = pop.querySelector(sel); row.innerHTML = "";
+        MARK.cards.forEach((cd, i) => { if (cd.a !== a) return; const k = el("div", "kc"); k.appendChild(txt("span", "o", `background:${c}`, sym));
+          const tx = el("span"); tx.appendChild(document.createTextNode(cd.t));
+          if (marks[i] !== a) tx.appendChild(txt("small", null, null, "You marked it " + (marks[i] === "star" ? "★" : "!")));
+          k.appendChild(tx); k.setAttribute("aria-label", cd.t + ": " + (a === "star" ? "Supports" : "Challenges") + (marks[i] !== a ? ". You marked it differently." : "")); row.appendChild(k); }); }); }
+    pop.querySelector("button").addEventListener("click", () => { pop.classList.add("hidden"); give("mark", correct, () => go("st5")); }); s.appendChild(pop);
+    s._enter = () => { if (markState.checked && !s._checked) check(true); render(); }; }
+
+  /* ============ PICK 5 (Mopi / me) ============ */
+  const chosen = { mopi: [], me: [] }; const custom = { mopi: null, me: null };
+  function pickScreen(who, next) {
+    const s = screen(who === "mopi" ? "pickMopi" : "pickMe", "grad", PICK[who].title); const C = chosen[who];
+    s.appendChild(focusable(txt("h1", "abs", "left:86px;top:50px;width:1230px;font-size:42px;font-weight:800;color:var(--P);line-height:1.2", PICK[who].title)));
+    const ph = txt("p", "abs", "left:86px;top:132px;width:1230px;font-size:24px;color:var(--g2);line-height:1.35", PICK[who].hint); s.appendChild(ph);
+    { const t = s.querySelector("h1"); new ResizeObserver(() => { ph.style.top = (t.offsetTop + t.offsetHeight + 12) + "px"; }).observe(t); }
+    const cnt = txt("div", "abs", "left:1432px;top:150px;width:400px;text-align:right;font-size:26px;font-weight:800;color:var(--g3)", ""); s.appendChild(cnt);
+    const nb = btn(s, 1572, 50, 260, 84, "primary", "Continue", () => give("pick_" + who, C.length, () => go(next)), 32);
+    const grid = el("div"); s.appendChild(grid); const Y0 = who === "me" ? 280 : 250;
+    const all = () => custom[who] ? [...VALUES, custom[who]] : VALUES;
+    function toggle(v) { const i = C.findIndex(c => c.key === v.key); if (i >= 0) C.splice(i, 1); else if (C.length < 5) C.push(v); else return;
+      say(v.name + (i >= 0 ? " removed. " : " chosen. ") + C.length + " of 5 chosen."); render(); }
+    function render() { saveSoon(); grid.innerHTML = ""; const full = C.length >= 5;
+      const list = [...VALUES]; list.forEach((v, i) => cell(v, i)); if (custom[who]) cell(custom[who], 14); else addCell(14);
+      cnt.textContent = C.length + " of 5 chosen"; nb.disabled = C.length !== 5;
+      function cell(v, i) { const x = 86 + (i % 5) * 354, y = Y0 + Math.floor(i / 5) * 252, on = C.some(c => c.key === v.key);
+        const c = el("button", "vcard" + (on ? " on" : ""), `left:${x}px;top:${y}px`); c.appendChild(vimg(v)); c.appendChild(txt("span", "nm", null, v.name));
+        c.setAttribute("aria-label", v.name + ". Open details."); c.addEventListener("click", () => openPop(v, c)); grid.appendChild(c);
+        const k = txt("button", "chk" + (on ? " on" : ""), `left:${x + 14}px;top:${y + 14}px`, "✓"); k.setAttribute("aria-pressed", on); k.setAttribute("aria-label", "Choose " + v.name);
+        k.disabled = full && !on; k.addEventListener("click", () => toggle(v)); grid.appendChild(k); }
+      function addCell(i) { const x = 86 + (i % 5) * 354, y = Y0 + Math.floor(i / 5) * 252;
+        const c = el("button", "vcard add", `left:${x}px;top:${y}px`, `<span class="plus" style="background:var(--P);margin:40px auto 16px">+</span><span class="nm" style="color:var(--P)"></span>`);
+        c.querySelector(".nm").textContent = PICK.addTitle; c.addEventListener("click", () => openAdd(c)); grid.appendChild(c); } }
+    const dim = el("div", "dim hidden"); dim.innerHTML = `<div class="pop" role="dialog" aria-modal="true"><button class="x" aria-label="Close">✕</button><div class="pimg"></div><h2></h2><p></p><div class="addf"></div><button class="btn pbtn"><span></span><span aria-hidden="true">→</span></button></div>`;
+    s.appendChild(dim); let cur = null, last = null;
+    const close = () => { dim.classList.add("hidden"); if (last) last.focus(); };
+    dim.querySelector(".x").addEventListener("click", close); dim.addEventListener("click", e => { if (e.target === dim) close(); });
+    dim.addEventListener("keydown", e => { if (e.key === "Escape") close(); if (e.key === "Tab") { const f = [...dim.querySelectorAll("button:not([disabled]), input")]; const a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } } });
+    const pb = dim.querySelector(".pbtn"); dim.querySelector(".pop").setAttribute("aria-labelledby", s.id + "pH"); dim.querySelector("h2").id = s.id + "pH";
+    function openPop(v, from) { cur = v; last = from; const on = C.some(c => c.key === v.key), full = C.length >= 5;
+      const pi = dim.querySelector(".pimg"); pi.innerHTML = ""; pi.appendChild(vimg(v)); dim.querySelector("h2").textContent = v.name; dim.querySelector("p").textContent = v.text || ""; dim.querySelector(".addf").innerHTML = "";
+      pb.className = "btn pbtn " + (on ? "outline" : "primary"); pb.firstChild.textContent = on ? "Remove this value" : (full ? "You’ve picked 5" : "Choose this value"); pb.disabled = !on && full;
+      pb.onclick = () => { toggle(v); close(); }; dim.classList.remove("hidden"); dim.querySelector(".x").focus(); }
+    function openAdd(from) { last = from; const pi = dim.querySelector(".pimg"); pi.innerHTML = ""; dim.querySelector("h2").textContent = PICK.addTitle; dim.querySelector("p").textContent = "";
+      const f = dim.querySelector(".addf"); f.innerHTML = `<label class="sr" for="${s.id}in"></label><input id="${s.id}in" maxlength="24">`; f.querySelector("label").textContent = PICK.addHint;
+      const inp = f.querySelector("input"); inp.placeholder = PICK.addPlaceholder; pb.className = "btn pbtn primary"; pb.firstChild.textContent = C.length >= 5 ? "Add it" : "Add and choose";
+      const upd = () => pb.disabled = !inp.value.trim(); inp.addEventListener("input", upd); upd();
+      pb.onclick = () => { const n = inp.value.trim(); if (!n) return; custom[who] = { key: "custom_" + who, name: n, text: "Your own value." }; if (C.length < 5) C.push(custom[who]); render(); close(); };
+      dim.classList.remove("hidden"); inp.focus(); }
+    s._enter = render;
+  }
+  pickScreen("mopi", "planMopi"); pickScreen("me", "planMe");
+
+  /* ============ PLAN (Mopi / me) ============ */
+  const plans = { mopi: {}, me: {} }, notes = { mopi: {}, me: {} };
+  function planScreen(who, next) {
+    const s = screen(who === "mopi" ? "planMopi" : "planMe", "grad", PLAN[who].title); const X0 = 103, TW = 330, TG = 16; let picked = null; const plan = plans[who], nt = notes[who];
+    s.appendChild(img(who === "mopi" ? "head_mopi" : "av_tilo", "abs", `left:${X0}px;top:40px;height:130px`)); if (who === "me") s.lastChild.style.cssText += ";visibility:hidden";
+    s.appendChild(focusable(txt("h1", "abs", `left:${X0 + 170}px;top:44px;width:1030px;font-size:38px;font-weight:800;color:var(--P);line-height:1.2`, PLAN[who].title)));
+    const hint = txt("p", "abs", `left:${X0 + 170}px;top:104px;width:1030px;font-size:21px;color:var(--g2);line-height:1.35`, PLAN[who].hint); hint.id = s.id + "H"; s.appendChild(hint);
+    { const t = s.querySelector("h1"); new ResizeObserver(() => { hint.style.top = (t.offsetTop + t.offsetHeight + 10) + "px"; }).observe(t); }
+    const trayH = s.appendChild(txt("h2", "abs", `left:${X0}px;top:252px;font-size:22px;font-weight:800;color:var(--g2)`, PLAN[who].tray));
+    const nb = btn(s, 1557, 44, 260, 84, "primary", "Continue", () => give("plan_" + who, Object.keys(plan).length, () => go(next)), 32);
+    const wrap = el("div"); s.appendChild(wrap);
+    const emp = txt("p", "abs", `left:${X0}px;top:330px;width:1714px;text-align:center;font-size:34px;font-weight:800;line-height:1.45;color:var(--P);display:none`, EMPTY_PLAN[who]); s.appendChild(emp);
+    function place(key, d, refocus) { if (!key) return; Object.keys(plan).forEach(k => { if (plan[k] === key) delete plan[k]; }); plan[d] = key; picked = null;
+      const v = chosen[who].find(c => c.key === key); say(v.name + " planned for " + d + "."); render(); if (refocus) { const t = wrap.querySelector("button.chip") || nb; if (t && !t.disabled) t.focus(); } }
+    function render() { saveSoon(); wrap.innerHTML = "";
+      const none = !chosen[who].length; s.dataset.narr = none ? s.id + "Empty" : "";
+      [hint, trayH, wrap].forEach(n => n.style.display = none ? "none" : ""); emp.style.display = none ? "" : "none";
+      chosen[who].forEach((v, i) => { const x = X0 + i * (TW + TG), used = Object.values(plan).includes(v.key);
+        if (used) { wrap.appendChild(txt("div", "chip used", `left:${x}px`, "Planned")); return; }
+        const c = el("button", "chip" + (picked === v.key ? " sel" : ""), `left:${x}px`); c.appendChild(simg(v));
+        const t = el("span"); t.appendChild(txt("b", null, null, v.name)); t.appendChild(txt("small", null, null, "Rank " + (i + 1))); c.appendChild(t);
+        c.setAttribute("aria-pressed", picked === v.key); c.setAttribute("aria-describedby", s.id + "H");
+        c.addEventListener("click", () => { if (c._justDragged) return; picked = picked === v.key ? null : v.key; if (picked) say(v.name + " picked up. Choose a day."); render(); if (picked) { const f = wrap.querySelector(".dslot"); if (f) f.focus(); } });
+        draggable(c, v.key, ".dslot, .dfull", (key, hit) => place(key, hit.dataset.day)); wrap.appendChild(c); });
+      PLAN.days.forEach((d, j) => { const x = X0 + j * (TW + TG); const col = el("div", "day", `left:${x}px`); col.setAttribute("role", "group"); col.setAttribute("aria-label", d); col.appendChild(txt("h3", null, null, d));
+        const k = plan[d];
+        if (k) { const v = chosen[who].find(c => c.key === k); const f = el("div", "dfull"); f.dataset.day = d;
+          const rm = txt("button", "rm", null, "✕"); rm.setAttribute("aria-label", "Remove " + v.name + " from " + d); rm.addEventListener("click", () => { delete plan[d]; say(v.name + " removed from " + d + "."); render(); }); f.appendChild(rm);
+          f.appendChild(simg(v)); f.appendChild(txt("div", "vn", null, v.name)); const rk = chosen[who].indexOf(v) + 1;
+          f.appendChild(txt("div", "rk", null, "Rank " + rk)); f.appendChild(txt("p", "vs", null, v.text || ""));
+          f.setAttribute("aria-label", d + ": " + v.name + ", rank " + rk + ". " + (v.text || ""));
+          if (picked) { f.style.cursor = "pointer"; f.addEventListener("click", e => { if (e.target === f) place(picked, d, true); }); } col.appendChild(f); }
+        else { const sl = el("button", "dslot" + (picked ? " ready" : ""), null, `<span class="plus" aria-hidden="true">+</span><span></span>`); sl.dataset.day = d;
+          sl.lastChild.textContent = picked ? "On " + d : "Drop a value here"; sl.setAttribute("aria-label", d + ", empty" + (picked ? ". Press to plan " + chosen[who].find(c => c.key === picked).name : ""));
+          sl.addEventListener("click", () => place(picked, d, true)); col.appendChild(sl); }
+        wrap.appendChild(col); });
+      Object.keys(plan).forEach(d => { if (!chosen[who].some(c => c.key === plan[d])) delete plan[d]; });
+      nb.disabled = Object.keys(plan).length !== 5; }
+    s._enter = render;
+  }
+  planScreen("mopi", "compass"); planScreen("me", "finish");
+
+  /* ============ COMPASS ============ */
+  { const s = screen("compass", "grad", COMPASS.title); const seen = new Set(); const CX = 1360, CY = 520, R = 280;
+    s.appendChild(txt("div", "yt", "left:100px;top:60px;font-size:64px;padding:18px 48px;border-radius:48px;letter-spacing:.03em", "★ YOUR TURN"));
+    s.appendChild(focusable(txt("h1", "abs", "left:110px;top:215px;width:760px;font-size:44px;font-weight:800;color:var(--P);line-height:1.15", COMPASS.title)));
+    s.appendChild(txt("p", "abs", "left:110px;top:335px;width:760px;font-size:26px;line-height:1.45;color:var(--g2)", COMPASS.body));
+    s.appendChild(txt("p", "abs", "left:110px;top:395px;width:760px;font-size:26px;font-weight:800;line-height:1.4", COMPASS.hint));
+    const prog = txt("p", "abs", "left:110px;top:445px;font-size:24px;color:var(--g3)", "0 of 3 explored"); s.appendChild(prog);
+    const hand = el("div", "ov", "inset:0"); hand.setAttribute("aria-hidden", "true"); s.appendChild(hand);
+    hand.appendChild(D(img("mopi_wk", "abs", "left:60px;top:700px;height:380px"), .1));
+    hand.appendChild(D(el("div", "sbub", "left:360px;top:800px;white-space:nowrap;font-size:26px", "Okay, my week’s sorted ✅<br>Now it’s <span style=\"background:var(--P);color:#fff;padding:0 10px;border-radius:10px\">YOUR</span> turn!"), .6));
+    s.appendChild(txt("p", "sr", null, "Mopi looks at you and says: Okay, my week’s sorted. Now it’s your turn!"));
+    const nb = btn(s, 1660, 956, 230, 84, "primary", "Next", () => give("compass", seen.size, () => go("pickMe")), 32);
+    s.insertAdjacentHTML("beforeend", `<svg class="abs" style="left:0;top:0" width="1920" height="1080" aria-hidden="true"><circle cx="${CX}" cy="${CY}" r="${R + 20}" fill="#D6F3F4" fill-opacity=".8"/><circle cx="${CX}" cy="${CY}" r="${R}" fill="none" stroke="#650093" stroke-width="10"/><circle cx="${CX}" cy="${CY}" r="${R - 60}" fill="none" stroke="#B9C8CC" stroke-width="3" stroke-dasharray="8 10"/></svg>`);
+    s.appendChild(img("needle", "abs", `left:${CX - 155}px;top:${CY - 155}px;width:310px;height:310px`));
+    [[CX, CY - R], [CX + R, CY], [CX, CY + R], [CX - R, CY]].forEach(([x, y], i) => { const v = byKey(COMPASS.cards[i]); const c = el("div", "ccard", `left:${x - 115}px;top:${y - 120}px`); c.appendChild(simg(v)); c.appendChild(txt("div", null, null, v.name)); s.appendChild(c); });
+    const Q = Math.round(R * .707), MK = [[CX + Q, CY - Q], [CX - Q, CY + Q], [CX + Q, CY + Q]];
+    const pop = el("div", "abs card", "display:none;left:100px;top:560px;width:720px;padding:26px 34px;border-radius:30px;z-index:6;background:var(--aP);box-shadow:inset 0 0 0 4px var(--P)"); pop.setAttribute("role", "dialog"); pop.setAttribute("aria-labelledby", "cpH");
+    pop.innerHTML = `<button class="x" aria-label="Close" style="position:absolute;right:16px;top:12px;width:50px;height:50px;font-size:32px;color:var(--g3);background:none">✕</button><h2 id="cpH" style="font-size:30px;font-weight:800;color:var(--P);margin-bottom:12px;padding-right:40px"></h2><p style="font-size:22px;line-height:1.4"></p>`;
+    s.appendChild(pop); let lastB = null; const closeP = () => { pop.style.display = "none"; if (lastB) lastB.focus(); };
+    pop.querySelector(".x").addEventListener("click", closeP); pop.addEventListener("keydown", e => { if (e.key === "Escape") closeP(); });
+    COMPASS.points.forEach((p, i) => { const [x, y] = MK[i]; const b = txt("button", "cplus", `left:${x - 32}px;top:${y - 32}px`, "+"); b.setAttribute("aria-label", "Thing " + (i + 1) + " about your values");
+      b.addEventListener("click", () => { lastB = b; seen.add(i); b.classList.add("seen"); b.textContent = "✓"; pop.querySelector("h2").textContent = p.h; pop.querySelector("p").textContent = p.b;
+        pop.style.display = "block"; pop.querySelector(".x").focus(); prog.textContent = seen.size + " of 3 explored"; nb.disabled = seen.size !== 3; });
+      s.appendChild(b); });
+    s._enter = () => { nb.disabled = seen.size !== 3; replay(hand); }; }
+
+  /* ============ FINISH ============ */
+  { const s = screen("finish", "grad", "Finished");
+    s.appendChild(img("mfb_4_ok", "abs", "left:20px;top:0;width:900px;height:1080px"));
+    s.appendChild(focusable(txt("h1", "abs", "left:860px;top:280px;width:960px;text-align:center;font-size:60px;font-weight:800;color:var(--P)", FINISH.head)));
+    s.appendChild(txt("p", "abs", "left:900px;top:380px;width:880px;text-align:center;font-size:32px;line-height:1.4;color:var(--g2)", FINISH.body));
+    const sc = el("div", "abs", "left:1110px;top:520px;width:460px;height:150px;border-radius:40px;background:#fff;display:flex;align-items:center;justify-content:center;gap:20px;font-size:56px;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.08)");
+    sc.appendChild(gem(null, "width:120px;height:120px;--spin:3s")); const n = txt("span", null, null, "0"); sc.appendChild(n); s.appendChild(sc);
+    btn(s, 1225, 740, 230, 84, "primary", "Next", () => { say("Closing…"); if (!setSL("LessonExit", true)) { try { window.top.close(); } catch (e) {} } }, 34);
+    s.appendChild(txt("p", "abs", "left:900px;top:1030px;width:980px;margin:0;font-size:15px;color:var(--g3);text-align:right",
+      "3D diamond: “Blue Diamond – Free Giveaway” by Kugatsu Tsukai 3D Models Hub (Sketchfab), CC BY 4.0"));
+    s._enter = () => { n.textContent = total; sc.setAttribute("aria-label", "Total diamonds: " + total); setSL("totalscore", total); setSL("LessonDone", true); }; }
+
+  // c = the primary was centred in its container: centre the pair there; otherwise Back sits left of a right-aligned primary
+  [["ff", "hub", 230, 1], ["web", "st4", 170], ["rings", "web", 230, 1], ["mark", "rings", 230, 1], ["pickMopi", "st5", 200], ["planMopi", "pickMopi", 200], ["compass", "planMopi"],
+   ["pickMe", "compass", 200], ["planMe", "pickMe", 200], ["finish", "planMe", 230, 1]].forEach(([id, to, w = 230, c]) => {
+    const sc = screens[id], nb = [...sc.querySelectorAll(":scope > .btn.primary")].pop(); if (!nb) return;
+    const g = w < 230 ? 20 : 30, L = parseFloat(nb.style.left); if (c) nb.style.left = (L + (w + g) / 2) + "px";
+    btn(sc, (c ? L + (w + g) / 2 : L) - w - g, parseFloat(nb.style.top), w, parseFloat(nb.style.height), "outline back", "Back", () => go(to), parseFloat(nb.style.fontSize) || 32); });
+
+  /* ============ RESUME + PROGRESS ============ */
+  var READY = false, saveT = null, maxIdx = 0, curId = "hub";
+  const SKEY = "tdwi_m0y_th_lesson1", SVAR = "L1State";
+  const ORDER = ["hub", "ff", "why1", "why2", "why3", "mythIntro", "m1", "mf1", "m2", "mf2", "m3", "mf3", "m4", "mf4", "mythSum", "st1", "st2", "st3", "st4", "web", "rings", "mark", "st5", "pickMopi", "planMopi", "compass", "pickMe", "planMe", "finish"];
+  const SECT = id => id === "hub" ? "Lesson overview" : id === "ff" ? "Fun Facts" : /^why/.test(id) ? "Why?" : /^(myth|m\d|mf)/.test(id) ? "Myth or Fact?" : /^st[1-4]$/.test(id) ? "Mopi’s story"
+    : id === "web" || id === "rings" ? "Mopi’s digital life" : id === "mark" ? "Supports or challenges" : id === "st5" || /Mopi$/.test(id) ? "Helping Mopi" : id === "finish" ? "Finished" : "Your turn";
+  const idxOf = id => ORDER.indexOf(id.replace(/(ok|no)$/, ""));
+  const pctOf = i => Math.round(Math.max(0, i) / (ORDER.length - 1) * 100);
+  function showProg() { const p = pctOf(maxIdx); progEl.querySelector(".pl").textContent = SECT(curId); progEl.querySelector(".pt i").style.width = p + "%"; progEl.querySelector(".pp").textContent = p + "%";
+    progEl.setAttribute("aria-label", "Lesson progress " + p + "%. Section: " + SECT(curId)); }
+  const CPS = ["Fun Facts", "Why?", "Myth or Fact?", "Mopi’s story", "Mopi’s digital life", "Supports or challenges", "Helping Mopi", "Your turn", "Finished"];
+  let cpSent = 0, ses = null, fin = false, quitSent = false;
+  const cpNow = () => { const k = CPS.indexOf(SECT(ORDER[maxIdx] || "hub")) + 1; return { k, label: k ? k + "/" + CPS.length + " " + CPS[k - 1] : "0/" + CPS.length + " Lesson overview", pct: pctOf(maxIdx) }; };
+  function onGo(id) { curId = id; maxIdx = Math.max(maxIdx, idxOf(id)); showProg();
+    if (READY) { setSL("LessonProgress", pctOf(maxIdx)); if (id === "finish" && !fin) { fin = true; ses = null; } }
+    save(); }
+  function snapshot() { const keys = w => chosen[w].map(v => v.key);
+    return { v: 1, scr: curId, max: maxIdx, ses, fin, total, aw: awarded, hub: hubDone, ma: mythAns, mp: mythPick, mk: MARKS, mc: markState.checked,
+      ch: { mopi: keys("mopi"), me: keys("me") }, cu: { mopi: custom.mopi && custom.mopi.name, me: custom.me && custom.me.name }, pl: plans, nt: notes }; }
+  function regKey() { let w = window; for (let i = 0; i < 8; i++) { try { const tc = w.tincan; if (tc && tc.registration) return SKEY + ":" + tc.registration; const q = new URLSearchParams(w.location.search); const r = q.get("registration") || q.get("actor"); if (r) return SKEY + ":" + r.slice(0, 300); } catch (e) {} if (w === w.parent) break; w = w.parent; } return SKEY + ":local"; }
+  const LKEY = regKey();
+  function save() { if (!READY) return; clearTimeout(saveT); if (ses && !quitSent) { const c = cpNow(); ses.ts = new Date().toISOString(); ses.cp = c.label; ses.pct = c.pct; } const o = snapshot(); o.t = Date.now(); const s = JSON.stringify(o); setSL(SVAR, s); try { localStorage.setItem(LKEY, s); } catch (e) {} remoteSoon(s); }
+  /* ---- own xAPI records: started / quit / continued (finished = Storyline "completed" trigger) ---- */
+  const ACT = { id: "urn:mydigitalyou:m0y-th:lesson-1", objectType: "Activity", definition: { name: { "en-US": COURSE_TITLE }, type: "http://adlnet.gov/expapi/activities/lesson" } };
+  function normActor(str, w) { /* SCORM Cloud passes the learner in the old 0.9 format (lists); convert to xAPI 1.0 */
+    try { if (w.TinCan && w.TinCan.Agent && w.TinCan.Agent.fromJSON) return w.TinCan.Agent.fromJSON(str).asVersion("1.0.0"); } catch (e) {}
+    const a = JSON.parse(str), one = v => Array.isArray(v) ? v[0] : v, o = { objectType: "Agent" };
+    if (a.name) o.name = one(a.name);
+    if (a.mbox) o.mbox = one(a.mbox); else if (a.mbox_sha1sum) o.mbox_sha1sum = one(a.mbox_sha1sum); else if (a.openid) o.openid = one(a.openid);
+    else if (a.account) { const c = one(a.account); o.account = { homePage: c.homePage || c.accountServiceHomePage, name: c.name || c.accountName }; }
+    return o; }
+  function findLRS() { let w = window;
+    for (let i = 0; i < 10; i++) { try {
+        const tc = w.tincan; if (tc && tc.recordStores && tc.recordStores.length && tc.actor) { const rs = tc.recordStores[0];
+          let actor = null; try { actor = typeof tc.actor.asVersion === "function" ? tc.actor.asVersion("1.0.0") : JSON.parse(JSON.stringify(tc.actor)); } catch (e) {}
+          if (rs.endpoint && rs.auth && actor) return { ep: String(rs.endpoint).replace(/\/?$/, "/"), au: rs.auth, actor, reg: tc.registration || null, via: "Storyline" }; }
+        const q = new URLSearchParams(w.location.search); const ep = q.get("endpoint"), au = q.get("auth"), ac = q.get("actor");
+        if (ep && au && ac) return { ep: ep.replace(/\/?$/, "/"), au, actor: normActor(ac, w), reg: q.get("registration"), via: "address" };
+      } catch (e) {} if (w === w.parent) break; w = w.parent; } return null; }
+  let LRS = findLRS();
+  const uuid = () => { try { return crypto.randomUUID(); } catch (e) { return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === "x" ? r : (r & 3 | 8)).toString(16); }); } };
+  const XL = []; function XLOG(m) { XL.push(m); try { console.log("[TDWI xAPI] " + m); } catch (e) {} }
+  window.TDWI_XAPI = () => XL.join("\n");
+  XLOG("version v5.0 · LRS " + (LRS ? "found via " + LRS.via + ": " + LRS.ep + (LRS.reg ? " · registration " + LRS.reg : " · no registration") : "NOT found in launch address"));
+  function xsend(verb, label, extra, keep) { if (!LRS) LRS = findLRS(); if (!LRS) { XLOG("skipped “" + label + "” (no LRS)"); return; } const st = Object.assign({ id: extra.id || uuid(), actor: LRS.actor, verb: { id: verb, display: { "en-US": label } }, object: ACT, timestamp: extra.ts || new Date().toISOString() },
+      extra.result ? { result: extra.result } : {}, { context: Object.assign(LRS.reg ? { registration: LRS.reg } : {}, extra.ctx ? { extensions: extra.ctx } : {}) });
+    try { fetch(LRS.ep + "statements", { method: "POST", keepalive: !!keep, headers: { "Authorization": LRS.au, "X-Experience-API-Version": "1.0.3", "Content-Type": "application/json" }, body: JSON.stringify(st) })
+        .then(r => { XLOG("sent “" + label + "” → LRS replied " + r.status); if (!r.ok && r.status !== 409) r.text().then(t => XLOG("LRS says: " + t.slice(0, 300))).catch(() => {}); }).catch(e => XLOG("“" + label + "” failed: " + e)); } catch (e) { XLOG("“" + label + "” error: " + e); } }
+  function sendQuit(q, keep) { xsend("http://adlnet.gov/expapi/verbs/suspended", "quit at " + q.cp + " · " + q.pct + "%", { id: q.id, ts: q.ts,
+      result: { completion: false, extensions: { "https://w3id.org/xapi/cmi5/result/extensions/progress": q.pct } }, ctx: { "urn:mydigitalyou:xapi:checkpoint": q.cp } }, keep); }
+  function startSession(kind) { ses = { id: uuid() }; quitSent = false;
+    if (kind === "start") xsend("http://adlnet.gov/expapi/verbs/initialized", "started", {}); else xsend("http://adlnet.gov/expapi/verbs/resumed", "continued", {}); save(); }
+  /* ---- progress copy in the LRS (State API) so learners can continue on another device ---- */
+  const SID = "tdwi-m0y-th-lesson1-progress"; let remT = null, remLast = "";
+  function stateUrl() { const p = new URLSearchParams({ stateId: SID, activityId: ACT.id, agent: JSON.stringify(LRS.actor) }); if (LRS.reg) p.set("registration", LRS.reg); return LRS.ep + "activities/state?" + p.toString(); }
+  function remotePut(str, keep) { if (!LRS) LRS = findLRS(); if (!LRS || str === remLast) return; remLast = str;
+    try { fetch(stateUrl(), { method: "PUT", keepalive: !!keep, headers: { "Authorization": LRS.au, "X-Experience-API-Version": "1.0.3", "Content-Type": "application/json" }, body: str })
+      .then(r => { if (!r.ok) XLOG("progress copy → LRS replied " + r.status); }).catch(e => XLOG("progress copy failed: " + e)); } catch (e) {} }
+  function remoteSoon(str) { clearTimeout(remT); remT = setTimeout(() => remotePut(str, false), 1500); }
+  function remoteGet() { if (!LRS) LRS = findLRS(); if (!LRS) return Promise.resolve(null);
+    const t = new Promise(r => setTimeout(() => r(null), 2500));
+    const g = fetch(stateUrl(), { headers: { "Authorization": LRS.au, "X-Experience-API-Version": "1.0.3" } })
+      .then(r => r.ok ? r.text() : null).then(x => { const o = parse(x); XLOG("progress copy in LRS: " + (o ? "found (" + (o.scr || "?") + ")" : "none")); return o; }).catch(e => { XLOG("reading progress copy failed: " + e); return null; });
+    return Promise.race([g, t]); }
+  const leave = () => { if (fin && !quitSent) { clearTimeout(remT); try { remotePut(JSON.stringify(Object.assign(snapshot(), { t: Date.now() })), true); } catch (e) {} quitSent = true; return; }
+    if (!ses || fin || quitSent) return; save(); quitSent = true; clearTimeout(remT); try { remotePut(localStorage.getItem(LKEY) || JSON.stringify(snapshot()), true); } catch (e) { remotePut(JSON.stringify(snapshot()), true); } sendQuit(ses, true); };
+  addEventListener("pagehide", leave); addEventListener("beforeunload", leave); document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") save(); });
+  function saveSoon() { if (!READY) return; clearTimeout(saveT); saveT = setTimeout(save, 400); }
+  function parse(s) { if (!s || typeof s !== "string") return null; try { const o = JSON.parse(s); return o && o.v === 1 ? o : null; } catch (e) { return null; } }
+  function readSaved(remote) { const p = player(); let a = null, b = null;
+    if (p) { try { a = parse(p.GetVar(SVAR)); } catch (e) {} }
+    try { b = parse(localStorage.getItem(LKEY)); } catch (e) {}
+    return [a, b, remote].filter(Boolean).sort((x, y) => (y.t || 0) - (x.t || 0))[0] || null; }
+  function restore(o) {
+    total = o.total || 0; Object.assign(awarded, o.aw || {}); Object.assign(hubDone, o.hub || {});
+    (o.ma || []).forEach((v, i) => { if (v !== null && v !== undefined) mythAns[i] = v; }); (o.mp || []).forEach((v, i) => { if (v !== null && v !== undefined) mythPick[i] = v; });
+    (o.mk || []).forEach((v, i) => { MARKS[i] = v || null; }); markState.checked = !!o.mc;
+    ["mopi", "me"].forEach(w => { if (o.cu && o.cu[w]) custom[w] = { key: "custom_" + w, name: o.cu[w], text: "Your own value." };
+      const list = ((o.ch && o.ch[w]) || []).map(k => byKey(k) || (custom[w] && custom[w].key === k ? custom[w] : null)).filter(Boolean); chosen[w].splice(0, chosen[w].length, ...list.slice(0, 5));
+      Object.assign(plans[w], (o.pl && o.pl[w]) || {}); Object.assign(notes[w], (o.nt && o.nt[w]) || {}); });
+    maxIdx = o.max || 0; fin = !!o.fin; cnum.textContent = total; counter.setAttribute("aria-label", "Diamonds: " + total); setSL("totalscore", total); }
+  function welcome(o) { const w = el("div", "welcome"); w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true"); w.setAttribute("aria-labelledby", "wbH");
+    w.innerHTML = `<div class="box"><h2 id="wbH">Welcome back!</h2><p></p><div class="bar"><i></i></div><p class="pc" style="font-size:24px;font-weight:700;color:var(--P)"></p><div class="row"></div></div>`;
+    const p = pctOf(o.max || 0); w.querySelector("p").innerHTML = "Last stop: <b></b><br>Diamonds so far: <b></b>"; const bs = w.querySelectorAll("p b"); bs[0].textContent = SECT(o.scr); bs[1].textContent = o.total || 0;
+    w.querySelector(".bar i").style.width = p + "%"; w.querySelector(".pc").textContent = p + "% done";
+    const row = w.querySelector(".row");
+    const so = el("button", "btn outline", null, `<span aria-hidden="true">↺</span><span>Start over</span>`);
+    so.addEventListener("click", () => { READY = false; clearTimeout(remT); remotePut('{"v":0}', true); setSL(SVAR, ""); setSL("totalscore", 0); setSL("LessonProgress", 0); try { localStorage.removeItem(LKEY); } catch (e) {} location.reload(); });
+    const go_ = el("button", "btn primary", null, `<span>Continue</span><span aria-hidden="true">→</span>`); go_.addEventListener("click", () => { w.remove(); if (!fin) startSession("continue"); const h = stage.querySelector("section.on [data-focus]"); if (h) h.focus({ preventScroll: true }); });
+    row.appendChild(so); row.appendChild(go_); stage.appendChild(w); go_.focus(); }
+  function boot(tries) { if (!player() && tries < 10) { setTimeout(() => boot(tries + 1), 100); return; }
+    if (!stage.querySelector("section.on")) go("hub");
+    remoteGet().then(r => boot2(readSaved(r))); }
+  function boot2(o) { READY = true;
+    const AT = new URLSearchParams(location.search).get("at");
+    if (AT && screens[AT]) { if (o) restore(o); go(AT); startSession(o ? "continue" : "start"); return; }
+    if (o && o.ses && o.ses.ts && !o.fin) sendQuit(o.ses, false);
+    if (o && o.scr && screens[o.scr] && (o.max > 0 || o.scr !== "hub")) { restore(o); go(o.scr); welcome(o); } else { go("hub"); startSession("start"); } }
+  screens.hub.appendChild(txt("p", "abs", "left:24px;top:1044px;font-size:16px;color:var(--g3)", "v5.0")).setAttribute("aria-hidden", "true");
+  boot(0);
+})();
+</script>
+<script>window.TDWI_L2 = "fil";</script>
+<script src="tr_extra.js?v=20261230"></script>
+<!-- ============ CC + AUDIO + READ-ALOUD (controlled by Storyline, no buttons in this page) ============
+     Storyline Text variables read by this page:
+       CCLang    = "Off" | "English" | "Thai"     (captions)
+       AudioLang = "Off" | "English" | "Thai"     (voice-over and read-aloud)
+     Screen voice-over: audio/en/<clip>.mp3 and audio/th/<clip>.mp3.
+     Read-aloud (when audio is on): every pop-up, revealed card, announcement, keyboard-focused item and tapped text
+     is spoken. Recorded lines live in audio/<lang>/r/<id>.mp3; a line without a recording uses the device's own voice.
+     Testing outside Storyline: add ?cc=th&audio=th to the page address. -->
+<style>
+#mCap { position: fixed; left: 0; right: 0; bottom: 0; z-index: 800; background: #111; color: #fff; display: none; align-items: center; justify-content: center; text-align: center; padding: 0 6vw; font-family: "PJS", "Noto Sans Thai", "Leelawadee UI", "Leelawadee", "Tahoma", Arial, sans-serif; font-weight: 600; line-height: 1.3; box-sizing: border-box; }
+#mCap.on { display: flex; }
+#mCap span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+</style>
+<div id="mCap" aria-hidden="true"><span></span></div>
+<script>
+(function () {
+  const NARR = {"planMopiEmpty": {"en": "What would these values look like in Mopi’s next 5 days? We don’t have any values to plan for Mopi’s week yet. Go back to the previous screen and choose his values.", "th": "Ano ang magiging itsura ng mga value na ito sa susunod na 5 araw ni Mopi? Wala pa tayong value na maiplano para sa linggo ni Mopi. Bumalik sa nakaraang screen at piliin ang mga value niya."}, "planMeEmpty": {"en": "What would your values look like in your next 5 days? We don’t have any values to plan for your week yet. Go back to the previous screen and choose your values.", "th": "Ano ang magiging itsura ng mga value mo sa susunod mong 5 araw? Wala pa tayong value na maiplano para sa linggo mo. Bumalik sa nakaraang screen at piliin ang mga value mo."}, "hub": {"en": "Foundations of Digital Wellbeing. In this lesson, you’ll look at everything that shapes how technology makes you feel: you, the people around you, the places you go, the apps you use, and the rules you live with. Start with Fun Facts.", "th": "Mga Pundasyon ng Digital Wellbeing Sa araling ito, titingnan mo ang lahat ng humuhubog sa nararamdaman mo dahil sa teknolohiya: ikaw, ang mga tao sa paligid mo, ang mga lugar na pinupuntahan mo, ang mga app na ginagamit mo, at ang mga patakarang sinusunod mo. Magsimula sa Fun Facts."}, "hub2": {"en": "Well done! Choose the next box to continue.", "th": "Magaling! Piliin ang susunod na kahon para magpatuloy."}, "hub3": {"en": "You’ve finished all three. Select Next to continue.", "th": "Natapos mo na ang tatlo. Piliin ang Susunod para magpatuloy."}, "ff": {"en": "Did you know? Tap each card to find out.", "th": "Alam mo ba? I-tap ang bawat card para malaman."}, "why1": {"en": "Your habits are being built right now. Right now, your brain is being shaped by what you do every day, and the patterns it sets now can last into adulthood. Scientists call the teen years a time of “enhanced risk, but also opportunity.” That’s why your choices right now matter. Source: Hirshberg and colleagues, 2025.", "th": "Nabubuo ngayon mismo ang mga habit mo Ngayon mismo, hinuhubog ang utak mo ng mga ginagawa mo araw-araw, at ang mga pattern na nabubuo ngayon ay puwedeng tumagal hanggang pagtanda. Tinatawag ng mga siyentipiko ang pagiging teen na panahon ng “mas mataas na panganib, pero may oportunidad din.” Kaya mahalaga ang mga desisyon mo ngayon. Pinagmulan: Hirshberg at mga kasama, 2025."}, "why2": {"en": "Rules can’t follow you everywhere. Teens in Indonesia, Malaysia, the Philippines and Thailand say they lack the guidance they need to navigate the online world safely and effectively. And no rule can see your private chats, your games or your phone at midnight. In those moments, only your own values can guide you. Source: UNICEF East Asia and Pacific, 2021.", "th": "Hindi ka masusundan ng patakaran kahit saan Sinasabi ng mga teen sa Indonesia, Malaysia, Pilipinas at Thailand na kulang sila sa gabay na kailangan nila para ligtas at mahusay na makagalaw sa mundo online. At walang patakarang nakakakita sa private chats mo, sa mga laro mo, o sa phone mo sa hatinggabi. Sa mga sandaling iyon, ang sarili mong values lang ang makagagabay sa iyo. Pinagmulan: UNICEF East Asia and Pacific, 2021."}, "why3": {"en": "Values work better than warnings. In a study of 2,733 US teens, messages about living by their own values motivated teens to control their social media use more than warnings about risks did. Your values are the tool that still works when no one is watching. Source: Galla and colleagues, 2021.", "th": "Mas epektibo ang values kaysa sa mga babala Sa isang pag-aaral ng 2,733 na teen sa US, mas nahikayat ang mga teen na kontrolin ang paggamit nila ng social media ng mga mensahe tungkol sa pamumuhay ayon sa sarili nilang values kaysa ng mga babala tungkol sa panganib. Ang values mo ang kasangkapang gumagana pa rin kahit walang nakatingin. Pinagmulan: Galla at mga kasama, 2021."}, "mythIntro": {"en": "Myth or fact? You’ll see 4 things people often say about technology. Decide if each one is true or false.", "th": "Mito o Totoo? Makikita mo ang 4 na bagay na madalas sabihin ng mga tao tungkol sa teknolohiya. Alamin kung totoo o mali ang bawat isa."}, "m1": {"en": "True or false? Digital wellbeing simply means less screen time.", "th": "TOTOO O MALI? Ang digital wellbeing ay mas kaunting screen time lang."}, "m2": {"en": "True or false? Spending hours online doesn’t automatically mean you’re addicted.", "th": "TOTOO O MALI? Ang paggugol ng maraming oras online ay hindi agad nangangahulugang adik ka na."}, "m3": {"en": "True or false? Strict rules and bans are all teens need to stay safe online.", "th": "TOTOO O MALI? Mahigpit na patakaran at pagbabawal lang ang kailangan ng mga teen para maging ligtas online."}, "m4": {"en": "True or false? Knowing your values can help you make good choices online, even when no adult is watching.", "th": "TOTOO O MALI? Makatutulong sa iyo ang pagkilala sa mga value mo para makagawa ng mabubuting desisyon online, kahit walang matandang nakatingin."}, "mythSum": {"en": "What you found out. Myth: digital wellbeing simply means less screen time. Fact: spending hours online doesn’t automatically mean you’re addicted. Myth: strict rules and bans are all teens need. Fact: knowing your values can help you make good choices online.", "th": "Ang natuklasan mo Mito: ang digital wellbeing ay mas kaunting screen time lang. Totoo: ang paggugol ng maraming oras online ay hindi agad nangangahulugang adik ka na. Mito: mahigpit na patakaran at pagbabawal lang ang kailangan ng mga teen. Totoo: makatutulong sa iyo ang pagkilala sa mga value mo para makagawa ng mabubuting desisyon online."}, "st1": {"en": "Mopi, 16, lives in Quezon City and wants to make his school’s basketball team. He learns new drills from YouTube.", "th": "Si Mopi, 16, ay nakatira sa Quezon City at gustong makapasok sa basketball team ng school nila. Natututo siya ng mga bagong drill sa YouTube."}, "st2": {"en": "Every night he takes his phone to bed “just to check one thing.” One video autoplays into the next, and suddenly it’s past 1 am.", "th": "Gabi-gabi, dinadala niya ang phone sa kama “para tumingin lang ng isang bagay.” Kusang sumusunod ang isang video sa kasunod, at bigla na lang lampas na ng 1 am."}, "st3": {"en": "At morning practice he misses easy shots, and the coach benches him. “I have no discipline,” Mopi tells himself.", "th": "Sa practice kinaumagahan, sablay siya sa madadaling tira, at pinaupo siya ng coach sa bench. “Wala akong disiplina,” sabi ni Mopi sa sarili."}, "st4": {"en": "His mother says, “Just stop using the phone.” He deletes the app. Two days later, it’s back.", "th": "Sabi ng nanay niya, “Tigilan mo na lang ang phone.” Binura niya ang app. Pagkalipas ng dalawang araw, nandiyan na ulit ito."}, "st5": {"en": "Now that you’ve helped Mopi map and understand what makes his digital wellbeing ecosystem, let’s see what he can do to improve it!", "th": "Ngayong natulungan mo si Mopi na i-mapa at maintindihan ang bumubuo sa kanyang digital wellbeing ecosystem, tingnan natin kung ano ang magagawa niya para pagandahin ito!"}, "web": {"en": "Many things shape our digital life. Hover over or tap the icons to see what influences our digital wellbeing, including Mopi’s and yours.", "th": "Maraming bagay ang humuhubog sa digital life natin I-hover o i-tap ang mga icon para makita kung ano ang nakaiimpluwensya sa ating digital wellbeing, kasama ang kay Mopi at ang sa iyo."}, "rings": {"en": "What makes our Digital Wellbeing Ecosystem? Hover over the layers, then click each one to see what’s in it.", "th": "Ano ang bumubuo sa ating Digital Wellbeing Ecosystem? I-hover ang bawat layer, saka i-click ang bawat isa para makita ang laman nito."}, "mark": {"en": "Support or challenge? Click the star symbol and put it on the circle of a card that shows how technology supports Mopi’s wellbeing. Click the exclamation mark symbol and put it on the circle of a card that shows how technology challenges Mopi’s wellbeing.", "th": "Nakatutulong o hamon? I-click ang bituin at ilagay ito sa bilog ng card na nagpapakita kung paano nakatutulong ang teknolohiya sa wellbeing ni Mopi. I-click ang tandang padamdam at ilagay ito sa bilog ng card na nagpapakita kung paano nagiging hamon ang teknolohiya sa wellbeing ni Mopi."}, "pickMopi": {"en": "Pick the five values that matter most to Mopi in his situation. Tap a card to see what it means. There are no right or wrong answers.", "th": "Piliin ang limang value na pinakamahalaga kay Mopi sa sitwasyon niya I-tap ang isang card para makita ang ibig sabihin nito. Walang tama o maling sagot."}, "planMopi": {"en": "What would these values look like in Mopi’s next 5 days? Give each value a day.", "th": "Ano ang magiging itsura ng mga value na ito sa susunod na 5 araw ni Mopi? Bigyan ng isang araw ang bawat value."}, "compass": {"en": "Just like Mopi, your values are your compass. You’ve helped Mopi. Now let’s turn to you. Tap each plus to find out three things about your values.", "th": "Gaya ni Mopi, ang values mo ang compass mo Natulungan mo si Mopi. Ngayon, ikaw naman ang tingnan natin. I-tap ang bawat plus para malaman ang tatlong bagay tungkol sa mga value mo."}, "pickMe": {"en": "Now it’s your turn: pick the five values that matter most to you. This one is about you, not Mopi. There are no right or wrong answers.", "th": "Ikaw na ngayon: piliin ang limang value na pinakamahalaga sa iyo Tungkol ito sa iyo, hindi kay Mopi. Walang tama o maling sagot."}, "planMe": {"en": "What would your values look like in your next 5 days? Give each of your values a day.", "th": "Ano ang magiging itsura ng mga value mo sa susunod mong 5 araw? Bigyan ng isang araw ang bawat value mo."}, "finish": {"en": "You’ve finished Lesson 1! You mapped Mopi’s digital life, and planned a week around your own values.", "th": "Natapos mo ang Aralin 1! Na-mapa mo ang digital life ni Mopi, at nagplano ka ng isang linggo ayon sa sarili mong values."}, "mf1ok": {"en": "That’s right! Right, that’s a myth. Time is only one signal, and a weak one. How, why and with whom you use technology matters more, and whether it fits your values and your offline life.", "th": "Tama! Tama, iyan ay mito. Isang palatandaan lang ang oras, at mahina pa. Mas mahalaga kung paano, bakit at kasama sino mo ginagamit ang teknolohiya, at kung tugma ito sa mga value mo at sa buhay mo offline."}, "mf1no": {"en": "Not quite. Actually, that’s a myth. Time is only one signal, and a weak one. How, why and with whom you use technology matters more, and whether it fits your values and your offline life.", "th": "Hindi pa tama Ang totoo, iyan ay mito. Isang palatandaan lang ang oras, at mahina pa. Mas mahalaga kung paano, bakit at kasama sino mo ginagamit ang teknolohiya, at kung tugma ito sa mga value mo at sa buhay mo offline."}, "mf2ok": {"en": "That’s right! Right, that’s a fact. A lot of use is normal at your age. A real problem means losing control, letting it push out other things that matter, and carrying on even when it clearly hurts you, for a long time.", "th": "Tama! Tama, iyan ay totoo. Normal sa edad mo ang madalas na paggamit. Ang totoong problema ay kapag nawawalan ka ng kontrol, natatabunan na nito ang ibang mahahalagang bagay, at tuloy ka pa rin kahit malinaw na nasasaktan ka na, nang matagal na panahon."}, "mf2no": {"en": "Not quite. Actually, that’s a fact. A lot of use is normal at your age. A real problem means losing control, letting it push out other things that matter, and carrying on even when it clearly hurts you, for a long time.", "th": "Hindi pa tama Ang totoo, iyan ay totoo. Normal sa edad mo ang madalas na paggamit. Ang totoong problema ay kapag nawawalan ka ng kontrol, natatabunan na nito ang ibang mahahalagang bagay, at tuloy ka pa rin kahit malinaw na nasasaktan ka na, nang matagal na panahon."}, "mf3ok": {"en": "That’s right! Right, that’s a myth. Rules can help, but on their own they don’t build skills or trust. Studies in many countries found teens with very strict rules had weaker digital skills, and weren’t much safer.", "th": "Tama! Tama, iyan ay mito. Nakatutulong ang mga patakaran, pero hindi sila nakabubuo ng kasanayan o tiwala nang mag-isa. Natuklasan ng mga pag-aaral sa maraming bansa na mas mahina ang digital skills ng mga teen na may napakahigpit na patakaran, at hindi rin sila gaanong mas ligtas."}, "mf3no": {"en": "Not quite. Actually, that’s a myth. Rules can help, but on their own they don’t build skills or trust. Studies in many countries found teens with very strict rules had weaker digital skills, and weren’t much safer.", "th": "Hindi pa tama Ang totoo, iyan ay mito. Nakatutulong ang mga patakaran, pero hindi sila nakabubuo ng kasanayan o tiwala nang mag-isa. Natuklasan ng mga pag-aaral sa maraming bansa na mas mahina ang digital skills ng mga teen na may napakahigpit na patakaran, at hindi rin sila gaanong mas ligtas."}, "mf4ok": {"en": "That’s right! Right, that’s a fact. Rules work while someone checks. Your values come with you into private chats, games and late nights. Teens in one study were more motivated by their values than by warnings.", "th": "Tama! Tama, iyan ay totoo. Gumagana ang patakaran habang may nagbabantay. Kasama mo ang mga value mo sa private chats, mga laro at hatinggabi. Mas nahikayat ng sarili nilang values ang mga teen sa isang pag-aaral kaysa ng mga babala."}, "mf4no": {"en": "Not quite. Actually, that’s a fact. Rules work while someone checks. Your values come with you into private chats, games and late nights. Teens in one study were more motivated by their values than by warnings.", "th": "Hindi pa tama Ang totoo, iyan ay totoo. Gumagana ang patakaran habang may nagbabantay. Kasama mo ang mga value mo sa private chats, mga laro at hatinggabi. Mas nahikayat ng sarili nilang values ang mga teen sa isang pag-aaral kaysa ng mga babala."}};          // { clip: { en: "...", th: "..." } }
+  const FILES = {"en": ["compass", "ff", "finish", "hub", "hub2", "hub3", "m1", "m2", "m3", "m4", "mark", "mf1no", "mf1ok", "mf2no", "mf2ok", "mf3no", "mf3ok", "mf4no", "mf4ok", "mythIntro", "mythSum", "pickMe", "pickMopi", "planMe", "planMeEmpty", "planMopi", "planMopiEmpty", "rings", "st1", "st2", "st3", "st4", "st5", "web", "why1", "why2", "why3"], "th": []};        // { en: [clips with a file], th: [...] }
+  const RD = {"tr": {}, "vt": {"Authenticity": "Pagiging Totoo", "Balance": "Balanse", "Connection": "Koneksyon", "Emotional Health": "Kalusugang Emosyonal", "Gratitude": "Pasasalamat", "Hard Work": "Sipag", "Independence": "Kalayaan sa Pagpapasya", "Justice": "Katarungan", "Kindness": "Kabaitan", "Open-Mindedness": "Bukas na Isip", "Physical Health": "Kalusugang Pisikal", "Presence": "Presensya", "Privacy": "Privacy", "Spirituality": "Espiritwalidad"}, "en": {"0017aa25": 1, "004db0ee": 1, "0050fe3f": 1, "006ffea0": 1, "00bf554a": 1, "00f0e6aa": 1, "00f55dff": 1, "012bf433": 1, "0206aa74": 1, "022018d7": 1, "0230c07a": 1, "023161f8": 1, "025d46d9": 1, "026b603f": 1, "034a61b1": 1, "038aa38a": 1, "03bbcac9": 1, "03de25c7": 1, "03eb47e0": 1, "047c142d": 1, "04bd9f98": 1, "04d1b818": 1, "051a00e4": 1, "055201f3": 1, "060b2dee": 1, "06249c51": 1, "062fccba": 1, "06a38e7d": 1, "06a94773": 1, "06c076e1": 1, "06d5a845": 1, "06d8abf4": 1, "0731d6b3": 1, "0767be62": 1, "07b95882": 1, "08011208": 1, "081bc014": 1, "08407909": 1, "08cb9096": 1, "08daaf73": 1, "095f3723": 1, "09701ad4": 1, "097ae9ed": 1, "09ecf750": 1, "09fe2a7b": 1, "0a4e60c8": 1, "0a51dc95": 1, "0a6b2f6f": 1, "0a7278b6": 1, "0a7c2ee4": 1, "0b069958": 1, "0b2ea906": 1, "0cb1ee65": 1, "0cd012d2": 1, "0d21e9e1": 1, "0d2a62a2": 1, "0d8f5eee": 1, "0da3310b": 1, "0dc70199": 1, "0e0a6aa9": 1, "0e1d1428": 1, "0e8661d3": 1, "0edc8ae2": 1, "0eee0824": 1, "0f4c8831": 1, "0f830b13": 1, "0f889caf": 1, "0faf95d0": 1, "0fbba77b": 1, "0fde0387": 1, "1020af9f": 1, "10359bb5": 1, "1046e4d6": 1, "107af12b": 1, "10881671": 1, "10976a06": 1, "10de7b2c": 1, "112d92d2": 1, "1198858c": 1, "11ac9bc8": 1, "11eb26c0": 1, "121ee9b7": 1, "12bd69e6": 1, "132df58b": 1, "1392519b": 1, "13b34b12": 1, "13eb1dac": 1, "13efe503": 1, "13f5e4ad": 1, "13fd793f": 1, "1423aa56": 1, "145ba714": 1, "148401f1": 1, "148be805": 1, "14eb1f3f": 1, "151b18a4": 1, "15853778": 1, "15b77207": 1, "15c202f0": 1, "15e1d9cc": 1, "15f60be8": 1, "165e219b": 1, "16b3801d": 1, "17270e9b": 1, "1749efc7": 1, "178f9e17": 1, "17ab32dd": 1, "17eb23f8": 1, "17eed1dc": 1, "182771c9": 1, "18511042": 1, "186ffda8": 1, "18a7beee": 1, "18b06d9c": 1, "18eb258b": 1, "18f40e39": 1, "19019557": 1, "1907324c": 1, "1913c214": 1, "192c7eb0": 1, "198e0491": 1, "199483e7": 1, "1995ed5e": 1, "19bb34eb": 1, "19eb271e": 1, "19f7380e": 1, "1a085a15": 1, "1a80aadf": 1, "1a9d4913": 1, "1aeb28b1": 1, "1af640f6": 1, "1afe7244": 1, "1b337855": 1, "1b5f4711": 1, "1b66bd1d": 1, "1b6f06c0": 1, "1b7105b0": 1, "1bc54872": 1, "1beb2a44": 1, "1ceb2bd7": 1, "1d2188da": 1, "1d6b53f4": 1, "1d963df1": 1, "1db0cf42": 1, "1db4834d": 1, "1dc6b21e": 1, "1dd13037": 1, "1ddbdbcd": 1, "1deb2d6a": 1, "1e0adda5": 1, "1e10d02c": 1, "1e597ab0": 1, "1e607868": 1, "1e8280a1": 1, "1e8bf0ca": 1, "1ec9f194": 1, "1ee14f33": 1, "1eeb2efd": 1, "1f0e89dc": 1, "1f53e711": 1, "1f5541b5": 1, "1fba7272": 1, "1fbf4b3f": 1, "201cf5d1": 1, "2033764e": 1, "2063b787": 1, "20698a64": 1, "2091a20d": 1, "21076eed": 1, "217c0493": 1, "21dead89": 1, "21f7ce81": 1, "225f8b91": 1, "22c15de6": 1, "22f05946": 1, "2335c372": 1, "234f533b": 1, "238e8395": 1, "23e3d71a": 1, "24349bf0": 1, "2497602b": 1, "24b8b4d2": 1, "24e6005d": 1, "24f32a54": 1, "250df3c2": 1, "250f0ef6": 1, "2553a802": 1, "25ba0578": 1, "25c0a9e4": 1, "25d77dbc": 1, "2622901a": 1, "2626e966": 1, "26285d10": 1, "26dab8b1": 1, "26f38071": 1, "2727c195": 1, "27384871": 1, "2742e1e6": 1, "2759179f": 1, "2764d51e": 1, "27cb3b23": 1, "280095e6": 1, "2890a190": 1, "294e7d46": 1, "29b1427b": 1, "29d83a07": 1, "2a13d861": 1, "2a8da5e0": 1, "2ae40ea6": 1, "2af71a81": 1, "2ba074f1": 1, "2c260ab1": 1, "2c33ace9": 1, "2d051331": 1, "2db2f6bc": 1, "2dccf538": 1, "2dcde914": 1, "2e3525a0": 1, "2edf310b": 1, "2f1bbb4a": 1, "2f3debc0": 1, "2f53f852": 1, "2f90b14c": 1, "2fd689d1": 1, "300ca0d0": 1, "305a8481": 1, "3084415f": 1, "30c90361": 1, "30c9dfb9": 1, "30d7aa53": 1, "30d8115b": 1, "30f91683": 1, "310ca263": 1, "31138dc0": 1, "313e372c": 1, "31766c06": 1, "318b5a57": 1, "31fa48fe": 1, "320ca3f6": 1, "320cb2fe": 1, "321dc003": 1, "3235e627": 1, "32533171": 1, "325da5ad": 1, "32822fb6": 1, "3288fdc2": 1, "32e3ab24": 1, "330ca589": 1, "332463b2": 1, "333feee3": 1, "3346bd2a": 1, "337b4db1": 1, "337e54b3": 1, "33a9a1b1": 1, "33f4c9d9": 1, "340ca71c": 1, "345db714": 1, "3479422f": 1, "347c3162": 1, "347cf278": 1, "3489f8a2": 1, "34cbc0f1": 1, "34e55695": 1, "350ca8af": 1, "351695e3": 1, "3531dd7c": 1, "35aadc27": 1, "35cc4ca3": 1, "360caa42": 1, "365288a8": 1, "3652e0f5": 1, "36ea3e9f": 1, "370cabd5": 1, "3729a86e": 1, "37441bae": 1, "3787ca01": 1, "37943060": 1, "384334b7": 1, "384f7bba": 1, "386eb75c": 1, "386ebbda": 1, "389c82af": 1, "38b99ed9": 1, "3909a343": 1, "392bb5ad": 1, "39306d5b": 1, "3976e0c1": 1, "39822a86": 1, "398b5199": 1, "399a7b42": 1, "3a18a50d": 1, "3a206ab3": 1, "3af69624": 1, "3b29094b": 1, "3b39720a": 1, "3b5e308e": 1, "3b7de660": 1, "3b815651": 1, "3b952e97": 1, "3be4c0a4": 1, "3c0cb3b4": 1, "3c3cf7fa": 1, "3c835d63": 1, "3c8aa004": 1, "3d0cb547": 1, "3d2ad92f": 1, "3d78d2b3": 1, "3d9e04f8": 1, "3dcf0d92": 1, "3e08bc20": 1, "3e110d49": 1, "3e1b27af": 1, "3eaa74ac": 1, "3eed407c": 1, "3f3fca91": 1, "3f700138": 1, "3f7fdf00": 1, "3f97d499": 1, "3fb93fb0": 1, "3ff187c4": 1, "409ecf68": 1, "40aa6b46": 1, "40e4863a": 1, "41334172": 1, "413ce3d3": 1, "416b7bc2": 1, "418a9c7a": 1, "41d98179": 1, "41fcf3e1": 1, "41ff0c19": 1, "4201c743": 1, "4203d2b9": 1, "4245e5a9": 1, "428e8f1b": 1, "429daf05": 1, "42c1fb16": 1, "42faa192": 1, "430e1be8": 1, "438b9698": 1, "43a8e78b": 1, "441438bb": 1, "442eb5fa": 1, "452eccd8": 1, "453c8360": 1, "459ee168": 1, "45b7b510": 1, "464a71d7": 1, "4674dd46": 1, "469cdcf6": 1, "46e75626": 1, "46f61967": 1, "46f6d6c9": 1, "47232024": 1, "4806860d": 1, "483fef97": 1, "484d1383": 1, "48588df6": 1, "487ce410": 1, "48dfa0a5": 1, "493b7caa": 1, "4964abd3": 1, "496763da": 1, "4970c69f": 1, "49b74432": 1, "4a135796": 1, "4a3fd27c": 1, "4a46e6bf": 1, "4a5c1ff7": 1, "4ab22ed0": 1, "4ac948f2": 1, "4b300c0c": 1, "4bb9e48c": 1, "4bd9f8dc": 1, "4c0e749d": 1, "4c415c9f": 1, "4c48e178": 1, "4c52a5c0": 1, "4c5f71b3": 1, "4c9d4316": 1, "4cfa1739": 1, "4cfb4452": 1, "4d341728": 1, "4d42981e": 1, "4d48e30b": 1, "4d6263a7": 1, "4db211e5": 1, "4dce4215": 1, "4e3c2ae6": 1, "4e48e49e": 1, "4e57c08d": 1, "4eac859d": 1, "4edf4ce1": 1, "4f2da5f5": 1, "4f48e631": 1, "5048e7c4": 1, "50a49a52": 1, "50aba143": 1, "5148e957": 1, "515686a7": 1, "515c5dd7": 1, "5178febb": 1, "518c2443": 1, "51dae457": 1, "51fed99f": 1, "521022c0": 1, "5248eaea": 1, "526c49c2": 1, "527dae8a": 1, "528bd3b1": 1, "529b899e": 1, "52fee219": 1, "5367e861": 1, "537ed2bf": 1, "53cde5d3": 1, "53d0bdec": 1, "53eb3cbf": 1, "53fa347b": 1, "54040fc7": 1, "541840af": 1, "54684025": 1, "54915b92": 1, "55078eb8": 1, "554013ec": 1, "555cb0d7": 1, "5569785a": 1, "55e0ca07": 1, "5618417f": 1, "56215f54": 1, "56454779": 1, "56951beb": 1, "56c226d7": 1, "56f9ad65": 1, "57099af8": 1, "57339358": 1, "573bbae7": 1, "57433650": 1, "5750138a": 1, "577859ed": 1, "57e539bd": 1, "5886d2d7": 1, "58cc7218": 1, "59226638": 1, "594bb880": 1, "596e85a0": 1, "59c7bef9": 1, "59cf12cf": 1, "5a3afd1f": 1, "5a6955cd": 1, "5a69fc60": 1, "5a726572": 1, "5ad6f15c": 1, "5b27a45a": 1, "5b6cd268": 1, "5b870518": 1, "5bb421a2": 1, "5bf36922": 1, "5c0cc683": 1, "5cb68de8": 1, "5cc9a3c5": 1, "5d29c9f1": 1, "5d4dacb4": 1, "5d870954": 1, "5da59cec": 1, "5db5f4e6": 1, "5df65ff2": 1, "5e032be5": 1, "5e880a5e": 1, "5e8ed08f": 1, "5ea019b0": 1, "5f2b808e": 1, "5f87b5ac": 1, "5fbaaff4": 1, "5fcb09b5": 1, "60ddded4": 1, "60e2ae30": 1, "6105c8b0": 1, "616f2c1d": 1, "618a83c0": 1, "624d14c7": 1, "626be0aa": 1, "62a11ef7": 1, "62b16daa": 1, "62c60cbe": 1, "62ce1057": 1, "62ff362d": 1, "6341d4da": 1, "6371c35c": 1, "63912c0f": 1, "63aca917": 1, "63b3dcf2": 1, "63c0a8e5": 1, "63d3a170": 1, "63eee60c": 1, "64078c84": 1, "64a335ff": 1, "651f5ed3": 1, "652b04df": 1, "65688726": 1, "659d2799": 1, "65b535ad": 1, "66316a90": 1, "6660aef0": 1, "66a1adf1": 1, "66e72599": 1, "67316c23": 1, "677e1794": 1, "67f4aa13": 1, "680c0ffe": 1, "682e2aa7": 1, "691bbcc5": 1, "69316f49": 1, "696403d8": 1, "6972c344": 1, "698559cb": 1, "6a190518": 1, "6a2c44d7": 1, "6a3170dc": 1, "6a5880f9": 1, "6a9e3198": 1, "6ad44257": 1, "6b2c777c": 1, "6b31726f": 1, "6b398c26": 1, "6bd65a2e": 1, "6c2721ff": 1, "6c317402": 1, "6c386b20": 1, "6c5bc185": 1, "6c874e71": 1, "6d18c9c4": 1, "6d317595": 1, "6e1b39b8": 1, "6e86c8a9": 1, "6e948b83": 1, "6e969710": 1, "6ec7b7a9": 1, "6f34d25e": 1, "6fd460ce": 1, "6fe63735": 1, "6fecc413": 1, "6ffd50fb": 1, "700b65c4": 1, "701bae16": 1, "702ba579": 1, "7043d3e2": 1, "70509fd5": 1, "70582b4f": 1, "7061e8f6": 1, "70d4abc1": 1, "70e91c0f": 1, "70fef72e": 1, "711bb9b5": 1, "713efdd6": 1, "71515fed": 1, "71ac40e0": 1, "71b6f36e": 1, "720c3fd5": 1, "7220ad54": 1, "722496eb": 1, "722784ec": 1, "722cd616": 1, "726e130a": 1, "72ba176f": 1, "73af41ba": 1, "73d85d06": 1, "741d6c03": 1, "7440dfc9": 1, "7462b981": 1, "74a19e56": 1, "74a9d18c": 1, "751f8f49": 1, "753a1599": 1, "75e71fcf": 1, "75faf87a": 1, "760150e2": 1, "760e1cd5": 1, "761abf45": 1, "7628eea1": 1, "762c0866": 1, "76615992": 1, "76c04753": 1, "76d0273b": 1, "773a863b": 1, "77c560a4": 1, "78c089b6": 1, "78ecdb23": 1, "78efb37d": 1, "79072b86": 1, "7946aeef": 1, "795e0a57": 1, "79f44d6f": 1, "7a059690": 1, "7a5cc4fb": 1, "7a707c5d": 1, "7a76ffaa": 1, "7a851607": 1, "7b0479b6": 1, "7b3bc3ef": 1, "7b4bf954": 1, "7b50c467": 1, "7b52eefd": 1, "7b66bc77": 1, "7b6b977b": 1, "7b7e5031": 1, "7b991d7b": 1, "7bd2969c": 1, "7bdc96c2": 1, "7bfc9488": 1, "7c038ece": 1, "7c394ddd": 1, "7c67362e": 1, "7ca68c77": 1, "7ce44641": 1, "7d254c93": 1, "7d386d65": 1, "7d8ffa04": 1, "7d91669e": 1, "7dad6458": 1, "7dda64f3": 1, "7df8d0e9": 1, "7e1e5bf0": 1, "7e811239": 1, "7e941942": 1, "7ea66847": 1, "7eaba0c2": 1, "7f00ea29": 1, "7f941ad5": 1, "7f9c2413": 1, "7fb1ca6f": 1, "7fc31390": 1, "7ff5f363": 1, "816aa77c": 1, "8212ace7": 1, "82787f59": 1, "827a698e": 1, "828e2a44": 1, "82a258b0": 1, "830f78c0": 1, "836336c1": 1, "83743740": 1, "83743cf4": 1, "83943072": 1, "839e1591": 1, "83b64de9": 1, "83ed0a63": 1, "8409fd7b": 1, "8427caa7": 1, "8438d765": 1, "843e1079": 1, "843fccc4": 1, "84897570": 1, "849adc7b": 1, "84d6bc1a": 1, "84ef1fb8": 1, "85386b39": 1, "8568b807": 1, "856af14a": 1, "85cbb205": 1, "85dc5b29": 1, "8614909e": 1, "8652f4af": 1, "86746d49": 1, "869ba631": 1, "86bd67b1": 1, "86db153d": 1, "86e44b6c": 1, "86f54465": 1, "86fabe04": 1, "87097515": 1, "87499586": 1, "8752f570": 1, "87d4b8cb": 1, "87d592af": 1, "8833b4db": 1, "8893c744": 1, "88fd632f": 1, "899df1f4": 1, "89b06e67": 1, "89c6f476": 1, "89dccfc7": 1, "89f65eab": 1, "8a375363": 1, "8a4fe7e2": 1, "8a52fa29": 1, "8a708fac": 1, "8a95c705": 1, "8ad29f00": 1, "8b07387e": 1, "8bd2a093": 1, "8bfd685e": 1, "8c1879c7": 1, "8c81598b": 1, "8cd34f84": 1, "8cefaea8": 1, "8d0ceb92": 1, "8d1803a9": 1, "8d3ff30b": 1, "8d4ea641": 1, "8d5bbc7f": 1, "8df2997f": 1, "8e01da21": 1, "8e16ff2d": 1, "8e2f56de": 1, "8e4f57d0": 1, "8e704c28": 1, "8e79ece7": 1, "8f7c22b9": 1, "8fc2afb7": 1, "8ff6b676": 1, "90299942": 1, "9031f356": 1, "903de8a2": 1, "9057a8a0": 1, "908438a1": 1, "90cb8d4f": 1, "910f4890": 1, "914bd27a": 1, "921d29f0": 1, "9229f5e3": 1, "92386a01": 1, "92496fc6": 1, "92b37aef": 1, "92f25e46": 1, "93849229": 1, "939acc31": 1, "939f2835": 1, "93a80919": 1, "93e1e0d6": 1, "94453a7d": 1, "94584f10": 1, "94933ef4": 1, "94e0c8b2": 1, "95190abd": 1, "9531bf52": 1, "95546796": 1, "95b7fc44": 1, "963335ee": 1, "9645e904": 1, "968c7b6f": 1, "96ac00ec": 1, "96f9e141": 1, "972cd96d": 1, "973db4a3": 1, "976ba7a5": 1, "97ac3381": 1, "97ebe255": 1, "980f18f9": 1, "984e26f7": 1, "98927891": 1, "989a92eb": 1, "98a19f4d": 1, "98ac3986": 1, "98ad668b": 1, "991736f6": 1, "992179c7": 1, "9928fa53": 1, "994ca45c": 1, "99927a24": 1, "99bec060": 1, "99eb0a1c": 1, "99ec572e": 1, "99ed19ce": 1, "9a004435": 1, "9a1ea2ff": 1, "9a25e1b7": 1, "9ad4b5b8": 1, "9aeb0baf": 1, "9b1eee26": 1, "9b5d3862": 1, "9b861878": 1, "9b882657": 1, "9c2e2954": 1, "9c331494": 1, "9cb395a1": 1, "9cc51299": 1, "9ceb0ed5": 1, "9cee6a32": 1, "9ceeff8c": 1, "9d0c7f46": 1, "9d381677": 1, "9d4a09f7": 1, "9d7be769": 1, "9d8de0fe": 1, "9da049ac": 1, "9deb5c20": 1, "9e616ba1": 1, "9e65d98b": 1, "9eda6cdb": 1, "9ee84b32": 1, "9f630a9d": 1, "9f6d06bc": 1, "9f8e0b55": 1, "9fcfaebb": 1, "9ff31a05": 1, "a04648d4": 1, "a05e8eb3": 1, "a06528f7": 1, "a121b9b6": 1, "a1339b83": 1, "a1c4011d": 1, "a229d2ec": 1, "a24b80ea": 1, "a31664d5": 1, "a349eb72": 1, "a3793678": 1, "a39a8930": 1, "a3e45500": 1, "a40f345d": 1, "a4114ce0": 1, "a470ea61": 1, "a4a7a4d6": 1, "a4b87d5f": 1, "a4f16e86": 1, "a5576967": 1, "a5bc6e8f": 1, "a60ce3d4": 1, "a62e928d": 1, "a6658dad": 1, "a695c549": 1, "a6b2a137": 1, "a703de4d": 1, "a71f22e8": 1, "a784585e": 1, "a784a673": 1, "a7b8b6a0": 1, "a7cb118f": 1, "a7e62d68": 1, "a803a2eb": 1, "a80ca54d": 1, "a8b0a291": 1, "a8ffc637": 1, "a906111b": 1, "a9110f58": 1, "a91abd2a": 1, "a9726601": 1, "a9af96e7": 1, "a9d5c307": 1, "aa0aa6a1": 1, "aa2d7edc": 1, "aa505969": 1, "aa9a18ac": 1, "ab1f2c3f": 1, "ab307560": 1, "ab6697ce": 1, "ab68403f": 1, "ab68cb9a": 1, "ac5821ff": 1, "ac75cd0a": 1, "ac838161": 1, "ac95a475": 1, "ac9b9e27": 1, "acef2fad": 1, "ad1404f5": 1, "ad335573": 1, "ad41b340": 1, "ad523eea": 1, "ad652e9c": 1, "ad70e0a5": 1, "ad8655a0": 1, "ad9e9e47": 1, "adcf4ee1": 1, "ade176a3": 1, "ae17de4d": 1, "ae37a192": 1, "ae84d384": 1, "ae90816a": 1, "aed7e99f": 1, "af057e7b": 1, "af06a1b0": 1, "af23afb9": 1, "af30eb54": 1, "af40049b": 1, "af67728c": 1, "b00cbffa": 1, "b0911767": 1, "b0f51e4e": 1, "b0fee263": 1, "b115af06": 1, "b11891f2": 1, "b136caf0": 1, "b1685fb8": 1, "b1727e44": 1, "b174e055": 1, "b1a3e24a": 1, "b2444313": 1, "b25ab5a4": 1, "b26ed255": 1, "b28e92fe": 1, "b31180d2": 1, "b324b813": 1, "b33eef61": 1, "b414bfe2": 1, "b44f253f": 1, "b4cd6a65": 1, "b4fabf47": 1, "b53e9eac": 1, "b5432bcf": 1, "b559974d": 1, "b5d2e4ec": 1, "b5e07487": 1, "b5ee919d": 1, "b6647419": 1, "b6ad9dbe": 1, "b6bd5100": 1, "b6db9706": 1, "b6e0378c": 1, "b78e608b": 1, "b8056e88": 1, "b824bff2": 1, "b8271a6e": 1, "b831971d": 1, "b8980ee2": 1, "b8d92073": 1, "b8ec57af": 1, "b905184e": 1, "b95ffecb": 1, "b96ccb48": 1, "b97e76dc": 1, "b9882937": 1, "b99513d9": 1, "b9e43b9f": 1, "ba3d78db": 1, "ba580063": 1, "ba7d1346": 1, "ba941bbb": 1, "bab6563e": 1, "baeb3461": 1, "bb835318": 1, "bb9fea98": 1, "bc021e19": 1, "bc0945bf": 1, "bc209674": 1, "bc21c982": 1, "bc31da35": 1, "bc579fef": 1, "bc580a6a": 1, "bca3c03f": 1, "bd02a6ca": 1, "bd168f12": 1, "bd23de66": 1, "bd44592c": 1, "bd5b5401": 1, "bdb18453": 1, "be1ce526": 1, "be3963a9": 1, "beb39af9": 1, "bebcb2a7": 1, "beed41b0": 1, "bf2741f9": 1, "bf2ed4ca": 1, "bf41ddfd": 1, "bf4be59e": 1, "bf7c4a0a": 1, "bf93fcea": 1, "bfcff594": 1, "bffe39ef": 1, "c00c68b7": 1, "c05034e1": 1, "c054097a": 1, "c06086dc": 1, "c0a72ae0": 1, "c0e17f72": 1, "c145a3ad": 1, "c1649281": 1, "c1f5bf1a": 1, "c291ac92": 1, "c2a9149f": 1, "c2ce8761": 1, "c37a81fc": 1, "c39645d7": 1, "c3a9daec": 1, "c3b01d16": 1, "c429a9c8": 1, "c452f96c": 1, "c485640b": 1, "c4adc675": 1, "c4d36f89": 1, "c50e33c2": 1, "c51a34f1": 1, "c5a0229a": 1, "c5e06944": 1, "c5e1a53a": 1, "c6023cef": 1, "c6186db2": 1, "c653f976": 1, "c68552b5": 1, "c6b29844": 1, "c6ebf707": 1, "c70dddbd": 1, "c772e9a4": 1, "c7e16877": 1, "c8f260b9": 1, "c906958f": 1, "c92dd4fa": 1, "c9831755": 1, "c9880753": 1, "c9b91a9a": 1, "c9ffc3df": 1, "ca25c32e": 1, "ca7b7ab9": 1, "ca91f4f0": 1, "ca9504c9": 1, "caa623cd": 1, "cade05eb": 1, "cb0db0eb": 1, "cb20a0fd": 1, "cb2e4ec4": 1, "cb505f67": 1, "cba09f8d": 1, "cbaec838": 1, "cbd75dda": 1, "cbf35720": 1, "cbff6a4b": 1, "cc31f8b2": 1, "cc688bf3": 1, "ccde9d68": 1, "cce04d00": 1, "cd023d7a": 1, "cd0f096d": 1, "cd2a8cce": 1, "cd5b7790": 1, "cd7e9e0a": 1, "cdf81c0b": 1, "ce164093": 1, "ce1adaa9": 1, "ce4793eb": 1, "ce963ca4": 1, "cea0d28c": 1, "cebfb867": 1, "cedd2e03": 1, "cef0c535": 1, "cf21a382": 1, "cf39f8b7": 1, "cf72334a": 1, "cf7d4f05": 1, "cfa420d0": 1, "cfbcf1c0": 1, "d046a999": 1, "d0a16959": 1, "d15eb499": 1, "d16893d2": 1, "d1dadcdf": 1, "d1e1e192": 1, "d28fe0ef": 1, "d2a78c11": 1, "d2ccb934": 1, "d2e416e8": 1, "d374d7a6": 1, "d378c89d": 1, "d38abfb0": 1, "d39df170": 1, "d4818f5a": 1, "d48960f0": 1, "d4d32a75": 1, "d503fdcc": 1, "d5269c23": 1, "d53f799b": 1, "d55ecd59": 1, "d5602a85": 1, "d572dad1": 1, "d5b8a3d8": 1, "d5c61f8d": 1, "d6042699": 1, "d61649be": 1, "d62d62ca": 1, "d67a5f1c": 1, "d73e3380": 1, "d7813489": 1, "d7d2e956": 1, "d7f1de9a": 1, "d80232f2": 1, "d80b231d": 1, "d80efee5": 1, "d8204806": 1, "d85d8e07": 1, "d8640235": 1, "d894f284": 1, "d8b7210c": 1, "d8d8f08c": 1, "d961428c": 1, "da0b9988": 1, "da2a1103": 1, "da6b25e3": 1, "db229f1c": 1, "db263394": 1, "db2c5feb": 1, "db32b1b3": 1, "db4448a8": 1, "db607ac8": 1, "db847217": 1, "db9215fd": 1, "dbe10f11": 1, "dbfd4682": 1, "dc21dac1": 1, "dc30e4dd": 1, "dc4b39ab": 1, "dc741ac8": 1, "dcbe11a5": 1, "dd0a42a4": 1, "dd2582d2": 1, "dd5c74bf": 1, "ddc0bc01": 1, "de117e9e": 1, "de51598e": 1, "de99ecb9": 1, "ded030aa": 1, "df1f1a0d": 1, "df41c42e": 1, "dfa932e5": 1, "dfaf9186": 1, "dfba98b6": 1, "dfcca50c": 1, "dfcf6d21": 1, "e0085531": 1, "e02a820b": 1, "e0489e04": 1, "e08cc10e": 1, "e0cfad33": 1, "e124f669": 1, "e18146e1": 1, "e1be9a61": 1, "e1d506b7": 1, "e1fdc29d": 1, "e208b6ab": 1, "e229bce4": 1, "e22f39e4": 1, "e2395028": 1, "e2941d89": 1, "e2af963f": 1, "e2f88e29": 1, "e38c998c": 1, "e40c292c": 1, "e40c6b6e": 1, "e43435a3": 1, "e45d7c40": 1, "e53c78f4": 1, "e53dc742": 1, "e55864bc": 1, "e60c2c52": 1, "e61588ea": 1, "e6252080": 1, "e62edfb3": 1, "e632c122": 1, "e6b49620": 1, "e70c2de5": 1, "e72c9245": 1, "e74f26b6": 1, "e7b497b3": 1, "e7c8d9a2": 1, "e7d978d5": 1, "e7da7c03": 1, "e7f251b0": 1, "e83989d8": 1, "e84d82f0": 1, "e875a41e": 1, "e892284f": 1, "e8ee00ca": 1, "e90c8cd8": 1, "e91ae1b5": 1, "e9a82807": 1, "e9b49ad9": 1, "e9dee571": 1, "e9fbb984": 1, "ea12f70f": 1, "ea132062": 1, "ea25fe1c": 1, "ea4b6a62": 1, "ea7b4842": 1, "ea84ebee": 1, "eae96dc7": 1, "eb0cbd62": 1, "eb11d0f6": 1, "eb231cf7": 1, "ebc6a7db": 1, "ebcff428": 1, "ec107746": 1, "ec446d93": 1, "ec5adba0": 1, "ecb49f92": 1, "ecd697b7": 1, "ed1ec47b": 1, "ed2208d8": 1, "ed43806d": 1, "ed636d51": 1, "ed8bffd6": 1, "ed99421f": 1, "edc573c9": 1, "ede251d7": 1, "edf246f0": 1, "ee003cfe": 1, "ee08e52a": 1, "ee2f4566": 1, "ee94d296": 1, "ee9759c2": 1, "ee98ad9b": 1, "eee42c53": 1, "eee4ae98": 1, "eef24883": 1, "eefb373b": 1, "ef03a65c": 1, "ef231a9c": 1, "ef8bc77e": 1, "efb93684": 1, "efbb7702": 1, "f00cd813": 1, "f034859f": 1, "f04466f3": 1, "f0aa6f83": 1, "f0eea943": 1, "f0f5f350": 1, "f1bf85ac": 1, "f1f24d3c": 1, "f2230f03": 1, "f24c8c4d": 1, "f261f7e4": 1, "f2bcd2d5": 1, "f2f09033": 1, "f35377ac": 1, "f3643805": 1, "f3a284ca": 1, "f3bdb9fe": 1, "f3ca85f1": 1, "f3f25062": 1, "f400206f": 1, "f4020f37": 1, "f4116990": 1, "f44cf5bb": 1, "f4734667": 1, "f480c462": 1, "f49eb4ba": 1, "f4acd93f": 1, "f4f251f5": 1, "f53f330a": 1, "f59f5b38": 1, "f5e5991e": 1, "f611cd3f": 1, "f6749264": 1, "f6d0108f": 1, "f6ea8f48": 1, "f72ca8c7": 1, "f7a57254": 1, "f7a84a58": 1, "f804a3e9": 1, "f84b4349": 1, "f855622e": 1, "f87ab5c1": 1, "f88bb473": 1, "f9eae130": 1, "fa24323c": 1, "faa81b1a": 1, "facdd111": 1, "fb1197cc": 1, "fb16954c": 1, "fb4f4205": 1, "fbccadb7": 1, "fc30ff0b": 1, "fc44b17f": 1, "fc492d74": 1, "fc882359": 1, "fcdd0ccc": 1, "fce80062": 1, "fdadb48a": 1, "fe2fb38f": 1, "fef07414": 1, "ff02d86d": 1, "ff462a0d": 1, "ff65eded": 1}, "th": {}};            // { tr: { normalised English line: Thai line }, en: { id: 1 }, th: { id: 1 } }
+  const cap = document.getElementById("mCap"), capT = cap.firstChild;
+  const audio = new Audio(); audio.preload = "auto";
+  const ra = new Audio(); ra.preload = "auto";
+  const norm = v => { v = String(v == null ? "" : v).trim().toLowerCase();
+    return /^(en|eng|english)$/.test(v) ? "en" : /^(th|thai|ไทย|ภาษาไทย|id|indonesian|bahasa indonesia|indonesia|ms|malay|bahasa melayu|melayu|fil|filipino|tagalog|vi|vietnamese|tiếng việt|my|burmese|myanmar|lo|lao|tet|tetum|zh|chinese|中文)$/.test(v) ? "th" : "off"; };
+  const Q = new URLSearchParams(location.search);
+  let cc = norm(Q.get("cc")), au = norm(Q.get("audio")), key = null, segs = [], seg = -1, t0 = 0, timer = null, screenAt = 0;
+
+  function player() { let w = window; for (let i = 0; i < 6; i++) { try { if (typeof w.GetPlayer === "function") return w.GetPlayer(); } catch (e) {} if (w === w.parent) break; w = w.parent; } return null; }
+  function readVars() { const p = player(); if (!p || typeof p.GetVar !== "function") return;
+    let c, a; try { c = p.GetVar("CCLang"); a = p.GetVar("AudioLang"); } catch (e) { return; }
+    const nc = c === undefined || c === null || c === "" ? cc : norm(c), na = a === undefined || a === null || a === "" ? au : norm(a);
+    if (nc !== cc || na !== au) { const audioChanged = na !== au; cc = nc; au = na; layout(); start(audioChanged); } }
+
+  function capH() { return cc === "off" ? 0 : Math.max(64, Math.round(innerHeight * 0.11)); }
+  function layout() { const h = capH(); if (h !== (window.__capH || 0)) { window.__capH = h; dispatchEvent(new Event("resize")); }
+    cap.style.height = h + "px"; cap.style.fontSize = Math.max(16, Math.round(h * 0.26)) + "px"; cap.classList.toggle("on", cc !== "off"); }
+  addEventListener("resize", () => { if (capH() !== (window.__capH || 0)) layout(); else { cap.style.height = capH() + "px"; } });
+
+  function split(text, lang) { const t = text.replace(/\s+/g, " ").trim(), max = lang === "th" ? 80 : 115, out = [];
+    const bits = lang === "th" ? t.split(" ") : (t.match(/[^.!?]+[.!?]+["”’)]?\s*|[^.!?]+$/g) || [t]);
+    bits.forEach(b => { b = b.trim(); if (!b) return; if (out.length && (out[out.length - 1] + " " + b).length <= max) out[out.length - 1] += " " + b; else out.push(b); });
+    return out; }
+  function show(i) { if (i === seg || i < 0 || i >= segs.length) return; seg = i; capT.textContent = segs[i]; capT.lang = cc === "th" ? (window.TDWI_L2 || "th") : cc; }
+  function progress(f) { if (!segs.length) return; const tot = segs.reduce((a, s) => a + s.length, 0); let acc = 0;
+    for (let i = 0; i < segs.length; i++) { acc += segs[i].length; if (f * tot < acc) return show(Math.max(i, seg)); } show(segs.length - 1); }
+
+  /* ---------- device voice (used only for lines that have no recording yet) ---------- */
+  const SS = window.speechSynthesis; let voices = [];
+  const loadVoices = () => { try { voices = SS ? SS.getVoices() : []; } catch (e) { voices = []; } };
+  loadVoices(); if (SS && "onvoiceschanged" in SS) SS.onvoiceschanged = loadVoices;
+  function voiceFor(lang) { if (lang === "th") lang = window.TDWI_L2 || "th"; if (!voices.length) loadVoices(); const L = voices.filter(v => (v.lang || "").toLowerCase().replace("_", "-").startsWith(lang));
+    return L.find(v => /premium|enhanced|natural|google|neural/i.test(v.name)) || L[0] || null; }
+  function synth(text, lang, done) { if (!SS || !text) { if (done) done(); return; } const v = voiceFor(lang);
+    if (!v) { if (done) done(); return; }
+    try { const u = new SpeechSynthesisUtterance(text); u.voice = v; u.lang = v.lang; u.rate = lang === "th" ? 0.95 : 1;
+      let fin = false; const end = () => { if (fin) return; fin = true; if (done) done(); };
+      u.onend = end; u.onerror = end; SS.speak(u); } catch (e) { if (done) done(); } }
+
+  /* ---------- screen voice-over ---------- */
+  function keyFor(sec) { const id = sec.id; if (sec.dataset.narr) return sec.dataset.narr;
+    if (id === "amsg" && typeof VALUES !== "undefined") { const t = sec.textContent; const v = VALUES.find(v => v.body && (t.includes(v.body) || t.includes((window.TDWI_EXTRA || {})[v.body] || " "))); return v ? "amsg_" + v.key : null; }
+    if (id === "hub") { const n = sec.querySelectorAll(".hbox.done").length; return n === 0 ? "hub" : n < 3 ? "hub2" : "hub3"; }
+    return id; }
+  function hasFile(lang, k) { return (FILES[lang] || []).indexOf(k) >= 0; }
+  let narrSynth = false;
+  function start(restartAudio) { clearInterval(timer); const n = key && NARR[key];
+    segs = []; seg = -1; capT.textContent = "";
+    if (n && cc !== "off" && n[cc]) { segs = split(n[cc], cc); show(0); }
+    if (restartAudio !== false) { stopRead(); audio.pause(); if (narrSynth) { try { SS.cancel(); } catch (e) {} narrSynth = false; }
+      if (n && au !== "off") {
+        if (hasFile(au, key)) { audio.src = "audio/" + au + "/" + key + ".mp3"; audio.currentTime = 0; audio.play().catch(() => {}); }
+        else if (n[au]) { narrSynth = true; synth(n[au], au, () => { narrSynth = false; }); } } }
+    const playing = () => !audio.paused && audio.src.indexOf("/" + key + ".mp3") >= 0 && au === cc;
+    t0 = Date.now(); const est = n && n[cc] ? Math.max(3, n[cc].length / (cc === "th" ? 9 : 14)) * 1000 : 0;
+    timer = setInterval(() => { if (!segs.length) return clearInterval(timer);
+      if (playing() && audio.duration) progress(audio.currentTime / audio.duration); else progress(Math.min(.999, (Date.now() - t0) / est)); }, 200); }
+
+  function check() { const sec = document.querySelector("#stage section.on"); if (!sec) return; const k = keyFor(sec);
+    if (k !== key) { key = k; screenAt = Date.now(); start(true); } }
+  let q = false; new MutationObserver(() => { if (q) return; q = true; requestAnimationFrame(() => { q = false; check(); scanDialogs(); }); })
+    .observe(document.getElementById("stage"), { subtree: true, attributes: true, attributeFilter: ["class", "style", "hidden"], childList: true, characterData: true });
+
+  /* ---------- read-aloud ---------- */
+  const normS = s => String(s || "").replace(/\s+/g, " ").trim().replace(/[\s.!?…:;,]+$/, "").toLowerCase();
+  function h32(s) { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return ("0000000" + h.toString(16)).slice(-8); }
+  const sents = t => String(t).replace(/\s+/g, " ").trim().replace(/([.!?…]["”’)]*)\s+/g, "$1\u0001").split("\u0001").map(x => x.trim()).filter(Boolean);
+  const bits = s => s.replace(/([,:;])\s+/g, "$1\u0001").split("\u0001").map(x => x.trim()).filter(Boolean);
+  let rTok = 0, lastRead = "", lastAt = 0; const MISS = window.__readMiss = [];
+  function stopRead() { rTok++; ra.pause(); try { if (SS && !narrSynth) SS.cancel(); } catch (e) {} }
+  const VT = RD.vt || {}, DT = {"Monday": "Lunes", "Tuesday": "Martes", "Wednesday": "Miyerkoles", "Thursday": "Huwebes", "Friday": "Biyernes"};
+  const vn = x => VT[x] || x, CNT = {"chosen": "napili", "found": "nahanap", "placed": "nailagay", "explored": "nasilip"};
+  const ORD = { first: "una", second: "ikalawa", third: "ikatlo", fourth: "ikaapat", fifth: "ikalima" };
+  const PAT = [
+    [/^(.+) is put in the (first|second|third|fourth|fifth) rank$/, m => "Inilagay ang " + vn(m[1]) + " sa " + ORD[m[2]] + " puwesto"],
+    [/^On (\w+day), (.+)$/, m => { const t = thOne(m[2]); return t ? "Sa " + DT[m[1]] + ", " + t : null; }],
+    [/^(.+) chosen$/, m => "Napili ang " + vn(m[1])], [/^(.+) removed$/, m => "Tinanggal ang " + vn(m[1])], [/^(.+) picked up$/, m => "Hawak na ang " + vn(m[1])],
+    [/^(.+) placed at rank (\d)$/, m => "Inilagay ang " + vn(m[1]) + " sa puwesto " + m[2]], [/^(.+) planned for (\w+day)$/, m => "Nakaplano ang " + vn(m[1]) + " sa " + DT[m[2]]],
+    [/^(.+) removed from (\w+day)$/, m => "Tinanggal ang " + vn(m[1]) + " sa " + DT[m[2]]], [/^(.+) removed from rank (\d)$/, m => "Tinanggal ang " + vn(m[1]) + " sa puwesto " + m[2]],
+    [/^Remove (.+) from (\w+day)$/, m => "Tanggalin ang " + vn(m[1]) + " sa " + DT[m[2]]], [/^Remove (.+) from rank (\d)$/, m => "Tanggalin ang " + vn(m[1]) + " sa puwesto " + m[2]],
+    [/^Choose (.+)$/, m => "Piliin ang " + vn(m[1])], [/^(.+) Rank (\d)$/, m => vn(m[1]) + ", puwesto " + m[2]],
+    [/^(\d+) of (\d+) (chosen|found|placed|explored)$/, m => m[1] + " sa " + m[2] + " ang " + CNT[m[3]]], [/^(\d+) of 6 correct$/, m => m[1] + " sa 6 ang tama"],
+    [/^You got (\d+) of 6 right$/, m => "Tama ang " + m[1] + " sa 6 mong sagot"], [/^Rank (\d), most important, empty$/, m => "Puwesto " + m[1] + ", pinakamahalaga, bakante"],
+    [/^Rank (\d), empty$/, m => "Puwesto " + m[1] + ", bakante"], [/^Rank (\d)$/, m => "Puwesto " + m[1]], [/^rank (\d)$/, m => "puwesto " + m[1]],
+    [/^Press to place (.+)$/, m => "Pindutin para ilagay ang " + vn(m[1])], [/^Press to plan (.+)$/, m => "Pindutin para iplano ang " + vn(m[1])],
+    [/^(\w+day), empty$/, m => DT[m[1]] + ", bakante"], [/^Diamonds: (\d+)$/, m => "Diyamante: " + m[1]],
+    [/^You got (\d+) diamonds?$/, m => "Nakakuha ka ng " + m[1] + " diyamante!"], [/^Lesson progress (\d+)%$/, m => "Progreso sa aralin " + m[1] + "%"],
+    [/^Card (\d) answer$/, m => "Sagot sa card " + m[1]], [/^Card (\d)$/, m => "Card " + m[1]],
+    [/^marked (Supports|Challenges)$/, m => "minarkahang " + (m[1] === "Supports" ? "Nakatutulong" : "Hamon")], [/^not marked$/, () => "wala pang marka"],
+    [/^(Supports|Challenges)$/, m => m[1] === "Supports" ? "Nakatutulong" : "Hamon"], [/^Section$/, () => "Bahagi"]];
+  function thOne(s) { const n = normS(s); if (RD.tr[n]) return RD.tr[n]; const s0 = s.replace(/[\s.!?…:;,]+$/, "").trim();
+    if (VT[s0]) return VT[s0]; if (DT[s0]) return DT[s0]; for (const [rx, f] of PAT) { const m = s0.match(rx); if (m) return f(m); } return null; }
+  function thOf(s) { const one = trTh(s); if (one) return one;
+    const ci = s.indexOf(": "); if (ci > 0) { const a = thOne(s.slice(0, ci)), b = thOne(s.slice(ci + 2)); if (a && b) return a + ": " + b; }
+    const b = bits(s); if (b.length > 1) { const tb = b.map(thOne); if (tb.every(Boolean)) return tb.join(" "); }
+    if (/[\u0E00-\u0E7F]/.test(s)) return s; MISS.push(s); return null; }
+  Object.keys(window.TDWI_EXTRA || {}).forEach(k => { RD.tr[normS(k)] = window.TDWI_EXTRA[k]; });
+  const NQ = s => normS(s).replace(/[“”"’'\[\]]/g, "");
+  const NMAP = {}; Object.values(NARR).forEach(n => { if (n && n.en && n.th) NMAP[NQ(n.en)] = n.th; });
+  const XPAT = (window.TDWI_PAT || []).map(([a, b]) => [new RegExp(a), b]);
+  window.__NARR = NARR;
+  function trTh(s) { const so = window.__secTh && window.__secTh(s); if (so) return so; const s1 = s.replace(/[\s.!?…:;,]+$/, "").trim(); for (const [rx, rp] of XPAT) if (rx.test(s1)) return s1.replace(rx, rp);
+    const one = thOne(s); if (one) return one; const nm = NMAP[NQ(s)]; if (nm) return nm;
+    const ci = s.indexOf(": "); if (ci > 0) { const a = trTh(s.slice(0, ci)), b = trTh(s.slice(ci + 2)); if (a && b) return a + ": " + b; }
+    const ss = sents(s); if (ss.length > 1) { const t = ss.map(trTh); if (t.every(Boolean)) return t.join(" "); }
+    const b = bits(s); if (b.length > 1) { const t = b.map(x => thOne(x)); if (t.every(Boolean)) return t.join(" "); }
+    return null; }
+  const DISP = t => String(t).replace(/อาร์โอวี/g, "ROV").replace(/ติ๊กต็อก/g, "TikTok");   // shown as in the Thai narration; recordings keep the spoken form
+  window.__tr = { th: s => { const t = trTh(s); return t && DISP(t); }, setLang: () => {} };
+  function units(text) { const out = [];
+    sents(text).forEach(s => {
+      if (au === "en") { const id = h32(normS(s)); if (RD.en[id]) { out.push({ f: "audio/en/r/" + id + ".mp3" }); return; }
+        const b = bits(s), ids = b.map(x => h32(normS(x))); if (b.length > 1 && ids.every(i => RD.en[i])) { ids.forEach(i => out.push({ f: "audio/en/r/" + i + ".mp3" })); return; }
+        MISS.push(s); out.push({ t: s, l: "en" }); }
+      else { const th = thOf(s); if (!th) return; const id = h32(normS(th)); if (RD.th[id]) { out.push({ f: "audio/th/r/" + id + ".mp3" }); return; }
+        const k = th.indexOf(", "), ia = k > 0 ? h32(normS(th.slice(0, k))) : "", ib = k > 0 ? h32(normS(th.slice(k + 2))) : "";
+        if (k > 0 && RD.th[ia] && RD.th[ib]) { out.push({ f: "audio/th/r/" + ia + ".mp3" }, { f: "audio/th/r/" + ib + ".mp3" }); return; }
+        out.push({ t: th, l: "th" }); } });
+    return out; }
+  function capRead(text) { if (cc === "off") return; const c = cc === "th" ? DISP(sents(text).map(thOf).filter(Boolean).join(" ")) : text; if (!c) return;
+    clearInterval(timer); segs = split(c, cc); seg = -1; show(0); const est = Math.max(2, c.length / (cc === "th" ? 9 : 14)) * 1000, s0 = Date.now();
+    timer = setInterval(() => progress(Math.min(.999, (Date.now() - s0) / est)), 200); }
+  function inNarr(text) { const n = key && NARR[key]; if (!n || !n.en) return false;
+    if (n.th && /[\u0E00-\u0E7F]/.test(text)) { const c = t => normS(t).replace(/\s/g, ""); return text.length > 6 && c(n.th).indexOf(c(text)) >= 0; } const a = normS(n.en).replace(/[“”"’']/g, ""), b = normS(text).replace(/[“”"’']/g, ""); return b.length > 12 && a.indexOf(b) >= 0; }
+  function speak(text, opt) { text = String(text || "").replace(/\s+/g, " ").trim(); if (!text) return;
+    const covered = () => sents(text).every(x => au === "en" ? (RD.en[h32(normS(x))] || bits(x).every(b => RD.en[h32(normS(b))])) : !!thOf(x));
+    if (inNarr(text) && (opt === "tap" || !covered())) { if (au !== "off" || cc !== "off") start(true); return; }
+    const now = Date.now(); if (text === lastRead && now - lastAt < 1500) return; lastRead = text; lastAt = now;
+    window.__readLog && window.__readLog.push(text);
+    if (opt !== "nocap") capRead(text);
+    if (au === "off") return;
+    stopRead(); audio.pause(); if (narrSynth) { try { SS.cancel(); } catch (e) {} narrSynth = false; }
+    const tok = rTok, list = units(text);
+    (function next() { if (tok !== rTok || !list.length) return; const u = list.shift();
+      if (u.f) { ra.src = u.f; ra.onended = next; ra.onerror = next; ra.play().catch(next); } else synth(u.t, u.l, next); })(); }
+  window.__read = speak;
+  const visible = n => !!(n && n.getClientRects().length) && getComputedStyle(n).visibility !== "hidden";
+  const SYM = /^[\s★!✓✕+→←⟳·○●]+$/;
+  const SRC = x => window.__srcOf ? window.__srcOf(x) : x.textContent;
+  const ATR = (n, a) => window.__srcAttr ? window.__srcAttr(n, a) : n.getAttribute(a);
+  function srcText(n) { let o = ""; const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x; while ((x = w.nextNode())) o += SRC(x); return o.replace(/\s+/g, " ").trim(); }
+  function textOf(n) { const parts = []; let lastP = null; const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x;
+    while ((x = w.nextNode())) { const p = x.parentElement; if (!p || p.closest("button, [aria-hidden='true'], .sr-skip")) continue;
+      const s = SRC(x).replace(/\s+/g, " ").trim(); if (!s || SYM.test(s)) continue;
+      if (parts.length && /^[:;,.!?]/.test(s)) { parts[parts.length - 1] += s; lastP = p; continue; }
+      if (parts.length && p !== lastP && !/[.!?:…]["”’)]*$/.test(parts[parts.length - 1])) parts[parts.length - 1] += ".";
+      parts.push(s); lastP = p; }
+    let t = parts.join(" "); if (!t) t = ATR(n, "aria-label") || ""; return t.replace(/\s+/g, " ").trim(); }
+  function shownName(n) { if (!n || !n.getAttribute) return "";
+    if (n.tagName === "IMG") return ATR(n, "alt") || "";
+    { const al = ATR(n, "aria-label") || "", rk = al.match(/^Rank \d/), sl = n.closest(".slot, [data-idx]");
+      if (n.matches(".slot") && rk) return rk[0];   // keyboard users hear just the rank
+      if (n.matches(".rm")) return sl && sl.dataset.idx !== undefined ? "Rank " + (+sl.dataset.idx + 1) + ". Remove" : "Remove"; }   // its label names a value this screen may not show
+    const parts = []; const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x;
+    while ((x = w.nextNode())) { const p = x.parentElement; if (!p || p.closest("[aria-hidden='true'], .sr") || !p.getClientRects().length || getComputedStyle(p).visibility === "hidden") continue;
+      const t = SRC(x).replace(/\s+/g, " ").trim(); if (!t || SYM.test(t)) continue;
+      if (parts.length && !/[.!?:…]["”’)]*$/.test(parts[parts.length - 1])) parts[parts.length - 1] += ".";
+      parts.push(t); }
+    if (parts.length) return parts.join(" ");
+    const lb = nameOf(n);   // symbol-only control: keep only the words this screen shows
+    return /^Thing \d/.test(lb) ? "Plus" : lb.replace(/^Choose /, "").replace(/, (not marked|marked \w+)$/, ""); }
+  function nameOf(n) { if (!n || !n.getAttribute) return "";
+    const al = ATR(n, "aria-label") || (n.tagName === "IMG" ? ATR(n, "alt") : ""); if (al) return al;
+    const lb = n.getAttribute("aria-labelledby"); if (lb) return lb.split(" ").map(i => { const e = document.getElementById(i); return e ? srcText(e) : ""; }).join(" ");
+    const parts = []; const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x;
+    while ((x = w.nextNode())) { const p = x.parentElement; if (p && p !== n && p.closest("[aria-hidden='true']") && n.contains(p.closest("[aria-hidden='true']"))) continue; const t = SRC(x).trim(); if (t && !SYM.test(t)) parts.push(t); }
+    return parts.join(" ").replace(/\s+/g, " ").replace(/\s+([.,:;!?])/g, "$1").trim(); }
+  // 1. announcements made by the page (what a screen reader would hear)
+  const live = document.getElementById("live");
+  if (live) new MutationObserver(() => { return; }).observe(live, { childList: true, characterData: true, subtree: true });
+  // 2. pop-ups and changing panels: read as soon as they appear or change
+  const dlgText = new WeakMap();
+  function scanDialogs() { document.querySelectorAll("#stage [role=dialog], #stage [aria-live]:not(#live)").forEach(d => {
+      if (!visible(d) || !d.closest("#stage")) { dlgText.delete(d); return; }
+      const t = textOf(d); if (t && dlgText.get(d) !== t) { dlgText.set(d, t); setTimeout(() => { if (visible(d) && textOf(d) === t) speak(t); }, 120); } }); }
+  // 3. keyboard: read whatever gets focus
+  let kb = false;
+  addEventListener("keydown", e => { if (e.key === "Tab" || e.key.indexOf("Arrow") === 0 || /^[wsad]$/i.test(e.key)) kb = true; }, true);
+  addEventListener("pointerdown", () => { kb = false; }, true);
+  document.addEventListener("focusin", e => { const t = e.target; if (!kb || !t || t === document.body) return;
+    if (t.hasAttribute && t.hasAttribute("data-focus") && Date.now() - screenAt < 800) return;
+    speak(shownName(t)); }, true);
+  // tapping a card, option, slot or chip reads what it shows (navigation buttons are left silent)
+  document.addEventListener("click", e => { const c = e.target && e.target.closest && e.target.closest("#stage button, #stage [role=button], #stage [role=radio], #stage label");
+    if (!c || c.matches(".btn, .x, .rm")) return;
+    speak(shownName(c)); }, true);
+  // 4. tapping or clicking any text reads it
+  document.addEventListener("click", e => { const t = e.target; if (!t || !t.closest || !t.closest("#stage")) return;
+    if (t.closest("button, [role=button], a, input, textarea, select, label, svg, .flip")) return;
+    let n = t; while (n && n !== document.body && !(n.matches && n.matches("p, h1, h2, h3, h4, li, blockquote")) && !Array.from(n.childNodes).some(c => c.nodeType === 3 && c.textContent.trim())) n = n.parentElement;
+    if (!n || n === document.body || n.id === "stage" || n.matches("section")) return;
+    const s = srcText(n); if (s && s.length < 900) speak(s, "tap"); }, true);
+
+  readVars(); layout(); check(); setInterval(readVars, 400);
+  window.__media = { get state() { return { cc, au, key, src: audio.src, paused: audio.paused, cap: capT.textContent, read: ra.src }; } };
+})();
+</script>
+<!-- ======================= END CC + AUDIO + READ-ALOUD ======================= -->
+
+<script>(function(){function go(){const L=Object.values(typeof IMG==="object"?IMG:{});let i=0;(function nx(){if(i>=L.length)return;const im=new Image();im.onload=im.onerror=()=>setTimeout(nx,60);im.src=L[i++];})();}addEventListener("load",()=>setTimeout(go,1500));})();</script>
+<script src="addon.js?v=20261230"></script>
+</body>
+</html>
