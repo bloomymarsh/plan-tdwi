@@ -77,7 +77,7 @@
     { src: "lesson/index.html",   exit: "LessonExit",   name: "lesson" },
     { src: "posttest/index.html", exit: "PosttestExit", name: "post" }
   ];
-  const V = "20261227";   // bump V when the parts change, so browsers fetch the new files
+  const V = "20261228";   // bump V when the parts change, so browsers fetch the new files
   const UI = {
     en: { title: "Digital You · Module 0", intro: "Demo of the full Thailand course: pre-test, lesson and post-test in one run. Language, captions and audio can be changed in the player bar.",
           p1: "1 · Pre-test", p2: "2 · Lesson", p3: "3 · Post-test", language: "Language", start: "Start full screen", audio: "Audio", cc: "CC",
@@ -89,7 +89,7 @@
           prevPart: "ส่วนก่อนหน้า", nextPart: "ส่วนถัดไป", fullscreen: "เต็มจอ" } };
   const $ = id => document.getElementById(id);
   const frame = $("frame");
-  let part = -1, lang = "en", cc = "English", au = "English";   // captions and audio: "Off" | "English" | "Thai", chosen apart from the screen language
+  let part = -1, lang = "en", cc = "English", au = "Off";   // captions and audio: "Off" | "English" | "Thai", chosen apart from the screen language
   const vars = {};
   function pushVars() { vars.ContentLang = lang === "th" ? "Thai" : "English"; vars.CCLang = cc; vars.AudioLang = au; }
   pushVars();
@@ -129,7 +129,7 @@
     $("ccLbl").textContent = nm(cc); $("auLbl").textContent = nm(au);
     document.querySelectorAll("[data-cc]").forEach(b => b.setAttribute("aria-checked", String(b.dataset.cc === cc)));
     document.querySelectorAll("[data-au]").forEach(b => b.setAttribute("aria-checked", String(b.dataset.au === au))); }
-  function setLang(l, all) { lang = l === "Thai" ? "th" : "en"; if (all) { cc = l; au = l; } pushVars(); paint(); }   // the first choice sets screen, captions and audio together
+  function setLang(l, all) { lang = l === "Thai" ? "th" : "en"; if (all) cc = l; pushVars(); paint(); }   // the first choice sets screen and captions; audio starts off
 
   function closePops() { document.querySelectorAll(".pop").forEach(p => p.classList.remove("open")); ["langBtn", "ccBtn", "auBtn"].forEach(b => $(b).setAttribute("aria-expanded", "false")); }
   [["langBtn", "langPop"], ["ccBtn", "ccPop"], ["auBtn", "auPop"]].forEach(([b, p]) => $(b).onclick = e => { e.stopPropagation(); const o = !$(p).classList.contains("open"); closePops();

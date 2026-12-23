@@ -947,7 +947,7 @@ const IMG = {"ic_myth": "img/ic_myth.webp", "mfb_1_ok": "img/mfb_1_ok.webp", "ne
   boot(0);
 })();
 </script>
-<script src="tr_extra.js?v=20261227"></script>
+<script src="tr_extra.js?v=20261228"></script>
 <!-- ============ CC + AUDIO + READ-ALOUD (controlled by Storyline, no buttons in this page) ============
      Storyline Text variables read by this page:
        CCLang    = "Off" | "English" | "Thai"     (captions)
@@ -1039,7 +1039,10 @@ const IMG = {"ic_myth": "img/ic_myth.webp", "mfb_1_ok": "img/mfb_1_ok.webp", "ne
   function stopRead() { rTok++; ra.pause(); try { if (SS && !narrSynth) SS.cancel(); } catch (e) {} }
   const VT = RD.vt || {}, DT = { Monday: "วันจันทร์", Tuesday: "วันอังคาร", Wednesday: "วันพุธ", Thursday: "วันพฤหัสบดี", Friday: "วันศุกร์" };
   const vn = x => VT[x] || x, CNT = { chosen: "เลือกแล้ว", found: "เจอแล้ว", placed: "วางแล้ว", explored: "สำรวจแล้ว" };
+  const ORD = { first: 1, second: 2, third: 3, fourth: 4, fifth: 5 };
   const PAT = [
+    [/^(.+) is put in the (first|second|third|fourth|fifth) rank$/, m => "ใส่" + vn(m[1]) + "ไว้ในอันดับที่ " + ORD[m[2]] + " แล้ว"],
+    [/^On (\w+day), (.+)$/, m => { const t = thOne(m[2]); return t ? DT[m[1]] + " " + t : null; }],
     [/^(.+) chosen$/, m => "เลือก" + vn(m[1]) + "แล้ว"], [/^(.+) removed$/, m => "เอา" + vn(m[1]) + "ออกแล้ว"], [/^(.+) picked up$/, m => "หยิบ" + vn(m[1]) + "แล้ว"],
     [/^(.+) placed at rank (\d)$/, m => "วาง" + vn(m[1]) + "ไว้ที่อันดับ " + m[2]], [/^(.+) planned for (\w+day)$/, m => "วาง" + vn(m[1]) + "ไว้ที่" + DT[m[2]]],
     [/^(.+) removed from (\w+day)$/, m => "เอา" + vn(m[1]) + "ออกจาก" + DT[m[2]]], [/^(.+) removed from rank (\d)$/, m => "เอา" + vn(m[1]) + "ออกจากอันดับ " + m[2]],
@@ -1111,7 +1114,9 @@ const IMG = {"ic_myth": "img/ic_myth.webp", "mfb_1_ok": "img/mfb_1_ok.webp", "ne
     let t = parts.join(" "); if (!t) t = ATR(n, "aria-label") || ""; return t.replace(/\s+/g, " ").trim(); }
   function shownName(n) { if (!n || !n.getAttribute) return "";
     if (n.tagName === "IMG") return ATR(n, "alt") || "";
-    if (n.matches(".rm")) return "Remove";   // its label names the value, which this screen may not show
+    { const al = ATR(n, "aria-label") || "", rk = al.match(/^Rank \d/), sl = n.closest(".slot, [data-idx]");
+      if (n.matches(".slot") && rk) return rk[0];   // keyboard users hear just the rank
+      if (n.matches(".rm")) return sl && sl.dataset.idx !== undefined ? "Rank " + (+sl.dataset.idx + 1) + ". Remove" : "Remove"; }   // its label names a value this screen may not show
     const parts = []; const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x;
     while ((x = w.nextNode())) { const p = x.parentElement; if (!p || p.closest("[aria-hidden='true'], .sr") || !p.getClientRects().length || getComputedStyle(p).visibility === "hidden") continue;
       const t = SRC(x).replace(/\s+/g, " ").trim(); if (!t || SYM.test(t)) continue;
@@ -1159,6 +1164,6 @@ const IMG = {"ic_myth": "img/ic_myth.webp", "mfb_1_ok": "img/mfb_1_ok.webp", "ne
 <!-- ======================= END CC + AUDIO + READ-ALOUD ======================= -->
 
 <script>(function(){function go(){const L=Object.values(typeof IMG==="object"?IMG:{});let i=0;(function nx(){if(i>=L.length)return;const im=new Image();im.onload=im.onerror=()=>setTimeout(nx,60);im.src=L[i++];})();}addEventListener("load",()=>setTimeout(go,1500));})();</script>
-<script src="addon.js?v=20261227"></script>
+<script src="addon.js?v=20261228"></script>
 </body>
 </html>

@@ -55,7 +55,9 @@ def common(s):
     # focus and taps read the words shown on the control; aria-label only for a symbol-only control, alt text for a picture
     s = rep(s, "  function nameOf(n) {", """  function shownName(n) { if (!n || !n.getAttribute) return "";
     if (n.tagName === "IMG") return ATR(n, "alt") || "";
-    if (n.matches(".rm")) return "Remove";   // its label names the value, which this screen may not show
+    { const al = ATR(n, "aria-label") || "", rk = al.match(/^Rank \\d/), sl = n.closest(".slot, [data-idx]");
+      if (n.matches(".slot") && rk) return rk[0];   // keyboard users hear just the rank
+      if (n.matches(".rm")) return sl && sl.dataset.idx !== undefined ? "Rank " + (+sl.dataset.idx + 1) + ". Remove" : "Remove"; }   // its label names a value this screen may not show
     const parts = []; const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x;
     while ((x = w.nextNode())) { const p = x.parentElement; if (!p || p.closest("[aria-hidden='true'], .sr") || !p.getClientRects().length || getComputedStyle(p).visibility === "hidden") continue;
       const t = SRC(x).replace(/\\s+/g, " ").trim(); if (!t || SYM.test(t)) continue;
@@ -74,8 +76,12 @@ def common(s):
     s = rep(s, 'if (e.key === "Tab" || e.key.indexOf("Arrow") === 0) kb = true;', 'if (e.key === "Tab" || e.key.indexOf("Arrow") === 0 || /^[wsad]$/i.test(e.key)) kb = true;')
     # a screen can name its own voice-over line (e.g. an empty plan, a score-based result)
     s = rep(s, "  function keyFor(sec) { const id = sec.id;", "  function keyFor(sec) { const id = sec.id; if (sec.dataset.narr) return sec.dataset.narr;")
-    s = rep(s, "<!-- ============ CC + AUDIO + READ-ALOUD", '<script src="tr_extra.js?v=20261227"></script>\n<!-- ============ CC + AUDIO + READ-ALOUD')
-    s = rep(s, "</body>", '<script src="addon.js?v=20261227"></script>\n</body>')
+    s = rep(s, "  const PAT = [", """  const ORD = { first: 1, second: 2, third: 3, fourth: 4, fifth: 5 };
+  const PAT = [
+    [/^(.+) is put in the (first|second|third|fourth|fifth) rank$/, m => "ใส่" + vn(m[1]) + "ไว้ในอันดับที่ " + ORD[m[2]] + " แล้ว"],
+    [/^On (\\w+day), (.+)$/, m => { const t = thOne(m[2]); return t ? DT[m[1]] + " " + t : null; }],""")
+    s = rep(s, "<!-- ============ CC + AUDIO + READ-ALOUD", '<script src="tr_extra.js?v=20261228"></script>\n<!-- ============ CC + AUDIO + READ-ALOUD')
+    s = rep(s, "</body>", '<script src="addon.js?v=20261228"></script>\n</body>')
     return s
 
 
@@ -127,7 +133,13 @@ def prepost(s, post):
             't.appendChild(txt("b", null, null, v.name)); t.appendChild(txt("i", "cst", null, v.st)); t.appendChild(txt("small", null, null, "Rank " + (i + 1))); c.appendChild(t);')
     s = rep(s, 'f.appendChild(im); f.appendChild(txt("div", "vn", null, v.name));\n          f.appendChild(txt("div", "rk", null, "Rank " + (S.ranks.indexOf(k) + 1))); f.appendChild(txt("p", "vs", null, v.st));',
             'f.appendChild(im); f.appendChild(txt("p", "vs", null, v.st));\n          f.appendChild(txt("div", "vn", null, v.name)); f.appendChild(txt("div", "rk", null, "Rank " + (S.ranks.indexOf(k) + 1)));')
-    s = s.replace("</style>", """.chip { top: 218px; height: 178px; align-items: flex-start; padding: 14px 12px; }
+    # voice-over: what the learner just did, spoken after focus moves so it is not cut off
+    s = rep(s, 'say(byKey(key).name + " placed at rank " + (j + 1) + ". " + n + " of 5 placed."); render();',
+            'say(byKey(key).name + " placed at rank " + (j + 1) + ". " + n + " of 5 placed."); render();\n'
+            '      setTimeout(() => window.__read && window.__read(byKey(key).name + " is put in the " + ["first", "second", "third", "fourth", "fifth"][j] + " rank."), 30);')
+    s = rep(s, 'say(byKey(key).name + " planned for " + d + "."); render();',
+            'say(byKey(key).name + " planned for " + d + "."); render(); setTimeout(() => window.__read && window.__read("On " + d + ", " + byKey(key).st), 30);')
+    s = s.replace("</style>", """.chip { top: 218px; height: 150px; align-items: flex-start; padding: 14px 12px; }
 .chip img { width: 72px; height: 72px; }
 .chip b { font-size: 21px; } .chip .cst { display: block; font-style: normal; font-size: 15px; line-height: 1.25; color: var(--g1); margin-top: 4px; } .chip small { font-size: 15px; }
 .chip.used { align-items: center; }

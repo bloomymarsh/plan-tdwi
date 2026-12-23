@@ -211,7 +211,7 @@ button:focus-visible, textarea:focus-visible { outline: 5px solid #1EA7E8; outli
 .btn.locked, .opt[aria-disabled="true"] { cursor: default; }
 .opt[aria-disabled="true"]:not(.sel) { opacity: .55; }
 .opt .lt { font-weight: 800; color: var(--P); margin-right: 14px; }
-.chip { top: 218px; height: 178px; align-items: flex-start; padding: 14px 12px; }
+.chip { top: 218px; height: 150px; align-items: flex-start; padding: 14px 12px; }
 .chip img { width: 72px; height: 72px; }
 .chip b { font-size: 21px; } .chip .cst { display: block; font-style: normal; font-size: 15px; line-height: 1.25; color: var(--g1); margin-top: 4px; } .chip small { font-size: 15px; }
 .chip.used { align-items: center; }
@@ -393,6 +393,7 @@ const IMG = {"s1": "img/s1.webp", "s2": "img/s2.webp", "s3": "img/s3.webp", "av_
     slotsWrap.setAttribute("role", "group"); slotsWrap.setAttribute("aria-label", SORT.panel); s.appendChild(cardsWrap); s.appendChild(slotsWrap);
     function place(key, j, refocus) { const old = S.ranks.indexOf(key); if (old >= 0) S.ranks[old] = null; S.ranks[j] = key; S.pickedCard = null;
       const n = S.ranks.filter(Boolean).length; say(byKey(key).name + " placed at rank " + (j + 1) + ". " + n + " of 5 placed."); render();
+      setTimeout(() => window.__read && window.__read(byKey(key).name + " is put in the " + ["first", "second", "third", "fourth", "fifth"][j] + " rank."), 30);
       if (refocus) { const f = slotsWrap.querySelector(`[data-idx="${j}"] .rm`); if (f) f.focus(); } }
     function render() {
       cardsWrap.innerHTML = ""; slotsWrap.innerHTML = "";
@@ -442,7 +443,7 @@ const IMG = {"s1": "img/s1.webp", "s2": "img/s2.webp", "s3": "img/s3.webp", "av_
     const wrap = el("div"); s.appendChild(wrap);
     const emp = txt("p", "abs", `left:${X0}px;top:300px;width:1714px;margin:0;text-align:center;font-size:34px;font-weight:800;line-height:1.45;color:var(--P);display:none`, "We don’t have any values to plan for your week yet. Go back to the previous screen and rank your values."); s.appendChild(emp);
     function place(key, d, refocus) { if (!key) return; Object.keys(S.plan).forEach(k => { if (S.plan[k] === key) delete S.plan[k]; }); S.plan[d] = key; S.pickedChip = null;
-      say(byKey(key).name + " planned for " + d + "."); render(); if (refocus) { const t = wrap.querySelector("button.chip") || cont; if (t && !t.disabled) t.focus(); } }
+      say(byKey(key).name + " planned for " + d + "."); render(); setTimeout(() => window.__read && window.__read("On " + d + ", " + byKey(key).st), 30); if (refocus) { const t = wrap.querySelector("button.chip") || cont; if (t && !t.disabled) t.focus(); } }
     function render() { wrap.innerHTML = "";
       const none = !S.ranks.some(Boolean); s.dataset.narr = none ? "planEmpty" : "";
       [hint, trayH, wrap].forEach(n => n.style.display = none ? "none" : ""); emp.style.display = none ? "" : "none";
@@ -496,7 +497,7 @@ const IMG = {"s1": "img/s1.webp", "s2": "img/s2.webp", "s3": "img/s3.webp", "av_
   go("story1");
 })();
 </script>
-<script src="tr_extra.js?v=20261227"></script>
+<script src="tr_extra.js?v=20261228"></script>
 <!-- ============ CC + AUDIO + READ-ALOUD (controlled by Storyline, no buttons in this page) ============
      Storyline Text variables read by this page:
        CCLang    = "Off" | "English" | "Thai"     (captions)
@@ -588,7 +589,10 @@ const IMG = {"s1": "img/s1.webp", "s2": "img/s2.webp", "s3": "img/s3.webp", "av_
   function stopRead() { rTok++; ra.pause(); try { if (SS && !narrSynth) SS.cancel(); } catch (e) {} }
   const VT = RD.vt || {}, DT = { Monday: "วันจันทร์", Tuesday: "วันอังคาร", Wednesday: "วันพุธ", Thursday: "วันพฤหัสบดี", Friday: "วันศุกร์" };
   const vn = x => VT[x] || x, CNT = { chosen: "เลือกแล้ว", found: "เจอแล้ว", placed: "วางแล้ว", explored: "สำรวจแล้ว" };
+  const ORD = { first: 1, second: 2, third: 3, fourth: 4, fifth: 5 };
   const PAT = [
+    [/^(.+) is put in the (first|second|third|fourth|fifth) rank$/, m => "ใส่" + vn(m[1]) + "ไว้ในอันดับที่ " + ORD[m[2]] + " แล้ว"],
+    [/^On (\w+day), (.+)$/, m => { const t = thOne(m[2]); return t ? DT[m[1]] + " " + t : null; }],
     [/^(.+) chosen$/, m => "เลือก" + vn(m[1]) + "แล้ว"], [/^(.+) removed$/, m => "เอา" + vn(m[1]) + "ออกแล้ว"], [/^(.+) picked up$/, m => "หยิบ" + vn(m[1]) + "แล้ว"],
     [/^(.+) placed at rank (\d)$/, m => "วาง" + vn(m[1]) + "ไว้ที่อันดับ " + m[2]], [/^(.+) planned for (\w+day)$/, m => "วาง" + vn(m[1]) + "ไว้ที่" + DT[m[2]]],
     [/^(.+) removed from (\w+day)$/, m => "เอา" + vn(m[1]) + "ออกจาก" + DT[m[2]]], [/^(.+) removed from rank (\d)$/, m => "เอา" + vn(m[1]) + "ออกจากอันดับ " + m[2]],
@@ -660,7 +664,9 @@ const IMG = {"s1": "img/s1.webp", "s2": "img/s2.webp", "s3": "img/s3.webp", "av_
     let t = parts.join(" "); if (!t) t = ATR(n, "aria-label") || ""; return t.replace(/\s+/g, " ").trim(); }
   function shownName(n) { if (!n || !n.getAttribute) return "";
     if (n.tagName === "IMG") return ATR(n, "alt") || "";
-    if (n.matches(".rm")) return "Remove";   // its label names the value, which this screen may not show
+    { const al = ATR(n, "aria-label") || "", rk = al.match(/^Rank \d/), sl = n.closest(".slot, [data-idx]");
+      if (n.matches(".slot") && rk) return rk[0];   // keyboard users hear just the rank
+      if (n.matches(".rm")) return sl && sl.dataset.idx !== undefined ? "Rank " + (+sl.dataset.idx + 1) + ". Remove" : "Remove"; }   // its label names a value this screen may not show
     const parts = []; const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x;
     while ((x = w.nextNode())) { const p = x.parentElement; if (!p || p.closest("[aria-hidden='true'], .sr") || !p.getClientRects().length || getComputedStyle(p).visibility === "hidden") continue;
       const t = SRC(x).replace(/\s+/g, " ").trim(); if (!t || SYM.test(t)) continue;
@@ -708,6 +714,6 @@ const IMG = {"s1": "img/s1.webp", "s2": "img/s2.webp", "s3": "img/s3.webp", "av_
 <!-- ======================= END CC + AUDIO + READ-ALOUD ======================= -->
 
 <script>(function(){function go(){const L=Object.values(typeof IMG==="object"?IMG:{});let i=0;(function nx(){if(i>=L.length)return;const im=new Image();im.onload=im.onerror=()=>setTimeout(nx,60);im.src=L[i++];})();}addEventListener("load",()=>setTimeout(go,1500));})();</script>
-<script src="addon.js?v=20261227"></script>
+<script src="addon.js?v=20261228"></script>
 </body>
 </html>
