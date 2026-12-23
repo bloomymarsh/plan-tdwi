@@ -1,10 +1,12 @@
 {
- "Which of these values now sound like you? Rank your top 5!": "ค่านิยมข้อใดบ้างที่ตอนนี้ฟังดูเป็นตัวคุณ เรียงห้าอันดับแรกของคุณเลย!",
- "Put five in order, from most to least important. Drag one into a slot, or tap it and then tap a slot.": "เรียงค่านิยมห้าข้อ จากสำคัญที่สุดไปถึงสำคัญน้อยที่สุด ลากค่านิยมไปวางในช่อง หรือแตะค่านิยม แล้วแตะช่องที่ต้องการ",
- "What would your days look like with these values?": "วันต่าง ๆ ของคุณจะเป็นอย่างไร ถ้าคุณใช้ค่านิยมเหล่านี้",
- "Thanks for sharing your thinking.": "ขอบคุณที่แบ่งปันความคิดของคุณ",
- "You separated what helps from what harms.": "คุณแยกได้ว่าอะไรช่วย และอะไรทำร้าย",
- "Skip": "ข้าม",
- "Back": "ย้อนกลับ",
- "v5.0": "v5.0"
+"Which of these values now sound like you? Rank your top 5!": "ค่านิยมข้อใดบ้างที่ตอนนี้ฟังดูเป็นตัวคุณ เรียงห้าอันดับแรกของคุณเลย!",
+"Put five in order, from most to least important. Drag one into a slot, or tap it and then tap a slot.": "เรียงค่านิยมห้าข้อ จากสำคัญที่สุดไปถึงสำคัญน้อยที่สุด ลากค่านิยมไปวางในช่อง หรือแตะค่านิยม แล้วแตะช่องที่ต้องการ",
+"What would your days look like with these values?": "วันต่าง ๆ ของคุณจะเป็นอย่างไร ถ้าคุณใช้ค่านิยมเหล่านี้",
+"Thanks for sharing your thinking.": "ขอบคุณที่แบ่งปันความคิดของคุณ",
+"You separated what helps from what harms.": "คุณแยกได้ว่าอะไรช่วย และอะไรทำร้าย",
+"Skip": "ข้าม",
+"Back": "ย้อนกลับ",
+"v5.0": "v5.0",
+"Remove": "เอาออก",
+"Plus": "เครื่องหมายบวก"
 }

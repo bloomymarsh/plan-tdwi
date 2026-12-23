@@ -50,13 +50,32 @@ def common(s):
     s = rep(s, 'const al = n.getAttribute("aria-label"); if (al) return al;', 'const al = ATR(n, "aria-label") || (n.tagName === "IMG" ? ATR(n, "alt") : ""); if (al) return al;')
     s = rep(s, 'return e ? e.textContent : ""; }).join(" ");', 'return e ? srcText(e) : ""; }).join(" ");')
     s = rep(s, 'const t = x.textContent.trim(); if (t && !SYM.test(t)) parts.push(t); }', 'const t = SRC(x).trim(); if (t && !SYM.test(t)) parts.push(t); }')
-    s = rep(s, 'const t = live.textContent.trim(); if (t) speak(t);', 'const t = srcText(live); if (t) speak(t);')
+    # sound = screen: the hidden status messages (e.g. "Justice picked up. Choose a rank.") are for screen readers only, never voiced
+    s = rep(s, 'const t = live.textContent.trim(); if (t) speak(t);', 'return;')
+    # focus and taps read the words shown on the control; aria-label only for a symbol-only control, alt text for a picture
+    s = rep(s, "  function nameOf(n) {", """  function shownName(n) { if (!n || !n.getAttribute) return "";
+    if (n.tagName === "IMG") return ATR(n, "alt") || "";
+    if (n.matches(".rm")) return "Remove";   // its label names the value, which this screen may not show
+    const parts = []; const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x;
+    while ((x = w.nextNode())) { const p = x.parentElement; if (!p || p.closest("[aria-hidden='true'], .sr") || !p.getClientRects().length || getComputedStyle(p).visibility === "hidden") continue;
+      const t = SRC(x).replace(/\\s+/g, " ").trim(); if (!t || SYM.test(t)) continue;
+      if (parts.length && !/[.!?:…]["”’)]*$/.test(parts[parts.length - 1])) parts[parts.length - 1] += ".";
+      parts.push(t); }
+    if (parts.length) return parts.join(" ");
+    const lb = nameOf(n);   // symbol-only control: keep only the words this screen shows
+    return /^Thing \\d/.test(lb) ? "Plus" : lb.replace(/^Choose /, "").replace(/, (not marked|marked \\w+)$/, ""); }
+  function nameOf(n) {""")
+    s = rep(s, "    speak(nameOf(t), \"nocap\"); }, true);", """    speak(shownName(t)); }, true);
+  // tapping a card, option, slot or chip reads what it shows (navigation buttons are left silent)
+  document.addEventListener("click", e => { const c = e.target && e.target.closest && e.target.closest("#stage button, #stage [role=button], #stage [role=radio], #stage label");
+    if (!c || c.matches(".btn, .x, .rm")) return;
+    speak(shownName(c)); }, true);""")
     s = rep(s, 'const s = (n.innerText || n.textContent || "").replace(/\\s+/g, " ").trim();', 'const s = srcText(n);')
     s = rep(s, 'if (e.key === "Tab" || e.key.indexOf("Arrow") === 0) kb = true;', 'if (e.key === "Tab" || e.key.indexOf("Arrow") === 0 || /^[wsad]$/i.test(e.key)) kb = true;')
     # a screen can name its own voice-over line (e.g. an empty plan, a score-based result)
     s = rep(s, "  function keyFor(sec) { const id = sec.id;", "  function keyFor(sec) { const id = sec.id; if (sec.dataset.narr) return sec.dataset.narr;")
-    s = rep(s, "<!-- ============ CC + AUDIO + READ-ALOUD", '<script src="tr_extra.js?v=20261224"></script>\n<!-- ============ CC + AUDIO + READ-ALOUD')
-    s = rep(s, "</body>", '<script src="addon.js?v=20261224"></script>\n</body>')
+    s = rep(s, "<!-- ============ CC + AUDIO + READ-ALOUD", '<script src="tr_extra.js?v=20261225"></script>\n<!-- ============ CC + AUDIO + READ-ALOUD')
+    s = rep(s, "</body>", '<script src="addon.js?v=20261225"></script>\n</body>')
     return s
 
 

@@ -3,7 +3,7 @@
    Storyline Text variable read by this page:
      ContentLang = "English" | "Thai"   (on-screen text; captions and audio follow the same language)
    Testing outside Storyline: add ?lang=th to the page address.
-   Keyboard: W/S move focus back/forward (like Shift+Tab/Tab), A/D press Back/Next. */
+   Keyboard: arrow keys or W/A/S/D move focus up/left/down/right to the nearest item. */
 (function () {
   "use strict";
   const T = window.__tr; if (!T) return;
@@ -113,19 +113,24 @@
   }
   const endS = document.createElement("span"); endS.tabIndex = 0; endS.className = "sr"; endS.id = "tabEnd"; document.body.appendChild(endS);
   const setEnd = () => { endS.textContent = lang === "th" ? "จบหน้าจอนี้" : "End of screen"; }; setEnd(); setInterval(setEnd, 1000);
-  /* W/S = previous/next item, A/D = Back/Next button (ignored while typing) */
+  /* Arrow keys and W/A/S/D move focus to the nearest item in that direction (W = up, A = left, S = down, D = right).
+     Inside a radio group the keys keep the group's own behaviour. Ignored while typing. */
   const typing = n => n && (n.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(n.tagName));
-  const usable = b => b && shown(b) && !b.disabled && b.getAttribute("aria-disabled") !== "true";
+  const DIRS = { arrowup: [0, -1], w: [0, -1], arrowdown: [0, 1], s: [0, 1], arrowleft: [-1, 0], a: [-1, 0], arrowright: [1, 0], d: [1, 0] };
+  const ARROW = { w: "ArrowUp", s: "ArrowDown", a: "ArrowLeft", d: "ArrowRight" };
+  function nearest(from, list, [dx, dy]) {
+    const c = r => [r.left + r.width / 2, r.top + r.height / 2], [x0, y0] = c(from.getBoundingClientRect()); let best = null, bs = Infinity;
+    list.forEach(n => { if (n === from) return; const [x, y] = c(n.getBoundingClientRect()), along = (x - x0) * dx + (y - y0) * dy, side = Math.abs((x - x0) * dy) + Math.abs((y - y0) * dx);
+      if (along <= 1) return; const sc = along + side * 2; if (sc < bs) { bs = sc; best = n; } });
+    return best; }
   addEventListener("keydown", e => {
-    if (e.altKey || e.ctrlKey || e.metaKey || typing(document.activeElement)) return;
-    const k = (e.key || "").toLowerCase(); if (!/^[wasd]$/.test(k)) return;
-    if (k === "w" || k === "s") { e.preventDefault(); e.stopPropagation();
-      document.activeElement.dispatchEvent(new KeyboardEvent("keydown", { key: "Tab", shiftKey: k === "w", bubbles: true, cancelable: true })); return; }
-    const sc = scope(); if (!sc.matches || !sc.matches("section")) return;   // a pop-up is open: A/D do nothing
-    const btns = [...sc.querySelectorAll(".btn")].filter(usable);
-    const b = k === "a" ? btns.find(x => x.classList.contains("back"))
-      : btns.find(x => x.classList.contains("primary")) || btns.find(x => x.classList.contains("white") && !x.classList.contains("back")) || btns.find(x => x.classList.contains("skip"));
-    if (b) { e.preventDefault(); b.click(); }
+    if (e.altKey || e.ctrlKey || e.metaKey || !e.isTrusted || typing(document.activeElement)) return;
+    const k = (e.key || "").toLowerCase(), d = DIRS[k]; if (!d) return;
+    const a = document.activeElement, rg = a && a.closest && a.closest("[role=radiogroup]");
+    if (rg) { if (ARROW[k]) { e.preventDefault(); a.dispatchEvent(new KeyboardEvent("keydown", { key: ARROW[k], bubbles: true, cancelable: true })); } return; }   // the group moves itself
+    const list = order(scope()); if (!list.length) return;
+    e.preventDefault(); e.stopPropagation();
+    const t = list.includes(a) ? nearest(a, list, d) : list[0]; if (t) t.focus();
   }, true);
   addEventListener("keydown", e => {
     if (e.key !== "Tab" || e.altKey || e.ctrlKey || e.metaKey) return;

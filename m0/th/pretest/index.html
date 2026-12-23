@@ -488,7 +488,7 @@ const IMG = {"s1": "img/s1.webp", "s2": "img/s2.webp", "s3": "img/s3.webp", "av_
   go("story1");
 })();
 </script>
-<script src="tr_extra.js?v=20261224"></script>
+<script src="tr_extra.js?v=20261225"></script>
 <!-- ============ CC + AUDIO + READ-ALOUD (controlled by Storyline, no buttons in this page) ============
      Storyline Text variables read by this page:
        CCLang    = "Off" | "English" | "Thai"     (captions)
@@ -650,6 +650,17 @@ const IMG = {"s1": "img/s1.webp", "s2": "img/s2.webp", "s3": "img/s3.webp", "av_
       if (parts.length && p !== lastP && !/[.!?:…]["”’)]*$/.test(parts[parts.length - 1])) parts[parts.length - 1] += ".";
       parts.push(s); lastP = p; }
     let t = parts.join(" "); if (!t) t = ATR(n, "aria-label") || ""; return t.replace(/\s+/g, " ").trim(); }
+  function shownName(n) { if (!n || !n.getAttribute) return "";
+    if (n.tagName === "IMG") return ATR(n, "alt") || "";
+    if (n.matches(".rm")) return "Remove";   // its label names the value, which this screen may not show
+    const parts = []; const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x;
+    while ((x = w.nextNode())) { const p = x.parentElement; if (!p || p.closest("[aria-hidden='true'], .sr") || !p.getClientRects().length || getComputedStyle(p).visibility === "hidden") continue;
+      const t = SRC(x).replace(/\s+/g, " ").trim(); if (!t || SYM.test(t)) continue;
+      if (parts.length && !/[.!?:…]["”’)]*$/.test(parts[parts.length - 1])) parts[parts.length - 1] += ".";
+      parts.push(t); }
+    if (parts.length) return parts.join(" ");
+    const lb = nameOf(n);   // symbol-only control: keep only the words this screen shows
+    return /^Thing \d/.test(lb) ? "Plus" : lb.replace(/^Choose /, "").replace(/, (not marked|marked \w+)$/, ""); }
   function nameOf(n) { if (!n || !n.getAttribute) return "";
     const al = ATR(n, "aria-label") || (n.tagName === "IMG" ? ATR(n, "alt") : ""); if (al) return al;
     const lb = n.getAttribute("aria-labelledby"); if (lb) return lb.split(" ").map(i => { const e = document.getElementById(i); return e ? srcText(e) : ""; }).join(" ");
@@ -658,7 +669,7 @@ const IMG = {"s1": "img/s1.webp", "s2": "img/s2.webp", "s3": "img/s3.webp", "av_
     return parts.join(" ").replace(/\s+/g, " ").replace(/\s+([.,:;!?])/g, "$1").trim(); }
   // 1. announcements made by the page (what a screen reader would hear)
   const live = document.getElementById("live");
-  if (live) new MutationObserver(() => { const t = srcText(live); if (t) speak(t); }).observe(live, { childList: true, characterData: true, subtree: true });
+  if (live) new MutationObserver(() => { return; }).observe(live, { childList: true, characterData: true, subtree: true });
   // 2. pop-ups and changing panels: read as soon as they appear or change
   const dlgText = new WeakMap();
   function scanDialogs() { document.querySelectorAll("#stage [role=dialog], #stage [aria-live]:not(#live)").forEach(d => {
@@ -670,7 +681,11 @@ const IMG = {"s1": "img/s1.webp", "s2": "img/s2.webp", "s3": "img/s3.webp", "av_
   addEventListener("pointerdown", () => { kb = false; }, true);
   document.addEventListener("focusin", e => { const t = e.target; if (!kb || !t || t === document.body) return;
     if (t.hasAttribute && t.hasAttribute("data-focus") && Date.now() - screenAt < 800) return;
-    speak(nameOf(t), "nocap"); }, true);
+    speak(shownName(t)); }, true);
+  // tapping a card, option, slot or chip reads what it shows (navigation buttons are left silent)
+  document.addEventListener("click", e => { const c = e.target && e.target.closest && e.target.closest("#stage button, #stage [role=button], #stage [role=radio], #stage label");
+    if (!c || c.matches(".btn, .x, .rm")) return;
+    speak(shownName(c)); }, true);
   // 4. tapping or clicking any text reads it
   document.addEventListener("click", e => { const t = e.target; if (!t || !t.closest || !t.closest("#stage")) return;
     if (t.closest("button, [role=button], a, input, textarea, select, label, svg, .flip")) return;
@@ -685,6 +700,6 @@ const IMG = {"s1": "img/s1.webp", "s2": "img/s2.webp", "s3": "img/s3.webp", "av_
 <!-- ======================= END CC + AUDIO + READ-ALOUD ======================= -->
 
 <script>(function(){function go(){const L=Object.values(typeof IMG==="object"?IMG:{});let i=0;(function nx(){if(i>=L.length)return;const im=new Image();im.onload=im.onerror=()=>setTimeout(nx,60);im.src=L[i++];})();}addEventListener("load",()=>setTimeout(go,1500));})();</script>
-<script src="addon.js?v=20261224"></script>
+<script src="addon.js?v=20261225"></script>
 </body>
 </html>

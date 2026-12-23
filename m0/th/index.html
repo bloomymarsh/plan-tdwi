@@ -49,7 +49,7 @@
   <div class="lang" role="group" aria-labelledby="langLbl"><span id="langLbl" data-t="language">Language</span>
     <button class="ghost" data-lang="English" aria-pressed="true">English</button><button class="ghost" data-lang="Thai" aria-pressed="false">ไทย</button></div>
   <button class="cta" id="start" data-t="start">Start full screen</button>
-  <p class="keys" data-t="keys">Keyboard: Tab or W/S to move, A/D for Back/Next, Enter to choose.</p>
+  <p class="keys" data-t="keys">Keyboard: Tab, arrow keys or W/A/S/D to move, Enter to choose.</p>
 </section>
 
 <iframe id="frame" title="Course" allow="autoplay; fullscreen"></iframe>
@@ -77,15 +77,15 @@
     { src: "lesson/index.html",   exit: "LessonExit",   name: "lesson" },
     { src: "posttest/index.html", exit: "PosttestExit", name: "post" }
   ];
-  const V = "20261224";   // bump V when the parts change, so browsers fetch the new files
+  const V = "20261225";   // bump V when the parts change, so browsers fetch the new files
   const UI = {
     en: { title: "Digital You · Module 0", intro: "Demo of the full Thailand course: pre-test, lesson and post-test in one run. Language, captions and audio can be changed in the player bar.",
           p1: "1 · Pre-test", p2: "2 · Lesson", p3: "3 · Post-test", language: "Language", start: "Start full screen", audio: "Audio", cc: "CC",
-          keys: "Keyboard: Tab or W/S to move, A/D for Back/Next, Enter to choose.", pre: "Pre-test", lesson: "Lesson", post: "Post-test", on: "On", off: "Off",
+          keys: "Keyboard: Tab, arrow keys or W/A/S/D to move, Enter to choose.", pre: "Pre-test", lesson: "Lesson", post: "Post-test", on: "On", off: "Off",
           prevPart: "Previous part", nextPart: "Next part", fullscreen: "Full screen", },
     th: { title: "Digital You · โมดูล 0", intro: "ตัวอย่างบทเรียนฉบับประเทศไทยแบบครบทั้งชุด: แบบทดสอบก่อนเรียน บทเรียน และแบบทดสอบหลังเรียนในครั้งเดียว เปลี่ยนภาษา คำบรรยาย และเสียงได้ที่แถบด้านล่าง",
           p1: "1 · แบบทดสอบก่อนเรียน", p2: "2 · บทเรียน", p3: "3 · แบบทดสอบหลังเรียน", language: "ภาษา", start: "เริ่มแบบเต็มจอ", audio: "เสียง", cc: "คำบรรยาย",
-          keys: "แป้นพิมพ์: กด Tab หรือ W/S เพื่อเลื่อน กด A/D เพื่อย้อนกลับหรือไปต่อ กด Enter เพื่อเลือก", pre: "แบบทดสอบก่อนเรียน", lesson: "บทเรียน", post: "แบบทดสอบหลังเรียน", off: "ปิด",
+          keys: "แป้นพิมพ์: กด Tab ปุ่มลูกศร หรือ W/A/S/D เพื่อเลื่อน กด Enter เพื่อเลือก", pre: "แบบทดสอบก่อนเรียน", lesson: "บทเรียน", post: "แบบทดสอบหลังเรียน", off: "ปิด",
           prevPart: "ส่วนก่อนหน้า", nextPart: "ส่วนถัดไป", fullscreen: "เต็มจอ" } };
   const $ = id => document.getElementById(id);
   const frame = $("frame");

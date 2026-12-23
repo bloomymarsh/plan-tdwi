@@ -8,6 +8,8 @@ window.TDWI_EXTRA = {
 "Skip": "ข้าม",
 "Back": "ย้อนกลับ",
 "v5.0": "v5.0",
+"Remove": "เอาออก",
+"Plus": "เครื่องหมายบวก",
 "Stop, your voice is a crime.": "หยุดเถอะ เสียงนายมันอาชญากรรม",
 "What best explains what’s happening to Mopi?": "ข้อใดอธิบายสิ่งที่เกิดขึ้นกับโมปี้ได้ดีที่สุด",
 "Getting used to it doesn’t make it harmless.": "การชินกับมันไม่ได้แปลว่ามันไม่มีอันตราย",
