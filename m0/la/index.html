@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Digital You · Module 0 (Lao PDR) · Demo</title>
+<style>
+  @font-face { font-family: "TDWIL2"; src: url("pretest/fonts/noto-lao.woff2") format("woff2"); font-weight: 100 900; unicode-range: U+0E80-0EFF, U+200B-200D, U+25CC; }
+  @font-face { font-family: "PJS"; src: url("pretest/fonts/pjs0.woff2") format("woff2"); font-weight: 400 500; }
+  @font-face { font-family: "PJS"; src: url("pretest/fonts/pjs1.woff2") format("woff2"); font-weight: 600 700; }
+  @font-face { font-family: "PJS"; src: url("pretest/fonts/pjs2.woff2") format("woff2"); font-weight: 800 900; }
+  html, body { margin: 0; height: 100%; background: #000; font-family: "PJS", "TDWIL2", "Plus Jakarta Sans", "Leelawadee UI", Tahoma, system-ui, sans-serif; }
+  #frame { position: fixed; left: 0; top: 0; width: 100%; height: calc(100% - 52px); border: 0; background: #fff; display: none; }
+  #home { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
+    background: linear-gradient(180deg, #fff 0%, #B2EBE1 60%, #91E1F6 100%); color: #212121; text-align: center; padding: 24px; box-sizing: border-box; }
+  h1 { margin: 0; color: #650093; font-size: clamp(28px, 5vw, 52px); }
+  p { margin: 0; max-width: 640px; color: #404040; font-size: clamp(16px, 2.2vw, 20px); line-height: 1.5; }
+  ol { margin: 0; padding: 0; list-style: none; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  ol li { background: #F0E5F4; color: #650093; border-radius: 999px; padding: 8px 18px; font-weight: 700; }
+  button { font: inherit; cursor: pointer; border-radius: 999px; border: 2px solid #650093; }
+  button:focus-visible, select:focus-visible { outline: 3px solid #212121; outline-offset: 2px; }
+  .cta { background: #650093; color: #fff; font-size: 22px; font-weight: 700; padding: 14px 44px; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  .ghost { background: #fff; color: #650093; font-size: 16px; font-weight: 700; padding: 10px 22px; }
+  .keys { font-size: 15px; color: #404040; }
+  .lang { display: flex; gap: 8px; align-items: center; color: #404040; font-weight: 700; }
+  #bar { position: fixed; left: 0; right: 0; bottom: 0; height: 52px; display: none; align-items: center; gap: 8px; padding: 0 12px; box-sizing: border-box;
+    background: #fff; border-top: 1px solid #D0D0D0; z-index: 5; font-size: 14px; color: #404040; }
+  #bar #title { font-weight: 800; color: #650093; white-space: nowrap; }
+  #bar #partName { color: #696969; white-space: nowrap; }
+  #bar .sp { flex: 1; }
+  #bar button { background: #fff; color: #650093; font-size: 14px; font-weight: 700; padding: 6px 12px; border: 1px solid #650093; border-radius: 999px; white-space: nowrap; }
+  #bar button[aria-pressed="true"] { background: #650093; color: #fff; }
+  #bar button b { font-weight: 800; }
+  .menu { position: relative; }
+  .pop { position: absolute; bottom: 44px; right: 0; display: none; flex-direction: column; background: #fff; border: 1px solid #D0D0D0; border-radius: 12px; padding: 6px; box-shadow: 0 6px 20px rgba(0,0,0,.15); min-width: 140px; }
+  .pop.open { display: flex; }
+  .pop button { border: 0 !important; text-align: left; border-radius: 8px !important; }
+  .pop button[aria-checked="true"] { background: #F0E5F4; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (max-width: 760px) { #bar #title, #bar #partName { display: none; } #bar { gap: 4px; padding: 0 6px; } #bar button { padding: 6px 8px; } }
+</style>
+</head>
+<body>
+<section id="home">
+  <h1 data-t="title">Digital You · Module 0</h1>
+  <p data-t="intro">Demo of the full Lao PDR course: pre-test, lesson and post-test in one run. Language, captions and audio are in the player bar. Nothing is sent to an LMS.</p>
+  <ol><li data-t="p1">1 · Pre-test</li><li data-t="p2">2 · Lesson</li><li data-t="p3">3 · Post-test</li></ol>
+  <div class="lang" role="group" aria-labelledby="langLbl"><span id="langLbl" data-t="language">Language</span>
+    <button class="ghost" data-lang="English" aria-pressed="true">English</button><button class="ghost" data-lang="Lao" aria-pressed="false">ພາສາລາວ</button></div>
+  <button class="cta" id="start" data-t="start">Start full screen</button>
+  <p class="keys" data-t="keys">Keyboard: Tab, arrow keys or W/A/S/D to move, Enter to choose.</p>
+</section>
+
+<iframe id="frame" title="Course" allow="autoplay; fullscreen"></iframe>
+
+<div id="bar" role="toolbar" aria-label="Player controls">
+  <span id="title" data-t="title">Digital You · Module 0</span>
+  <span id="partName"></span>
+  <span class="sp"></span>
+  <button id="prev" data-ta="prevPart">◀</button>
+  <button id="next" data-ta="nextPart">▶</button>
+  <div class="menu"><button id="langBtn" aria-haspopup="true" aria-expanded="false"><span data-t="language">Language</span> <b id="langLbl2">EN</b></button>
+    <div class="pop" id="langPop" role="menu"><button data-lang="English" role="menuitemradio">English</button><button data-lang="Lao" role="menuitemradio">ພາສາລາວ</button></div></div>
+  <div class="menu"><button id="ccBtn" aria-haspopup="true" aria-expanded="false"><span data-t="cc">CC</span> <b id="ccLbl">Off</b></button>
+    <div class="pop" id="ccPop" role="menu"><button data-cc="Off" role="menuitemradio" data-t="off">Off</button><button data-cc="English" role="menuitemradio">English</button><button data-cc="Lao" role="menuitemradio">ພາສາລາວ</button></div></div>
+  <div class="menu"><button id="auBtn" aria-haspopup="true" aria-expanded="false"><span data-t="audio">Audio</span> <b id="auLbl">Off</b></button>
+    <div class="pop" id="auPop" role="menu"><button data-au="Off" role="menuitemradio" data-t="off">Off</button><button data-au="English" role="menuitemradio">English</button></div></div>
+  <button id="fs" data-ta="fullscreen">⛶</button>
+</div>
+<div class="sr" role="status" aria-live="polite" id="shellLive"></div>
+
+<script>
+(function () {
+  const PARTS = [
+    { src: "pretest/index.html",  exit: "PretestExit",  name: "pre" },
+    { src: "lesson/index.html",   exit: "LessonExit",   name: "lesson" },
+    { src: "posttest/index.html", exit: "PosttestExit", name: "post" }
+  ];
+  const V = "20261237";   // bump V when the parts change, so browsers fetch the new files
+  const UI = {
+    en: { title: "Digital You · Module 0", intro: "Demo of the full Lao PDR course: pre-test, lesson and post-test in one run. Language, captions and audio can be changed in the player bar.",
+          p1: "1 · Pre-test", p2: "2 · Lesson", p3: "3 · Post-test", language: "Language", start: "Start full screen", audio: "Audio", cc: "CC",
+          keys: "Keyboard: Tab, arrow keys or W/A/S/D to move, Enter to choose.", pre: "Pre-test", lesson: "Lesson", post: "Post-test", on: "On", off: "Off",
+          prevPart: "Previous part", nextPart: "Next part", fullscreen: "Full screen", },
+    th: {"title": "Digital You · ໂມດູນ 0", "intro": "ຕົວຢ່າງຫຼັກສູດເຕັມສຳລັບສປປ ລາວ: ແບບທົດສອບກ່ອນຮຽນ, ບົດຮຽນ ແລະ ແບບທົດສອບຫຼັງຮຽນ ໃນຄັ້ງດຽວ. ພາສາ, ຄຳບັນຍາຍ ແລະ ສຽງ ຢູ່ໃນແຖບເຄື່ອງຫຼິ້ນ.", "p1": "1 · ທົດສອບກ່ອນຮຽນ", "p2": "2 · ບົດຮຽນ", "p3": "3 · ທົດສອບຫຼັງຮຽນ", "language": "ພາສາ", "start": "ເລີ່ມແບບເຕັມຈໍ", "audio": "ສຽງ", "cc": "ຄຳບັນຍາຍ", "keys": "ແປ້ນພິມ: Tab, ປຸ່ມລູກສອນ ຫຼື W/A/S/D ເພື່ອເລື່ອນ, Enter ເພື່ອເລືອກ.", "pre": "ທົດສອບກ່ອນຮຽນ", "lesson": "ບົດຮຽນ", "post": "ທົດສອບຫຼັງຮຽນ", "off": "ປິດ", "prevPart": "ພາກກ່ອນ", "nextPart": "ພາກຕໍ່ໄປ", "fullscreen": "ເຕັມຈໍ"} };
+  const $ = id => document.getElementById(id);
+  const frame = $("frame");
+  let part = -1, lang = "en", cc = "English", au = "Off";   // captions and audio: "Off" | "English" | "Lao", chosen apart from the screen language
+  const vars = {};
+  function pushVars() { vars.ContentLang = lang === "th" ? "Lao" : "English"; vars.CCLang = cc; vars.AudioLang = au; }
+  pushVars();
+
+  /* Stand-in for the Articulate player: the web objects read and write these variables through window.GetPlayer(). */
+  window.GetPlayer = () => ({
+    GetVar: n => vars[n],
+    SetVar: (n, v) => { vars[n] = v; if (!v) return;
+      if (n === "PosttestBackToCourse") { setTimeout(() => go(1, "?at=hub"), 50); return; }
+      if (n === "PosttestExit") { setTimeout(home, 50); return; }
+      const i = PARTS.findIndex(p => p.exit === n); if (i > -1 && i === part) setTimeout(() => go(part + 1), 50); }
+  });
+
+  const say = t => { const l = $("shellLive"); l.textContent = ""; setTimeout(() => l.textContent = t, 30); };
+
+  function clearProgress() { try { Object.keys(localStorage).filter(k => /tdwi|m0y|L1State/i.test(k)).forEach(k => localStorage.removeItem(k)); } catch (e) {} }
+  function home() { frame.style.display = "none"; frame.src = "about:blank"; $("bar").style.display = "none"; $("home").style.display = "flex"; part = -1;
+    try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {} $("start").focus(); }
+  function go(i, q) {
+    if (i < 0) i = 0;
+    if (i >= PARTS.length) { home(); return; }
+    part = i; vars[PARTS[i].exit] = false; vars.PosttestBackToCourse = false; vars.PosttestExit = false;
+    $("home").style.display = "none"; frame.style.display = "block"; $("bar").style.display = "flex";
+    frame.src = PARTS[i].src + (q ? q + "&" : "?") + "v=" + V; frame.focus(); paint();
+  }
+  function fullscreen() { const d = document.documentElement;
+    try { if (!document.fullscreenElement) (d.requestFullscreen || d.webkitRequestFullscreen || function () {}).call(d); else document.exitFullscreen(); } catch (e) {} }
+
+  function paint() { const T = UI[lang]; document.documentElement.lang = lang === "th" ? "lo" : "en";
+    document.querySelectorAll("[data-t]").forEach(n => { n.textContent = T[n.dataset.t]; });
+    document.querySelectorAll("[data-ta]").forEach(n => { n.setAttribute("aria-label", T[n.dataset.ta]); n.title = T[n.dataset.ta]; });
+    $("partName").textContent = part >= 0 ? T[PARTS[part].name] : "";
+    $("langLbl2").textContent = lang === "th" ? "LO" : "EN";
+    document.querySelectorAll("[data-lang]").forEach(b => { const on = (b.dataset.lang === "Lao") === (lang === "th");
+      b.setAttribute(b.getAttribute("role") === "menuitemradio" ? "aria-checked" : "aria-pressed", String(on)); });
+    const nm = v => v === "Lao" ? "LO" : v === "English" ? "EN" : T.off;
+    $("ccLbl").textContent = nm(cc); $("auLbl").textContent = nm(au);
+    document.querySelectorAll("[data-cc]").forEach(b => b.setAttribute("aria-checked", String(b.dataset.cc === cc)));
+    document.querySelectorAll("[data-au]").forEach(b => b.setAttribute("aria-checked", String(b.dataset.au === au))); }
+  function setLang(l, all) { lang = l === "Lao" ? "th" : "en"; if (all) cc = l; pushVars(); paint(); }   // the first choice sets screen and captions; audio starts off
+
+  function closePops() { document.querySelectorAll(".pop").forEach(p => p.classList.remove("open")); ["langBtn", "ccBtn", "auBtn"].forEach(b => $(b).setAttribute("aria-expanded", "false")); }
+  [["langBtn", "langPop"], ["ccBtn", "ccPop"], ["auBtn", "auPop"]].forEach(([b, p]) => $(b).onclick = e => { e.stopPropagation(); const o = !$(p).classList.contains("open"); closePops();
+    if (o) { $(p).classList.add("open"); $(b).setAttribute("aria-expanded", "true"); $(p).querySelector("button").focus(); } });
+  document.addEventListener("click", closePops);
+  document.addEventListener("keydown", e => { if (e.key === "Escape") { const open = document.querySelector(".pop.open"); if (open) { closePops(); open.previousElementSibling.focus(); } } });
+  document.querySelectorAll("#home [data-lang]").forEach(b => b.onclick = () => setLang(b.dataset.lang, true));
+  document.querySelectorAll("#langPop [data-lang]").forEach(b => b.onclick = () => { setLang(b.dataset.lang); closePops(); $("langBtn").focus(); });
+  document.querySelectorAll("[data-cc]").forEach(b => b.onclick = () => { cc = b.dataset.cc; pushVars(); paint(); closePops(); $("ccBtn").focus(); });
+  document.querySelectorAll("[data-au]").forEach(b => b.onclick = () => { au = b.dataset.au; pushVars(); paint(); closePops(); $("auBtn").focus(); });
+  $("start").onclick = () => { clearProgress(); fullscreen(); go(0); };
+  $("prev").onclick = () => go(part - 1);
+  $("next").onclick = () => go(part + 1);
+  $("fs").onclick = fullscreen;
+  const Q = new URLSearchParams(location.search);
+  if (Q.get("lang")) setLang(/^(th|lo)/i.test(Q.get("lang")) ? "Lao" : "English", true); else paint();
+  if (Q.get("part")) go(+Q.get("part") - 1);
+})();
+</script>
+</body>
+</html>
