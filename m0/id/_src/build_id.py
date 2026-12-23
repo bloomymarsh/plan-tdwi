@@ -16,6 +16,7 @@ VT = {"Authenticity": "Keaslian Diri", "Balance": "Keseimbangan", "Connection": 
       "Open-Mindedness": "Keterbukaan Pikiran", "Physical Health": "Kesehatan Fisik", "Presence": "Hadir Sepenuhnya", "Privacy": "Privasi",
       "Spirituality": "Spiritualitas"}
 DICT = {**DICT, **VT, **{f"Looks like you prioritize {e}!": f"Sepertinya kamu mengutamakan {i}!" for e, i in VT.items()}}
+DICT.update({"On " + e: "Pada hari " + i for e, i in [("Monday", "Senin"), ("Tuesday", "Selasa"), ("Wednesday", "Rabu"), ("Thursday", "Kamis"), ("Friday", "Jumat")]})
 XPAT = [["^Myth or fact\\? · (\\d+) of (\\d+)$", "Mitos atau fakta? · $1 dari $2"],
         ["^Post-test score: (\\d+) / 4$", "Skor tes akhir: $1 / 4"],
         ["^Post-test score: (\\d+) out of 4$", "Skor tes akhir: $1 dari 4"],

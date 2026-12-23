@@ -637,7 +637,12 @@ window.TDWI_EXTRA = {
 "Looks like you prioritize Physical Health!": "Sepertinya kamu mengutamakan Kesehatan Fisik!",
 "Looks like you prioritize Presence!": "Sepertinya kamu mengutamakan Hadir Sepenuhnya!",
 "Looks like you prioritize Privacy!": "Sepertinya kamu mengutamakan Privasi!",
-"Looks like you prioritize Spirituality!": "Sepertinya kamu mengutamakan Spiritualitas!"
+"Looks like you prioritize Spirituality!": "Sepertinya kamu mengutamakan Spiritualitas!",
+"On Monday": "Pada hari Senin",
+"On Tuesday": "Pada hari Selasa",
+"On Wednesday": "Pada hari Rabu",
+"On Thursday": "Pada hari Kamis",
+"On Friday": "Pada hari Jumat"
 };
 window.TDWI_PAT = [["^Myth or fact\\? · (\\d+) of (\\d+)$", "Mitos atau fakta? · $1 dari $2"], ["^Post-test score: (\\d+) / 4$", "Skor tes akhir: $1 / 4"], ["^Post-test score: (\\d+) out of 4$", "Skor tes akhir: $1 dari 4"], ["^Pre-test score: (\\d+) / 4$", "Skor tes awal: $1 / 4"], ["^(\\d+) of (\\d+) chosen$", "$1 dari $2 dipilih"], ["^Total diamonds: (\\d+)$", "Total berlian: $1"]];
 window.TDWI_SEC = {};

@@ -31,6 +31,12 @@ def audio_tables(s, part):
 
 
 def common(s):
+    # empty slots name what the voice says (agreed script): "Rank N" for rank slots, "On <day>" for day slots
+    s = s.replace('S.pickedCard ? "Tap here to place" :', 'S.pickedCard ? "Rank " + (j + 1) :')
+    s = s.replace('S.pickedChip ? "Tap here to plan" :', 'S.pickedChip ? "On " + d :')
+    s = s.replace('picked ? "Tap here to plan" :', 'picked ? "On " + d :')
+    # after-pick message: find the value from the English body or its on-screen translation
+    s = s.replace('const v = VALUES.find(v => v.body && t.includes(v.body));', 'const v = VALUES.find(v => v.body && (t.includes(v.body) || t.includes((window.TDWI_EXTRA || {})[v.body] || "\u0000")));')
     # CC/Audio variables may name the second language ("Indonesian", "Bahasa Indonesia"…): it maps to the "th" slot
     s = rep(s, "/^(th|thai|ไทย|ภาษาไทย)$/.test(v)", "/^(th|thai|ไทย|ภาษาไทย|id|indonesian|bahasa indonesia|indonesia)$/.test(v)")
     s = rep(s, "  function thOf(s) { const one = thOne(s); if (one) return one;",
