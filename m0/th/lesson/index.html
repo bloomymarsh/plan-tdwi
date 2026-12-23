@@ -449,6 +449,7 @@ const IMG = {"ic_myth": "img/ic_myth.webp", "mfb_1_ok": "img/mfb_1_ok.webp", "ne
   function btn(parent, x, y, w, h, kind, label, fn, size) { const b = el("button", "btn " + kind, `left:${x}px;top:${y}px;width:${w}px;height:${h}px;font-size:${size || Math.round(h * .4)}px`);
     if (kind.includes("back")) { b.innerHTML = `<span aria-hidden="true">←</span><span></span>`; b.lastChild.textContent = label; }
     else { b.innerHTML = `<span></span><span aria-hidden="true">→</span>`; b.firstChild.textContent = label; }
+    Object.defineProperty(b, "disabled", { get: () => false, set: () => {} });   // every screen can be skipped
     b.addEventListener("click", fn); parent.appendChild(b); return b; }
   const D = (n, d) => { n.classList.add("a"); n.style.animationDelay = d + "s"; return n; };
   const replay = ov => { ov.classList.remove("anim"); void ov.offsetWidth; ov.classList.add("anim"); };
@@ -503,7 +504,7 @@ const IMG = {"ic_myth": "img/ic_myth.webp", "mfb_1_ok": "img/mfb_1_ok.webp", "ne
       HUB.boxes.forEach((b, i) => { const bx = boxes[i]; bx.className = "hbox"; const done = hubDone[b.id];
         if (done) { bx.classList.add("done"); bx.removeAttribute("aria-disabled"); bx._st.textContent = "✓ Completed · Tap to revisit"; }
         else if (!nextSet) { nextSet = true; bx.classList.add("next"); bx.removeAttribute("aria-disabled"); bx._st.textContent = "Start here"; }
-        else { bx.classList.add("locked"); bx.setAttribute("aria-disabled", "true"); bx._st.textContent = "Locked"; }
+        else { bx.removeAttribute("aria-disabled"); bx._st.textContent = "Not started"; }
         bx.setAttribute("aria-label", b.title + ". " + b.text + " " + bx._st.textContent); });
       nb.disabled = !HUB.boxes.every(b => hubDone[b.id]); };
   }
@@ -514,7 +515,7 @@ const IMG = {"ic_myth": "img/ic_myth.webp", "mfb_1_ok": "img/mfb_1_ok.webp", "ne
   { const s = screen("ff", "lav", "Did you know?"); const flipped = new Set();
     s.appendChild(focusable(txt("h1", "abs", "left:0;top:50px;width:1920px;text-align:center;font-size:58px;font-weight:800;color:var(--P)", "Did you know?")));
     const sub = txt("p", "abs", "left:0;top:124px;width:1920px;text-align:center;font-size:30px;color:var(--g2)", "Tap each card to find out."); s.appendChild(sub);
-    const nb = btn(s, 845, 950, 230, 84, "primary", "Next", () => give("ff", FUNFACTS.length, backToHub("ff")), 34);
+    const nb = btn(s, 845, 950, 230, 84, "primary", "Next", () => give("ff", flipped.size, backToHub("ff")), 34);
     FUNFACTS.forEach((f, i) => { const c = el("button", "flip", `left:${70 + i * 454}px`); c.setAttribute("aria-pressed", "false");
       c.innerHTML = `<div class="in"><div class="f"><span class="n">${i + 1}</span><span class="q"></span><span class="tap">⟳ Tap to flip</span></div><div class="b"><img alt=""><div class="big"></div><div class="a"></div><div class="s"></div></div></div>`;
       c.querySelector(".q").textContent = f.q; c.querySelector(".b img").src = IMG["ff_" + (i + 1)]; c.querySelector(".big").textContent = f.big; c.querySelector(".a").textContent = f.a; c.querySelector(".s").textContent = f.src;
@@ -544,6 +545,7 @@ const IMG = {"ic_myth": "img/ic_myth.webp", "mfb_1_ok": "img/mfb_1_ok.webp", "ne
     s.appendChild(img("duo_walk", "abs", "left:220px;bottom:0;height:820px"));
     s.appendChild(focusable(txt("h1", "abs", "left:760px;top:330px;width:960px;text-align:center;font-size:72px;font-weight:800;color:var(--P)", MYTH.title)));
     s.appendChild(txt("p", "abs", "left:860px;top:440px;width:760px;text-align:center;font-size:32px;line-height:1.45;color:var(--g2)", MYTH.intro));
+    btn(s, 845, 600, 230, 84, "outline back", "Back", () => go("hub"), 34);
     btn(s, 1105, 600, 270, 84, "primary", "Start", () => { mythScore = 0; go("m1"); }, 34); }
   MYTH.items.forEach((m, i) => { const n = i + 1;
     const s = screen("m" + n, "grad", "Myth or fact, question " + n);
@@ -556,6 +558,8 @@ const IMG = {"ic_myth": "img/ic_myth.webp", "mfb_1_ok": "img/mfb_1_ok.webp", "ne
     [["True", true], ["False", false]].forEach(([lab, v], k) => { const b = txt("button", "tfbtn", `left:${1030 + k * 340}px`, lab); b._v = v; tfb.push(b);
       b.addEventListener("click", () => { if (mythAns[i] !== undefined) return; const ok = v === m.fact; mythAns[i] = ok; mythPick[i] = v; go("mf" + n + (ok ? "ok" : "no")); }); s.appendChild(b); });
     const seeFb = btn(s, 1205, 890, 300, 84, "primary", "See feedback", () => go("mf" + n + (mythAns[i] ? "ok" : "no")), 30); seeFb.style.display = "none";
+    btn(s, 860, 975, 230, 72, "outline back", "Back", () => go(n === 1 ? "mythIntro" : mythAns[i - 1] === undefined ? "m" + (n - 1) : "mf" + (n - 1) + (mythAns[i - 1] ? "ok" : "no")), 28);
+    btn(s, 1610, 975, 230, 72, "outline", "Skip", () => go(n < MYTH.items.length ? "m" + (n + 1) : "mythSum"), 28);
     s._enter = () => { if (mythAns[i] === undefined) return; tfb.forEach(b => { const me = b._v === mythPick[i]; b.setAttribute("aria-disabled", "true"); b.style.cursor = "default";
         b.style.background = me ? "var(--P)" : "#fff"; b.style.color = me ? "#fff" : "var(--g3)"; b.style.opacity = me ? "1" : ".55"; b.setAttribute("aria-pressed", me); });
       hintP.textContent = "Your answer is saved."; hintP.style.top = "990px"; seeFb.style.display = "flex"; tfb.forEach(b => b.style.top = "760px"); };
@@ -572,6 +576,7 @@ const IMG = {"ic_myth": "img/ic_myth.webp", "mfb_1_ok": "img/mfb_1_ok.webp", "ne
     s.appendChild(focusable(txt("h1", "abs", "left:0;top:90px;width:1920px;text-align:center;font-size:52px;font-weight:800;color:var(--P)", "What you found out")));
     MYTH.items.forEach((m, i) => { const r = el("div", "sumrow", `top:${190 + i * 160}px`);
       r.appendChild(txt("span", "tag", `background:${m.fact ? "var(--P)" : "var(--g3)"}`, m.fact ? "FACT" : "MYTH")); r.appendChild(txt("span", null, null, m.st)); s.appendChild(r); });
+    btn(s, 550, 860, 230, 84, "outline back", "Back", () => { const L = MYTH.items.length, a = mythAns[L - 1]; go(a === undefined ? "m" + L : "mf" + L + (a ? "ok" : "no")); }, 34);
     btn(s, 810, 860, 300, 84, "primary", "Continue", () => give("myth", mythAns.filter(Boolean).length, backToHub("myth")), 34); }
 
   /* ============ STORY (4) + bridge ============ */
@@ -621,7 +626,7 @@ const IMG = {"ic_myth": "img/ic_myth.webp", "mfb_1_ok": "img/mfb_1_ok.webp", "ne
       b.addEventListener("blur", () => { cap.classList.remove("show"); b.classList.remove("show"); });
       s.appendChild(b); s.appendChild(cap); });
     s.appendChild(el("div", "abs card", "left:1140px;top:150px;width:680px;height:868px;border-radius:50px"));
-    const nb = btn(s, 1192, 880, 560, 84, "primary", WEB.btn, () => give("web", WEB.nodes.length, () => go("rings")), 30);
+    const nb = btn(s, 1192, 880, 560, 84, "primary", WEB.btn, () => give("web", seen.size, () => go("rings")), 30);
     s.appendChild(focusable(txt("h1", "abs", "left:1180px;top:200px;width:600px;text-align:center;font-size:48px;font-weight:800;color:var(--P);line-height:1.2", WEB.title)));
     const h = txt("p", "abs", "left:1200px;top:380px;width:560px;text-align:center;font-size:28px;font-style:italic;line-height:1.45;color:var(--g2)", WEB.body); h.id = "webHint"; s.appendChild(h);
     s.appendChild(txt("p", "abs", "left:1200px;top:640px;width:560px;text-align:center;font-size:28px;font-weight:800;line-height:1.4;color:var(--P)", WEB.cta));
@@ -651,7 +656,7 @@ const IMG = {"ic_myth": "img/ic_myth.webp", "mfb_1_ok": "img/mfb_1_ok.webp", "ne
           bb = txt("p", null, "font-size:23px;line-height:1.45;color:var(--g2)", RINGS.defBody), bm = txt("p", null, "font-size:23px;line-height:1.45;color:var(--P);font-weight:700;margin-top:16px", "");
     [bl, bt, bb, bm].forEach(n => box.appendChild(n)); s.appendChild(box);
     const prog = txt("div", "abs", "left:1200px;top:875px;width:618px;text-align:center;font-size:22px;color:var(--g3);font-weight:700", "0 of 5 explored"); s.appendChild(prog);
-    const nb = btn(s, 1394, 920, 230, 80, "primary", "Next", () => give("rings", RINGS.layers.length, () => go("mark")), 32);
+    const nb = btn(s, 1394, 920, 230, 80, "primary", "Next", () => give("rings", seen.size, () => go("mark")), 32);
     function pick(id) { const L = RINGS.layers.find(l => l.id === id); Object.values(groups).forEach(g => g.classList.remove("hl")); groups[id].classList.add("hl");
       bl.textContent = L.name; bt.textContent = L.title; bb.textContent = L.body; bm.textContent = L.mopi; seen.add(id); groups[id]._ck.style.display = "";
       prog.textContent = seen.size + " of 5 explored"; nb.disabled = seen.size !== 5; }
@@ -708,7 +713,7 @@ const IMG = {"ic_myth": "img/ic_myth.webp", "mfb_1_ok": "img/mfb_1_ok.webp", "ne
     s.appendChild(focusable(txt("h1", "abs", "left:86px;top:50px;width:1440px;font-size:42px;font-weight:800;color:var(--P);line-height:1.2", PICK[who].title)));
     s.appendChild(txt("p", "abs", "left:86px;top:" + (who === "me" ? 160 : 132) + "px;width:1350px;font-size:24px;color:var(--g2);line-height:1.35", PICK[who].hint));
     const cnt = txt("div", "abs", "left:1180px;top:" + (who === "me" ? 230 : 196) + "px;width:400px;text-align:right;font-size:26px;font-weight:800;color:var(--g3)", ""); s.appendChild(cnt);
-    const nb = btn(s, 1590, 150, 280, 84, "primary", "Continue", () => give("pick_" + who, 5, () => go(next)), 32);
+    const nb = btn(s, 1590, 150, 280, 84, "primary", "Continue", () => give("pick_" + who, C.length, () => go(next)), 32);
     const grid = el("div"); s.appendChild(grid); const Y0 = who === "me" ? 280 : 250;
     const all = () => custom[who] ? [...VALUES, custom[who]] : VALUES;
     function toggle(v) { const i = C.findIndex(c => c.key === v.key); if (i >= 0) C.splice(i, 1); else if (C.length < 5) C.push(v); else return;
@@ -753,7 +758,7 @@ const IMG = {"ic_myth": "img/ic_myth.webp", "mfb_1_ok": "img/mfb_1_ok.webp", "ne
     s.appendChild(focusable(txt("h1", "abs", `left:${X0 + 170}px;top:44px;width:1200px;font-size:38px;font-weight:800;color:var(--P);line-height:1.2`, PLAN[who].title)));
     const hint = txt("p", "abs", `left:${X0 + 170}px;top:104px;width:1200px;font-size:21px;color:var(--g2);line-height:1.35`, PLAN[who].hint); hint.id = s.id + "H"; s.appendChild(hint);
     s.appendChild(txt("h2", "abs", `left:${X0}px;top:252px;font-size:22px;font-weight:800;color:var(--g2)`, PLAN[who].tray));
-    const nb = btn(s, 1590, 150, 280, 84, "primary", "Continue", () => give("plan_" + who, 5, () => go(next)), 32);
+    const nb = btn(s, 1590, 150, 280, 84, "primary", "Continue", () => give("plan_" + who, Object.keys(plan).length, () => go(next)), 32);
     const wrap = el("div"); s.appendChild(wrap);
     function place(key, d, refocus) { if (!key) return; Object.keys(plan).forEach(k => { if (plan[k] === key) delete plan[k]; }); plan[d] = key; picked = null;
       const v = chosen[who].find(c => c.key === key); say(v.name + " planned for " + d + "."); render(); if (refocus) { const t = wrap.querySelector("button.chip") || nb; if (t && !t.disabled) t.focus(); } }
@@ -794,7 +799,7 @@ const IMG = {"ic_myth": "img/ic_myth.webp", "mfb_1_ok": "img/mfb_1_ok.webp", "ne
     hand.appendChild(D(img("mopi_wk", "abs", "left:40px;top:568px;height:512px"), .1));
     hand.appendChild(D(el("div", "sbub", "left:430px;top:720px;white-space:nowrap;font-size:30px", "Okay, my week’s sorted ✅<br>Now it’s <span style=\"background:var(--P);color:#fff;padding:0 10px;border-radius:10px\">YOUR</span> turn!"), .6));
     s.appendChild(txt("p", "sr", null, "Mopi looks at you and says: Okay, my week’s sorted. Now it’s your turn!"));
-    const nb = btn(s, 1630, 956, 230, 84, "primary", "Next", () => give("compass", 3, () => go("pickMe")), 32);
+    const nb = btn(s, 1630, 956, 230, 84, "primary", "Next", () => give("compass", seen.size, () => go("pickMe")), 32);
     s.insertAdjacentHTML("beforeend", `<svg class="abs" style="left:0;top:0" width="1920" height="1080" aria-hidden="true"><circle cx="${CX}" cy="${CY}" r="${R + 20}" fill="#D6F3F4" fill-opacity=".8"/><circle cx="${CX}" cy="${CY}" r="${R}" fill="none" stroke="#650093" stroke-width="10"/><circle cx="${CX}" cy="${CY}" r="${R - 60}" fill="none" stroke="#B9C8CC" stroke-width="3" stroke-dasharray="8 10"/></svg>`);
     s.appendChild(img("needle", "abs", `left:${CX - 155}px;top:${CY - 155}px;width:310px;height:310px`));
     [[CX, CY - R], [CX + R, CY], [CX, CY + R], [CX - R, CY]].forEach(([x, y], i) => { const v = byKey(COMPASS.cards[i]); const c = el("div", "ccard", `left:${x - 115}px;top:${y - 120}px`); c.appendChild(simg(v)); c.appendChild(txt("div", null, null, v.name)); s.appendChild(c); });
@@ -820,6 +825,11 @@ const IMG = {"ic_myth": "img/ic_myth.webp", "mfb_1_ok": "img/mfb_1_ok.webp", "ne
     s.appendChild(txt("p", "abs", "left:900px;top:1030px;width:980px;margin:0;font-size:15px;color:var(--g3);text-align:right",
       "3D diamond: “Blue Diamond – Free Giveaway” by Kugatsu Tsukai 3D Models Hub (Sketchfab), CC BY 4.0"));
     s._enter = () => { n.textContent = total; sc.setAttribute("aria-label", "Total diamonds: " + total); setSL("totalscore", total); setSL("LessonDone", true); }; }
+
+  [["ff", "hub"], ["web", "st4", 880, 880], ["rings", "web"], ["mark", "rings"], ["pickMopi", "st5", 1590, 50], ["planMopi", "pickMopi", 1590, 50], ["compass", "planMopi", 1630, 860],
+   ["pickMe", "compass", 1590, 50], ["planMe", "pickMe", 1590, 50], ["finish", "planMe"]].forEach(([id, to, x, y]) => {
+    const sc = screens[id], nb = [...sc.querySelectorAll(":scope > .btn.primary")].pop(); if (!nb) return;
+    btn(sc, x !== undefined ? x : parseFloat(nb.style.left) - 260, y !== undefined ? y : parseFloat(nb.style.top), x !== undefined ? 280 : 230, parseFloat(nb.style.height), "outline back", "Back", () => go(to), 32); });
 
   /* ============ RESUME + PROGRESS ============ */
   var READY = false, saveT = null, maxIdx = 0, curId = "hub";
@@ -915,12 +925,15 @@ const IMG = {"ic_myth": "img/ic_myth.webp", "mfb_1_ok": "img/mfb_1_ok.webp", "ne
     if (!stage.querySelector("section.on")) go("hub");
     remoteGet().then(r => boot2(readSaved(r))); }
   function boot2(o) { READY = true;
+    const AT = new URLSearchParams(location.search).get("at");
+    if (AT && screens[AT]) { if (o) restore(o); go(AT); startSession(o ? "continue" : "start"); return; }
     if (o && o.ses && o.ses.ts && !o.fin) sendQuit(o.ses, false);
     if (o && o.scr && screens[o.scr] && (o.max > 0 || o.scr !== "hub")) { restore(o); go(o.scr); welcome(o); } else { go("hub"); startSession("start"); } }
   screens.hub.appendChild(txt("p", "abs", "left:24px;top:1044px;font-size:16px;color:var(--g3)", "v5.0")).setAttribute("aria-hidden", "true");
   boot(0);
 })();
 </script>
+<script src="tr_extra.js"></script>
 <!-- ============ CC + AUDIO + READ-ALOUD (controlled by Storyline, no buttons in this page) ============
      Storyline Text variables read by this page:
        CCLang    = "Off" | "English" | "Thai"     (captions)
@@ -1029,10 +1042,22 @@ const IMG = {"ic_myth": "img/ic_myth.webp", "mfb_1_ok": "img/mfb_1_ok.webp", "ne
     [/^(Supports|Challenges)$/, m => m[1] === "Supports" ? "สิ่งที่ช่วย" : "สิ่งที่เป็นปัญหา"], [/^Section$/, () => "ส่วน"]];
   function thOne(s) { const n = normS(s); if (RD.tr[n]) return RD.tr[n]; const s0 = s.replace(/[\s.!?…:;,]+$/, "").trim();
     if (VT[s0]) return VT[s0]; if (DT[s0]) return DT[s0]; for (const [rx, f] of PAT) { const m = s0.match(rx); if (m) return f(m); } return null; }
-  function thOf(s) { const one = thOne(s); if (one) return one;
+  function thOf(s) { const one = trTh(s); if (one) return one;
     const ci = s.indexOf(": "); if (ci > 0) { const a = thOne(s.slice(0, ci)), b = thOne(s.slice(ci + 2)); if (a && b) return a + ": " + b; }
     const b = bits(s); if (b.length > 1) { const tb = b.map(thOne); if (tb.every(Boolean)) return tb.join(" "); }
     if (/[\u0E00-\u0E7F]/.test(s)) return s; MISS.push(s); return null; }
+  Object.keys(window.TDWI_EXTRA || {}).forEach(k => { RD.tr[normS(k)] = window.TDWI_EXTRA[k]; });
+  const NQ = s => normS(s).replace(/[“”"’'\[\]]/g, "");
+  const NMAP = {}; Object.values(NARR).forEach(n => { if (n && n.en && n.th) NMAP[NQ(n.en)] = n.th; });
+  const XPAT = (window.TDWI_PAT || []).map(([a, b]) => [new RegExp(a), b]);
+  function trTh(s) { const s1 = s.replace(/[\s.!?…:;,]+$/, "").trim(); for (const [rx, rp] of XPAT) if (rx.test(s1)) return s1.replace(rx, rp);
+    const one = thOne(s); if (one) return one; const nm = NMAP[NQ(s)]; if (nm) return nm;
+    const ci = s.indexOf(": "); if (ci > 0) { const a = trTh(s.slice(0, ci)), b = trTh(s.slice(ci + 2)); if (a && b) return a + ": " + b; }
+    const ss = sents(s); if (ss.length > 1) { const t = ss.map(trTh); if (t.every(Boolean)) return t.join(" "); }
+    const b = bits(s); if (b.length > 1) { const t = b.map(x => thOne(x)); if (t.every(Boolean)) return t.join(" "); }
+    return null; }
+  const DISP = t => String(t).replace(/อาร์โอวี/g, "ROV").replace(/ติ๊กต็อก/g, "TikTok");   // shown as in the Thai narration; recordings keep the spoken form
+  window.__tr = { th: s => { const t = trTh(s); return t && DISP(t); }, setLang: () => {} };
   function units(text) { const out = [];
     sents(text).forEach(s => {
       if (au === "en") { const id = h32(normS(s)); if (RD.en[id]) { out.push({ f: "audio/en/r/" + id + ".mp3" }); return; }
@@ -1040,10 +1065,11 @@ const IMG = {"ic_myth": "img/ic_myth.webp", "mfb_1_ok": "img/mfb_1_ok.webp", "ne
         MISS.push(s); out.push({ t: s, l: "en" }); }
       else { const th = thOf(s); if (!th) return; const id = h32(normS(th)); out.push(RD.th[id] ? { f: "audio/th/r/" + id + ".mp3" } : { t: th, l: "th" }); } });
     return out; }
-  function capRead(text) { if (cc === "off") return; const c = cc === "th" ? sents(text).map(thOf).filter(Boolean).join(" ") : text; if (!c) return;
+  function capRead(text) { if (cc === "off") return; const c = cc === "th" ? DISP(sents(text).map(thOf).filter(Boolean).join(" ")) : text; if (!c) return;
     clearInterval(timer); segs = split(c, cc); seg = -1; show(0); const est = Math.max(2, c.length / (cc === "th" ? 9 : 14)) * 1000, s0 = Date.now();
     timer = setInterval(() => progress(Math.min(.999, (Date.now() - s0) / est)), 200); }
-  function inNarr(text) { const n = key && NARR[key]; if (!n || !n.en) return false; const a = normS(n.en).replace(/[“”"’']/g, ""), b = normS(text).replace(/[“”"’']/g, ""); return b.length > 12 && a.indexOf(b) >= 0; }
+  function inNarr(text) { const n = key && NARR[key]; if (!n || !n.en) return false;
+    if (n.th && /[\u0E00-\u0E7F]/.test(text)) { const c = t => normS(t).replace(/\s/g, ""); return text.length > 6 && c(n.th).indexOf(c(text)) >= 0; } const a = normS(n.en).replace(/[“”"’']/g, ""), b = normS(text).replace(/[“”"’']/g, ""); return b.length > 12 && a.indexOf(b) >= 0; }
   function speak(text, opt) { text = String(text || "").replace(/\s+/g, " ").trim(); if (!text) return;
     const covered = () => sents(text).every(x => au === "en" ? (RD.en[h32(normS(x))] || bits(x).every(b => RD.en[h32(normS(b))])) : !!thOf(x));
     if (inNarr(text) && (opt === "tap" || !covered())) { if (au !== "off" || cc !== "off") start(true); return; }
@@ -1100,5 +1126,6 @@ const IMG = {"ic_myth": "img/ic_myth.webp", "mfb_1_ok": "img/mfb_1_ok.webp", "ne
 <!-- ======================= END CC + AUDIO + READ-ALOUD ======================= -->
 
 <script>(function(){function go(){const L=Object.values(typeof IMG==="object"?IMG:{});let i=0;(function nx(){if(i>=L.length)return;const im=new Image();im.onload=im.onerror=()=>setTimeout(nx,60);im.src=L[i++];})();}addEventListener("load",()=>setTimeout(go,1500));})();</script>
+<script src="addon.js"></script>
 </body>
 </html>

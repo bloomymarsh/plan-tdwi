@@ -227,6 +227,7 @@ const IMG = {"s1": "img/s1.webp", "s2": "img/s2.webp", "s3": "img/s3.webp", "av_
   const stage = document.getElementById("stage"), backdrop = document.getElementById("backdrop");
   const S = { k: null, a: 0, p: 0, ranks: [null, null, null, null, null], pickedCard: null, plan: {}, notes: {}, pickedChip: null };
   const byKey = k => VALUES.find(v => v.key === k);
+  const PREK = "tdwi_m0y_th_pre_done"; let FREE = false; try { FREE = localStorage.getItem(PREK) === "1"; } catch (e) {}   // after the first take: skip and revisit freely
   const say = t => { const l = document.getElementById("live"); l.textContent = ""; setTimeout(() => l.textContent = t, 30); };
   const el = (tag, cls, css, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (css) e.style.cssText = css; if (html !== undefined) e.innerHTML = html; return e; };
   const txt = (tag, cls, css, t) => { const e = el(tag, cls, css); e.textContent = t; return e; };
@@ -298,6 +299,7 @@ const IMG = {"s1": "img/s1.webp", "s2": "img/s2.webp", "s3": "img/s3.webp", "av_
   function nextBtn(parent, x, y, w, h, kind, label, fn, size) { const b = el("button", "btn " + kind, `left:${x}px;top:${y}px;width:${w}px;height:${h}px;font-size:${size || Math.round(h * .4)}px`);
     if (kind.includes("back")) { b.innerHTML = `<span aria-hidden="true">←</span><span></span>`; b.lastChild.textContent = label; }
     else { b.innerHTML = `<span></span><span aria-hidden="true">→</span>`; b.firstChild.textContent = label; }
+    if (FREE) Object.defineProperty(b, "disabled", { get: () => false, set: () => {} });
     b.addEventListener("click", fn); parent.appendChild(b); return b; }
 
   /* ---------- 1–3 story ---------- */
@@ -348,7 +350,7 @@ const IMG = {"s1": "img/s1.webp", "s2": "img/s2.webp", "s3": "img/s3.webp", "av_
     const grp = el("div", null, null); grp.setAttribute("role", "radiogroup"); grp.setAttribute("aria-labelledby", "kqTitle"); s.appendChild(grp);
     nextBtn(s, 700, 935, 230, 84, "outline back", "Back", () => go("story3"), 34);
     const note = txt("p", "abs", "left:253px;top:356px;width:1416px;margin:0;text-align:center;font-size:22px;font-weight:700;color:var(--g3)", ""); s.appendChild(note);
-    const opts = [], nb = nextBtn(s, 990, 935, 230, 84, "primary", "Next", () => { S.kDone = true; setSL("K_pts", S.k); pushTotal(); go("kfb" + S.k); }, 34);
+    const opts = [], nb = nextBtn(s, 990, 935, 230, 84, "primary", "Next", () => { if (S.k === null) { go("sort"); return; } S.kDone = true; setSL("K_pts", S.k); pushTotal(); go("kfb" + S.k); }, 34);
     nb.disabled = true;
     function pick(i) { if (S.kDone) return; S.k = K.options[i].score; S.kIdx = i; opts.forEach((x, j) => { x.classList.toggle("sel", j === i); x.setAttribute("aria-checked", j === i); x.tabIndex = j === i ? 0 : -1; }); nb.disabled = false; }
     K.options.forEach((o, i) => { const b = el("button", "opt", `top:${404 + i * 172}px`); b.appendChild(txt("span", "lt", null, "ABCD"[i] + ". ")); b.appendChild(document.createTextNode(o.text)); b.setAttribute("role", "radio"); b.setAttribute("aria-checked", "false"); b.tabIndex = i ? -1 : 0;
@@ -379,7 +381,7 @@ const IMG = {"s1": "img/s1.webp", "s2": "img/s2.webp", "s3": "img/s3.webp", "av_
     const av = el("img", "abs", "display:none"); av.src = IMG.tilo; av.alt = ""; s.appendChild(av);
     s.appendChild(txt("h2", "abs", "left:1300px;top:72px;margin:0;font-size:34px;font-weight:800;color:var(--P)", SORT.panel));
     const cnt = txt("div", "abs", "left:1300px;top:126px;font-size:22px;font-weight:700;color:var(--g3)", "0 of 5 placed"); s.appendChild(cnt);
-    const cont = nextBtn(s, 1405, 930, 300, 84, "primary", "Continue", () => { setSL("Top1", byKey(S.ranks[0]).name); go("amsg"); }, 34);
+    const cont = nextBtn(s, 1405, 930, 300, 84, "primary", "Continue", () => { if (S.ranks.some(k => !k)) { go("plan"); return; } setSL("Top1", byKey(S.ranks[0]).name); go("amsg"); }, 34);
     const cardsWrap = el("div"), slotsWrap = el("div"); cardsWrap.setAttribute("role", "group"); cardsWrap.setAttribute("aria-label", "Statements");
     slotsWrap.setAttribute("role", "group"); slotsWrap.setAttribute("aria-label", SORT.panel); s.appendChild(cardsWrap); s.appendChild(slotsWrap);
     function place(key, j, refocus) { const old = S.ranks.indexOf(key); if (old >= 0) S.ranks[old] = null; S.ranks[j] = key; S.pickedCard = null;
@@ -434,7 +436,7 @@ const IMG = {"s1": "img/s1.webp", "s2": "img/s2.webp", "s3": "img/s3.webp", "av_
     function place(key, d, refocus) { if (!key) return; Object.keys(S.plan).forEach(k => { if (S.plan[k] === key) delete S.plan[k]; }); S.plan[d] = key; S.pickedChip = null;
       say(byKey(key).name + " planned for " + d + "."); render(); if (refocus) { const t = wrap.querySelector("button.chip") || cont; if (t && !t.disabled) t.focus(); } }
     function render() { wrap.innerHTML = "";
-      S.ranks.forEach((k, i) => { const v = byKey(k), x = X0 + i * (TW + TG), used = Object.values(S.plan).includes(k);
+      S.ranks.forEach((k, i) => { if (!k) return; const v = byKey(k), x = X0 + i * (TW + TG), used = Object.values(S.plan).includes(k);
         if (used) { wrap.appendChild(txt("div", "chip used", `left:${x}px`, "Planned")); return; }
         const c = el("button", "chip" + (S.pickedChip === k ? " sel" : ""), `left:${x}px`); const im = el("img"); im.src = IMG["sq_" + k]; im.alt = ""; c.appendChild(im);
         const t = el("span"); t.appendChild(txt("b", null, null, v.name)); t.appendChild(txt("small", null, null, "Rank " + (i + 1))); c.appendChild(t);
@@ -463,7 +465,7 @@ const IMG = {"s1": "img/s1.webp", "s2": "img/s2.webp", "s3": "img/s3.webp", "av_
 
   /* ---------- 11 P message (same for every answer) ---------- */
   fbScreen("pmsg", P_MSG, true, 803, [{ img: "fb2l", x: 37, h: 1061 }], () => {
-    S.p = 1; setSL("P_pts", 1); setSL("totalpretest", total()); setSL("PretestDone", true); go("finish"); }, "plan");
+    S.p = Object.keys(S.plan).length === 5 ? 1 : 0; setSL("P_pts", S.p); setSL("totalpretest", total()); setSL("PretestDone", true); try { localStorage.setItem(PREK, "1"); } catch (e) {} go("finish"); }, "plan");
 
   /* ---------- 12 finish ---------- */
   { const s = screen("finish", "grad", "Finished");
@@ -476,9 +478,14 @@ const IMG = {"s1": "img/s1.webp", "s2": "img/s2.webp", "s3": "img/s3.webp", "av_
       say("Closing…"); if (!setSL("PretestExit", true)) { try { window.top.close(); } catch (e) {} }
     }, 34); }
 
+  if (FREE) [["sort", "kq"], ["plan", () => S.ranks[0] ? "amsg" : "sort"], ["finish", "pmsg", null]].forEach(([id, to, at]) => {
+    const sc = screens[id], nb = [...sc.querySelectorAll(":scope > .btn.primary")].pop(); if (!nb) return;
+    nextBtn(sc, at ? at[0] : parseFloat(nb.style.left) - 260, at ? at[1] : parseFloat(nb.style.top), 230, parseFloat(nb.style.height), "outline back", "Back", () => go(typeof to === "function" ? to() : to), 34); });
+
   go("story1");
 })();
 </script>
+<script src="tr_extra.js"></script>
 <!-- ============ CC + AUDIO + READ-ALOUD (controlled by Storyline, no buttons in this page) ============
      Storyline Text variables read by this page:
        CCLang    = "Off" | "English" | "Thai"     (captions)
@@ -587,10 +594,22 @@ const IMG = {"s1": "img/s1.webp", "s2": "img/s2.webp", "s3": "img/s3.webp", "av_
     [/^(Supports|Challenges)$/, m => m[1] === "Supports" ? "สิ่งที่ช่วย" : "สิ่งที่เป็นปัญหา"], [/^Section$/, () => "ส่วน"]];
   function thOne(s) { const n = normS(s); if (RD.tr[n]) return RD.tr[n]; const s0 = s.replace(/[\s.!?…:;,]+$/, "").trim();
     if (VT[s0]) return VT[s0]; if (DT[s0]) return DT[s0]; for (const [rx, f] of PAT) { const m = s0.match(rx); if (m) return f(m); } return null; }
-  function thOf(s) { const one = thOne(s); if (one) return one;
+  function thOf(s) { const one = trTh(s); if (one) return one;
     const ci = s.indexOf(": "); if (ci > 0) { const a = thOne(s.slice(0, ci)), b = thOne(s.slice(ci + 2)); if (a && b) return a + ": " + b; }
     const b = bits(s); if (b.length > 1) { const tb = b.map(thOne); if (tb.every(Boolean)) return tb.join(" "); }
     if (/[\u0E00-\u0E7F]/.test(s)) return s; MISS.push(s); return null; }
+  Object.keys(window.TDWI_EXTRA || {}).forEach(k => { RD.tr[normS(k)] = window.TDWI_EXTRA[k]; });
+  const NQ = s => normS(s).replace(/[“”"’'\[\]]/g, "");
+  const NMAP = {}; Object.values(NARR).forEach(n => { if (n && n.en && n.th) NMAP[NQ(n.en)] = n.th; });
+  const XPAT = (window.TDWI_PAT || []).map(([a, b]) => [new RegExp(a), b]);
+  function trTh(s) { const s1 = s.replace(/[\s.!?…:;,]+$/, "").trim(); for (const [rx, rp] of XPAT) if (rx.test(s1)) return s1.replace(rx, rp);
+    const one = thOne(s); if (one) return one; const nm = NMAP[NQ(s)]; if (nm) return nm;
+    const ci = s.indexOf(": "); if (ci > 0) { const a = trTh(s.slice(0, ci)), b = trTh(s.slice(ci + 2)); if (a && b) return a + ": " + b; }
+    const ss = sents(s); if (ss.length > 1) { const t = ss.map(trTh); if (t.every(Boolean)) return t.join(" "); }
+    const b = bits(s); if (b.length > 1) { const t = b.map(x => thOne(x)); if (t.every(Boolean)) return t.join(" "); }
+    return null; }
+  const DISP = t => String(t).replace(/อาร์โอวี/g, "ROV").replace(/ติ๊กต็อก/g, "TikTok");   // shown as in the Thai narration; recordings keep the spoken form
+  window.__tr = { th: s => { const t = trTh(s); return t && DISP(t); }, setLang: () => {} };
   function units(text) { const out = [];
     sents(text).forEach(s => {
       if (au === "en") { const id = h32(normS(s)); if (RD.en[id]) { out.push({ f: "audio/en/r/" + id + ".mp3" }); return; }
@@ -598,10 +617,11 @@ const IMG = {"s1": "img/s1.webp", "s2": "img/s2.webp", "s3": "img/s3.webp", "av_
         MISS.push(s); out.push({ t: s, l: "en" }); }
       else { const th = thOf(s); if (!th) return; const id = h32(normS(th)); out.push(RD.th[id] ? { f: "audio/th/r/" + id + ".mp3" } : { t: th, l: "th" }); } });
     return out; }
-  function capRead(text) { if (cc === "off") return; const c = cc === "th" ? sents(text).map(thOf).filter(Boolean).join(" ") : text; if (!c) return;
+  function capRead(text) { if (cc === "off") return; const c = cc === "th" ? DISP(sents(text).map(thOf).filter(Boolean).join(" ")) : text; if (!c) return;
     clearInterval(timer); segs = split(c, cc); seg = -1; show(0); const est = Math.max(2, c.length / (cc === "th" ? 9 : 14)) * 1000, s0 = Date.now();
     timer = setInterval(() => progress(Math.min(.999, (Date.now() - s0) / est)), 200); }
-  function inNarr(text) { const n = key && NARR[key]; if (!n || !n.en) return false; const a = normS(n.en).replace(/[“”"’']/g, ""), b = normS(text).replace(/[“”"’']/g, ""); return b.length > 12 && a.indexOf(b) >= 0; }
+  function inNarr(text) { const n = key && NARR[key]; if (!n || !n.en) return false;
+    if (n.th && /[\u0E00-\u0E7F]/.test(text)) { const c = t => normS(t).replace(/\s/g, ""); return text.length > 6 && c(n.th).indexOf(c(text)) >= 0; } const a = normS(n.en).replace(/[“”"’']/g, ""), b = normS(text).replace(/[“”"’']/g, ""); return b.length > 12 && a.indexOf(b) >= 0; }
   function speak(text, opt) { text = String(text || "").replace(/\s+/g, " ").trim(); if (!text) return;
     const covered = () => sents(text).every(x => au === "en" ? (RD.en[h32(normS(x))] || bits(x).every(b => RD.en[h32(normS(b))])) : !!thOf(x));
     if (inNarr(text) && (opt === "tap" || !covered())) { if (au !== "off" || cc !== "off") start(true); return; }
@@ -658,5 +678,6 @@ const IMG = {"s1": "img/s1.webp", "s2": "img/s2.webp", "s3": "img/s3.webp", "av_
 <!-- ======================= END CC + AUDIO + READ-ALOUD ======================= -->
 
 <script>(function(){function go(){const L=Object.values(typeof IMG==="object"?IMG:{});let i=0;(function nx(){if(i>=L.length)return;const im=new Image();im.onload=im.onerror=()=>setTimeout(nx,60);im.src=L[i++];})();}addEventListener("load",()=>setTimeout(go,1500));})();</script>
+<script src="addon.js"></script>
 </body>
 </html>

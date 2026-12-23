@@ -7,7 +7,17 @@ Demo builds of the Digital You teen course (TDWI), hosted on GitHub Pages. No LM
   - `index.html` – launcher: plays `pretest/` → `lesson/` → `posttest/`, full screen, with a bottom player bar for captions (CC), audio language, previous/next part and full screen
   - `pretest/`, `lesson/`, `posttest/` – the Storyline web-object builds, unchanged
 
-The launcher provides a stand-in `GetPlayer()` so the web objects run outside Articulate Storyline. It only routes the `PretestExit`, `LessonExit` and `PosttestExit` variables to the next part. No xAPI is sent, because no LRS endpoint is passed.
+Player bar: Language (English / ไทย), CC on/off, Audio on/off, Results (CSV / JSON), previous/next part, full screen. Captions and audio always follow the chosen language.
+
+Course behaviour in this demo:
+- Language: every on-screen text switches between English and Thai. Thai comes from the same table the Thai captions and voice-over use (`tr_extra.js` adds lines that table lacked).
+- Navigation: every lesson screen can be skipped and revisited. The pre-test and post-test allow this after the first take.
+- Post-test: picking the score-0 answer to the knowledge question means the requirement is not met. The result screen shows the score with Back to course, Try again and Back to Digital You. Only the first and the latest attempt are kept; Results exports `first_post_test,last_post_test,last_attempt,average` (`last_attempt` blank when there was only one attempt).
+- Keyboard: Tab moves top-left to bottom-right through the screen (or the open dialog), then on to the player bar.
+
+Source of the changes: `m0/th/_src/` (`patch.py` rebuilds the three `index.html` files from the original builds; `addon.js`; Thai additions in `tr_extra_*.json`).
+
+The launcher provides a stand-in `GetPlayer()` so the web objects run outside Articulate Storyline. It routes `PretestExit`, `LessonExit`, `PosttestExit` and `PosttestBackToCourse`, and passes `ContentLang`, `CCLang` and `AudioLang` to the pages. No xAPI is sent, because no LRS endpoint is passed.
 
 Jump to a part: `m0/th/?part=2` (1 = pre-test, 2 = lesson, 3 = post-test).
 
