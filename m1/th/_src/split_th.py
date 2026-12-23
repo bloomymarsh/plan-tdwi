@@ -50,19 +50,20 @@ def align(S, chars, D):
     return [0.0] + min(best.values())[1] + [D]
 
 
-for t in T:
-    f = pathlib.Path(sys.argv[1]) / f"take_{t['n']}.mp3"
-    if not f.exists(): continue
-    need = len(t["keys"]) - 1; ch = [len(NARR[t["part"]][k]["th"]) for k in t["keys"]]; D = dur(f); best = None
-    for S in [abs_sil(f, db) for db in (-45, -38, -32)] + [silences(f, db) for db in (-44, -38, -32, -28)]:   # several pause detectors:
-        if len(S) < need: continue                                                                             # keep the split whose clips
-        cuts = align(S, ch, D); r = np.array(ch) / np.diff(cuts); cv = r.std() / r.mean()                       # read at the most even speed
-        if best is None or cv < best[0]: best = (cv, cuts)
-    if best is None: print(f"take {t['n']}: too few pauses; split by hand"); continue
-    cuts = best[1]
-    for k, a, b in zip(t["keys"], cuts, cuts[1:]):
-        dst = HERE / t["part"] / "audio/th" / f"{k}.mp3"; dst.parent.mkdir(parents=True, exist_ok=True)
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(f), "-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-af",
-                        "silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse",
-                        "-b:a", "64k", str(dst)], check=True)
-        r = len(NARR[t["part"]][k]["th"]) / (b - a); print(f"take {t['n']} {k}: {b - a:.1f}s {r:.1f} chars/s" + ("  CHECK" if not 7 <= r <= 17 else ""))
+if __name__ == "__main__":
+  for t in T:
+      f = pathlib.Path(sys.argv[1]) / f"take_{t['n']}.mp3"
+      if not f.exists(): continue
+      need = len(t["keys"]) - 1; ch = [len(NARR[t["part"]][k]["th"]) for k in t["keys"]]; D = dur(f); best = None
+      for S in [abs_sil(f, db) for db in (-45, -38, -32)] + [silences(f, db) for db in (-44, -38, -32, -28)]:   # several pause detectors:
+          if len(S) < need: continue                                                                             # keep the split whose clips
+          cuts = align(S, ch, D); r = np.array(ch) / np.diff(cuts); cv = r.std() / r.mean()                       # read at the most even speed
+          if best is None or cv < best[0]: best = (cv, cuts)
+      if best is None: print(f"take {t['n']}: too few pauses; split by hand"); continue
+      cuts = best[1]
+      for k, a, b in zip(t["keys"], cuts, cuts[1:]):
+          dst = HERE / t["part"] / "audio/th" / f"{k}.mp3"; dst.parent.mkdir(parents=True, exist_ok=True)
+          subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(f), "-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-af",
+                          "silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse",
+                          "-b:a", "64k", str(dst)], check=True)
+          r = len(NARR[t["part"]][k]["th"]) / (b - a); print(f"take {t['n']} {k}: {b - a:.1f}s {r:.1f} chars/s" + ("  CHECK" if not 7 <= r <= 17 else ""))

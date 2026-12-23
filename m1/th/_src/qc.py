@@ -2,6 +2,7 @@
   python3 m1/th/_src/qc.py extract   -> screens_en.json (text of every screen, English)
   python3 m1/th/_src/qc.py thai      -> Thai miss audit with every activity filled in (target: zero English left)
   python3 m1/th/_src/qc.py readmiss  -> English read-aloud misses after focusing every control (target: zero)
+  python3 m1/th/_src/qc.py robot     -> Thai lines still read by the device voice after focusing every control and visiting every screen (target: zero)
   python3 m1/th/_src/qc.py shots DIR -> screenshot of every screen in both languages
 """
 import asyncio, json, re, sys, pathlib
@@ -99,6 +100,34 @@ async def readmiss():
     pathlib.Path("/tmp/qc_readmiss.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
 
 
+ROBOT_JS = """(() => { window.__robot = [];
+  class U { constructor(t) { this.text = t; } }
+  window.SpeechSynthesisUtterance = U;
+  const ss = { speaking: false, pending: false, paused: false, getVoices: () => [{ lang: "th-TH", name: "stub" }], cancel() {}, pause() {}, resume() {},
+    speak(u) { window.__robot.push(u.text); setTimeout(() => { u.onend && u.onend({}); }, 5); }, addEventListener() {}, onvoiceschanged: null };
+  Object.defineProperty(window, "speechSynthesis", { value: ss, configurable: true }); })()"""
+
+
+async def robot():
+    """Thai mode: anything the page hands to the device voice (no recording) is a miss."""
+    out = {}
+    async with async_playwright() as p:
+        for part in PARTS:
+            b = await p.chromium.launch(); ctx = await b.new_context(viewport={'width': 1920, 'height': 1152}); await ctx.add_init_script(ROBOT_JS)
+            pg = await ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+            await pg.goto(BASE + part + "/index.html?lang=th&cc=th&audio=th"); await pg.wait_for_timeout(1500)
+            for i in await ids(pg):
+                await go(pg, i); await pg.wait_for_timeout(300)
+                n = await pg.evaluate('document.querySelectorAll("#stage section.on [tabindex], #stage section.on button, #stage section.on [role=radio]").length')
+                for k in range(min(n, 60)):
+                    await pg.evaluate(f'(() => {{ const c = [...document.querySelectorAll("#stage section.on [tabindex], #stage section.on button, #stage section.on [role=radio]")][{k}]; if (c) c.focus(); }})()')
+                    await pg.wait_for_timeout(15)
+                await poke(pg, i); await pg.wait_for_timeout(300)
+            out[part] = sorted(set(await pg.evaluate('window.__robot')))
+            await b.close(); print(part, "device-voice lines:", len(out[part]), errs[:3])
+    pathlib.Path("/tmp/qc_robot.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
+
+
 async def shots(d):
     d = pathlib.Path(d); d.mkdir(parents=True, exist_ok=True)
     async with async_playwright() as p:
@@ -113,4 +142,4 @@ async def shots(d):
 
 if __name__ == "__main__":
     cmd = sys.argv[1]
-    asyncio.run({"extract": extract, "thai": thai, "readmiss": readmiss}[cmd]() if cmd != "shots" else shots(sys.argv[2]))
+    asyncio.run({"extract": extract, "thai": thai, "readmiss": readmiss, "robot": robot}[cmd]() if cmd != "shots" else shots(sys.argv[2]))
