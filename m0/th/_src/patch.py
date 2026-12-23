@@ -91,8 +91,8 @@ def common(s):
   const PAT = [
     [/^(.+) is put in the (first|second|third|fourth|fifth) rank$/, m => "ใส่" + vn(m[1]) + "ไว้ในอันดับที่ " + ORD[m[2]] + " แล้ว"],
     [/^On (\\w+day), (.+)$/, m => { const t = thOne(m[2]); return t ? DT[m[1]] + " " + t : null; }],""")
-    s = rep(s, "<!-- ============ CC + AUDIO + READ-ALOUD", '<script src="tr_extra.js?v=20261229"></script>\n<!-- ============ CC + AUDIO + READ-ALOUD')
-    s = rep(s, "</body>", '<script src="addon.js?v=20261229"></script>\n</body>')
+    s = rep(s, "<!-- ============ CC + AUDIO + READ-ALOUD", '<script src="tr_extra.js?v=20261230"></script>\n<!-- ============ CC + AUDIO + READ-ALOUD')
+    s = rep(s, "</body>", '<script src="addon.js?v=20261230"></script>\n</body>')
     return s
 
 
@@ -308,6 +308,16 @@ def lesson_more(s):
     s = rep(s, '  const NARR = {"hub"', '  const NARR = {' + json.dumps({k: NARR_EMPTY(k) for k in ("planMopiEmpty", "planMeEmpty")}, ensure_ascii=False)[1:-1] + ', "hub"')
     # compass: room for the Back + Next pair beside the Balance card
     s = rep(s, 'const nb = btn(s, 1630, 956, 230, 84, "primary", "Next", () => give("compass",', 'const nb = btn(s, 1660, 956, 230, 84, "primary", "Next", () => give("compass",')
+    # compass: "Your turn" is the headline of the screen (the next activities are about the learner); Mopi and the compass step back
+    s = rep(s, "const CX = 1300, CY = 540, R = 330;", "const CX = 1360, CY = 520, R = 280;")
+    s = rep(s, '"yt", "left:110px;top:44px", "★ YOUR TURN"', '"yt", "left:100px;top:60px;font-size:64px;padding:18px 48px;border-radius:48px;letter-spacing:.03em", "★ YOUR TURN"')
+    s = rep(s, '"left:110px;top:120px;width:700px;font-size:48px;', '"left:110px;top:215px;width:760px;font-size:44px;')
+    s = rep(s, '"left:110px;top:256px;width:680px;font-size:26px;line-height:1.45;color:var(--g2)"', '"left:110px;top:335px;width:760px;font-size:26px;line-height:1.45;color:var(--g2)"')
+    s = rep(s, '"left:110px;top:400px;width:680px;font-size:26px;font-weight:800;line-height:1.4"', '"left:110px;top:395px;width:760px;font-size:26px;font-weight:800;line-height:1.4"')
+    s = rep(s, '"left:110px;top:486px;font-size:24px;color:var(--g3)", "0 of 3 explored"', '"left:110px;top:445px;font-size:24px;color:var(--g3)", "0 of 3 explored"')
+    s = rep(s, 'img("mopi_wk", "abs", "left:40px;top:568px;height:512px")', 'img("mopi_wk", "abs", "left:60px;top:700px;height:380px")')
+    s = rep(s, '"sbub", "left:430px;top:720px;white-space:nowrap;font-size:30px"', '"sbub", "left:360px;top:800px;white-space:nowrap;font-size:26px"')
+    s = rep(s, "const MK = [[CX + 233, CY - 233], [CX - 233, CY + 233], [CX + 233, CY + 233]];", "const Q = Math.round(R * .707), MK = [[CX + Q, CY - Q], [CX - Q, CY + Q], [CX + Q, CY + Q]];")
     # story 2: the phone post is baked into the picture in English; Thai mode lays the Thai line over it
     s = rep(s, 'p.style.animationDelay = ".2s"; ov.appendChild(p);',
             'p.style.animationDelay = ".2s"; ov.appendChild(p);\n'

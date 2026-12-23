@@ -801,21 +801,21 @@ const IMG = {"ic_myth": "img/ic_myth.webp", "mfb_1_ok": "img/mfb_1_ok.webp", "ne
   planScreen("mopi", "compass"); planScreen("me", "finish");
 
   /* ============ COMPASS ============ */
-  { const s = screen("compass", "grad", COMPASS.title); const seen = new Set(); const CX = 1300, CY = 540, R = 330;
-    s.appendChild(txt("div", "yt", "left:110px;top:44px", "★ YOUR TURN"));
-    s.appendChild(focusable(txt("h1", "abs", "left:110px;top:120px;width:700px;font-size:48px;font-weight:800;color:var(--P);line-height:1.15", COMPASS.title)));
-    s.appendChild(txt("p", "abs", "left:110px;top:256px;width:680px;font-size:26px;line-height:1.45;color:var(--g2)", COMPASS.body));
-    s.appendChild(txt("p", "abs", "left:110px;top:400px;width:680px;font-size:26px;font-weight:800;line-height:1.4", COMPASS.hint));
-    const prog = txt("p", "abs", "left:110px;top:486px;font-size:24px;color:var(--g3)", "0 of 3 explored"); s.appendChild(prog);
+  { const s = screen("compass", "grad", COMPASS.title); const seen = new Set(); const CX = 1360, CY = 520, R = 280;
+    s.appendChild(txt("div", "yt", "left:100px;top:60px;font-size:64px;padding:18px 48px;border-radius:48px;letter-spacing:.03em", "★ YOUR TURN"));
+    s.appendChild(focusable(txt("h1", "abs", "left:110px;top:215px;width:760px;font-size:44px;font-weight:800;color:var(--P);line-height:1.15", COMPASS.title)));
+    s.appendChild(txt("p", "abs", "left:110px;top:335px;width:760px;font-size:26px;line-height:1.45;color:var(--g2)", COMPASS.body));
+    s.appendChild(txt("p", "abs", "left:110px;top:395px;width:760px;font-size:26px;font-weight:800;line-height:1.4", COMPASS.hint));
+    const prog = txt("p", "abs", "left:110px;top:445px;font-size:24px;color:var(--g3)", "0 of 3 explored"); s.appendChild(prog);
     const hand = el("div", "ov", "inset:0"); hand.setAttribute("aria-hidden", "true"); s.appendChild(hand);
-    hand.appendChild(D(img("mopi_wk", "abs", "left:40px;top:568px;height:512px"), .1));
-    hand.appendChild(D(el("div", "sbub", "left:430px;top:720px;white-space:nowrap;font-size:30px", "Okay, my week’s sorted ✅<br>Now it’s <span style=\"background:var(--P);color:#fff;padding:0 10px;border-radius:10px\">YOUR</span> turn!"), .6));
+    hand.appendChild(D(img("mopi_wk", "abs", "left:60px;top:700px;height:380px"), .1));
+    hand.appendChild(D(el("div", "sbub", "left:360px;top:800px;white-space:nowrap;font-size:26px", "Okay, my week’s sorted ✅<br>Now it’s <span style=\"background:var(--P);color:#fff;padding:0 10px;border-radius:10px\">YOUR</span> turn!"), .6));
     s.appendChild(txt("p", "sr", null, "Mopi looks at you and says: Okay, my week’s sorted. Now it’s your turn!"));
     const nb = btn(s, 1660, 956, 230, 84, "primary", "Next", () => give("compass", seen.size, () => go("pickMe")), 32);
     s.insertAdjacentHTML("beforeend", `<svg class="abs" style="left:0;top:0" width="1920" height="1080" aria-hidden="true"><circle cx="${CX}" cy="${CY}" r="${R + 20}" fill="#D6F3F4" fill-opacity=".8"/><circle cx="${CX}" cy="${CY}" r="${R}" fill="none" stroke="#650093" stroke-width="10"/><circle cx="${CX}" cy="${CY}" r="${R - 60}" fill="none" stroke="#B9C8CC" stroke-width="3" stroke-dasharray="8 10"/></svg>`);
     s.appendChild(img("needle", "abs", `left:${CX - 155}px;top:${CY - 155}px;width:310px;height:310px`));
     [[CX, CY - R], [CX + R, CY], [CX, CY + R], [CX - R, CY]].forEach(([x, y], i) => { const v = byKey(COMPASS.cards[i]); const c = el("div", "ccard", `left:${x - 115}px;top:${y - 120}px`); c.appendChild(simg(v)); c.appendChild(txt("div", null, null, v.name)); s.appendChild(c); });
-    const MK = [[CX + 233, CY - 233], [CX - 233, CY + 233], [CX + 233, CY + 233]];
+    const Q = Math.round(R * .707), MK = [[CX + Q, CY - Q], [CX - Q, CY + Q], [CX + Q, CY + Q]];
     const pop = el("div", "abs card", "display:none;left:100px;top:560px;width:720px;padding:26px 34px;border-radius:30px;z-index:6;background:var(--aP);box-shadow:inset 0 0 0 4px var(--P)"); pop.setAttribute("role", "dialog"); pop.setAttribute("aria-labelledby", "cpH");
     pop.innerHTML = `<button class="x" aria-label="Close" style="position:absolute;right:16px;top:12px;width:50px;height:50px;font-size:32px;color:var(--g3);background:none">✕</button><h2 id="cpH" style="font-size:30px;font-weight:800;color:var(--P);margin-bottom:12px;padding-right:40px"></h2><p style="font-size:22px;line-height:1.4"></p>`;
     s.appendChild(pop); let lastB = null; const closeP = () => { pop.style.display = "none"; if (lastB) lastB.focus(); };
@@ -947,7 +947,7 @@ const IMG = {"ic_myth": "img/ic_myth.webp", "mfb_1_ok": "img/mfb_1_ok.webp", "ne
   boot(0);
 })();
 </script>
-<script src="tr_extra.js?v=20261229"></script>
+<script src="tr_extra.js?v=20261230"></script>
 <!-- ============ CC + AUDIO + READ-ALOUD (controlled by Storyline, no buttons in this page) ============
      Storyline Text variables read by this page:
        CCLang    = "Off" | "English" | "Thai"     (captions)
@@ -1164,6 +1164,6 @@ const IMG = {"ic_myth": "img/ic_myth.webp", "mfb_1_ok": "img/mfb_1_ok.webp", "ne
 <!-- ======================= END CC + AUDIO + READ-ALOUD ======================= -->
 
 <script>(function(){function go(){const L=Object.values(typeof IMG==="object"?IMG:{});let i=0;(function nx(){if(i>=L.length)return;const im=new Image();im.onload=im.onerror=()=>setTimeout(nx,60);im.src=L[i++];})();}addEventListener("load",()=>setTimeout(go,1500));})();</script>
-<script src="addon.js?v=20261229"></script>
+<script src="addon.js?v=20261230"></script>
 </body>
 </html>
