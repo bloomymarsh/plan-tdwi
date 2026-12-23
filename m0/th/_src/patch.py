@@ -31,6 +31,8 @@ def audio_tables(s, part):
 
 
 def common(s):
+    # CC/Audio variables may name the second language ("Indonesian", "Bahasa Indonesia"…): it maps to the "th" slot
+    s = rep(s, "/^(th|thai|ไทย|ภาษาไทย)$/.test(v)", "/^(th|thai|ไทย|ภาษาไทย|id|indonesian|bahasa indonesia|indonesia)$/.test(v)")
     s = rep(s, "  function thOf(s) { const one = thOne(s); if (one) return one;",
             "  function thOf(s) { const one = trTh(s); if (one) return one;")
     s = rep(s, "  function units(text) {", """  Object.keys(window.TDWI_EXTRA || {}).forEach(k => { RD.tr[normS(k)] = window.TDWI_EXTRA[k]; });

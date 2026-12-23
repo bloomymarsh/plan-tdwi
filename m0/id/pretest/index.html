@@ -489,7 +489,7 @@ const IDC = (ov, x, y, w, d, items) => { const c = D(el("div", "ov", `left:${x}p
   const audio = new Audio(); audio.preload = "auto";
   const ra = new Audio(); ra.preload = "auto";
   const norm = v => { v = String(v == null ? "" : v).trim().toLowerCase();
-    return /^(en|eng|english)$/.test(v) ? "en" : /^(th|thai|ไทย|ภาษาไทย)$/.test(v) ? "th" : "off"; };
+    return /^(en|eng|english)$/.test(v) ? "en" : /^(th|thai|ไทย|ภาษาไทย|id|indonesian|bahasa indonesia|indonesia)$/.test(v) ? "th" : "off"; };
   const Q = new URLSearchParams(location.search);
   let cc = norm(Q.get("cc")), au = norm(Q.get("audio")), key = null, segs = [], seg = -1, t0 = 0, timer = null, screenAt = 0;
 
