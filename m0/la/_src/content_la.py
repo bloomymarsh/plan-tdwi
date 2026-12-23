@@ -1,6 +1,6 @@
 """Lao PDR (m0/la) content: stories, knowledge question, feedback and the lesson activities built on the story.
 Source: agreed contextualized story table (Lao PDR row). Story, question and feedback text are verbatim from the table.
-Lesson activity wording (rings notes, mark cards, plan example), the overlay cards and the names Noy, Vone, Kham and Somphone are an ID
+Lesson activity wording (rings notes, mark cards, plan example), the overlay cards and the names Vone and Kham are an ID
 adaptation of the Lao story; they need review by the ID lead and the Lao country team.
 Pictures: studio cut-outs on existing course scenes and studio renders (scenes.py). No temple or classroom render exists: pre s1 shows
 the village terraces (the card names the temple wall), lesson st2 uses the school library as the ICT class. The grandfather (lesson st4)
