@@ -74,8 +74,8 @@ def common(s):
     s = rep(s, 'if (e.key === "Tab" || e.key.indexOf("Arrow") === 0) kb = true;', 'if (e.key === "Tab" || e.key.indexOf("Arrow") === 0 || /^[wsad]$/i.test(e.key)) kb = true;')
     # a screen can name its own voice-over line (e.g. an empty plan, a score-based result)
     s = rep(s, "  function keyFor(sec) { const id = sec.id;", "  function keyFor(sec) { const id = sec.id; if (sec.dataset.narr) return sec.dataset.narr;")
-    s = rep(s, "<!-- ============ CC + AUDIO + READ-ALOUD", '<script src="tr_extra.js?v=20261225"></script>\n<!-- ============ CC + AUDIO + READ-ALOUD')
-    s = rep(s, "</body>", '<script src="addon.js?v=20261225"></script>\n</body>')
+    s = rep(s, "<!-- ============ CC + AUDIO + READ-ALOUD", '<script src="tr_extra.js?v=20261226"></script>\n<!-- ============ CC + AUDIO + READ-ALOUD')
+    s = rep(s, "</body>", '<script src="addon.js?v=20261226"></script>\n</body>')
     return s
 
 
@@ -307,6 +307,13 @@ for part in ("pretest", "lesson", "posttest"):
     shutil.copy(ROOT / "m0/th/_src/addon.js", ROOT / "m0/th" / part / "addon.js")
     ex = ROOT / "m0/th/_src" / f"tr_extra_{part}.json"
     extra = json.loads(ex.read_text()) if ex.exists() else {}
+    # after-pick message: its heading and body are the two halves of the amsg_<value> voice-over, so Thai screen = Thai voice
+    if "const NARR = {" in s:
+        N = json.JSONDecoder().raw_decode(s[s.index("const NARR = {") + 13:])[0]
+        for k, n in N.items():
+            if k.startswith("amsg_") and "! " in n["en"] and "! " in n["th"]:
+                he, be = n["en"].split("! ", 1); ht, bt = n["th"].split("! ", 1)
+                extra.setdefault(he + "!", ht + "!"); extra.setdefault(be, bt)
     shared = ROOT / "m0/th/_src/tr_extra_shared.json"
     if shared.exists():
         extra = {**json.loads(shared.read_text()), **extra}
