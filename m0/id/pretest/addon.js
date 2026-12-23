@@ -12,7 +12,7 @@
   const strip = s => s.replace(BR, "$1");
   const HAS_TH = /[\u0E00-\u0E7F]/, HAS_AZ = /[A-Za-z]/;
   const L2 = window.TDWI_L2 || "th";   // second language of this country build; inside the engine it always uses the "th" slot
-  const norm = v => /^(th|thai|ไทย|ภาษาไทย|id|indonesian|bahasa indonesia)$/i.test(String(v || "").trim()) ? "th" : "en";
+  const norm = v => /^(th|thai|ไทย|ภาษาไทย|id|indonesian|bahasa indonesia|ms|malay|bahasa melayu)$/i.test(String(v || "").trim()) ? "th" : "en";
   let lang = norm(new URLSearchParams(location.search).get("lang"));
   const MISS = window.__trMiss = new Set();
   { const st = document.createElement("style"); st.textContent = 'html:not([lang="en"]) .tag { width: auto; min-width: 140px; padding: 0 18px; white-space: nowrap; }'   // Thai labels run longer

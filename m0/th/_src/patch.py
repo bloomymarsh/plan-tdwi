@@ -44,7 +44,7 @@ def common(s):
     # after-pick message: find the value from the English body or its on-screen translation
     s = s.replace('const v = VALUES.find(v => v.body && t.includes(v.body));', 'const v = VALUES.find(v => v.body && (t.includes(v.body) || t.includes((window.TDWI_EXTRA || {})[v.body] || "\u0000")));')
     # CC/Audio variables may name the second language ("Indonesian", "Bahasa Indonesia"…): it maps to the "th" slot
-    s = rep(s, "/^(th|thai|ไทย|ภาษาไทย)$/.test(v)", "/^(th|thai|ไทย|ภาษาไทย|id|indonesian|bahasa indonesia|indonesia)$/.test(v)")
+    s = rep(s, "/^(th|thai|ไทย|ภาษาไทย)$/.test(v)", "/^(th|thai|ไทย|ภาษาไทย|id|indonesian|bahasa indonesia|indonesia|ms|malay|bahasa melayu|melayu)$/.test(v)")
     s = rep(s, "  function thOf(s) { const one = thOne(s); if (one) return one;",
             "  function thOf(s) { const one = trTh(s); if (one) return one;")
     s = rep(s, "  function units(text) {", """  Object.keys(window.TDWI_EXTRA || {}).forEach(k => { RD.tr[normS(k)] = window.TDWI_EXTRA[k]; });
