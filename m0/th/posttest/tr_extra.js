@@ -14,6 +14,7 @@ window.TDWI_EXTRA = {
 "Placed in the top 5": "อยู่ในห้าอันดับแรกแล้ว",
 "Tap here to plan": "แตะที่นี่เพื่อวางแผน",
 "Planned": "วางแผนแล้ว",
+"End of screen": "จบหน้าจอนี้",
 "Stop, your voice is a crime.": "หยุดเถอะ เสียงนายมันอาชญากรรม",
 "What best explains what’s happening to Mopi?": "ข้อใดอธิบายสิ่งที่เกิดขึ้นกับโมปี้ได้ดีที่สุด",
 "Getting used to it doesn’t make it harmless.": "การชินกับมันไม่ได้แปลว่ามันไม่มีอันตราย",

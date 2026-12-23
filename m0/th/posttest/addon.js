@@ -11,11 +11,12 @@
   const BR = /\[([^\]\n]{1,60})\]/g;                       // [placeholder] markers are for country teams; show the word only
   const strip = s => s.replace(BR, "$1");
   const HAS_TH = /[\u0E00-\u0E7F]/, HAS_AZ = /[A-Za-z]/;
-  const norm = v => /^(th|thai|ไทย|ภาษาไทย)$/i.test(String(v || "").trim()) ? "th" : "en";
+  const L2 = window.TDWI_L2 || "th";   // second language of this country build; inside the engine it always uses the "th" slot
+  const norm = v => /^(th|thai|ไทย|ภาษาไทย|id|indonesian|bahasa indonesia)$/i.test(String(v || "").trim()) ? "th" : "en";
   let lang = norm(new URLSearchParams(location.search).get("lang"));
   const MISS = window.__trMiss = new Set();
-  { const st = document.createElement("style"); st.textContent = 'html[lang="th"] .tag { width: auto; min-width: 140px; padding: 0 18px; white-space: nowrap; }'   // Thai labels run longer
-      + ' html:not([lang="th"]) .th-only { display: none !important; }'
+  { const st = document.createElement("style"); st.textContent = 'html:not([lang="en"]) .tag { width: auto; min-width: 140px; padding: 0 18px; white-space: nowrap; }'   // Thai labels run longer
+      + ' html[lang="en"] .th-only { display: none !important; }'
       + ' #stage img[tabindex]:focus-visible, #stage [role=img][tabindex]:focus-visible { outline: 4px solid #650093; outline-offset: 4px; border-radius: 12px; }';
     document.head.appendChild(st); }
   /* per-screen wording: the same English line can be voiced differently on two screens, so the text follows that screen's recording.
@@ -76,7 +77,7 @@
     } finally { busy = false; }
   }
   const ROOTS = () => [stage, document.getElementById("live")].filter(Boolean);
-  function applyAll() { document.documentElement.lang = lang; ROOTS().forEach(apply); }
+  function applyAll() { document.documentElement.lang = lang === "th" ? L2 : "en"; ROOTS().forEach(apply); }
   const mo = new MutationObserver(list => { if (busy) return; const seen = new Set();
     list.forEach(m => { if (m.type === "characterData") seen.add(m.target);
       else if (m.type === "attributes") seen.add(m.target);
@@ -112,7 +113,7 @@
     return units.flatMap(u => byGroup.get(u));
   }
   const endS = document.createElement("span"); endS.tabIndex = 0; endS.className = "sr"; endS.id = "tabEnd"; document.body.appendChild(endS);
-  const setEnd = () => { endS.textContent = lang === "th" ? "จบหน้าจอนี้" : "End of screen"; }; setEnd(); setInterval(setEnd, 1000);
+  const setEnd = () => { endS.textContent = lang === "th" ? (T.th("End of screen") || "End of screen") : "End of screen"; }; setEnd(); setInterval(setEnd, 1000);
   /* Arrow keys and W/A/S/D move focus to the nearest item in that direction (W = up, A = left, S = down, D = right).
      Inside a radio group the keys keep the group's own behaviour. Ignored while typing. */
   const typing = n => n && (n.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(n.tagName));

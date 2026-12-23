@@ -91,6 +91,9 @@ def common(s):
   const PAT = [
     [/^(.+) is put in the (first|second|third|fourth|fifth) rank$/, m => "ใส่" + vn(m[1]) + "ไว้ในอันดับที่ " + ORD[m[2]] + " แล้ว"],
     [/^On (\\w+day), (.+)$/, m => { const t = thOne(m[2]); return t ? DT[m[1]] + " " + t : null; }],""")
+    # the "th" slot is the build's second language (Thai, Indonesian…): device voice and caption language follow TDWI_L2
+    s = rep(s, "function voiceFor(lang) { if (!voices.length) loadVoices();", "function voiceFor(lang) { if (lang === \"th\") lang = window.TDWI_L2 || \"th\"; if (!voices.length) loadVoices();")
+    s = rep(s, "capT.lang = cc;", "capT.lang = cc === \"th\" ? (window.TDWI_L2 || \"th\") : cc;")
     s = rep(s, "<!-- ============ CC + AUDIO + READ-ALOUD", '<script src="tr_extra.js?v=20261230"></script>\n<!-- ============ CC + AUDIO + READ-ALOUD')
     s = rep(s, "</body>", '<script src="addon.js?v=20261230"></script>\n</body>')
     return s
@@ -348,28 +351,33 @@ PAT = [["^Myth or fact\\? · (\\d+) of (\\d+)$", "เรื่องจริง
        ["^(\\d+) of (\\d+) chosen$", "เลือกแล้ว $1 จาก $2"],
        ["^Total diamonds: (\\d+)$", "เพชรทั้งหมด $1 เม็ด"]]
 
-for part in ("pretest", "lesson", "posttest"):
-    s = orig(part)
-    s = common(s)
-    s = lesson(s) if part == "lesson" else prepost(s, part == "posttest")
-    s = audio_tables(s, part)
-    (ROOT / "m0/th" / part / "index.html").write_text(s)
-    shutil.copy(ROOT / "m0/th/_src/addon.js", ROOT / "m0/th" / part / "addon.js")
-    ex = ROOT / "m0/th/_src" / f"tr_extra_{part}.json"
-    extra = json.loads(ex.read_text()) if ex.exists() else {}
-    # after-pick message: its heading and body are the two halves of the amsg_<value> voice-over, so Thai screen = Thai voice
-    if "const NARR = {" in s:
-        N = json.JSONDecoder().raw_decode(s[s.index("const NARR = {") + 13:])[0]
-        for k, n in N.items():
-            if k.startswith("amsg_") and "! " in n["en"] and "! " in n["th"]:
-                he, be = n["en"].split("! ", 1); ht, bt = n["th"].split("! ", 1)
-                extra.setdefault(he + "!", ht + "!"); extra.setdefault(be, bt)
-    shared = ROOT / "m0/th/_src/tr_extra_shared.json"
-    if shared.exists():
-        extra = {**json.loads(shared.read_text()), **extra}
-    (ROOT / "m0/th" / part / "tr_extra.js").write_text(
-        "/* Thai for on-screen text that has no line in the recorded translation table. Native review needed. */\n"
-        "window.TDWI_EXTRA = " + json.dumps(extra, ensure_ascii=False, indent=0) + ";\n"
-        "window.TDWI_PAT = " + json.dumps(PAT, ensure_ascii=False) + ";\n"
-        "window.TDWI_SEC = " + ((ROOT / "m0/th/_src" / f"sec_{part}.json").read_text() if (ROOT / "m0/th/_src" / f"sec_{part}.json").exists() else "{}") + ";\n")
-    print("patched", part)
+def main():
+  for part in ("pretest", "lesson", "posttest"):
+      s = orig(part)
+      s = common(s)
+      s = lesson(s) if part == "lesson" else prepost(s, part == "posttest")
+      s = audio_tables(s, part)
+      (ROOT / "m0/th" / part / "index.html").write_text(s)
+      shutil.copy(ROOT / "m0/th/_src/addon.js", ROOT / "m0/th" / part / "addon.js")
+      ex = ROOT / "m0/th/_src" / f"tr_extra_{part}.json"
+      extra = json.loads(ex.read_text()) if ex.exists() else {}
+      # after-pick message: its heading and body are the two halves of the amsg_<value> voice-over, so Thai screen = Thai voice
+      if "const NARR = {" in s:
+          N = json.JSONDecoder().raw_decode(s[s.index("const NARR = {") + 13:])[0]
+          for k, n in N.items():
+              if k.startswith("amsg_") and "! " in n["en"] and "! " in n["th"]:
+                  he, be = n["en"].split("! ", 1); ht, bt = n["th"].split("! ", 1)
+                  extra.setdefault(he + "!", ht + "!"); extra.setdefault(be, bt)
+      shared = ROOT / "m0/th/_src/tr_extra_shared.json"
+      if shared.exists():
+          extra = {**json.loads(shared.read_text()), **extra}
+      (ROOT / "m0/th" / part / "tr_extra.js").write_text(
+          "/* Thai for on-screen text that has no line in the recorded translation table. Native review needed. */\n"
+          "window.TDWI_EXTRA = " + json.dumps(extra, ensure_ascii=False, indent=0) + ";\n"
+          "window.TDWI_PAT = " + json.dumps(PAT, ensure_ascii=False) + ";\n"
+          "window.TDWI_SEC = " + ((ROOT / "m0/th/_src" / f"sec_{part}.json").read_text() if (ROOT / "m0/th/_src" / f"sec_{part}.json").exists() else "{}") + ";\n")
+      print("patched", part)
+
+
+if __name__ == "__main__":
+    main()

@@ -990,7 +990,7 @@ const IMG = {"ic_myth": "img/ic_myth.webp", "mfb_1_ok": "img/mfb_1_ok.webp", "ne
     const bits = lang === "th" ? t.split(" ") : (t.match(/[^.!?]+[.!?]+["”’)]?\s*|[^.!?]+$/g) || [t]);
     bits.forEach(b => { b = b.trim(); if (!b) return; if (out.length && (out[out.length - 1] + " " + b).length <= max) out[out.length - 1] += " " + b; else out.push(b); });
     return out; }
-  function show(i) { if (i === seg || i < 0 || i >= segs.length) return; seg = i; capT.textContent = segs[i]; capT.lang = cc; }
+  function show(i) { if (i === seg || i < 0 || i >= segs.length) return; seg = i; capT.textContent = segs[i]; capT.lang = cc === "th" ? (window.TDWI_L2 || "th") : cc; }
   function progress(f) { if (!segs.length) return; const tot = segs.reduce((a, s) => a + s.length, 0); let acc = 0;
     for (let i = 0; i < segs.length; i++) { acc += segs[i].length; if (f * tot < acc) return show(Math.max(i, seg)); } show(segs.length - 1); }
 
@@ -998,7 +998,7 @@ const IMG = {"ic_myth": "img/ic_myth.webp", "mfb_1_ok": "img/mfb_1_ok.webp", "ne
   const SS = window.speechSynthesis; let voices = [];
   const loadVoices = () => { try { voices = SS ? SS.getVoices() : []; } catch (e) { voices = []; } };
   loadVoices(); if (SS && "onvoiceschanged" in SS) SS.onvoiceschanged = loadVoices;
-  function voiceFor(lang) { if (!voices.length) loadVoices(); const L = voices.filter(v => (v.lang || "").toLowerCase().replace("_", "-").startsWith(lang));
+  function voiceFor(lang) { if (lang === "th") lang = window.TDWI_L2 || "th"; if (!voices.length) loadVoices(); const L = voices.filter(v => (v.lang || "").toLowerCase().replace("_", "-").startsWith(lang));
     return L.find(v => /premium|enhanced|natural|google|neural/i.test(v.name)) || L[0] || null; }
   function synth(text, lang, done) { if (!SS || !text) { if (done) done(); return; } const v = voiceFor(lang);
     if (!v) { if (done) done(); return; }

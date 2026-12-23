@@ -14,6 +14,7 @@ window.TDWI_EXTRA = {
 "Placed in the top 5": "อยู่ในห้าอันดับแรกแล้ว",
 "Tap here to plan": "แตะที่นี่เพื่อวางแผน",
 "Planned": "วางแผนแล้ว",
+"End of screen": "จบหน้าจอนี้",
 "Noob girl, uninstall.": "ยัยนูบ ลบเกมไปเลย",
 "Tilo stands in a living room, thinking, phone in hand. Thought bubble: Ignoring them is the mature thing to do. Report and Block buttons, marked Never used.": "ทิโลยืนคิดอยู่ในห้องนั่งเล่น มือถือโทรศัพท์อยู่ กรอบความคิด: ทำเป็นไม่สนใจ คือสิ่งที่คนเป็นผู้ใหญ่เขาทำกัน ปุ่มรายงานและปุ่มบล็อก มีป้ายว่า ไม่เคยใช้",
 "What best explains what’s happening to Tilo?": "ข้อใดอธิบายสิ่งที่เกิดขึ้นกับทิโลได้ดีที่สุด",
