@@ -211,6 +211,13 @@ button:focus-visible, textarea:focus-visible { outline: 5px solid #1EA7E8; outli
 .btn.locked, .opt[aria-disabled="true"] { cursor: default; }
 .opt[aria-disabled="true"]:not(.sel) { opacity: .55; }
 .opt .lt { font-weight: 800; color: var(--P); margin-right: 14px; }
+.chip { top: 218px; height: 178px; align-items: flex-start; padding: 14px 12px; }
+.chip img { width: 72px; height: 72px; }
+.chip b { font-size: 21px; } .chip .cst { display: block; font-style: normal; font-size: 15px; line-height: 1.25; color: var(--g1); margin-top: 4px; } .chip small { font-size: 15px; }
+.chip.used { align-items: center; }
+.dfull img { width: 130px; height: 130px; }
+.dfull .vs { font-size: 21px; font-weight: 800; line-height: 1.3; color: var(--g1); margin: 14px 0 10px; }
+.dfull .vn { font-size: 20px; margin: 0 0 8px; }
 </style>
 </head>
 <body>
@@ -442,7 +449,7 @@ const IMG = {"s1": "img/s1.webp", "s2": "img/s2.webp", "s3": "img/s3.webp", "av_
       S.ranks.forEach((k, i) => { if (!k) return; const v = byKey(k), x = X0 + i * (TW + TG), used = Object.values(S.plan).includes(k);
         if (used) { wrap.appendChild(txt("div", "chip used", `left:${x}px`, "Planned")); return; }
         const c = el("button", "chip" + (S.pickedChip === k ? " sel" : ""), `left:${x}px`); const im = el("img"); im.src = IMG["sq_" + k]; im.alt = ""; c.appendChild(im);
-        const t = el("span"); t.appendChild(txt("b", null, null, v.name)); t.appendChild(txt("small", null, null, "Rank " + (i + 1))); c.appendChild(t);
+        const t = el("span"); t.appendChild(txt("b", null, null, v.name)); t.appendChild(txt("i", "cst", null, v.st)); t.appendChild(txt("small", null, null, "Rank " + (i + 1))); c.appendChild(t);
         c.setAttribute("aria-pressed", S.pickedChip === k); c.setAttribute("aria-describedby", "planHint");
         c.addEventListener("click", () => { if (c._justDragged) return; S.pickedChip = S.pickedChip === k ? null : k; if (S.pickedChip) say(v.name + " picked up. Choose a day."); render();
           if (S.pickedChip) { const f = wrap.querySelector(".dslot"); if (f) f.focus(); } });
@@ -453,8 +460,8 @@ const IMG = {"s1": "img/s1.webp", "s2": "img/s2.webp", "s3": "img/s3.webp", "av_
         const k = S.plan[d];
         if (k) { const v = byKey(k), f = el("div", "dfull"); f.dataset.day = d; const rm = txt("button", "rm", null, "✕"); rm.setAttribute("aria-label", "Remove " + v.name + " from " + d);
           rm.addEventListener("click", () => { delete S.plan[d]; say(v.name + " removed from " + d + "."); render(); const f2 = wrap.querySelector(`[data-day="${d}"]`); if (f2) f2.focus(); }); f.appendChild(rm);
-          const im = el("img"); im.src = IMG["sq_" + k]; im.alt = ""; f.appendChild(im); f.appendChild(txt("div", "vn", null, v.name));
-          f.appendChild(txt("div", "rk", null, "Rank " + (S.ranks.indexOf(k) + 1))); f.appendChild(txt("p", "vs", null, v.st));
+          const im = el("img"); im.src = IMG["sq_" + k]; im.alt = ""; f.appendChild(im); f.appendChild(txt("p", "vs", null, v.st));
+          f.appendChild(txt("div", "vn", null, v.name)); f.appendChild(txt("div", "rk", null, "Rank " + (S.ranks.indexOf(k) + 1)));
           f.setAttribute("aria-label", d + ": " + v.name + ", rank " + (S.ranks.indexOf(k) + 1) + ". " + v.st);
           if (S.pickedChip) { f.style.cursor = "pointer"; f.addEventListener("click", e => { if (e.target === f) place(S.pickedChip, d, true); }); }
           col.appendChild(f); }
@@ -481,14 +488,15 @@ const IMG = {"s1": "img/s1.webp", "s2": "img/s2.webp", "s3": "img/s3.webp", "av_
       say("Closing…"); if (!setSL("PretestExit", true)) { try { window.top.close(); } catch (e) {} }
     }, 34); }
 
-  if (FREE) [["sort", "kq"], ["plan", () => S.ranks[0] ? "amsg" : "sort"], ["finish", "pmsg", null]].forEach(([id, to, at]) => {
+  if (FREE) [["sort", "kq", 1], ["plan", () => S.ranks[0] ? "amsg" : "sort"], ["finish", "pmsg", 1]].forEach(([id, to, c]) => {   // c: centre the pair where the primary was centred
     const sc = screens[id], nb = [...sc.querySelectorAll(":scope > .btn.primary")].pop(); if (!nb) return;
-    nextBtn(sc, at ? at[0] : parseFloat(nb.style.left) - 260, at ? at[1] : parseFloat(nb.style.top), 230, parseFloat(nb.style.height), "outline back", "Back", () => go(typeof to === "function" ? to() : to), 34); });
+    const L = parseFloat(nb.style.left), W = parseFloat(nb.style.width); if (c) nb.style.left = (L + 130) + "px";
+    nextBtn(sc, (c ? L + 130 : L) - 260, parseFloat(nb.style.top), 230, parseFloat(nb.style.height), "outline back", "Back", () => go(typeof to === "function" ? to() : to), 34); });
 
   go("story1");
 })();
 </script>
-<script src="tr_extra.js?v=20261226"></script>
+<script src="tr_extra.js?v=20261227"></script>
 <!-- ============ CC + AUDIO + READ-ALOUD (controlled by Storyline, no buttons in this page) ============
      Storyline Text variables read by this page:
        CCLang    = "Off" | "English" | "Thai"     (captions)
@@ -700,6 +708,6 @@ const IMG = {"s1": "img/s1.webp", "s2": "img/s2.webp", "s3": "img/s3.webp", "av_
 <!-- ======================= END CC + AUDIO + READ-ALOUD ======================= -->
 
 <script>(function(){function go(){const L=Object.values(typeof IMG==="object"?IMG:{});let i=0;(function nx(){if(i>=L.length)return;const im=new Image();im.onload=im.onerror=()=>setTimeout(nx,60);im.src=L[i++];})();}addEventListener("load",()=>setTimeout(go,1500));})();</script>
-<script src="addon.js?v=20261226"></script>
+<script src="addon.js?v=20261227"></script>
 </body>
 </html>

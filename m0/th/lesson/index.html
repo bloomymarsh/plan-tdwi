@@ -549,8 +549,8 @@ const IMG = {"ic_myth": "img/ic_myth.webp", "mfb_1_ok": "img/mfb_1_ok.webp", "ne
     s.appendChild(img("duo_walk", "abs", "left:220px;bottom:0;height:820px"));
     s.appendChild(focusable(txt("h1", "abs", "left:760px;top:330px;width:960px;text-align:center;font-size:72px;font-weight:800;color:var(--P)", MYTH.title)));
     s.appendChild(txt("p", "abs", "left:860px;top:440px;width:760px;text-align:center;font-size:32px;line-height:1.45;color:var(--g2)", MYTH.intro));
-    btn(s, 845, 600, 230, 84, "outline back", "Back", () => go("hub"), 34);
-    btn(s, 1105, 600, 270, 84, "primary", "Start", () => { mythScore = 0; go("m1"); }, 34); }
+    btn(s, 975, 600, 230, 84, "outline back", "Back", () => go("hub"), 34);
+    btn(s, 1235, 600, 270, 84, "primary", "Start", () => { mythScore = 0; go("m1"); }, 34); }
   MYTH.items.forEach((m, i) => { const n = i + 1;
     const s = screen("m" + n, "grad", "Myth or fact, question " + n);
     s.appendChild(img("big_" + m.who, "abs", "left:230px;bottom:-40px;height:880px"));
@@ -580,8 +580,8 @@ const IMG = {"ic_myth": "img/ic_myth.webp", "mfb_1_ok": "img/mfb_1_ok.webp", "ne
     s.appendChild(focusable(txt("h1", "abs", "left:0;top:90px;width:1920px;text-align:center;font-size:52px;font-weight:800;color:var(--P)", "What you found out")));
     MYTH.items.forEach((m, i) => { const r = el("div", "sumrow", `top:${190 + i * 160}px`);
       r.appendChild(txt("span", "tag", `background:${m.fact ? "var(--P)" : "var(--g3)"}`, m.fact ? "FACT" : "MYTH")); r.appendChild(txt("span", null, null, m.st)); s.appendChild(r); });
-    btn(s, 550, 860, 230, 84, "outline back", "Back", () => { const L = MYTH.items.length, a = mythAns[L - 1]; go(a === undefined ? "m" + L : "mf" + L + (a ? "ok" : "no")); }, 34);
-    btn(s, 810, 860, 300, 84, "primary", "Continue", () => give("myth", mythAns.filter(Boolean).length, backToHub("myth")), 34); }
+    btn(s, 695, 860, 230, 84, "outline back", "Back", () => { const L = MYTH.items.length, a = mythAns[L - 1]; go(a === undefined ? "m" + L : "mf" + L + (a ? "ok" : "no")); }, 34);
+    btn(s, 955, 860, 300, 84, "primary", "Continue", () => give("myth", mythAns.filter(Boolean).length, backToHub("myth")), 34); }
 
   /* ============ STORY (4) + bridge ============ */
   const overlays = [
@@ -838,10 +838,12 @@ const IMG = {"ic_myth": "img/ic_myth.webp", "mfb_1_ok": "img/mfb_1_ok.webp", "ne
       "3D diamond: “Blue Diamond – Free Giveaway” by Kugatsu Tsukai 3D Models Hub (Sketchfab), CC BY 4.0"));
     s._enter = () => { n.textContent = total; sc.setAttribute("aria-label", "Total diamonds: " + total); setSL("totalscore", total); setSL("LessonDone", true); }; }
 
-  [["ff", "hub"], ["web", "st4", 170], ["rings", "web"], ["mark", "rings"], ["pickMopi", "st5", 200], ["planMopi", "pickMopi", 200], ["compass", "planMopi"],
-   ["pickMe", "compass", 200], ["planMe", "pickMe", 200], ["finish", "planMe"]].forEach(([id, to, w = 230]) => {
+  // c = the primary was centred in its container: centre the pair there; otherwise Back sits left of a right-aligned primary
+  [["ff", "hub", 230, 1], ["web", "st4", 170], ["rings", "web", 230, 1], ["mark", "rings", 230, 1], ["pickMopi", "st5", 200], ["planMopi", "pickMopi", 200], ["compass", "planMopi"],
+   ["pickMe", "compass", 200], ["planMe", "pickMe", 200], ["finish", "planMe", 230, 1]].forEach(([id, to, w = 230, c]) => {
     const sc = screens[id], nb = [...sc.querySelectorAll(":scope > .btn.primary")].pop(); if (!nb) return;
-    btn(sc, parseFloat(nb.style.left) - w - (w < 230 ? 20 : 30), parseFloat(nb.style.top), w, parseFloat(nb.style.height), "outline back", "Back", () => go(to), parseFloat(nb.style.fontSize) || 32); });
+    const g = w < 230 ? 20 : 30, L = parseFloat(nb.style.left); if (c) nb.style.left = (L + (w + g) / 2) + "px";
+    btn(sc, (c ? L + (w + g) / 2 : L) - w - g, parseFloat(nb.style.top), w, parseFloat(nb.style.height), "outline back", "Back", () => go(to), parseFloat(nb.style.fontSize) || 32); });
 
   /* ============ RESUME + PROGRESS ============ */
   var READY = false, saveT = null, maxIdx = 0, curId = "hub";
@@ -945,7 +947,7 @@ const IMG = {"ic_myth": "img/ic_myth.webp", "mfb_1_ok": "img/mfb_1_ok.webp", "ne
   boot(0);
 })();
 </script>
-<script src="tr_extra.js?v=20261226"></script>
+<script src="tr_extra.js?v=20261227"></script>
 <!-- ============ CC + AUDIO + READ-ALOUD (controlled by Storyline, no buttons in this page) ============
      Storyline Text variables read by this page:
        CCLang    = "Off" | "English" | "Thai"     (captions)
@@ -1157,6 +1159,6 @@ const IMG = {"ic_myth": "img/ic_myth.webp", "mfb_1_ok": "img/mfb_1_ok.webp", "ne
 <!-- ======================= END CC + AUDIO + READ-ALOUD ======================= -->
 
 <script>(function(){function go(){const L=Object.values(typeof IMG==="object"?IMG:{});let i=0;(function nx(){if(i>=L.length)return;const im=new Image();im.onload=im.onerror=()=>setTimeout(nx,60);im.src=L[i++];})();}addEventListener("load",()=>setTimeout(go,1500));})();</script>
-<script src="addon.js?v=20261226"></script>
+<script src="addon.js?v=20261227"></script>
 </body>
 </html>

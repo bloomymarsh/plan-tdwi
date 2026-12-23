@@ -74,8 +74,8 @@ def common(s):
     s = rep(s, 'if (e.key === "Tab" || e.key.indexOf("Arrow") === 0) kb = true;', 'if (e.key === "Tab" || e.key.indexOf("Arrow") === 0 || /^[wsad]$/i.test(e.key)) kb = true;')
     # a screen can name its own voice-over line (e.g. an empty plan, a score-based result)
     s = rep(s, "  function keyFor(sec) { const id = sec.id;", "  function keyFor(sec) { const id = sec.id; if (sec.dataset.narr) return sec.dataset.narr;")
-    s = rep(s, "<!-- ============ CC + AUDIO + READ-ALOUD", '<script src="tr_extra.js?v=20261226"></script>\n<!-- ============ CC + AUDIO + READ-ALOUD')
-    s = rep(s, "</body>", '<script src="addon.js?v=20261226"></script>\n</body>')
+    s = rep(s, "<!-- ============ CC + AUDIO + READ-ALOUD", '<script src="tr_extra.js?v=20261227"></script>\n<!-- ============ CC + AUDIO + READ-ALOUD')
+    s = rep(s, "</body>", '<script src="addon.js?v=20261227"></script>\n</body>')
     return s
 
 
@@ -109,9 +109,10 @@ def prepost(s, post):
     # back buttons on screens that had none (free mode only)
     s = rep(s, '\n  go("story1");\n})();',
             '''
-  if (FREE) [["sort", "kq"], ["plan", () => S.ranks[0] ? "amsg" : "sort"], ["finish", "pmsg", FINISH_BACK]].forEach(([id, to, at]) => {
+  if (FREE) [["sort", "kq", 1], ["plan", () => S.ranks[0] ? "amsg" : "sort"], ["finish", "pmsg", 1]].forEach(([id, to, c]) => {   // c: centre the pair where the primary was centred
     const sc = screens[id], nb = [...sc.querySelectorAll(":scope > .btn.primary")].pop(); if (!nb) return;
-    nextBtn(sc, at ? at[0] : parseFloat(nb.style.left) - 260, at ? at[1] : parseFloat(nb.style.top), 230, parseFloat(nb.style.height), "outline back", "Back", () => go(typeof to === "function" ? to() : to), 34); });
+    const L = parseFloat(nb.style.left), W = parseFloat(nb.style.width); if (c) nb.style.left = (L + 130) + "px";
+    nextBtn(sc, (c ? L + 130 : L) - 260, parseFloat(nb.style.top), 230, parseFloat(nb.style.height), "outline back", "Back", () => go(typeof to === "function" ? to() : to), 34); });
 
   go("story1");
 })();''')
@@ -121,6 +122,19 @@ def prepost(s, post):
         b = s.index("  if (FREE) [[")
         s = s[:a] + POST_FINISH + "\n" + s[b:]
     s = s.replace("FINISH_BACK", "null")
+    # planner: tray card = value name, then the I-statement chosen in the ranking; scheduled card = I-statement, then value name
+    s = rep(s, 't.appendChild(txt("b", null, null, v.name)); t.appendChild(txt("small", null, null, "Rank " + (i + 1))); c.appendChild(t);',
+            't.appendChild(txt("b", null, null, v.name)); t.appendChild(txt("i", "cst", null, v.st)); t.appendChild(txt("small", null, null, "Rank " + (i + 1))); c.appendChild(t);')
+    s = rep(s, 'f.appendChild(im); f.appendChild(txt("div", "vn", null, v.name));\n          f.appendChild(txt("div", "rk", null, "Rank " + (S.ranks.indexOf(k) + 1))); f.appendChild(txt("p", "vs", null, v.st));',
+            'f.appendChild(im); f.appendChild(txt("p", "vs", null, v.st));\n          f.appendChild(txt("div", "vn", null, v.name)); f.appendChild(txt("div", "rk", null, "Rank " + (S.ranks.indexOf(k) + 1)));')
+    s = s.replace("</style>", """.chip { top: 218px; height: 178px; align-items: flex-start; padding: 14px 12px; }
+.chip img { width: 72px; height: 72px; }
+.chip b { font-size: 21px; } .chip .cst { display: block; font-style: normal; font-size: 15px; line-height: 1.25; color: var(--g1); margin-top: 4px; } .chip small { font-size: 15px; }
+.chip.used { align-items: center; }
+.dfull img { width: 130px; height: 130px; }
+.dfull .vs { font-size: 21px; font-weight: 800; line-height: 1.3; color: var(--g1); margin: 14px 0 10px; }
+.dfull .vn { font-size: 20px; margin: 0 0 8px; }
+</style>""", 1)
     # plan: title and hint leave room for the Back + Continue pair; an empty plan says so (screen and voice-over)
     s = rep(s, "top:50px;width:1300px;margin:0;font-size:38px;", "top:50px;width:1130px;margin:0;font-size:38px;")
     s = rep(s, "top:112px;width:1300px;margin:0;font-size:21px;", "top:112px;width:1130px;margin:0;font-size:21px;")
@@ -196,17 +210,19 @@ def lesson(s):
             'hintP.textContent = "Your answer is saved."; hintP.style.top = "880px"; seeFb.style.display = "flex"; skp.style.display = "none";')
     s = rep(s, '"Tap True or False."); s.appendChild(hintP);', '""); s.appendChild(hintP);')   # not in the voice-over
     s = rep(s, '    btn(s, 1105, 600, 270, 84, "primary", "Start", () => { mythScore = 0; go("m1"); }, 34); }',
-            '    btn(s, 845, 600, 230, 84, "outline back", "Back", () => go("hub"), 34);\n'
-            '    btn(s, 1105, 600, 270, 84, "primary", "Start", () => { mythScore = 0; go("m1"); }, 34); }')
+            '    btn(s, 975, 600, 230, 84, "outline back", "Back", () => go("hub"), 34);\n'
+            '    btn(s, 1235, 600, 270, 84, "primary", "Start", () => { mythScore = 0; go("m1"); }, 34); }')
     s = rep(s, '    btn(s, 810, 860, 300, 84, "primary", "Continue", () => give("myth", mythAns.filter(Boolean).length, backToHub("myth")), 34); }',
-            '    btn(s, 550, 860, 230, 84, "outline back", "Back", () => { const L = MYTH.items.length, a = mythAns[L - 1]; go(a === undefined ? "m" + L : "mf" + L + (a ? "ok" : "no")); }, 34);\n'
-            '    btn(s, 810, 860, 300, 84, "primary", "Continue", () => give("myth", mythAns.filter(Boolean).length, backToHub("myth")), 34); }')
+            '    btn(s, 695, 860, 230, 84, "outline back", "Back", () => { const L = MYTH.items.length, a = mythAns[L - 1]; go(a === undefined ? "m" + L : "mf" + L + (a ? "ok" : "no")); }, 34);\n'
+            '    btn(s, 955, 860, 300, 84, "primary", "Continue", () => give("myth", mythAns.filter(Boolean).length, backToHub("myth")), 34); }')
     # back on every other screen that had none
     s = rep(s, '\n  /* ============ RESUME + PROGRESS ============ */', '''
-  [["ff", "hub"], ["web", "st4", 170], ["rings", "web"], ["mark", "rings"], ["pickMopi", "st5", 200], ["planMopi", "pickMopi", 200], ["compass", "planMopi"],
-   ["pickMe", "compass", 200], ["planMe", "pickMe", 200], ["finish", "planMe"]].forEach(([id, to, w = 230]) => {
+  // c = the primary was centred in its container: centre the pair there; otherwise Back sits left of a right-aligned primary
+  [["ff", "hub", 230, 1], ["web", "st4", 170], ["rings", "web", 230, 1], ["mark", "rings", 230, 1], ["pickMopi", "st5", 200], ["planMopi", "pickMopi", 200], ["compass", "planMopi"],
+   ["pickMe", "compass", 200], ["planMe", "pickMe", 200], ["finish", "planMe", 230, 1]].forEach(([id, to, w = 230, c]) => {
     const sc = screens[id], nb = [...sc.querySelectorAll(":scope > .btn.primary")].pop(); if (!nb) return;
-    btn(sc, parseFloat(nb.style.left) - w - (w < 230 ? 20 : 30), parseFloat(nb.style.top), w, parseFloat(nb.style.height), "outline back", "Back", () => go(to), parseFloat(nb.style.fontSize) || 32); });
+    const g = w < 230 ? 20 : 30, L = parseFloat(nb.style.left); if (c) nb.style.left = (L + (w + g) / 2) + "px";
+    btn(sc, (c ? L + (w + g) / 2 : L) - w - g, parseFloat(nb.style.top), w, parseFloat(nb.style.height), "outline back", "Back", () => go(to), parseFloat(nb.style.fontSize) || 32); });
 
   /* ============ RESUME + PROGRESS ============ */''')
     # "Back to course" from the post-test opens the lesson at its start, keeping progress
