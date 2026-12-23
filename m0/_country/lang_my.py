@@ -6,6 +6,7 @@ HTML = "my"
 LABEL = "မြန်မာ"
 SHORT = "MY"
 FONT = ("noto-myanmar.woff2", "U+1000-109F, U+AA60-AA7F, U+A9E0-A9FF, U+200B-200D, U+25CC")
+CSS = "#stage .ntext, .ntext.ntext { line-height: 1.5 !important; }"   # stacked script: taller lines
 VT = {"Authenticity": "စစ်မှန်မှု", "Balance": "ဟန်ချက်ညီမှု", "Connection": "ဆက်ဆံရေး", "Emotional Health": "စိတ်ခံစားမှုကျန်းမာရေး",
       "Gratitude": "ကျေးဇူးသိတတ်မှု", "Hard Work": "ကြိုးစားအားထုတ်မှု", "Independence": "ကိုယ်ပိုင်ဆုံးဖြတ်နိုင်မှု", "Justice": "တရားမျှတမှု",
       "Kindness": "ကြင်နာမှု", "Open-Mindedness": "ပွင့်လင်းသောစိတ်", "Physical Health": "ကိုယ်ခန္ဓာကျန်းမာရေး", "Presence": "လက်ရှိအခိုက်တွင်ရှိနေမှု",

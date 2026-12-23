@@ -117,7 +117,7 @@ def localize(s, part):
 
 
 def face(f, pre="fonts/"):
-    return '@font-face { font-family: "PJS"; src: url("' + pre + f + '") format("woff2"); font-weight: 100 900; unicode-range: ' + L.FONT[1] + '; }'
+    return '@font-face { font-family: "TDWIL2"; src: url("' + pre + f + '") format("woff2"); font-weight: 100 900; unicode-range: ' + L.FONT[1] + '; }'
 
 
 IMGS = {"pretest": C.PRE_IMG, "lesson": C.LESSON_IMG, "posttest": C.POST_IMG}
@@ -151,6 +151,9 @@ def main():
         if hasattr(L, "FONT"):   # script font for the second language (subset Noto, OFL), used only for its unicode range
             shutil.copy(HERE / "fonts" / L.FONT[0], d / "fonts" / L.FONT[0])
             s = P.rep(s, '@font-face { font-family: "PJS"; src: url("fonts/pjs0.woff2")', face(L.FONT[0]) + ' @font-face { font-family: "PJS"; src: url("fonts/pjs0.woff2")')
+            s = s.replace('font-family: "PJS", "Noto Sans Thai"', 'font-family: "PJS", "TDWIL2", "Noto Sans Thai"').replace('"PJS", Arial', '"PJS", "TDWIL2", Arial')   # own family: whole clusters fall back together
+            s = re.sub(r'font-family: "PJS"(?!; src)(?=[;"])', 'font-family: "PJS", "TDWIL2"', s)
+            if hasattr(L, "CSS"): s = P.rep(s, face(L.FONT[0]), face(L.FONT[0]) + " " + L.CSS)
         (d / "index.html").write_text(s)
         shutil.copy(ROOT / "m0/th/_src/addon.js", d / "addon.js")
         (d / "tr_extra.js").write_text(
@@ -182,7 +185,7 @@ def shell(langs=None):
     has_audio = any((OUT / "pretest/audio/th").glob("*.mp3"))
     if not has_audio:
         t = re.sub(r'<button data-au="' + re.escape(L.NAME) + r'" role="menuitemradio">[^<]*</button>', "", t)
-    if hasattr(L, "FONT"): t = t.replace('  @font-face { font-family: "PJS"; src: url("pretest/fonts/pjs0.woff2")', "  " + face(L.FONT[0], "pretest/fonts/") + '\n  @font-face { font-family: "PJS"; src: url("pretest/fonts/pjs0.woff2")', 1)
+    if hasattr(L, "FONT"): t = t.replace('font-family: "PJS", "Plus Jakarta Sans"', 'font-family: "PJS", "TDWIL2", "Plus Jakarta Sans"'); t = t.replace('  @font-face { font-family: "PJS"; src: url("pretest/fonts/pjs0.woff2")', "  " + face(L.FONT[0], "pretest/fonts/") + '\n  @font-face { font-family: "PJS"; src: url("pretest/fonts/pjs0.woff2")', 1)
     (OUT / "index.html").write_text(t)
 
 
