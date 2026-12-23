@@ -109,7 +109,7 @@ PRE_OV = r'''[
             IDC(ov, 1240, 290, 620, 1.6, [{ av: "av_tilo", who: "Tilo", msg: "Nothing.", bg: "#E3F7FD" }]); }
   ]'''
 LESSON_OV = r'''[
-    ov => { ov.appendChild(D(txt("div", "tagname", "left:430px;top:60px", "📍 [Garut], Indonesia"), .1));
+    ov => { ov.appendChild(D(txt("div", "tagname", "left:430px;top:60px", "📍 Garut, Indonesia"), .1));
             IDC(ov, 1260, 60, 600, .4, [{ icon: "📱", msg: "1 family phone", big: 1, bg: "#F0E5F4", fg: "var(--P)" }, { icon: "📶", msg: "Prepaid data", bg: "#E3F7FD" }, { icon: "👨", msg: "Ayah works in [Jakarta]", bg: "#ECFAF7" }]); },
     ov => IDC(ov, 1260, 60, 600, .2, [{ icon: "📹", msg: "Sunday video call with Ayah" }, { icon: "🔧", msg: "Motorbike repair tutorial" }, { icon: "🕌", msg: "Mosque youth group chat", bg: "#F0E5F4" }]),
     ov => IDC(ov, 1260, 60, 600, .3, [{ icon: "▶", msg: "Next video in 3…", bg: "#F4F4F4" }, { icon: "📶", msg: "Data left: 5%", bg: "#FFEBEE", fg: "#C62828", big: 1 }]),
