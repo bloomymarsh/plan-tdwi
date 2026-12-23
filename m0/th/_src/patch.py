@@ -19,6 +19,17 @@ def rep(s, a, b, count=1):
 
 
 # ---------- shared: read-aloud exposes one translator used by content, captions and audio ----------
+def audio_tables(s, part):
+    """FILES and the read-aloud recording lists come from the audio folders, so a new recording is used as soon as it is there."""
+    A = ROOT / "m0/th" / part / "audio"
+    i = s.index("const FILES = ") + 14; F, j = json.JSONDecoder().raw_decode(s[i:])
+    F = {l: sorted(f.stem for f in (A / l).glob("*.mp3")) for l in ("en", "th")}
+    s = s[:i] + json.dumps(F) + s[i + j:]
+    i = s.index("const RD = ") + 11; R, j = json.JSONDecoder().raw_decode(s[i:])
+    for l in ("en", "th"): R[l] = {f.stem: 1 for f in sorted((A / l / "r").glob("*.mp3"))}
+    return s[:i] + json.dumps(R, ensure_ascii=False) + s[i + j:]
+
+
 def common(s):
     s = rep(s, "  function thOf(s) { const one = thOne(s); if (one) return one;",
             "  function thOf(s) { const one = trTh(s); if (one) return one;")
@@ -80,8 +91,8 @@ def common(s):
   const PAT = [
     [/^(.+) is put in the (first|second|third|fourth|fifth) rank$/, m => "ใส่" + vn(m[1]) + "ไว้ในอันดับที่ " + ORD[m[2]] + " แล้ว"],
     [/^On (\\w+day), (.+)$/, m => { const t = thOne(m[2]); return t ? DT[m[1]] + " " + t : null; }],""")
-    s = rep(s, "<!-- ============ CC + AUDIO + READ-ALOUD", '<script src="tr_extra.js?v=20261228"></script>\n<!-- ============ CC + AUDIO + READ-ALOUD')
-    s = rep(s, "</body>", '<script src="addon.js?v=20261228"></script>\n</body>')
+    s = rep(s, "<!-- ============ CC + AUDIO + READ-ALOUD", '<script src="tr_extra.js?v=20261229"></script>\n<!-- ============ CC + AUDIO + READ-ALOUD')
+    s = rep(s, "</body>", '<script src="addon.js?v=20261229"></script>\n</body>')
     return s
 
 
@@ -190,7 +201,7 @@ POST_FINISH = r'''  /* ---------- 12 result: layout and message follow the score
       const TH = window.TDWI_EXTRA || {}, th = x => TH[x] || x;
       window.__NARR["fin" + v] = { en: [f.pill.replace(/[^.!?]$/, "$&."), f.head.replace(/[^.!?]$/, "$&."), score, f.body].join(" "),
         th: [th(f.pill), th(f.head), "คะแนนแบบทดสอบหลังเรียน: " + t + " จาก 4", th(f.body)].join(" ") };
-      s.dataset.narr = "fin" + v;
+      window.__NARR["fin" + v + "_" + t] = window.__NARR["fin" + v]; s.dataset.narr = "fin" + v + "_" + t;   // one recording per score
       const B = [["outline", "Back to course", 330, () => { if (!sl("PosttestBackToCourse", true)) location.reload(); }],
                  ["outline", "Try again", 250, () => { sl("PosttestRetry", true); location.reload(); }],
                  ["primary", "Back to Digital You", 400, () => { say("Closing…"); if (!setSL("PosttestExit", true)) { try { window.top.close(); } catch (e) {} } }]].filter((b, i) => v < 2 || i !== 1);
@@ -331,6 +342,7 @@ for part in ("pretest", "lesson", "posttest"):
     s = orig(part)
     s = common(s)
     s = lesson(s) if part == "lesson" else prepost(s, part == "posttest")
+    s = audio_tables(s, part)
     (ROOT / "m0/th" / part / "index.html").write_text(s)
     shutil.copy(ROOT / "m0/th/_src/addon.js", ROOT / "m0/th" / part / "addon.js")
     ex = ROOT / "m0/th/_src" / f"tr_extra_{part}.json"
