@@ -31,6 +31,12 @@ def audio_tables(s, part):
 
 
 def common(s):
+    # second language: a line with no recording of its own may play as two recordings split at its first comma ("On Monday," + the I-statement)
+    s = s.replace('else { const th = thOf(s); if (!th) return; const id = h32(normS(th)); out.push(RD.th[id] ? { f: "audio/th/r/" + id + ".mp3" } : { t: th, l: "th" }); } });',
+                  'else { const th = thOf(s); if (!th) return; const id = h32(normS(th)); if (RD.th[id]) { out.push({ f: "audio/th/r/" + id + ".mp3" }); return; }\n'
+                  '        const k = th.indexOf(", "), ia = k > 0 ? h32(normS(th.slice(0, k))) : "", ib = k > 0 ? h32(normS(th.slice(k + 2))) : "";\n'
+                  '        if (k > 0 && RD.th[ia] && RD.th[ib]) { out.push({ f: "audio/th/r/" + ia + ".mp3" }, { f: "audio/th/r/" + ib + ".mp3" }); return; }\n'
+                  '        out.push({ t: th, l: "th" }); } });')
     # empty slots name what the voice says (agreed script): "Rank N" for rank slots, "On <day>" for day slots
     s = s.replace('S.pickedCard ? "Tap here to place" :', 'S.pickedCard ? "Rank " + (j + 1) :')
     s = s.replace('S.pickedChip ? "Tap here to plan" :', 'S.pickedChip ? "On " + d :')

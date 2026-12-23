@@ -658,7 +658,10 @@ const IMG = {"s1": "img/s1.webp", "s2": "img/s2.webp", "s3": "img/s3.webp", "nar
       if (au === "en") { const id = h32(normS(s)); if (RD.en[id]) { out.push({ f: "audio/en/r/" + id + ".mp3" }); return; }
         const b = bits(s), ids = b.map(x => h32(normS(x))); if (b.length > 1 && ids.every(i => RD.en[i])) { ids.forEach(i => out.push({ f: "audio/en/r/" + i + ".mp3" })); return; }
         MISS.push(s); out.push({ t: s, l: "en" }); }
-      else { const th = thOf(s); if (!th) return; const id = h32(normS(th)); out.push(RD.th[id] ? { f: "audio/th/r/" + id + ".mp3" } : { t: th, l: "th" }); } });
+      else { const th = thOf(s); if (!th) return; const id = h32(normS(th)); if (RD.th[id]) { out.push({ f: "audio/th/r/" + id + ".mp3" }); return; }
+        const k = th.indexOf(", "), ia = k > 0 ? h32(normS(th.slice(0, k))) : "", ib = k > 0 ? h32(normS(th.slice(k + 2))) : "";
+        if (k > 0 && RD.th[ia] && RD.th[ib]) { out.push({ f: "audio/th/r/" + ia + ".mp3" }, { f: "audio/th/r/" + ib + ".mp3" }); return; }
+        out.push({ t: th, l: "th" }); } });
     return out; }
   function capRead(text) { if (cc === "off") return; const c = cc === "th" ? DISP(sents(text).map(thOf).filter(Boolean).join(" ")) : text; if (!c) return;
     clearInterval(timer); segs = split(c, cc); seg = -1; show(0); const est = Math.max(2, c.length / (cc === "th" ? 9 : 14)) * 1000, s0 = Date.now();
