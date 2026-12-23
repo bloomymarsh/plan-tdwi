@@ -17,7 +17,7 @@
 "n": 1,
 "flow_id": "XgTCmnAKEm7vIrdABMur",
 "generation_id": "mirtnNToXVNAv0fmIhZH",
-"status": "generated (download needed)"
+"status": "done (split into audio/th)"
 },
 {
 "part": "pretest",
@@ -30,7 +30,7 @@
 "n": 2,
 "flow_id": "2VYv85vYhnL26VejBvps",
 "generation_id": "qUscUwg75COINzEFYDgr",
-"status": "generated (download needed)"
+"status": "done (split into audio/th)"
 },
 {
 "part": "lesson",
@@ -53,7 +53,7 @@
 "n": 3,
 "flow_id": "g7C6IrHOwD9wsBJqPmJ4",
 "generation_id": "kGzMW9ycRog2Ms3cMaLb",
-"status": "generated (download needed)"
+"status": "done (split into audio/th)"
 },
 {
 "part": "lesson",
@@ -75,7 +75,7 @@
 "n": 4,
 "flow_id": "GTouvAvo04yd5iOz4dCS",
 "generation_id": "Q9zJaCTl0pKc72XVeIwS",
-"status": "generated (download needed)"
+"status": "done (split into audio/th)"
 },
 {
 "part": "lesson",
