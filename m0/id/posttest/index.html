@@ -304,11 +304,11 @@ const IDC = (ov, x, y, w, d, items) => { const c = D(el("div", "ov", `left:${x}p
   const buildOverlay = [
     ov => IDC(ov, 1240, 60, 620, .2, [{ icon: "🎮", msg: "Squad chat", big: 1, bg: "#F0E5F4", fg: "var(--P)" }, { av: "av_shone", who: "Raka", msg: "Push tonight?" },
                                       { av: "av_bank2", who: "Dimas", msg: "Help me with maths after!" }, { av: "mopi", who: "Mopi", msg: "Let’s go!", bg: "#E3F7FD" }]),
-    ov => { IDC(ov, 1240, 60, 620, .2, [{ icon: "👤", who: "[stranger]", msg: "Cheap diamonds! 70% off 👉 [link]", bg: "#E3F7FD" }, { icon: "💸", msg: "Paid with savings", bg: "#F4F4F4" }]);
+    ov => { IDC(ov, 1240, 60, 620, .2, [{ icon: "👤", who: "[stranger]", msg: "Cheap diamonds! 70% off 👉 link", bg: "#E3F7FD" }, { icon: "💸", msg: "Paid with savings", bg: "#F4F4F4" }]);
             IDC(ov, 1240, 420, 620, 2.6, [{ icon: "⚠️", msg: "Login failed: account taken", big: 1, bg: "#FFEBEE", fg: "#C62828" }]); },
     ov => IDC(ov, 1240, 60, 620, .3, [{ icon: "🕐", msg: "1:20 am", big: 1, bg: "#F0E5F4", fg: "var(--P)" }, { icon: "🔄", msg: "Trying to get the account back…", bg: "#F4F4F4" }]),
     ov => { IDT(ov, 1180, 60, 700, .4, "“It’s only a game.”");
-            IDC(ov, 1240, 290, 620, 1.8, [{ av: "av_shone", who: "Raka", msg: "Cheap diamonds! 👉 [link]", bg: "#FFEBEE" }, { av: "av_bank2", who: "Dimas", msg: "Cheap diamonds! 👉 [link]", bg: "#FFEBEE" }]); }
+            IDC(ov, 1240, 290, 620, 1.8, [{ av: "av_shone", who: "Raka", msg: "Cheap diamonds! 👉 link", bg: "#FFEBEE" }, { av: "av_bank2", who: "Dimas", msg: "Cheap diamonds! 👉 link", bg: "#FFEBEE" }]); }
   ];
   function replay(ov) { ov.classList.remove("anim"); void ov.offsetWidth; ov.classList.add("anim"); }
 
