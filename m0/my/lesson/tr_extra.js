@@ -441,7 +441,7 @@ window.TDWI_EXTRA = {
 "Uncle": "Pak Cik",
 "Aunt": "Mak Cik",
 "Friend": "Kawan",
-"Tilo, 15, is in Form 3 in [Selangor].": "Tilo, 15 tahun, berada di Tingkatan 3 di [Selangor].",
+"Tilo, 15, is in Form 3 in [Selangor].": "Tilo, 15 tahun, berada di Tingkatan 3 di Selangor.",
 "She has low vision.": "Dia mengalami penglihatan terhad.",
 "At home, her phone reads her notes aloud and zooms in on photos of the whiteboard her friends send.": "Di rumah, telefonnya membacakan nota dengan kuat dan membesarkan gambar papan putih yang dihantar oleh kawan-kawannya.",
 "At school, phones must stay in bags during lessons.": "Di sekolah, telefon mesti disimpan di dalam beg semasa waktu pelajaran.",
@@ -463,10 +463,10 @@ window.TDWI_EXTRA = {
 "Her friend asks: Why don’t you speak up anymore?": "Kawannya bertanya: Kenapa kau tak bersuara lagi?",
 "Tilo answers: It’s fine.": "Tilo menjawab: Tak apa.",
 "I don’t want special treatment.": "Aku tak mahu layanan istimewa.",
-"Mopi, 16, lives in [Penang] and has exams in two months.": "Mopi, 16 tahun, tinggal di [Pulau Pinang] dan akan menduduki peperiksaan dalam dua bulan.",
+"Mopi, 16, lives in [Penang] and has exams in two months.": "Mopi, 16 tahun, tinggal di Pulau Pinang dan akan menduduki peperiksaan dalam dua bulan.",
 "He and his friends all download the same focus-timer app: 25 minutes of study, then a 5-minute break.": "Dia dan kawan-kawannya memuat turun aplikasi pemasa fokus yang sama: 25 minit belajar, kemudian 5 minit rehat.",
 "The study part works.": "Bahagian belajar itu berkesan.",
-"But every break he opens [TikTok], and 5 minutes turns into 40.": "Tetapi setiap kali rehat dia membuka [TikTok], dan 5 minit menjadi 40.",
+"But every break he opens [TikTok], and 5 minutes turns into 40.": "Tetapi setiap kali rehat dia membuka TikTok, dan 5 minit menjadi 40.",
 "By midnight his eyes are sore, his head aches, and half his revision is still undone.": "Menjelang tengah malam matanya pedih, kepalanya sakit, dan separuh ulang kajinya masih belum siap.",
 "His mother sees his light still on.": "Ibunya nampak lampu biliknya masih menyala.",
 "“Still studying?”": "“Masih belajar?”",
@@ -481,8 +481,8 @@ window.TDWI_EXTRA = {
 "At night, Mopi sits on the sofa with his phone while his mother stands behind him.": "Pada waktu malam, Mopi duduk di sofa dengan telefonnya sementara ibunya berdiri di belakangnya.",
 "She asks: Still studying?": "Ibunya bertanya: Masih belajar?",
 "Mopi says: Almost done.": "Mopi berkata: Hampir siap.",
-"Mopi, 15, lives in [Johor Bahru] and plays futsal with his friends.": "Mopi, 15 tahun, tinggal di [Johor Bahru] dan bermain futsal bersama kawan-kawannya.",
-"Their [Telegram] group shares match plans and funny clips.": "Kumpulan [Telegram] mereka berkongsi rancangan perlawanan dan klip lucu.",
+"Mopi, 15, lives in [Johor Bahru] and plays futsal with his friends.": "Mopi, 15 tahun, tinggal di Johor Bahru dan bermain futsal bersama kawan-kawannya.",
+"Their [Telegram] group shares match plans and funny clips.": "Kumpulan Telegram mereka berkongsi rancangan perlawanan dan klip lucu.",
 "Lately someone keeps posting real accident videos, uncensored.": "Sejak kebelakangan ini, seseorang asyik menghantar video kemalangan sebenar yang tidak ditapis.",
 "The others react with shocked emojis, so Mopi watches too.": "Yang lain memberi reaksi dengan emoji terkejut, jadi Mopi juga menontonnya.",
 "At night the clips replay in his head, and he can’t sleep.": "Pada waktu malam, klip itu berulang dalam kepalanya, dan dia tidak dapat tidur.",
@@ -606,7 +606,10 @@ window.TDWI_EXTRA = {
 "On Tuesday": "Pada hari Selasa",
 "On Wednesday": "Pada hari Rabu",
 "On Thursday": "Pada hari Khamis",
-"On Friday": "Pada hari Jumaat"
+"On Friday": "Pada hari Jumaat",
+"Story, part 1 of 3": "Cerita, bahagian 1 daripada 3",
+"Story, part 2 of 3": "Cerita, bahagian 2 daripada 3",
+"Story, part 3 of 3": "Cerita, bahagian 3 daripada 3"
 };
 window.TDWI_PAT = [["^Myth or fact\\? · (\\d+) of (\\d+)$", "Mitos atau fakta? · $1 daripada $2"], ["^Post-test score: (\\d+) / 4$", "Markah ujian akhir: $1 / 4"], ["^Post-test score: (\\d+) out of 4$", "Markah ujian akhir: $1 daripada 4"], ["^Pre-test score: (\\d+) / 4$", "Markah ujian awal: $1 / 4"], ["^(\\d+) of (\\d+) chosen$", "$1 daripada $2 dipilih"], ["^Total diamonds: (\\d+)$", "Jumlah berlian: $1"]];
 window.TDWI_SEC = {};

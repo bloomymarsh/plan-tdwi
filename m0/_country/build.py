@@ -27,7 +27,7 @@ js = lambda o: json.dumps(o, ensure_ascii=False)
 
 DICT = {EN[int(i)]: v for i, v in L.T.items()}
 LOC = C.LOCAL.get(LANG, {})
-DICT.update(LOC)
+DICT.update({k: NB(v) for k, v in LOC.items()})   # local words are bracketed in the source table only; never on screen
 DICT.update({NB(k): NB(v) for k, v in LOC.items() if "[" in k})
 DICT.update(L.VT)
 DICT.update({f"Looks like you prioritize {e}!": L.LOOKS.format(v=i) for e, i in L.VT.items()})
@@ -116,6 +116,10 @@ def localize(s, part):
     return s, miss
 
 
+def face(f, pre="fonts/"):
+    return '@font-face { font-family: "PJS"; src: url("' + pre + f + '") format("woff2"); font-weight: 100 900; unicode-range: ' + L.FONT[1] + '; }'
+
+
 IMGS = {"pretest": C.PRE_IMG, "lesson": C.LESSON_IMG, "posttest": C.POST_IMG}
 
 
@@ -144,6 +148,9 @@ def main():
         s = P.lesson(s) if part == "lesson" else P.prepost(s, part == "posttest")
         s, miss = localize(s, part)
         s = audio_tables(s, part)
+        if hasattr(L, "FONT"):   # script font for the second language (subset Noto, OFL), used only for its unicode range
+            shutil.copy(HERE / "fonts" / L.FONT[0], d / "fonts" / L.FONT[0])
+            s = P.rep(s, '@font-face { font-family: "PJS"; src: url("fonts/pjs0.woff2")', face(L.FONT[0]) + ' @font-face { font-family: "PJS"; src: url("fonts/pjs0.woff2")')
         (d / "index.html").write_text(s)
         shutil.copy(ROOT / "m0/th/_src/addon.js", d / "addon.js")
         (d / "tr_extra.js").write_text(
@@ -175,6 +182,7 @@ def shell(langs=None):
     has_audio = any((OUT / "pretest/audio/th").glob("*.mp3"))
     if not has_audio:
         t = re.sub(r'<button data-au="' + re.escape(L.NAME) + r'" role="menuitemradio">[^<]*</button>', "", t)
+    if hasattr(L, "FONT"): t = t.replace('  @font-face { font-family: "PJS"; src: url("pretest/fonts/pjs0.woff2")', "  " + face(L.FONT[0], "pretest/fonts/") + '\n  @font-face { font-family: "PJS"; src: url("pretest/fonts/pjs0.woff2")', 1)
     (OUT / "index.html").write_text(t)
 
 
