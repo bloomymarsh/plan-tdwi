@@ -75,7 +75,12 @@ window.TDWI_EXTRA = {
 "Look at everything I bought!": "ดูของที่ฉันซื้อสิ!",
 "We don’t have any values to plan for Mopi’s week yet. Go back to the previous screen and choose his values.": "เรายังไม่มีค่านิยมให้วางแผนสำหรับสัปดาห์ของโมปี้ ย้อนกลับไปหน้าก่อนหน้าแล้วเลือกค่านิยมให้โมปี้",
 "We don’t have any values to plan for your week yet. Go back to the previous screen and choose your values.": "เรายังไม่มีค่านิยมให้วางแผนสำหรับสัปดาห์ของคุณ ย้อนกลับไปหน้าก่อนหน้าแล้วเลือกค่านิยมของคุณ",
-"In this lesson, you’ll look at everything that shapes how technology makes you feel: you, the people around you, the places you go, the apps you use, and the rules you live with.": "ในบทเรียนนี้ คุณจะได้ดูทุกอย่างที่ส่งผลต่อความรู้สึกของเราเวลาใช้เทคโนโลยี ทั้งตัวเราเอง คนรอบตัว สถานที่ที่เราไป แอปที่เราใช้ และกฎที่เราใช้ชีวิตอยู่"
+"In this lesson, you’ll look at everything that shapes how technology makes you feel: you, the people around you, the places you go, the apps you use, and the rules you live with.": "ในบทเรียนนี้ คุณจะได้ดูทุกอย่างที่ส่งผลต่อความรู้สึกของเราเวลาใช้เทคโนโลยี ทั้งตัวเราเอง คนรอบตัว สถานที่ที่เราไป แอปที่เราใช้ และกฎที่เราใช้ชีวิตอยู่",
+"Support ★ or Challenge ⚠︎?": "สิ่งที่ช่วย ★ หรือ สิ่งที่เป็นปัญหา ⚠︎?",
+"Click the star symbol and put it on the circle of a card that shows how technology supports your wellbeing.": "คลิกที่สัญลักษณ์ดาว แล้ววางลงบนวงกลมของการ์ดที่แสดงว่าเทคโนโลยีช่วยสุขภาวะของเราอย่างไร",
+"Click the exclamation mark symbol and put it on the circle of a card that shows how technology challenges your wellbeing.": "คลิกที่สัญลักษณ์เครื่องหมายตกใจ แล้ววางลงบนวงกลมของการ์ดที่แสดงว่าเทคโนโลยีเป็นปัญหาต่อสุขภาวะของเราอย่างไร",
+"Click the star symbol and put it on the circle of a card that shows how technology supports your wellbeing. Click the exclamation mark symbol and put it on the circle of a card that shows how technology challenges your wellbeing.": "คลิกที่สัญลักษณ์ดาว แล้ววางลงบนวงกลมของการ์ดที่แสดงว่าเทคโนโลยีช่วยสุขภาวะของเราอย่างไร คลิกที่สัญลักษณ์เครื่องหมายตกใจ แล้ววางลงบนวงกลมของการ์ดที่แสดงว่าเทคโนโลยีเป็นปัญหาต่อสุขภาวะของเราอย่างไร",
+"Support or challenge?": "สิ่งที่ช่วย หรือ สิ่งที่เป็นปัญหา?"
 };
 window.TDWI_PAT = [["^Myth or fact\\? · (\\d+) of (\\d+)$", "เรื่องจริงหรือความเชื่อผิด ๆ? · ข้อ $1 จาก $2"], ["^Post-test score: (\\d+) / 4$", "คะแนนแบบทดสอบหลังเรียน: $1 / 4"], ["^Post-test score: (\\d+) out of 4$", "คะแนนแบบทดสอบหลังเรียน: $1 จาก 4"], ["^Pre-test score: (\\d+) / 4$", "คะแนนแบบทดสอบก่อนเรียน: $1 / 4"], ["^(\\d+) of (\\d+) chosen$", "เลือกแล้ว $1 จาก $2"], ["^Total diamonds: (\\d+)$", "เพชรทั้งหมด $1 เม็ด"]];
 window.TDWI_SEC = {

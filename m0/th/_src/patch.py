@@ -275,6 +275,18 @@ def lesson(s):
 
 
 def lesson_more(s):
+    # mark screen: say plainly what to do with each mark (user feedback 23 Dec)
+    # longer instruction: title up, hint wider and smaller, mark picker and cards down
+    s = rep(s, '"left:300px;top:40px;width:1320px;text-align:center;font-size:46px;font-weight:800;color:var(--P)", MARK.title', '"left:300px;top:24px;width:1320px;text-align:center;font-size:46px;font-weight:800;color:var(--P)", MARK.title')
+    s = rep(s, '"left:300px;top:112px;width:1320px;text-align:center;font-size:22px;color:var(--g3)", MARK.hint', '"left:200px;top:94px;width:1520px;text-align:center;font-size:21px;line-height:1.35;color:var(--g3)", MARK.hint')
+    s = rep(s, '"left:510px;top:168px;width:900px;height:104px;border-radius:52px;background:#fff"', '"left:510px;top:196px;width:900px;height:104px;border-radius:52px;background:#fff"')
+    s = rep(s, '"left:556px;top:206px;font-size:22px;color:var(--g3)", "Pick a mark"', '"left:556px;top:234px;font-size:22px;color:var(--g3)", "Pick a mark"')
+    s = rep(s, '.mpick { position: absolute; top: 182px;', '.mpick { position: absolute; top: 210px;')
+    s = rep(s, 'y = i < 3 ? 300 : 612;', 'y = i < 3 ? 318 : 624;')
+    s = rep(s, 'title: "Mark every use: ★ or !", hint: "Ask: What am I doing? Why? How do I feel afterwards? Who am I with? When and where?",',
+            'title: "Support ★ or Challenge ⚠︎?", hint: "Click the star symbol and put it on the circle of a card that shows how technology supports your wellbeing. Click the exclamation mark symbol and put it on the circle of a card that shows how technology challenges your wellbeing.",')
+    s = rep(s, '"mark": {"en": "Mark every use with a star for supports, or an exclamation mark for challenges. Ask: What am I doing? Why? How do I feel afterwards? Who am I with? When and where?", "th": "ทำเครื่องหมายทุกการใช้งาน ดาวคือสิ่งที่ช่วย เครื่องหมายตกใจคือสิ่งที่เป็นปัญหา ลองถามตัวเองว่า เรากำลังทำอะไร? ทำไม? รู้สึกอย่างไรหลังจากนั้น? อยู่กับใคร? ที่ไหนและเมื่อไหร่?"}',
+            '"mark": ' + json.dumps({"en": "Support or challenge? " + "Click the star symbol and put it on the circle of a card that shows how technology supports your wellbeing." + " " + "Click the exclamation mark symbol and put it on the circle of a card that shows how technology challenges your wellbeing.", "th": "สิ่งที่ช่วย หรือ สิ่งที่เป็นปัญหา? " + "คลิกที่สัญลักษณ์ดาว แล้ววางลงบนวงกลมของการ์ดที่แสดงว่าเทคโนโลยีช่วยสุขภาวะของเราอย่างไร" + " " + "คลิกที่สัญลักษณ์เครื่องหมายตกใจ แล้ววางลงบนวงกลมของการ์ดที่แสดงว่าเทคโนโลยีเป็นปัญหาต่อสุขภาวะของเราอย่างไร"}, ensure_ascii=False))
     # hub: what is on screen is what the voice-over says (the learning-objective and duration lines have no recording)
     s = rep(s, " By the end, you’ll be able to look at a teen’s situation, see how these things work together, and tell which choices help them thrive and which don’t. About 20 minutes.\",", "\",")
     s = rep(s, "line-height:1.45;color:var(--g2)\", HUB.intro));\n",

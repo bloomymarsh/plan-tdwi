@@ -1,5 +1,9 @@
 /* Bahasa Indonesia for every English line on screen and in the voice-over (m0/id/_src/id_dict.json). Native review needed. */
 window.TDWI_EXTRA = {
+"Support ★ or Challenge ⚠︎?": "Pendukung ★ atau Tantangan ⚠︎?",
+"Support or challenge?": "Pendukung atau tantangan?",
+"Click the star symbol and put it on the circle of a card that shows how technology supports your wellbeing.": "Klik simbol bintang, lalu taruh di lingkaran pada kartu yang menunjukkan bagaimana teknologi mendukung kesejahteraanmu.",
+"Click the exclamation mark symbol and put it on the circle of a card that shows how technology challenges your wellbeing.": "Klik simbol tanda seru, lalu taruh di lingkaran pada kartu yang menunjukkan bagaimana teknologi menantang kesejahteraanmu.",
 "You’re close. Look back at the course, or try again to raise your score.": "Sudah dekat. Lihat lagi pelajarannya, atau coba lagi untuk menaikkan skormu.",
 "classmate": "teman sekelas",
 "stranger": "orang asing",
