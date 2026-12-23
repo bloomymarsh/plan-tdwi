@@ -76,7 +76,7 @@
     { src: "lesson/index.html",   exit: "LessonExit",   name: "lesson" },
     { src: "posttest/index.html", exit: "PosttestExit", name: "post" }
   ];
-  const POSTK = "tdwi_m0y_th_post";
+  const POSTK = "tdwi_m0y_th_post", V = "20261223";   // bump V when the parts change, so browsers fetch the new files
   const UI = {
     en: { title: "Digital You · Module 0", intro: "Demo of the full Thailand course: pre-test, lesson and post-test in one run. Language, captions and audio are in the player bar. Nothing is sent to an LMS.",
           p1: "1 · Pre-test", p2: "2 · Lesson", p3: "3 · Post-test", language: "Language", start: "Start full screen", audio: "Audio", results: "Results",
@@ -120,7 +120,7 @@
     if (i >= PARTS.length) { home(); return; }
     part = i; vars[PARTS[i].exit] = false; vars.PosttestBackToCourse = false; vars.PosttestExit = false;
     $("home").style.display = "none"; frame.style.display = "block"; $("bar").style.display = "flex";
-    frame.src = PARTS[i].src + (q || ""); frame.focus(); paint();
+    frame.src = PARTS[i].src + (q ? q + "&" : "?") + "v=" + V; frame.focus(); paint();
   }
   function fullscreen() { const d = document.documentElement;
     try { if (!document.fullscreenElement) (d.requestFullscreen || d.webkitRequestFullscreen || function () {}).call(d); else document.exitFullscreen(); } catch (e) {} }

@@ -39,8 +39,8 @@ def common(s):
             "  function inNarr(text) { const n = key && NARR[key]; if (!n || !n.en) return false;\n"
             "    if (n.th && /[\\u0E00-\\u0E7F]/.test(text)) { const c = t => normS(t).replace(/\\s/g, \"\"); return text.length > 6 && c(n.th).indexOf(c(text)) >= 0; }")
     s = rep(s, 'const c = cc === "th" ? sents(text).map(thOf).filter(Boolean).join(" ") : text;', 'const c = cc === "th" ? DISP(sents(text).map(thOf).filter(Boolean).join(" ")) : text;')
-    s = rep(s, "<!-- ============ CC + AUDIO + READ-ALOUD", '<script src="tr_extra.js"></script>\n<!-- ============ CC + AUDIO + READ-ALOUD')
-    s = rep(s, "</body>", '<script src="addon.js"></script>\n</body>')
+    s = rep(s, "<!-- ============ CC + AUDIO + READ-ALOUD", '<script src="tr_extra.js?v=20261223"></script>\n<!-- ============ CC + AUDIO + READ-ALOUD')
+    s = rep(s, "</body>", '<script src="addon.js?v=20261223"></script>\n</body>')
     return s
 
 
