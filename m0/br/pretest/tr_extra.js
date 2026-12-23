@@ -497,7 +497,7 @@ window.TDWI_EXTRA = {
 "Cards say: phones stay in lockers at school, break-time football with friends.": "Kad menyatakan: telefon disimpan di dalam loker di sekolah, bola sepak bersama kawan-kawan semasa rehat.",
 "Mopi sits on the porch waving at a video call.": "Mopi duduk di beranda sambil melambai dalam panggilan video.",
 "Cards show: the class group chat, football highlights, and a video call with his cousin in Kuala Belait.": "Kad menunjukkan: sembang kumpulan kelas, sorotan bola sepak, dan panggilan video dengan sepupunya di Kuala Belait.",
-"Mopi lies on his bed at night with his phone.": "Mopi berbaring di atas katil pada waktu malam dengan telefonnya.",
+"At night, Mopi sits at his desk scrolling his phone while his laptop stays on.": "Pada waktu malam, Mopi duduk di meja sambil menatal telefonnya, manakala komputer ribanya masih terpasang.",
 "Cards say: maths homework unfinished, next video in 3, 12:00 am.": "Kad menyatakan: kerja rumah matematik belum siap, video seterusnya dalam 3, 12.00 malam.",
 "At night, Mopi sits on the sofa with his phone while his father stands behind him.": "Pada waktu malam, Mopi duduk di sofa dengan telefonnya sementara bapanya berdiri di belakangnya.",
 "His father says: It’s past your phone time.": "Bapanya berkata: Masa telefonmu sudah tamat.",

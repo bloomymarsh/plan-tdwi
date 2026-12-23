@@ -17,7 +17,7 @@ PRE_ALT = [
     "At night, Tilo sits on her bed, unable to sleep. A message says Tilo left the group. In the morning she tells her mother: I have a stomach ache.",
     "Tilo and her mother in the kitchen. Tilo thinks: If I tell her, she’ll take my phone to school.",
 ]
-PRE_IMG = {"s1": "m0/id/pretest/img/s2.webp", "s2": "m0/th/pretest/img/s2.webp", "s3": "pre_s3.png", "s4": "m0/id/pretest/img/s4.webp"}
+PRE_IMG = {"s1": "m0/th/pretest/img/s1.webp", "s2": "m0/th/pretest/img/s2.webp", "s3": "pre_s3.png", "s4": "m0/id/pretest/img/s4.webp"}
 PRE_K = {
     "question": "What best explains what’s happening to Tilo?",
     "options": [
@@ -44,10 +44,10 @@ LESSON_STORY = [
 LESSON_ALT = [
     "Mopi stands at home with his family. Cards say: phones stay in lockers at school, break-time football with friends.",
     "Mopi sits on the porch waving at a video call. Cards show: the class group chat, football highlights, and a video call with his cousin in Kuala Belait.",
-    "Mopi lies on his bed at night with his phone. Cards say: maths homework unfinished, next video in 3, 12:00 am.",
+    "At night, Mopi sits at his desk scrolling his phone while his laptop stays on. Cards say: maths homework unfinished, next video in 3, 12:00 am.",
     "At night, Mopi sits on the sofa with his phone while his father stands behind him. His father says: It’s past your phone time. Give me your phone and do your work.",
 ]
-LESSON_IMG = {"st1": "m0/th/lesson/img/st1.webp", "st2": "m0/id/lesson/img/st2.webp", "st3": "m0/th/lesson/img/st3.webp",
+LESSON_IMG = {"st1": "m0/th/lesson/img/st1.webp", "st2": "m0/id/lesson/img/st2.webp", "st3": "lesson_st3.png",
               "st4": "lesson_st4.png", "st5": "m0/th/lesson/img/st5.webp"}
 LESSON_BRIDGE_ALT = None   # st5 keeps the Thai picture and its alt text ("Mopi smiles at his laptop, ready to improve things.")
 RINGS_MOPI = {
@@ -175,7 +175,7 @@ MS = {
     "Cards say: phones stay in lockers at school, break-time football with friends.": "Kad menyatakan: telefon disimpan di dalam loker di sekolah, bola sepak bersama kawan-kawan semasa rehat.",
     "Mopi sits on the porch waving at a video call.": "Mopi duduk di beranda sambil melambai dalam panggilan video.",
     "Cards show: the class group chat, football highlights, and a video call with his cousin in Kuala Belait.": "Kad menunjukkan: sembang kumpulan kelas, sorotan bola sepak, dan panggilan video dengan sepupunya di Kuala Belait.",
-    "Mopi lies on his bed at night with his phone.": "Mopi berbaring di atas katil pada waktu malam dengan telefonnya.",
+    "At night, Mopi sits at his desk scrolling his phone while his laptop stays on.": "Pada waktu malam, Mopi duduk di meja sambil menatal telefonnya, manakala komputer ribanya masih terpasang.",
     "Cards say: maths homework unfinished, next video in 3, 12:00 am.": "Kad menyatakan: kerja rumah matematik belum siap, video seterusnya dalam 3, 12.00 malam.",
     "At night, Mopi sits on the sofa with his phone while his father stands behind him.": "Pada waktu malam, Mopi duduk di sofa dengan telefonnya sementara bapanya berdiri di belakangnya.",
     "His father says: It’s past your phone time.": "Bapanya berkata: Masa telefonmu sudah tamat.",
