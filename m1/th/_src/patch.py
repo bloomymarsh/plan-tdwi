@@ -55,6 +55,9 @@ def prepost(s, post):
     s = rep(s, '    b.addEventListener("click", fn); parent.appendChild(b); return b; }\n\n  /* ---------- 1–3 story',
             '    if (FREE) Object.defineProperty(b, "disabled", { get: () => false, set: () => {} });\n'
             '    b.addEventListener("click", fn); parent.appendChild(b); return b; }\n\n  /* ---------- 1–3 story')
+    # feedback screens: fb0l/fb1l already hold both characters (fb0r/fb1r are blank), so move the text clear of them
+    s = rep(s, 'false, 452, [{ img: "fb0l", x: 0, h: 757 }, { img: "fb0r", right: 1, h: 696 }]', 'false, 640, [{ img: "fb0l", x: 0, h: 757 }]')
+    s = rep(s, 'false, 452, [{ img: "fb1l", x: 19, h: 677 }, { img: "fb1r", right: 1, h: 593 }]', 'false, 640, [{ img: "fb1l", x: 19, h: 677 }]')
     # a skipped question is not scored
     k = "K_post" if post else "K_pts"
     s = rep(s, f'"Next", () => {{ S.kDone = true; setSL("{k}", S.k);', f'"Next", () => {{ if (S.k === null) {{ go("afeel"); return; }} S.kDone = true; setSL("{k}", S.k);')
@@ -144,13 +147,17 @@ def lesson(s):
     s = rep(s, '    btn(s, 1225, 740, 230, 84, "primary", "Next", () => { say("Closing…");',
             '    btn(s, 1095, 740, 230, 84, "outline back", "Back", () => go("wrap"), 34);\n'
             '    btn(s, 1355, 740, 230, 84, "primary", "Next", () => { say("Closing…");')
+    s = rep(s, "    if (i === 2) [0, 1, 2].forEach(", '    if (i === 2 && matchMedia("(prefers-reduced-motion: reduce)").matches) [0, 1, 2].forEach(')
     # fun facts: Back + Next pair centred where Next was
     s = rep(s, '\n  /* ============ RESUME + PROGRESS ============ */', '''
-  // pictures with English baked in: Thai mode shows the Thai version (img/<name>_th.webp)
-  { const TH_IMG = ["f_bait", "f_recs", "f_notif"]; let last = "";
-    setInterval(() => { const l = document.documentElement.lang; if (l === last) return; last = l;
-      document.querySelectorAll("#stage img").forEach(im => { const m = im.getAttribute("src") && im.getAttribute("src").match(/img[/](f_bait|f_recs|f_notif)(_th)?[.]webp/); if (!m) return;
-        im.src = "img/" + m[1] + (l === "th" ? "_th" : "") + ".webp"; }); }, 300); }
+  // pictures with English baked in: Thai mode shows the Thai version (img/<name>_th.webp);
+  // design cards play their animated version (img/<name>[_th]_a.webp) unless the learner asked for reduced motion; the quick-check phones stay still
+  { const TH_IMG = ["f_bait", "f_recs", "f_notif"], ANIM_IMG = ["f_scroll", "f_auto", "f_notif"], MOVE = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setInterval(() => { const l = document.documentElement.lang;   // every tick: screens such as the design menu draw their cards late
+      document.querySelectorAll("#stage img").forEach(im => { const m = im.getAttribute("src") && im.getAttribute("src").match(/img[/](f_scroll|f_auto|f_bait|f_recs|f_notif)(_th)?(_a)?[.]webp/); if (!m) return;
+        const a = MOVE && ANIM_IMG.includes(m[1]) && im.style.height !== "430px";
+        const want = "img/" + m[1] + (l === "th" && TH_IMG.includes(m[1]) ? "_th" : "") + (a ? "_a" : "") + ".webp";
+        if (im.getAttribute("src") !== want) im.src = want; }); }, 300); }
   [["ff", "hub", 230, 1]].forEach(([id, to, w, c]) => {
     const sc = screens[id], nb = [...sc.querySelectorAll(":scope > .btn.primary")].pop(); if (!nb) return;
     const g = w < 230 ? 20 : 30, L = parseFloat(nb.style.left); if (c) nb.style.left = (L + (w + g) / 2) + "px";

@@ -517,8 +517,10 @@ window.TDWI_EXTRA = {
 "About a quarter arrived during school hours.": "ประมาณหนึ่งในสี่มาในช่วงเวลาเรียน",
 "Facebook (95.2%), then YouTube (94.0%), LINE (88.6%), TikTok (77.7%) and Instagram (72.6%).": "Facebook (ร้อยละ 95.2) ตามด้วย YouTube (ร้อยละ 94.0) LINE (ร้อยละ 88.6) TikTok (ร้อยละ 77.7) และ Instagram (ร้อยละ 72.6)",
 "Most teens juggle several feeds.": "วัยรุ่นส่วนใหญ่ใช้หลายฟีดพร้อมกัน",
-"Video": "วิดีโอ"
+"Video": "วิดีโอ",
+"Last stop:": "หยุดไว้ที่:",
+"Diamonds so far:": "เพชรที่ได้แล้ว:"
 };
-window.TDWI_PAT = [["^Myth or fact\\? · (\\d+) of (\\d+)$", "เรื่องจริงหรือความเชื่อผิด ๆ? · ข้อ $1 จาก $2"], ["^Post-test score: (\\d+) / 4$", "คะแนนแบบทดสอบหลังเรียน: $1 / 4"], ["^Post-test score: (\\d+) out of 4$", "คะแนนแบบทดสอบหลังเรียน: $1 จาก 4"], ["^Pre-test score: (\\d+) / 4$", "คะแนนแบบทดสอบก่อนเรียน: $1 / 4"], ["^Total diamonds: (\\d+)$", "เพชรทั้งหมด $1 เม็ด"], ["^Finish any 2 \\((\\d) of 2 done\\)\\. Each one you finish gives \\+4 diamonds$", "ทำบทไหนก็ได้ให้ครบ 2 บท (เสร็จแล้ว $1 จาก 2) ทำเสร็จแต่ละบทได้ +4 เพชร"], ["^Phone (\\d)$", "โทรศัพท์เครื่องที่ $1"], ["^Rank (\\d)$", "อันดับ $1"], ["^Lesson progress (\\d+)%$", "ความคืบหน้าของบทเรียน ร้อยละ $1"]];
+window.TDWI_PAT = [["^Myth or fact\\? · (\\d+) of (\\d+)$", "เรื่องจริงหรือความเชื่อผิด ๆ? · ข้อ $1 จาก $2"], ["^Post-test score: (\\d+) / 4$", "คะแนนแบบทดสอบหลังเรียน: $1 / 4"], ["^Post-test score: (\\d+) out of 4$", "คะแนนแบบทดสอบหลังเรียน: $1 จาก 4"], ["^Pre-test score: (\\d+) / 4$", "คะแนนแบบทดสอบก่อนเรียน: $1 / 4"], ["^Total diamonds: (\\d+)$", "เพชรทั้งหมด $1 เม็ด"], ["^Finish any 2 \\((\\d) of 2 done\\)\\. Each one you finish gives \\+4 diamonds$", "ทำบทไหนก็ได้ให้ครบ 2 บท (เสร็จแล้ว $1 จาก 2) ทำเสร็จแต่ละบทได้ +4 เพชร"], ["^Phone (\\d)$", "โทรศัพท์เครื่องที่ $1"], ["^Rank (\\d)$", "อันดับ $1"], ["^Lesson progress (\\d+)%$", "ความคืบหน้าของบทเรียน ร้อยละ $1"], ["^(\\d+)% done$", "เรียนไปแล้ว $1%"]];
 window.TDWI_SEC = {};
 window.TDWI_BAKED = {};

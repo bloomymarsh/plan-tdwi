@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script src="tr_extra.js?v=20261223c"></script>
+<script src="tr_extra.js?v=20261223d"></script>
 <script>(function(){const ce=document.createElement.bind(document);document.createElement=function(t,o){const e=ce(t,o);if(String(t).toLowerCase()==="img"){e.loading="lazy";e.decoding="async";}return e;};})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -631,7 +631,7 @@ const M1K = (function () {
   const BAKED = window.TDWI_BAKED || {};
   const NOTIF = "🔔 [Game] · Your energy is full! Play now";
   function featArt(s, f, i) { coverImg(s, f.img, "left:0;top:0;width:960px;height:1080px");
-    if (i === 2) [0, 1, 2].forEach(k => s.appendChild(txt("div", "abs", `left:${70 + k * 18}px;top:${40 + k * 96}px;padding:14px 26px;border-radius:22px;background:rgba(255,255,255,.95);box-shadow:0 8px 20px rgba(0,0,0,.15);font-size:24px;font-weight:700;color:var(--g1);transform:rotate(-4deg)`, NOTIF)));
+    if (i === 2 && matchMedia("(prefers-reduced-motion: reduce)").matches) [0, 1, 2].forEach(k => s.appendChild(txt("div", "abs", `left:${70 + k * 18}px;top:${40 + k * 96}px;padding:14px 26px;border-radius:22px;background:rgba(255,255,255,.95);box-shadow:0 8px 20px rgba(0,0,0,.15);font-size:24px;font-weight:700;color:var(--g1);transform:rotate(-4deg)`, NOTIF)));
     BAKED[i] && BAKED[i].forEach(([css, t]) => { const o = txt("div", "abs th-only", css, t); o.setAttribute("aria-hidden", "true"); s.appendChild(o); });
     if (i === 4) s.appendChild(txt("div", "abs", "left:150px;top:110px;padding:12px 30px;border-radius:30px;background:var(--P);color:#fff;font-size:28px;font-weight:800", "✨ Suggested for you")); }
   const greyChips = (s, x, y, list, key, multi, msg) => { const st = M1S.refl[key] = M1S.refl[key] || []; const wrap = el("div"); s.appendChild(wrap);
@@ -769,11 +769,14 @@ const M1K = (function () {
       "3D diamond: “Blue Diamond – Free Giveaway” by Kugatsu Tsukai 3D Models Hub (Sketchfab), CC BY 4.0"));
     s._enter = () => { n.textContent = total; sc.setAttribute("aria-label", "Total diamonds: " + total); setSL("totalscore", total); setSL("LessonDone", true); }; }
 
-  // pictures with English baked in: Thai mode shows the Thai version (img/<name>_th.webp)
-  { const TH_IMG = ["f_bait", "f_recs", "f_notif"]; let last = "";
-    setInterval(() => { const l = document.documentElement.lang; if (l === last) return; last = l;
-      document.querySelectorAll("#stage img").forEach(im => { const m = im.getAttribute("src") && im.getAttribute("src").match(/img[/](f_bait|f_recs|f_notif)(_th)?[.]webp/); if (!m) return;
-        im.src = "img/" + m[1] + (l === "th" ? "_th" : "") + ".webp"; }); }, 300); }
+  // pictures with English baked in: Thai mode shows the Thai version (img/<name>_th.webp);
+  // design cards play their animated version (img/<name>[_th]_a.webp) unless the learner asked for reduced motion; the quick-check phones stay still
+  { const TH_IMG = ["f_bait", "f_recs", "f_notif"], ANIM_IMG = ["f_scroll", "f_auto", "f_notif"], MOVE = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setInterval(() => { const l = document.documentElement.lang;   // every tick: screens such as the design menu draw their cards late
+      document.querySelectorAll("#stage img").forEach(im => { const m = im.getAttribute("src") && im.getAttribute("src").match(/img[/](f_scroll|f_auto|f_bait|f_recs|f_notif)(_th)?(_a)?[.]webp/); if (!m) return;
+        const a = MOVE && ANIM_IMG.includes(m[1]) && im.style.height !== "430px";
+        const want = "img/" + m[1] + (l === "th" && TH_IMG.includes(m[1]) ? "_th" : "") + (a ? "_a" : "") + ".webp";
+        if (im.getAttribute("src") !== want) im.src = want; }); }, 300); }
   [["ff", "hub", 230, 1]].forEach(([id, to, w, c]) => {
     const sc = screens[id], nb = [...sc.querySelectorAll(":scope > .btn.primary")].pop(); if (!nb) return;
     const g = w < 230 ? 20 : 30, L = parseFloat(nb.style.left); if (c) nb.style.left = (L + (w + g) / 2) + "px";
@@ -905,7 +908,7 @@ const M1K = (function () {
   const audio = new Audio(); audio.preload = "auto";
   const ra = new Audio(); ra.preload = "auto";
   const norm = v => { v = String(v == null ? "" : v).trim().toLowerCase();
-    return /^(en|eng|english)$/.test(v) ? "en" : /^(th|thai|ไทย|ภาษาไทย)$/.test(v) ? "th" : "off"; };
+    return /^(en|eng|english)$/.test(v) ? "en" : /^(th|thai|ไทย|ภาษาไทย|id|indonesian|bahasa indonesia|indonesia)$/.test(v) ? "th" : "off"; };
   const Q = new URLSearchParams(location.search);
   let cc = norm(Q.get("cc")), au = norm(Q.get("audio")), key = null, segs = [], seg = -1, t0 = 0, timer = null, screenAt = 0;
 
@@ -1098,6 +1101,6 @@ const M1K = (function () {
 <!-- ======================= END CC + AUDIO + READ-ALOUD ======================= -->
 
 <script>(function(){function go(){const L=Object.values(typeof IMG==="object"?IMG:{});let i=0;(function nx(){if(i>=L.length)return;const im=new Image();im.onload=im.onerror=()=>setTimeout(nx,60);im.src=L[i++];})();}addEventListener("load",()=>setTimeout(go,1500));})();</script>
-<script src="addon.js?v=20261223c"></script>
+<script src="addon.js?v=20261223d"></script>
 </body>
 </html>

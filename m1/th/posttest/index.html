@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script src="tr_extra.js?v=20261223c"></script>
+<script src="tr_extra.js?v=20261223d"></script>
 <script>(function(){const ce=document.createElement.bind(document);document.createElement=function(t,o){const e=ce(t,o);if(String(t).toLowerCase()==="img"){e.loading="lazy";e.decoding="async";}return e;};})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -341,8 +341,8 @@ const IMG = {"fb0l": "img/fb0l.webp", "fb0r": "img/fb0r.webp", "fb1l": "img/fb1l
     s.appendChild(focusable(txt("h1", "fhead", `left:${x0}px`, f.head))); s.appendChild(txt("p", "fbody", `left:${x0 + 10}px`, f.body));
     if (back) { nextBtn(s, cx - 245, 884, 230, 84, "outline back", "Back", () => go(back), 34); nextBtn(s, cx + 15, 884, 230, 84, "primary", "Next", onNext, 34); }
     else nextBtn(s, cx - 115, 884, 230, 84, "primary", "Next", onNext, 34); }
-  fbScreen("kfb0", K.feedback[0], false, 452, [{ img: "fb0l", x: 0, h: 757 }, { img: "fb0r", right: 1, h: 696 }], () => go("afeel"), "kq");
-  fbScreen("kfb1", K.feedback[1], false, 452, [{ img: "fb1l", x: 19, h: 677 }, { img: "fb1r", right: 1, h: 593 }], () => go("afeel"), "kq");
+  fbScreen("kfb0", K.feedback[0], false, 640, [{ img: "fb0l", x: 0, h: 757 }], () => go("afeel"), "kq");
+  fbScreen("kfb1", K.feedback[1], false, 640, [{ img: "fb1l", x: 19, h: 677 }], () => go("afeel"), "kq");
   fbScreen("kfb2", K.feedback[2], true, 803, [{ img: "fb2l", x: 37, h: 1061 }], () => go("afeel"), "kq");
 
   /* ===== M1 kit: icons, hand-held phone simulator, signal-link picker (shared by pre-test, lesson, post-test) ===== */
@@ -560,7 +560,7 @@ const M1K = (function () {
   const audio = new Audio(); audio.preload = "auto";
   const ra = new Audio(); ra.preload = "auto";
   const norm = v => { v = String(v == null ? "" : v).trim().toLowerCase();
-    return /^(en|eng|english)$/.test(v) ? "en" : /^(th|thai|ไทย|ภาษาไทย)$/.test(v) ? "th" : "off"; };
+    return /^(en|eng|english)$/.test(v) ? "en" : /^(th|thai|ไทย|ภาษาไทย|id|indonesian|bahasa indonesia|indonesia)$/.test(v) ? "th" : "off"; };
   const Q = new URLSearchParams(location.search);
   let cc = norm(Q.get("cc")), au = norm(Q.get("audio")), key = null, segs = [], seg = -1, t0 = 0, timer = null, screenAt = 0;
 
@@ -753,6 +753,6 @@ const M1K = (function () {
 <!-- ======================= END CC + AUDIO + READ-ALOUD ======================= -->
 
 <script>(function(){function go(){const L=Object.values(typeof IMG==="object"?IMG:{});let i=0;(function nx(){if(i>=L.length)return;const im=new Image();im.onload=im.onerror=()=>setTimeout(nx,60);im.src=L[i++];})();}addEventListener("load",()=>setTimeout(go,1500));})();</script>
-<script src="addon.js?v=20261223c"></script>
+<script src="addon.js?v=20261223d"></script>
 </body>
 </html>
