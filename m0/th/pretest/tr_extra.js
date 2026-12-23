@@ -18,6 +18,9 @@ window.TDWI_EXTRA = {
 "Good thinking. Tilo’s guild supports her, while the older players are hurting her mood and body, and ignoring them hasn’t worked. Seeing this clearly is the first step to digital thriving.": "คิดได้ดีมาก กิลด์ของทิโลคอยสนับสนุนเธอ ขณะที่ผู้เล่นรุ่นพี่กำลังทำร้ายทั้งอารมณ์และร่างกายของเธอ และการทำเป็นไม่สนใจก็ไม่ได้ผล การมองเห็นเรื่องนี้อย่างชัดเจน คือก้าวแรกสู่การใช้ชีวิตในโลกดิจิทัลอย่างมีความสุข",
 "There’s no grade here. We’ll come back to Tilo’s story at the end of this module, and you can see if your thinking has changed.": "ส่วนนี้ไม่มีการให้คะแนน เราจะกลับมาที่เรื่องราวของทิโลอีกครั้งตอนท้ายของโมดูลนี้ แล้วคุณจะได้เห็นว่าความคิดของคุณเปลี่ยนไปหรือไม่",
 "You’ve finished the pre-test": "คุณทำแบบทดสอบก่อนเรียนเสร็จแล้ว",
-"Thanks! Let’s start the lesson.": "ขอบคุณนะ! มาเริ่มบทเรียนกันเลย"
+"Thanks! Let’s start the lesson.": "ขอบคุณนะ! มาเริ่มบทเรียนกันเลย",
+"Give each value a day.": "จับคู่ค่านิยมแต่ละข้อกับหนึ่งวัน",
+"We don’t have any values to plan for your week yet. Go back to the previous screen and rank your values.": "เรายังไม่มีค่านิยมให้วางแผนสำหรับสัปดาห์ของคุณ ย้อนกลับไปหน้าก่อนหน้าแล้วเรียงค่านิยมของคุณ"
 };
-window.TDWI_PAT = [["^Myth or fact\\? · (\\d+) of (\\d+)$", "เรื่องจริงหรือความเชื่อผิด ๆ? · ข้อ $1 จาก $2"], ["^Post-test score: (\\d+) / 4$", "คะแนนแบบทดสอบหลังเรียน: $1 / 4"], ["^Pre-test score: (\\d+) / 4$", "คะแนนแบบทดสอบก่อนเรียน: $1 / 4"], ["^(\\d+) of (\\d+) chosen$", "เลือกแล้ว $1 จาก $2"], ["^Total diamonds: (\\d+)$", "เพชรทั้งหมด $1 เม็ด"]];
+window.TDWI_PAT = [["^Myth or fact\\? · (\\d+) of (\\d+)$", "เรื่องจริงหรือความเชื่อผิด ๆ? · ข้อ $1 จาก $2"], ["^Post-test score: (\\d+) / 4$", "คะแนนแบบทดสอบหลังเรียน: $1 / 4"], ["^Post-test score: (\\d+) out of 4$", "คะแนนแบบทดสอบหลังเรียน: $1 จาก 4"], ["^Pre-test score: (\\d+) / 4$", "คะแนนแบบทดสอบก่อนเรียน: $1 / 4"], ["^(\\d+) of (\\d+) chosen$", "เลือกแล้ว $1 จาก $2"], ["^Total diamonds: (\\d+)$", "เพชรทั้งหมด $1 เม็ด"]];
+window.TDWI_SEC = {};

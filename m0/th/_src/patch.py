@@ -26,7 +26,8 @@ def common(s):
   const NQ = s => normS(s).replace(/[“”"’'\\[\\]]/g, "");
   const NMAP = {}; Object.values(NARR).forEach(n => { if (n && n.en && n.th) NMAP[NQ(n.en)] = n.th; });
   const XPAT = (window.TDWI_PAT || []).map(([a, b]) => [new RegExp(a), b]);
-  function trTh(s) { const s1 = s.replace(/[\\s.!?…:;,]+$/, "").trim(); for (const [rx, rp] of XPAT) if (rx.test(s1)) return s1.replace(rx, rp);
+  window.__NARR = NARR;
+  function trTh(s) { const so = window.__secTh && window.__secTh(s); if (so) return so; const s1 = s.replace(/[\\s.!?…:;,]+$/, "").trim(); for (const [rx, rp] of XPAT) if (rx.test(s1)) return s1.replace(rx, rp);
     const one = thOne(s); if (one) return one; const nm = NMAP[NQ(s)]; if (nm) return nm;
     const ci = s.indexOf(": "); if (ci > 0) { const a = trTh(s.slice(0, ci)), b = trTh(s.slice(ci + 2)); if (a && b) return a + ": " + b; }
     const ss = sents(s); if (ss.length > 1) { const t = ss.map(trTh); if (t.every(Boolean)) return t.join(" "); }
@@ -39,8 +40,23 @@ def common(s):
             "  function inNarr(text) { const n = key && NARR[key]; if (!n || !n.en) return false;\n"
             "    if (n.th && /[\\u0E00-\\u0E7F]/.test(text)) { const c = t => normS(t).replace(/\\s/g, \"\"); return text.length > 6 && c(n.th).indexOf(c(text)) >= 0; }")
     s = rep(s, 'const c = cc === "th" ? sents(text).map(thOf).filter(Boolean).join(" ") : text;', 'const c = cc === "th" ? DISP(sents(text).map(thOf).filter(Boolean).join(" ")) : text;')
-    s = rep(s, "<!-- ============ CC + AUDIO + READ-ALOUD", '<script src="tr_extra.js?v=20261223"></script>\n<!-- ============ CC + AUDIO + READ-ALOUD')
-    s = rep(s, "</body>", '<script src="addon.js?v=20261223"></script>\n</body>')
+    # read-aloud works from the English source text (the add-on keeps it), so each channel gets its own language
+    s = rep(s, "  function textOf(n) {", """  const SRC = x => window.__srcOf ? window.__srcOf(x) : x.textContent;
+  const ATR = (n, a) => window.__srcAttr ? window.__srcAttr(n, a) : n.getAttribute(a);
+  function srcText(n) { let o = ""; const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x; while ((x = w.nextNode())) o += SRC(x); return o.replace(/\\s+/g, " ").trim(); }
+  function textOf(n) {""")
+    s = rep(s, 'const s = x.textContent.replace(/\\s+/g, " ").trim(); if (!s || SYM.test(s)) continue;', 'const s = SRC(x).replace(/\\s+/g, " ").trim(); if (!s || SYM.test(s)) continue;')
+    s = rep(s, 'if (!t) t = n.getAttribute("aria-label") || "";', 'if (!t) t = ATR(n, "aria-label") || "";')
+    s = rep(s, 'const al = n.getAttribute("aria-label"); if (al) return al;', 'const al = ATR(n, "aria-label") || (n.tagName === "IMG" ? ATR(n, "alt") : ""); if (al) return al;')
+    s = rep(s, 'return e ? e.textContent : ""; }).join(" ");', 'return e ? srcText(e) : ""; }).join(" ");')
+    s = rep(s, 'const t = x.textContent.trim(); if (t && !SYM.test(t)) parts.push(t); }', 'const t = SRC(x).trim(); if (t && !SYM.test(t)) parts.push(t); }')
+    s = rep(s, 'const t = live.textContent.trim(); if (t) speak(t);', 'const t = srcText(live); if (t) speak(t);')
+    s = rep(s, 'const s = (n.innerText || n.textContent || "").replace(/\\s+/g, " ").trim();', 'const s = srcText(n);')
+    s = rep(s, 'if (e.key === "Tab" || e.key.indexOf("Arrow") === 0) kb = true;', 'if (e.key === "Tab" || e.key.indexOf("Arrow") === 0 || /^[wsad]$/i.test(e.key)) kb = true;')
+    # a screen can name its own voice-over line (e.g. an empty plan, a score-based result)
+    s = rep(s, "  function keyFor(sec) { const id = sec.id;", "  function keyFor(sec) { const id = sec.id; if (sec.dataset.narr) return sec.dataset.narr;")
+    s = rep(s, "<!-- ============ CC + AUDIO + READ-ALOUD", '<script src="tr_extra.js?v=20261224"></script>\n<!-- ============ CC + AUDIO + READ-ALOUD')
+    s = rep(s, "</body>", '<script src="addon.js?v=20261224"></script>\n</body>')
     return s
 
 
@@ -85,17 +101,32 @@ def prepost(s, post):
         a = s.index("  /* ---------- 12 finish ---------- */")
         b = s.index("  if (FREE) [[")
         s = s[:a] + POST_FINISH + "\n" + s[b:]
-    s = s.replace("FINISH_BACK", "[625, 760]" if post else "null")
+    s = s.replace("FINISH_BACK", "null")
+    # plan: title and hint leave room for the Back + Continue pair; an empty plan says so (screen and voice-over)
+    s = rep(s, "top:50px;width:1300px;margin:0;font-size:38px;", "top:50px;width:1130px;margin:0;font-size:38px;")
+    s = rep(s, "top:112px;width:1300px;margin:0;font-size:21px;", "top:112px;width:1130px;margin:0;font-size:21px;")
+    s = rep(s, "    s.appendChild(txt(\"h2\", \"abs\", `left:${X0}px;top:180px;", "    const trayH = s.appendChild(txt(\"h2\", \"abs\", `left:${X0}px;top:180px;")
+    s = rep(s, "    function render() { wrap.innerHTML = \"\";\n",
+            "    function render() { wrap.innerHTML = \"\";\n"
+            "      const none = !S.ranks.some(Boolean); s.dataset.narr = none ? \"planEmpty\" : \"\";\n"
+            "      [hint, trayH, wrap].forEach(n => n.style.display = none ? \"none\" : \"\"); emp.style.display = none ? \"\" : \"none\";\n")
+    s = rep(s, "    const wrap = el(\"div\"); s.appendChild(wrap);\n    function place(key, d, refocus) { if (!key) return; Object.keys(S.plan)",
+            "    const wrap = el(\"div\"); s.appendChild(wrap);\n"
+            "    const emp = txt(\"p\", \"abs\", `left:${X0}px;top:300px;width:1714px;margin:0;text-align:center;font-size:34px;font-weight:800;line-height:1.45;color:var(--P);display:none`, \"" + EMPTY["planEmpty"]["en"] + "\"); s.appendChild(emp);\n"
+            "    function place(key, d, refocus) { if (!key) return; Object.keys(S.plan)")
+    s = rep(s, '  const NARR = {"story1"', '  const NARR = {' + json.dumps({"planEmpty": NARR_EMPTY("planEmpty")}, ensure_ascii=False)[1:-1] + ', "story1"')
     return s
 
 
-POST_FINISH = r'''  /* ---------- 12 result: score, requirement, retake ---------- */
-  { const s = screen("finish", "grad", "Finished");
-    const im = el("img", "abs", "left:60px;bottom:0;height:900px"); im.src = IMG.fb2l; im.alt = ""; s.appendChild(im);
-    s.appendChild(focusable(txt("h1", "abs", "left:620px;top:250px;width:1200px;margin:0;font-size:56px;font-weight:800;color:var(--P);text-align:center", FINISH.head)));
-    s.appendChild(txt("p", "abs", "left:620px;top:350px;width:1200px;margin:0;font-size:32px;color:var(--g2);text-align:center", FINISH.body));
-    const sc = txt("p", "abs", "left:620px;top:430px;width:1200px;margin:0;font-size:40px;font-weight:800;color:var(--P);text-align:center", ""); s.appendChild(sc);
-    const st = txt("p", "abs", "left:670px;top:500px;width:1100px;margin:0;font-size:28px;line-height:1.35;font-weight:700;text-align:center", ""); s.appendChild(st);
+POST_FINISH = r'''  /* ---------- 12 result: layout and message follow the score; retake ---------- */
+  { const s = screen("finish", "lav", "Finished"); const box = el("div", "abs", "inset:0"); s.appendChild(box);
+    const R = [   // 0–2 of 4, 3 of 4, 4 of 4: same layouts as the knowledge-question feedback
+      { pill: "Not quite", ok: false, x0: 452, chars: [{ img: "fb0l", x: 0, h: 757 }, { img: "fb0r", right: 1, h: 696 }],
+        head: "Looks like you haven’t learned this yet", body: "Go back to the course to look at Mopi’s story again, then try once more." },
+      { pill: "Almost", ok: false, x0: 452, chars: [{ img: "fb1l", x: 19, h: 677 }, { img: "fb1r", right: 1, h: 593 }],
+        head: "You could do even better", body: "You’re close. Look back at the course, or try again to raise your score." },
+      { pill: "Great job!", ok: true, x0: 803, chars: [{ img: "fb2l", x: 37, h: 1061 }],
+        head: "Good job, you’ve learned a lot!", body: "You can go back to the course or finish here." }];
     const sl = (n, v) => setSL(n, v);
     s._enter = () => { const t = total(), met = S.k !== null && S.k > 0;   // the score-0 answer to the knowledge question means the requirement is not met
       if (!S.rec) { S.rec = true;
@@ -103,13 +134,23 @@ POST_FINISH = r'''  /* ---------- 12 result: score, requirement, retake --------
         r.n += 1; if (r.first === null) { r.first = t; r.firstMet = met; } r.last = t; r.lastMet = met; r.t = Date.now(); POSTREC = r;
         try { localStorage.setItem(POSTK, JSON.stringify(r)); } catch (e) {}
         sl("PostFirst", r.first); sl("PostLast", r.last); sl("PostLastAttempt", r.n > 1 ? r.n : ""); sl("PostAvg", (r.first + r.last) / 2); sl("PostMet", met); }
-      sc.textContent = "Post-test score: " + t + " / 4";
-      st.textContent = met ? "You met the requirement." : "You haven’t met the requirement yet. Look at Mopi’s story again, then try again.";
-      st.style.color = met ? "var(--P)" : "var(--g2)"; };
-    nextBtn(s, 625, 640, 360, 84, "outline", "Back to course", () => { if (!sl("PosttestBackToCourse", true)) location.reload(); }, 30);
-    nextBtn(s, 1015, 640, 300, 84, "outline", "Try again", () => { sl("PosttestRetry", true); location.reload(); }, 30);
-    nextBtn(s, 1345, 640, 450, 84, "primary", "Back to Digital You", () => {
-      say("Closing…"); if (!setSL("PosttestExit", true)) { try { window.top.close(); } catch (e) {} } }, 30); }
+      const v = t >= 4 ? 2 : t === 3 ? 1 : 0, f = R[v], cx = f.x0 + 508, score = "Post-test score: " + t + " out of 4.";
+      box.innerHTML = "";
+      f.chars.forEach(c => { const im = el("img", "ch", c.right ? "right:0" : `left:${c.x}px`); im.src = IMG[c.img]; im.alt = ""; im.style.height = px(c.h); box.appendChild(im); });
+      box.appendChild(txt("div", "pill", `left:${cx}px;top:120px;background:${f.ok ? "var(--P)" : "var(--g3)"}`, f.pill));
+      box.appendChild(focusable(txt("h1", "fhead", `left:${f.x0}px`, f.head)));
+      box.appendChild(txt("p", "fbody", `left:${f.x0 + 10}px;font-size:38px;font-weight:800`, score));
+      box.appendChild(txt("p", "fbody", `left:${f.x0 + 10}px;top:520px;color:var(--g2);font-weight:600`, f.body));
+      // voice-over and captions say exactly what the screen shows (no recording yet: the device voice reads it)
+      const TH = window.TDWI_EXTRA || {}, th = x => TH[x] || x;
+      window.__NARR["fin" + v] = { en: [f.pill.replace(/[^.!?]$/, "$&."), f.head.replace(/[^.!?]$/, "$&."), score, f.body].join(" "),
+        th: [th(f.pill), th(f.head), "คะแนนแบบทดสอบหลังเรียน: " + t + " จาก 4", th(f.body)].join(" ") };
+      s.dataset.narr = "fin" + v;
+      const B = [["outline", "Back to course", 330, () => { if (!sl("PosttestBackToCourse", true)) location.reload(); }],
+                 ["outline", "Try again", 250, () => { sl("PosttestRetry", true); location.reload(); }],
+                 ["primary", "Back to Digital You", 400, () => { say("Closing…"); if (!setSL("PosttestExit", true)) { try { window.top.close(); } catch (e) {} } }]].filter((b, i) => v < 2 || i !== 1);
+      const G = 30, W = B.reduce((a, b) => a + b[2], 0) + G * (B.length - 1); let x = cx - W / 2;
+      B.forEach(([k, l, w, fn]) => { nextBtn(box, x, 740, w, 84, k, l, fn, 30); x += w + G; }); }; }
 '''
 
 
@@ -129,9 +170,12 @@ def lesson(s):
     s = rep(s, 'give("plan_" + who, 5,', 'give("plan_" + who, Object.keys(plan).length,')
     # myth: skip and back on each question, back on intro and summary
     s = rep(s, '    const seeFb = btn(s, 1205, 890, 300, 84, "primary", "See feedback", () => go("mf" + n + (mythAns[i] ? "ok" : "no")), 30); seeFb.style.display = "none";',
-            '    const seeFb = btn(s, 1205, 890, 300, 84, "primary", "See feedback", () => go("mf" + n + (mythAns[i] ? "ok" : "no")), 30); seeFb.style.display = "none";\n'
-            '    btn(s, 860, 975, 230, 72, "outline back", "Back", () => go(n === 1 ? "mythIntro" : mythAns[i - 1] === undefined ? "m" + (n - 1) : "mf" + (n - 1) + (mythAns[i - 1] ? "ok" : "no")), 28);\n'
-            '    btn(s, 1610, 975, 230, 72, "outline", "Skip", () => go(n < MYTH.items.length ? "m" + (n + 1) : "mythSum"), 28);')
+            '    const seeFb = btn(s, 1540, 975, 300, 76, "primary", "See feedback", () => go("mf" + n + (mythAns[i] ? "ok" : "no")), 28); seeFb.style.display = "none";\n'
+            '    btn(s, 860, 975, 230, 76, "outline back", "Back", () => go(n === 1 ? "mythIntro" : mythAns[i - 1] === undefined ? "m" + (n - 1) : "mf" + (n - 1) + (mythAns[i - 1] ? "ok" : "no")), 28);\n'
+            '    const skp = btn(s, 1610, 975, 230, 76, "outline skip", "Skip", () => go(n < MYTH.items.length ? "m" + (n + 1) : "mythSum"), 28);')
+    s = rep(s, 'hintP.textContent = "Your answer is saved."; hintP.style.top = "990px"; seeFb.style.display = "flex";',
+            'hintP.textContent = "Your answer is saved."; hintP.style.top = "880px"; seeFb.style.display = "flex"; skp.style.display = "none";')
+    s = rep(s, '"Tap True or False."); s.appendChild(hintP);', '""); s.appendChild(hintP);')   # not in the voice-over
     s = rep(s, '    btn(s, 1105, 600, 270, 84, "primary", "Start", () => { mythScore = 0; go("m1"); }, 34); }',
             '    btn(s, 845, 600, 230, 84, "outline back", "Back", () => go("hub"), 34);\n'
             '    btn(s, 1105, 600, 270, 84, "primary", "Start", () => { mythScore = 0; go("m1"); }, 34); }')
@@ -140,10 +184,10 @@ def lesson(s):
             '    btn(s, 810, 860, 300, 84, "primary", "Continue", () => give("myth", mythAns.filter(Boolean).length, backToHub("myth")), 34); }')
     # back on every other screen that had none
     s = rep(s, '\n  /* ============ RESUME + PROGRESS ============ */', '''
-  [["ff", "hub"], ["web", "st4", 880, 880], ["rings", "web"], ["mark", "rings"], ["pickMopi", "st5", 1590, 50], ["planMopi", "pickMopi", 1590, 50], ["compass", "planMopi", 1630, 860],
-   ["pickMe", "compass", 1590, 50], ["planMe", "pickMe", 1590, 50], ["finish", "planMe"]].forEach(([id, to, x, y]) => {
+  [["ff", "hub"], ["web", "st4", 170], ["rings", "web"], ["mark", "rings"], ["pickMopi", "st5", 200], ["planMopi", "pickMopi", 200], ["compass", "planMopi"],
+   ["pickMe", "compass", 200], ["planMe", "pickMe", 200], ["finish", "planMe"]].forEach(([id, to, w = 230]) => {
     const sc = screens[id], nb = [...sc.querySelectorAll(":scope > .btn.primary")].pop(); if (!nb) return;
-    btn(sc, x !== undefined ? x : parseFloat(nb.style.left) - 260, y !== undefined ? y : parseFloat(nb.style.top), x !== undefined ? 280 : 230, parseFloat(nb.style.height), "outline back", "Back", () => go(to), 32); });
+    btn(sc, parseFloat(nb.style.left) - w - (w < 230 ? 20 : 30), parseFloat(nb.style.top), w, parseFloat(nb.style.height), "outline back", "Back", () => go(to), parseFloat(nb.style.fontSize) || 32); });
 
   /* ============ RESUME + PROGRESS ============ */''')
     # "Back to course" from the post-test opens the lesson at its start, keeping progress
@@ -151,11 +195,87 @@ def lesson(s):
             "  function boot2(o) { READY = true;\n"
             "    const AT = new URLSearchParams(location.search).get(\"at\");\n"
             "    if (AT && screens[AT]) { if (o) restore(o); go(AT); startSession(o ? \"continue\" : \"start\"); return; }\n")
+    s = lesson_more(s)
     return s
+
+
+def lesson_more(s):
+    # hub: what is on screen is what the voice-over says (the learning-objective and duration lines have no recording)
+    s = rep(s, " By the end, you’ll be able to look at a teen’s situation, see how these things work together, and tell which choices help them thrive and which don’t. About 20 minutes.\",", "\",")
+    s = rep(s, "line-height:1.45;color:var(--g2)\", HUB.intro));\n",
+            "line-height:1.45;color:var(--g2)\", HUB.intro));\n"
+            "    const hst = txt(\"p\", \"abs\", \"left:240px;top:330px;width:1440px;text-align:center;font-size:30px;font-weight:800;color:var(--P)\", \"\"); s.appendChild(hst);\n")
+    s = rep(s, "      nb.disabled = !HUB.boxes.every(b => hubDone[b.id]); };",
+            "      const nd = HUB.boxes.filter(b => hubDone[b.id]).length;   // same three lines as the hub voice-over (hub, hub2, hub3)\n"
+            "      hst.textContent = nd === 0 ? \"Start with Fun Facts.\" : nd < 3 ? \"Well done! Choose the next box to continue.\" : \"You’ve finished all three. Select Next to continue.\";\n"
+            "      nb.disabled = !HUB.boxes.every(b => hubDone[b.id]); };")
+    # web: no unvoiced lines; Back and the primary share the panel row
+    s = rep(s, "Hover over or tap the icons on the left to see", "Hover over or tap the icons to see")
+    s = rep(s, '  cta: "To see the whole picture of Mopi’s digital life, map his Digital Wellbeing Ecosystem.",', '  cta: "",')
+    s = rep(s, 'const nb = btn(s, 1192, 880, 560, 84, "primary", WEB.btn,', 'const nb = btn(s, 1382, 880, 370, 84, "primary", WEB.btn,')
+    s = rep(s, 'give("web", seen.size, () => go("rings")), 30);', 'give("web", seen.size, () => go("rings")), 24);')
+    # rings: the empty answer box had unvoiced filler text; it now appears with the first layer
+    s = rep(s, 'defTitle: "Every layer plays a different part", defBody: "Click each layer to find out.",', 'defTitle: "", defBody: "",')
+    s = rep(s, "[bl, bt, bb, bm].forEach(n => box.appendChild(n)); s.appendChild(box);", "[bl, bt, bb, bm].forEach(n => box.appendChild(n)); s.appendChild(box); box.style.visibility = \"hidden\";")
+    s = rep(s, "    function pick(id) { const L = RINGS.layers.find(l => l.id === id);", "    function pick(id) { box.style.visibility = \"\"; const L = RINGS.layers.find(l => l.id === id);")
+    # pick and plan: hints match the voice-over; Back + Continue side by side, right-aligned to the content
+    s = rep(s, 'hint: "Tap a card to see what it means. Tap ○ to choose it. There are no right or wrong answers." },', 'hint: "Tap a card to see what it means. There are no right or wrong answers." },')
+    s = rep(s, 'hint: "This one is about you, not Mopi. Tap a card to see what it means. Tap ○ to choose it. There are no right or wrong answers." },', 'hint: "This one is about you, not Mopi. There are no right or wrong answers." },')
+    s = rep(s, 'hint: "Give each value a day. Drag a value onto a day, or tap it and then tap a day.",', 'hint: "Give each value a day.",')
+    s = rep(s, 'hint: "Give each of your values a day. Drag a value onto a day, or tap it and then tap a day.",', 'hint: "Give each of your values a day.",')
+    s = rep(s, '  body: "You’ve helped Mopi. Now let’s turn to you. Values are the things that matter most to you, like Connection, Kindness or Spirituality.",', '  body: "You’ve helped Mopi. Now let’s turn to you.",')
+    s = rep(s, '"abs", "left:86px;top:50px;width:1440px;font-size:42px;', '"abs", "left:86px;top:50px;width:1230px;font-size:42px;')
+    s = rep(s, '    s.appendChild(txt("p", "abs", "left:86px;top:" + (who === "me" ? 160 : 132) + "px;width:1350px;font-size:24px;color:var(--g2);line-height:1.35", PICK[who].hint));',
+            '    const ph = txt("p", "abs", "left:86px;top:132px;width:1230px;font-size:24px;color:var(--g2);line-height:1.35", PICK[who].hint); s.appendChild(ph);\n'
+            '    { const t = s.querySelector("h1"); new ResizeObserver(() => { ph.style.top = (t.offsetTop + t.offsetHeight + 12) + "px"; }).observe(t); }')
+    s = rep(s, '"left:1180px;top:" + (who === "me" ? 230 : 196) + "px;width:400px;text-align:right;', '"left:1432px;top:150px;width:400px;text-align:right;')
+    s = rep(s, 'const nb = btn(s, 1590, 150, 280, 84, "primary", "Continue", () => give("pick_" + who,', 'const nb = btn(s, 1572, 50, 260, 84, "primary", "Continue", () => give("pick_" + who,')
+    s = rep(s, 'const nb = btn(s, 1590, 150, 280, 84, "primary", "Continue", () => give("plan_" + who,', 'const nb = btn(s, 1557, 44, 260, 84, "primary", "Continue", () => give("plan_" + who,')
+    s = rep(s, "top:44px;width:1200px;font-size:38px;", "top:44px;width:1030px;font-size:38px;")
+    s = rep(s, "top:104px;width:1200px;font-size:21px;color:var(--g2);line-height:1.35`, PLAN[who].hint); hint.id = s.id + \"H\"; s.appendChild(hint);",
+            "top:104px;width:1030px;font-size:21px;color:var(--g2);line-height:1.35`, PLAN[who].hint); hint.id = s.id + \"H\"; s.appendChild(hint);\n"
+            "    { const t = s.querySelector(\"h1\"); new ResizeObserver(() => { hint.style.top = (t.offsetTop + t.offsetHeight + 10) + \"px\"; }).observe(t); }")
+    # plan with no values chosen: say so, on screen and in the voice-over
+    s = rep(s, "    s.appendChild(txt(\"h2\", \"abs\", `left:${X0}px;top:252px;", "    const trayH = s.appendChild(txt(\"h2\", \"abs\", `left:${X0}px;top:252px;")
+    s = rep(s, "    const wrap = el(\"div\"); s.appendChild(wrap);\n    function place(key, d, refocus) { if (!key) return; Object.keys(plan).forEach(",
+            "    const wrap = el(\"div\"); s.appendChild(wrap);\n"
+            "    const emp = txt(\"p\", \"abs\", `left:${X0}px;top:330px;width:1714px;text-align:center;font-size:34px;font-weight:800;line-height:1.45;color:var(--P);display:none`, EMPTY_PLAN[who]); s.appendChild(emp);\n"
+            "    function place(key, d, refocus) { if (!key) return; Object.keys(plan).forEach(")
+    s = rep(s, "    function render() { saveSoon(); wrap.innerHTML = \"\";\n      chosen[who].forEach(",
+            "    function render() { saveSoon(); wrap.innerHTML = \"\";\n"
+            "      const none = !chosen[who].length; s.dataset.narr = none ? s.id + \"Empty\" : \"\";\n"
+            "      [hint, trayH, wrap].forEach(n => n.style.display = none ? \"none\" : \"\"); emp.style.display = none ? \"\" : \"none\";\n"
+            "      chosen[who].forEach(")
+    s = rep(s, "const PLAN = {\n", "const EMPTY_PLAN = { mopi: \"" + EMPTY["planMopiEmpty"]["en"] + "\", me: \"" + EMPTY["planMeEmpty"]["en"] + "\" };\nconst PLAN = {\n")
+    s = rep(s, '  const NARR = {"hub"', '  const NARR = {' + json.dumps({k: NARR_EMPTY(k) for k in ("planMopiEmpty", "planMeEmpty")}, ensure_ascii=False)[1:-1] + ', "hub"')
+    # compass: room for the Back + Next pair beside the Balance card
+    s = rep(s, 'const nb = btn(s, 1630, 956, 230, 84, "primary", "Next", () => give("compass",', 'const nb = btn(s, 1660, 956, 230, 84, "primary", "Next", () => give("compass",')
+    # story 2: the phone post is baked into the picture in English; Thai mode lays the Thai line over it
+    s = rep(s, 'p.style.animationDelay = ".2s"; ov.appendChild(p);',
+            'p.style.animationDelay = ".2s"; ov.appendChild(p);\n'
+            '      const pw = el("div", "ov slide th-only", "left:1195px;top:0;width:725px;height:1080px;pointer-events:none"); pw.style.animationDelay = ".2s"; pw.setAttribute("aria-hidden", "true");\n'
+            '      const pt = el("div", "abs", "left:170px;top:132px;width:450px;height:126px;background:#fbfbfb;transform:rotate(-4deg);display:flex;align-items:center;padding:0 10px;font-size:42px;font-weight:800;line-height:1.2;color:#1c1c1c");\n'
+            '      pt.appendChild(txt("span", null, null, "Look at everything I bought!")); pt.appendChild(document.createTextNode(" 🛍️")); pw.appendChild(pt); ov.appendChild(pw);')
+    return s
+
+
+EMPTY = {
+    "planMopiEmpty": {"en": "We don’t have any values to plan for Mopi’s week yet. Go back to the previous screen and choose his values.",
+                      "th": "เรายังไม่มีค่านิยมให้วางแผนสำหรับสัปดาห์ของโมปี้ ย้อนกลับไปหน้าก่อนหน้าแล้วเลือกค่านิยมให้โมปี้"},
+    "planMeEmpty": {"en": "We don’t have any values to plan for your week yet. Go back to the previous screen and choose your values.",
+                    "th": "เรายังไม่มีค่านิยมให้วางแผนสำหรับสัปดาห์ของคุณ ย้อนกลับไปหน้าก่อนหน้าแล้วเลือกค่านิยมของคุณ"},
+    "planEmpty": {"en": "We don’t have any values to plan for your week yet. Go back to the previous screen and rank your values.",
+                  "th": "เรายังไม่มีค่านิยมให้วางแผนสำหรับสัปดาห์ของคุณ ย้อนกลับไปหน้าก่อนหน้าแล้วเรียงค่านิยมของคุณ"}}
+
+TITLES = {"planMopiEmpty": ("What would these values look like in Mopi’s next 5 days?", "ค่านิยมเหล่านี้จะเป็นอย่างไรใน 5 วันข้างหน้าของโมปี้?"),
+          "planMeEmpty": ("What would your values look like in your next 5 days?", "ค่านิยมของคุณจะเป็นอย่างไรใน 5 วันข้างหน้า?"),
+          "planEmpty": ("What would your days look like with these values?", "วันต่าง ๆ ของคุณจะเป็นอย่างไร ถ้าคุณใช้ค่านิยมเหล่านี้")}
+NARR_EMPTY = lambda k: {"en": TITLES[k][0] + " " + EMPTY[k]["en"], "th": TITLES[k][1] + " " + EMPTY[k]["th"]}   # the screen title is read too
 
 
 PAT = [["^Myth or fact\\? · (\\d+) of (\\d+)$", "เรื่องจริงหรือความเชื่อผิด ๆ? · ข้อ $1 จาก $2"],
        ["^Post-test score: (\\d+) / 4$", "คะแนนแบบทดสอบหลังเรียน: $1 / 4"],
+       ["^Post-test score: (\\d+) out of 4$", "คะแนนแบบทดสอบหลังเรียน: $1 จาก 4"],
        ["^Pre-test score: (\\d+) / 4$", "คะแนนแบบทดสอบก่อนเรียน: $1 / 4"],
        ["^(\\d+) of (\\d+) chosen$", "เลือกแล้ว $1 จาก $2"],
        ["^Total diamonds: (\\d+)$", "เพชรทั้งหมด $1 เม็ด"]]
@@ -174,5 +294,6 @@ for part in ("pretest", "lesson", "posttest"):
     (ROOT / "m0/th" / part / "tr_extra.js").write_text(
         "/* Thai for on-screen text that has no line in the recorded translation table. Native review needed. */\n"
         "window.TDWI_EXTRA = " + json.dumps(extra, ensure_ascii=False, indent=0) + ";\n"
-        "window.TDWI_PAT = " + json.dumps(PAT, ensure_ascii=False) + ";\n")
+        "window.TDWI_PAT = " + json.dumps(PAT, ensure_ascii=False) + ";\n"
+        "window.TDWI_SEC = " + ((ROOT / "m0/th/_src" / f"sec_{part}.json").read_text() if (ROOT / "m0/th/_src" / f"sec_{part}.json").exists() else "{}") + ";\n")
     print("patched", part)

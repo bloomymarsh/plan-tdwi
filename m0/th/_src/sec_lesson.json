@@ -1,0 +1,27 @@
+{
+ "m1": {
+  "Digital wellbeing simply means less screen time.": {
+   "th": "สุขภาวะดิจิทัลก็แค่หมายถึงการใช้หน้าจอให้น้อยลง"
+  }
+ },
+ "m2": {
+  "Spending hours online doesn’t automatically mean you’re addicted.": {
+   "th": "การออนไลน์หลายชั่วโมง ไม่ได้แปลว่าเราติดเสมอไป"
+  }
+ },
+ "m4": {
+  "Knowing your values can help you make good choices online, even when no adult is watching.": {
+   "th": "การรู้จักค่านิยมของตัวเอง ช่วยให้เราเลือกสิ่งที่ดีบนโลกออนไลน์ได้ แม้ไม่มีผู้ใหญ่คอยดูอยู่"
+  }
+ },
+ "mythSum": {
+  "Strict rules and bans are all teens need to stay safe online.": {
+   "en": "Strict rules and bans are all teens need.",
+   "th": "กฎเข้มงวดและการห้ามคือทุกอย่างที่วัยรุ่นต้องมี"
+  },
+  "Knowing your values can help you make good choices online, even when no adult is watching.": {
+   "en": "Knowing your values can help you make good choices online.",
+   "th": "การรู้จักค่านิยมของตัวเองช่วยให้เราเลือกสิ่งที่ดีบนโลกออนไลน์ได้"
+  }
+ }
+}

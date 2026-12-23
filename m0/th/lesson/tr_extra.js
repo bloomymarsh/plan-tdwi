@@ -50,6 +50,46 @@ window.TDWI_EXTRA = {
 "Mopi’s digital life": "ชีวิตดิจิทัลของโมปี้",
 "Supports or challenges": "สิ่งที่ช่วยหรือสิ่งที่เป็นปัญหา",
 "Helping Mopi": "ช่วยโมปี้",
-"Your turn": "ตาคุณแล้ว"
+"Your turn": "ตาคุณแล้ว",
+"Start with Fun Facts.": "เริ่มจาก “เรื่องน่ารู้” กันเลย",
+"Well done! Choose the next box to continue.": "เก่งมาก! เลือกกล่องถัดไปเพื่อไปต่อ",
+"You’ve finished all three. Select Next to continue.": "คุณทำครบทั้งสามกล่องแล้ว กด “ถัดไป” เพื่อไปต่อ",
+"Hover over or tap the icons to see what influences our digital wellbeing, including Mopi’s and yours.": "ชี้หรือแตะที่ไอคอน เพื่อดูว่าอะไรส่งผลต่อสุขภาวะดิจิทัลของเรา ทั้งของโมปี้และของคุณ",
+"Tap a card to see what it means. There are no right or wrong answers.": "แตะการ์ดเพื่อดูความหมาย ไม่มีคำตอบถูกหรือผิด",
+"This one is about you, not Mopi. There are no right or wrong answers.": "ข้อนี้เป็นเรื่องของคุณ ไม่ใช่ของโมปี้ ไม่มีคำตอบถูกหรือผิด",
+"Give each value a day.": "ให้แต่ละค่านิยมหนึ่งวัน",
+"Give each of your values a day.": "ให้แต่ละค่านิยมหนึ่งวัน",
+"You’ve helped Mopi. Now let’s turn to you.": "คุณช่วยโมปี้มาแล้ว ทีนี้มาถึงตาคุณบ้าง",
+"Look at everything I bought!": "ดูของที่ฉันซื้อสิ!",
+"We don’t have any values to plan for Mopi’s week yet. Go back to the previous screen and choose his values.": "เรายังไม่มีค่านิยมให้วางแผนสำหรับสัปดาห์ของโมปี้ ย้อนกลับไปหน้าก่อนหน้าแล้วเลือกค่านิยมให้โมปี้",
+"We don’t have any values to plan for your week yet. Go back to the previous screen and choose your values.": "เรายังไม่มีค่านิยมให้วางแผนสำหรับสัปดาห์ของคุณ ย้อนกลับไปหน้าก่อนหน้าแล้วเลือกค่านิยมของคุณ",
+"In this lesson, you’ll look at everything that shapes how technology makes you feel: you, the people around you, the places you go, the apps you use, and the rules you live with.": "ในบทเรียนนี้ คุณจะได้ดูทุกอย่างที่ส่งผลต่อความรู้สึกของเราเวลาใช้เทคโนโลยี ทั้งตัวเราเอง คนรอบตัว สถานที่ที่เราไป แอปที่เราใช้ และกฎที่เราใช้ชีวิตอยู่"
 };
-window.TDWI_PAT = [["^Myth or fact\\? · (\\d+) of (\\d+)$", "เรื่องจริงหรือความเชื่อผิด ๆ? · ข้อ $1 จาก $2"], ["^Post-test score: (\\d+) / 4$", "คะแนนแบบทดสอบหลังเรียน: $1 / 4"], ["^Pre-test score: (\\d+) / 4$", "คะแนนแบบทดสอบก่อนเรียน: $1 / 4"], ["^(\\d+) of (\\d+) chosen$", "เลือกแล้ว $1 จาก $2"], ["^Total diamonds: (\\d+)$", "เพชรทั้งหมด $1 เม็ด"]];
+window.TDWI_PAT = [["^Myth or fact\\? · (\\d+) of (\\d+)$", "เรื่องจริงหรือความเชื่อผิด ๆ? · ข้อ $1 จาก $2"], ["^Post-test score: (\\d+) / 4$", "คะแนนแบบทดสอบหลังเรียน: $1 / 4"], ["^Post-test score: (\\d+) out of 4$", "คะแนนแบบทดสอบหลังเรียน: $1 จาก 4"], ["^Pre-test score: (\\d+) / 4$", "คะแนนแบบทดสอบก่อนเรียน: $1 / 4"], ["^(\\d+) of (\\d+) chosen$", "เลือกแล้ว $1 จาก $2"], ["^Total diamonds: (\\d+)$", "เพชรทั้งหมด $1 เม็ด"]];
+window.TDWI_SEC = {
+ "m1": {
+  "Digital wellbeing simply means less screen time.": {
+   "th": "สุขภาวะดิจิทัลก็แค่หมายถึงการใช้หน้าจอให้น้อยลง"
+  }
+ },
+ "m2": {
+  "Spending hours online doesn’t automatically mean you’re addicted.": {
+   "th": "การออนไลน์หลายชั่วโมง ไม่ได้แปลว่าเราติดเสมอไป"
+  }
+ },
+ "m4": {
+  "Knowing your values can help you make good choices online, even when no adult is watching.": {
+   "th": "การรู้จักค่านิยมของตัวเอง ช่วยให้เราเลือกสิ่งที่ดีบนโลกออนไลน์ได้ แม้ไม่มีผู้ใหญ่คอยดูอยู่"
+  }
+ },
+ "mythSum": {
+  "Strict rules and bans are all teens need to stay safe online.": {
+   "en": "Strict rules and bans are all teens need.",
+   "th": "กฎเข้มงวดและการห้ามคือทุกอย่างที่วัยรุ่นต้องมี"
+  },
+  "Knowing your values can help you make good choices online, even when no adult is watching.": {
+   "en": "Knowing your values can help you make good choices online.",
+   "th": "การรู้จักค่านิยมของตัวเองช่วยให้เราเลือกสิ่งที่ดีบนโลกออนไลน์ได้"
+  }
+ }
+};

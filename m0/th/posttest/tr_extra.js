@@ -22,6 +22,18 @@ window.TDWI_EXTRA = {
 "Try again": "ลองอีกครั้ง",
 "Back to Digital You": "กลับไปที่ Digital You",
 "You met the requirement.": "คุณผ่านเกณฑ์แล้ว",
-"You haven’t met the requirement yet. Look at Mopi’s story again, then try again.": "คุณยังไม่ผ่านเกณฑ์ ลองกลับไปดูเรื่องราวของโมปี้อีกครั้ง แล้วลองใหม่อีกที"
+"You haven’t met the requirement yet. Look at Mopi’s story again, then try again.": "คุณยังไม่ผ่านเกณฑ์ ลองกลับไปดูเรื่องราวของโมปี้อีกครั้ง แล้วลองใหม่อีกที",
+"Give each value a day.": "จับคู่ค่านิยมแต่ละข้อกับหนึ่งวัน",
+"We don’t have any values to plan for your week yet. Go back to the previous screen and rank your values.": "เรายังไม่มีค่านิยมให้วางแผนสำหรับสัปดาห์ของคุณ ย้อนกลับไปหน้าก่อนหน้าแล้วเรียงค่านิยมของคุณ",
+"Not quite": "ยังไม่ใช่",
+"Almost": "เกือบแล้ว",
+"Great job!": "เยี่ยมมาก!",
+"Looks like you haven’t learned this yet": "ดูเหมือนคุณยังไม่ได้เรียนรู้เรื่องนี้",
+"Go back to the course to look at Mopi’s story again, then try once more.": "กลับไปที่บทเรียนเพื่อดูเรื่องราวของโมปี้อีกครั้ง แล้วลองทำใหม่อีกรอบ",
+"You could do even better": "คุณทำได้ดีกว่านี้อีก",
+"You’re close. Look back at the course, or try again to raise your score.": "ใกล้แล้ว ลองกลับไปทบทวนบทเรียน หรือทำใหม่อีกครั้งเพื่อเพิ่มคะแนน",
+"Good job, you’ve learned a lot!": "เก่งมาก คุณได้เรียนรู้หลายอย่างเลย!",
+"You can go back to the course or finish here.": "คุณกลับไปที่บทเรียน หรือจบตรงนี้ก็ได้"
 };
-window.TDWI_PAT = [["^Myth or fact\\? · (\\d+) of (\\d+)$", "เรื่องจริงหรือความเชื่อผิด ๆ? · ข้อ $1 จาก $2"], ["^Post-test score: (\\d+) / 4$", "คะแนนแบบทดสอบหลังเรียน: $1 / 4"], ["^Pre-test score: (\\d+) / 4$", "คะแนนแบบทดสอบก่อนเรียน: $1 / 4"], ["^(\\d+) of (\\d+) chosen$", "เลือกแล้ว $1 จาก $2"], ["^Total diamonds: (\\d+)$", "เพชรทั้งหมด $1 เม็ด"]];
+window.TDWI_PAT = [["^Myth or fact\\? · (\\d+) of (\\d+)$", "เรื่องจริงหรือความเชื่อผิด ๆ? · ข้อ $1 จาก $2"], ["^Post-test score: (\\d+) / 4$", "คะแนนแบบทดสอบหลังเรียน: $1 / 4"], ["^Post-test score: (\\d+) out of 4$", "คะแนนแบบทดสอบหลังเรียน: $1 จาก 4"], ["^Pre-test score: (\\d+) / 4$", "คะแนนแบบทดสอบก่อนเรียน: $1 / 4"], ["^(\\d+) of (\\d+) chosen$", "เลือกแล้ว $1 จาก $2"], ["^Total diamonds: (\\d+)$", "เพชรทั้งหมด $1 เม็ด"]];
+window.TDWI_SEC = {};

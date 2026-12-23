@@ -2,7 +2,8 @@
    Loaded after the page's own scripts. Needs window.__tr (exposed by the read-aloud script).
    Storyline Text variable read by this page:
      ContentLang = "English" | "Thai"   (on-screen text; captions and audio follow the same language)
-   Testing outside Storyline: add ?lang=th to the page address. */
+   Testing outside Storyline: add ?lang=th to the page address.
+   Keyboard: W/S move focus back/forward (like Shift+Tab/Tab), A/D press Back/Next. */
 (function () {
   "use strict";
   const T = window.__tr; if (!T) return;
@@ -13,13 +14,24 @@
   const norm = v => /^(th|thai|ไทย|ภาษาไทย)$/i.test(String(v || "").trim()) ? "th" : "en";
   let lang = norm(new URLSearchParams(location.search).get("lang"));
   const MISS = window.__trMiss = new Set();
-  { const st = document.createElement("style"); st.textContent = 'html[lang="th"] .tag { width: auto; min-width: 140px; padding: 0 18px; white-space: nowrap; }'; document.head.appendChild(st); }   // Thai labels run longer
+  { const st = document.createElement("style"); st.textContent = 'html[lang="th"] .tag { width: auto; min-width: 140px; padding: 0 18px; white-space: nowrap; }'   // Thai labels run longer
+      + ' html:not([lang="th"]) .th-only { display: none !important; }'
+      + ' #stage img[tabindex]:focus-visible, #stage [role=img][tabindex]:focus-visible { outline: 4px solid #650093; outline-offset: 4px; border-radius: 12px; }';
+    document.head.appendChild(st); }
+  /* per-screen wording: the same English line can be voiced differently on two screens, so the text follows that screen's recording.
+     window.TDWI_SEC = { screenId: { "English source": { en: "shown in English", th: "shown in Thai" } } } */
+  const SEC = window.TDWI_SEC || {}, NK = s => s.replace(/\s+/g, " ").trim().replace(/[\s.!?…:;,]+$/, "").toLowerCase();
+  const SECN = {}; Object.keys(SEC).forEach(id => { SECN[id] = {}; Object.keys(SEC[id]).forEach(k => { SECN[id][NK(k)] = SEC[id][k]; }); });
+  const secOf = n => { const e = n && (n.nodeType === 1 ? n : n.parentElement), s = e && e.closest("#stage section"); return s ? s.id : ""; };
+  const ovr = (src, n) => { const m = SECN[secOf(n)]; return m ? m[NK(strip(src))] : null; };
 
   function player() { let w = window; for (let i = 0; i < 6; i++) { try { if (typeof w.GetPlayer === "function") return w.GetPlayer(); } catch (e) {} if (w === w.parent) break; w = w.parent; } return null; }
 
   /* translate one string (keeps its leading/trailing spaces) */
-  function tr(src) {
-    const m = src.match(/^(\s*)([\s\S]*?)(\s*)$/), core = strip(m[2]);
+  function tr(src, n) {
+    const m = src.match(/^(\s*)([\s\S]*?)(\s*)$/), o = m[2].trim() && ovr(m[2], n);
+    if (o) return m[1] + (lang === "th" && o.th ? o.th : o.en || strip(m[2])) + m[3];
+    const core = strip(m[2]);
     if (!core || lang === "en" || !HAS_AZ.test(core) || HAS_TH.test(core)) return m[1] + core + m[3];
     const t = T.th(m[2].trim()) || T.th(core);
     if (t) return m[1] + t + m[3];
@@ -27,29 +39,38 @@
   }
 
   /* originals are kept so the page can switch back and forth */
-  const ORIG = new WeakMap(), ATTR = ["aria-label", "placeholder", "title"], AORIG = new WeakMap();
+  const ORIG = new WeakMap(), ATTR = ["aria-label", "placeholder", "title", "alt"], AORIG = new WeakMap();
   let busy = false;
   function doText(n) {
     let o = ORIG.get(n);
     if (o === undefined || (n.data !== o.out)) { o = { src: n.data, out: null }; ORIG.set(n, o); }   // page changed the text: that is the new source
-    const out = tr(o.src); o.out = out; if (n.data !== out) n.data = out;
+    const out = tr(o.src, n); o.out = out; if (n.data !== out) n.data = out;
   }
   function doAttrs(e) {
     let map = AORIG.get(e); if (!map) { map = {}; AORIG.set(e, map); }
     ATTR.forEach(a => { if (!e.hasAttribute(a)) return; const cur = e.getAttribute(a), rec = map[a];
       if (!rec || cur !== rec.out) map[a] = { src: cur, out: null };
-      const out = tr(map[a].src); map[a].out = out; if (cur !== out) e.setAttribute(a, out); });
+      const out = tr(map[a].src, e); map[a].out = out; if (cur !== out) e.setAttribute(a, out); });
   }
+  function focImg(e) {
+    if (!e.matches("img[alt], [role=img][aria-label]") || e.hasAttribute("tabindex") || !(e.getAttribute("alt") || e.getAttribute("aria-label") || "").trim()) return;
+    if (e.closest("button, a, [role=button], [aria-hidden='true']")) return;
+    e.tabIndex = 0; if (e.tagName === "IMG") e.setAttribute("role", "img"); }
+  /* the read-aloud always works from the English source, then voices and captions it in the language chosen for each */
+  window.__srcOf = n => { const o = ORIG.get(n); if (!o || n.data !== o.out) return n.data; const ov = ovr(o.src, n); return ov && ov.en ? ov.en : o.src; };
+  window.__srcAttr = (e, a) => { const map = AORIG.get(e), r = map && map[a], cur = e.getAttribute(a); return r && cur === r.out ? r.src : cur; };
+  window.__secTh = s => { const m = SECN[(document.querySelector("#stage section.on") || {}).id]; if (!m) return null; const k = NK(s);
+    const hit = m[k] || Object.values(m).find(v => v.en && NK(v.en) === k); return hit && hit.th || null; };
   function apply(root) {
     if (!root) return; busy = true;
     try {
       if (root.nodeType === 3) { if (!root.parentElement || !root.parentElement.closest("script,style")) doText(root); return; }
       if (root.nodeType !== 1) return;
       if (root.matches("script,style")) return;
-      doAttrs(root);
+      doAttrs(root); focImg(root);
       const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT); let x;
       while ((x = w.nextNode())) {
-        if (x.nodeType === 1) { if (x.matches("script,style")) continue; doAttrs(x); }
+        if (x.nodeType === 1) { if (x.matches("script,style")) continue; doAttrs(x); focImg(x); }
         else if (x.data.trim() && !x.parentElement.closest("script,style")) doText(x);
       }
     } finally { busy = false; }
@@ -92,6 +113,20 @@
   }
   const endS = document.createElement("span"); endS.tabIndex = 0; endS.className = "sr"; endS.id = "tabEnd"; document.body.appendChild(endS);
   const setEnd = () => { endS.textContent = lang === "th" ? "จบหน้าจอนี้" : "End of screen"; }; setEnd(); setInterval(setEnd, 1000);
+  /* W/S = previous/next item, A/D = Back/Next button (ignored while typing) */
+  const typing = n => n && (n.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(n.tagName));
+  const usable = b => b && shown(b) && !b.disabled && b.getAttribute("aria-disabled") !== "true";
+  addEventListener("keydown", e => {
+    if (e.altKey || e.ctrlKey || e.metaKey || typing(document.activeElement)) return;
+    const k = (e.key || "").toLowerCase(); if (!/^[wasd]$/.test(k)) return;
+    if (k === "w" || k === "s") { e.preventDefault(); e.stopPropagation();
+      document.activeElement.dispatchEvent(new KeyboardEvent("keydown", { key: "Tab", shiftKey: k === "w", bubbles: true, cancelable: true })); return; }
+    const sc = scope(); if (!sc.matches || !sc.matches("section")) return;   // a pop-up is open: A/D do nothing
+    const btns = [...sc.querySelectorAll(".btn")].filter(usable);
+    const b = k === "a" ? btns.find(x => x.classList.contains("back"))
+      : btns.find(x => x.classList.contains("primary")) || btns.find(x => x.classList.contains("white") && !x.classList.contains("back")) || btns.find(x => x.classList.contains("skip"));
+    if (b) { e.preventDefault(); b.click(); }
+  }, true);
   addEventListener("keydown", e => {
     if (e.key !== "Tab" || e.altKey || e.ctrlKey || e.metaKey) return;
     const a = document.activeElement, list = order(scope());
