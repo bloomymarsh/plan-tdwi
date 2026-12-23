@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script src="tr_extra.js?v=20261223d"></script>
+<script src="tr_extra.js?v=20261223e"></script>
 <script>(function(){const ce=document.createElement.bind(document);document.createElement=function(t,o){const e=ce(t,o);if(String(t).toLowerCase()==="img"){e.loading="lazy";e.decoding="async";}return e;};})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -597,7 +597,7 @@ const M1K = (function () {
 
   /* ---------- screen voice-over ---------- */
   function keyFor(sec) { const id = sec.id; if (sec.dataset.narr) return sec.dataset.narr;
-    if (id === "amsg" && typeof VALUES !== "undefined") { const t = sec.textContent; const v = VALUES.find(v => v.body && t.includes(v.body)); return v ? "amsg_" + v.key : null; }
+    if (id === "amsg" && typeof VALUES !== "undefined") { const t = sec.textContent; const v = VALUES.find(v => v.body && (t.includes(v.body) || t.includes((window.TDWI_EXTRA || {})[v.body] || " "))); return v ? "amsg_" + v.key : null; }
     if (id === "hub") { const n = sec.querySelectorAll(".hbox.done").length; return n === 0 ? "hub" : n < 3 ? "hub2" : "hub3"; }
     return id; }
   function hasFile(lang, k) { return (FILES[lang] || []).indexOf(k) >= 0; }
@@ -670,7 +670,10 @@ const M1K = (function () {
       if (au === "en") { const id = h32(normS(s)); if (RD.en[id]) { out.push({ f: "audio/en/r/" + id + ".mp3" }); return; }
         const b = bits(s), ids = b.map(x => h32(normS(x))); if (b.length > 1 && ids.every(i => RD.en[i])) { ids.forEach(i => out.push({ f: "audio/en/r/" + i + ".mp3" })); return; }
         MISS.push(s); out.push({ t: s, l: "en" }); }
-      else { const th = thOf(s); if (!th) return; const id = h32(normS(th)); out.push(RD.th[id] ? { f: "audio/th/r/" + id + ".mp3" } : { t: th, l: "th" }); } });
+      else { const th = thOf(s); if (!th) return; const id = h32(normS(th)); if (RD.th[id]) { out.push({ f: "audio/th/r/" + id + ".mp3" }); return; }
+        const k = th.indexOf(", "), ia = k > 0 ? h32(normS(th.slice(0, k))) : "", ib = k > 0 ? h32(normS(th.slice(k + 2))) : "";
+        if (k > 0 && RD.th[ia] && RD.th[ib]) { out.push({ f: "audio/th/r/" + ia + ".mp3" }, { f: "audio/th/r/" + ib + ".mp3" }); return; }
+        out.push({ t: th, l: "th" }); } });
     return out; }
   function capRead(text) { if (cc === "off") return; const c = cc === "th" ? DISP(sents(text).map(thOf).filter(Boolean).join(" ")) : text; if (!c) return;
     clearInterval(timer); segs = split(c, cc); seg = -1; show(0); const est = Math.max(2, c.length / (cc === "th" ? 9 : 14)) * 1000, s0 = Date.now();
@@ -753,6 +756,6 @@ const M1K = (function () {
 <!-- ======================= END CC + AUDIO + READ-ALOUD ======================= -->
 
 <script>(function(){function go(){const L=Object.values(typeof IMG==="object"?IMG:{});let i=0;(function nx(){if(i>=L.length)return;const im=new Image();im.onload=im.onerror=()=>setTimeout(nx,60);im.src=L[i++];})();}addEventListener("load",()=>setTimeout(go,1500));})();</script>
-<script src="addon.js?v=20261223d"></script>
+<script src="addon.js?v=20261223e"></script>
 </body>
 </html>
