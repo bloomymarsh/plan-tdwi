@@ -32,6 +32,8 @@ DICT.update({NB(k): NB(v) for k, v in LOC.items() if "[" in k})
 DICT.update(L.VT)
 DICT.update({f"Looks like you prioritize {e}!": L.LOOKS.format(v=i) for e, i in L.VT.items()})
 DICT.update({"On " + e: L.ON_DAY.format(d=i) for e, i in L.DAYS.items()})
+for i in (1, 2, 3):   # three-slide stories: "Story, part 1 of 3" from the "of 4" line
+    t = DICT[f"Story, part {i} of 4"]; k = t.rfind("4"); DICT[f"Story, part {i} of 3"] = t[:k] + "3" + t[k + 1:]
 
 
 def block(s, start, end, new):
@@ -86,6 +88,14 @@ def localize(s, part):
             s = re.sub(r'(\{ id: "' + lid + r'",[\s\S]*?mopi: )"[^"]*"', lambda m: m.group(1) + js(t), s, count=1)
         s = re.sub(r"  cards: \[ \{ t: \"Video-editing[\s\S]*?\],\n", "  cards: " + js([{"t": t, "a": a} for t, a in C.MARK_CARDS]) + ",\n", s, count=1)
         s = P.rep(s, 'ph: "e.g. Ask Mae for a quiet time after 10 pm"', "ph: " + js(C.PLAN_MOPI_PH))
+        if len(C.LESSON_STORY) == 3:   # three story screens: st1-st3, then the web; the bridge keeps its id st5 (mark and pickMopi point to it)
+            s = P.rep(s, 'const s = screen(storyIds[i], null, "Story, part " + (i + 1)); s._bgImg = IMG["st" + (i + 1)];',
+                      'const NS = STORY.length, sid = i === NS ? "st5" : storyIds[i]; const s = screen(sid, null, "Story, part " + (i + 1)); s._bgImg = IMG[sid];')
+            s = P.rep(s, "overlays[i](ov);", "overlays[i === NS ? 4 : i](ov);")
+            s = P.rep(s, 'go(i === 0 ? "hub" : i === 4 ? "mark" : storyIds[i - 1])', 'go(i === 0 ? "hub" : i === NS ? "mark" : storyIds[i - 1])')
+            s = P.rep(s, 'go(i < 3 ? storyIds[i + 1] : i === 3 ? "web" : "pickMopi")', 'go(i < NS - 1 ? storyIds[i + 1] : i === NS - 1 ? "web" : "pickMopi")')
+            s = P.rep(s, '["web", "st4", 170]', '["web", "st3", 170]')
+            s = s.replace('"st3", "st4", "web"', '"st3", "web"').replace('"st3", "st4", "st5"', '"st3", "st5"')
     s = P.rep(s, 'DT = { Monday: "วันจันทร์", Tuesday: "วันอังคาร", Wednesday: "วันพุธ", Thursday: "วันพฤหัสบดี", Friday: "วันศุกร์" };',
               "DT = " + js(L.DAYS) + ";")
     s = P.rep(s, 'CNT = { chosen: "เลือกแล้ว", found: "เจอแล้ว", placed: "วางแล้ว", explored: "สำรวจแล้ว" };', "CNT = " + js(L.CNT) + ";")
@@ -95,6 +105,7 @@ def localize(s, part):
     s = s[:i] + js(R) + s[i + j:]
     i = s.index("const NARR = ") + 13; N, j = json.JSONDecoder().raw_decode(s[i:])
     for k, t in narr_en(part).items(): N.setdefault(k, {})["en"] = t
+    if part == "lesson" and len(C.LESSON_STORY) == 3: N.pop("st4", None)
     miss = []
     for k, n in N.items():
         t = to_l2(n["en"]); n["th"] = t or n["en"]
@@ -124,7 +135,7 @@ def main():
         if not d.exists():   # assets once: images, fonts, English audio; second-language audio goes under audio/th
             shutil.copytree(ROOT / "m0/th" / part, d, ignore=shutil.ignore_patterns("index.html", "index_cap.html", "tr_extra.js", "addon.js", "th"))
             (d / "audio/th/r").mkdir(parents=True, exist_ok=True)
-            for k in narr_en(part): (d / "audio/en" / f"{k}.mp3").unlink(missing_ok=True)   # Thai-story recordings no longer match
+            for k in [*narr_en(part), *(["st4"] if part == "lesson" else [])]: (d / "audio/en" / f"{k}.mp3").unlink(missing_ok=True)   # Thai-story recordings no longer match
         for name, src in IMGS[part].items():   # scenes: existing pictures (m0/...) or local edits in m0/<cc>/_src/scenes/
             src = M0 / CC / "_src/scenes" / src if not src.startswith("m0/") else ROOT / src
             if src.suffix == ".webp": shutil.copy(src, d / "img" / (name + ".webp"))
@@ -140,7 +151,7 @@ def main():
             "window.TDWI_EXTRA = " + json.dumps(DICT, ensure_ascii=False, indent=0) + ";\n"
             "window.TDWI_PAT = " + js(L.XPAT) + ";\nwindow.TDWI_SEC = {};\n")
         print("built", OUT.relative_to(M0), part, f"| voice-over keys without {L.NAME}:", miss)
-    if not SUB: shell()
+    if not SUB or hasattr(C, "SIBLINGS"): shell()
 
 
 def shell(langs=None):
@@ -153,6 +164,14 @@ def shell(langs=None):
     t = t.replace('"Malay"', js(L.NAME)).replace(">Bahasa Melayu<", f">{L.LABEL}<")
     t = t.replace('lang === "th" ? "ms" : "en"', f'lang === "th" ? "{L.HTML}" : "en"').replace('"MS"', js(L.SHORT))
     t = t.replace("/^(th|ms)/i", f"/^(th|{L.CODE})/i")
+    for code, (label, path) in getattr(C, "SIBLINGS", {}).items():   # another second language lives in a sibling build (Singapore: ms, zh)
+        if code == LANG: continue
+        b = f'<button class="ghost" data-sib="{path}?lang={code}" aria-pressed="false" lang="{code}">{label}</button>'
+        t = t.replace(f">{L.LABEL}</button></div>\n  <button class=\"cta\"", f">{L.LABEL}</button>{b}</div>\n  <button class=\"cta\"", 1)
+        t = t.replace(f'role="menuitemradio">{L.LABEL}</button></div></div>\n  <div class="menu"><button id="ccBtn"',
+                      f'role="menuitemradio">{L.LABEL}</button>{b.replace(' class="ghost"', ' role="menuitemradio"').replace(' aria-pressed="false"', '')}</div></div>\n  <div class="menu"><button id="ccBtn"', 1)
+    if "data-sib" in t:
+        t = t.replace('  $("start").onclick =', '  document.querySelectorAll("[data-sib]").forEach(b => b.onclick = e => { e.stopPropagation(); location.href = b.dataset.sib + (part >= 0 ? "&part=" + (part + 1) : ""); });\n  $("start").onclick =', 1)
     has_audio = any((OUT / "pretest/audio/th").glob("*.mp3"))
     if not has_audio:
         t = re.sub(r'<button data-au="' + re.escape(L.NAME) + r'" role="menuitemradio">[^<]*</button>', "", t)
