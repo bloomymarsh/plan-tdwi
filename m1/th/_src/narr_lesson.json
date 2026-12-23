@@ -1,0 +1,274 @@
+{
+"hub": {
+"en": "Vibe Checking the Web. In this lesson, you’ll see how apps are designed to hold your attention, notice what your mind and body tell you, and practise one setting that puts you back in control. About 30 minutes. Start with Fun Facts.",
+"th": "เช็กไวบ์โลกออนไลน์ ในบทเรียนนี้ เราจะได้เห็นว่าแอปถูกออกแบบให้ดึงความสนใจของเราไว้อย่างไร สังเกตว่าใจและร่างกายกำลังบอกอะไรเรา และฝึกใช้การตั้งค่าหนึ่งอย่างที่ทำให้เรากลับมาเป็นผู้ควบคุม ใช้เวลาประมาณ 30 นาที เริ่มจากเกร็ดน่ารู้"
+},
+"ff": {
+"en": "Did you know? Tap each card to find out.",
+"th": "รู้หรือไม่? แตะการ์ดแต่ละใบเพื่อดูคำตอบ"
+},
+"why1": {
+"en": "Apps compete for your attention. Your attention is what every lesson runs on, and apps compete for it. Across OECD countries, about 3 in 10 students were distracted by devices in most maths lessons.",
+"th": "แอปต่าง ๆ แย่งความสนใจของเรา ทุกคาบเรียนต้องใช้ความสนใจของเรา และแอปต่าง ๆ ก็แย่งความสนใจนั้นอยู่ ในประเทศ OECD นักเรียนประมาณ 3 ใน 10 คนถูกอุปกรณ์ดึงความสนใจในคาบคณิตศาสตร์เกือบทุกคาบ"
+},
+"why2": {
+"en": "Your body gives early warnings. Tired eyes, later nights. In 90% of 67 studies, more screen time went with shorter or later sleep.",
+"th": "ร่างกายส่งสัญญาณเตือนล่วงหน้า ตาล้า นอนดึกขึ้น ในงานวิจัย 67 ชิ้น ร้อยละ 90 พบว่าเวลาหน้าจอที่มากขึ้นมาพร้อมกับการนอนที่สั้นลงหรือดึกขึ้น"
+},
+"why3": {
+"en": "Naming the design puts you in charge. When you can say ‘that was autoplay’, it becomes a choice, not a weakness.",
+"th": "รู้ชื่อการออกแบบ ทำให้เราเป็นผู้ควบคุม เมื่อเราบอกได้ว่า ‘นั่นคือการเล่นอัตโนมัติ’ มันจะกลายเป็นทางเลือก ไม่ใช่ความอ่อนแอ"
+},
+"mythIntro": {
+"en": "Myth or fact? You’ll see 4 things people say about scrolling. Decide if each one is true or false.",
+"th": "เรื่องจริงหรือความเชื่อผิด ๆ? เราจะได้เห็น 4 เรื่องที่คนพูดกันเกี่ยวกับการเลื่อนฟีด ตัดสินว่าแต่ละเรื่องจริงหรือไม่จริง"
+},
+"m1": {
+"en": "True or false? The more hours you spend online, the more harm it does.",
+"th": "จริงหรือไม่จริง? ยิ่งใช้เวลาออนไลน์หลายชั่วโมง ก็ยิ่งเป็นอันตรายมาก"
+},
+"mf1ok": {
+"en": "That’s right! Right, that’s a myth. Hours matter at the extremes, but how, what, why and with whom matter more. Long hours are often the result of features that remove your stopping points.",
+"th": "ถูกต้อง! ใช่แล้ว นี่คือความเชื่อผิด ๆ จำนวนชั่วโมงมีผลเมื่อมากเกินไปจริง ๆ แต่การใช้อย่างไร ใช้ทำอะไร ทำไม และกับใคร สำคัญกว่า การใช้นาน ๆ มักเป็นผลจากฟีเจอร์ที่ลบจุดหยุดของเราออกไป"
+},
+"mf1no": {
+"en": "Not quite. Actually, that’s a myth. Hours matter at the extremes, but how, what, why and with whom matter more. Long hours are often the result of features that remove your stopping points.",
+"th": "ยังไม่ใช่ จริง ๆ แล้ว นี่คือความเชื่อผิด ๆ จำนวนชั่วโมงมีผลเมื่อมากเกินไปจริง ๆ แต่การใช้อย่างไร ใช้ทำอะไร ทำไม และกับใคร สำคัญกว่า การใช้นาน ๆ มักเป็นผลจากฟีเจอร์ที่ลบจุดหยุดของเราออกไป"
+},
+"m2": {
+"en": "True or false? Many apps are designed to keep you using them past the point you meant to stop.",
+"th": "จริงหรือไม่จริง? แอปจำนวนมากถูกออกแบบมาให้เราใช้ต่อไปเกินจุดที่ตั้งใจจะหยุด"
+},
+"mf2ok": {
+"en": "That’s right! Right, that’s a fact. Infinite scroll and autoplay remove the moments where you’d normally stop. Willpower matters, but you’re up against features built by large teams.",
+"th": "ถูกต้อง! ใช่แล้ว นี่คือเรื่องจริง ฟีดเลื่อนไม่รู้จบและการเล่นอัตโนมัติลบช่วงเวลาที่ปกติเราจะหยุดออกไป ความตั้งใจของเราสำคัญ แต่เรากำลังสู้กับฟีเจอร์ที่ทีมใหญ่ ๆ สร้างขึ้นมา"
+},
+"mf2no": {
+"en": "Not quite. Actually, that’s a fact. Infinite scroll and autoplay remove the moments where you’d normally stop. Willpower matters, but you’re up against features built by large teams.",
+"th": "ยังไม่ใช่ จริง ๆ แล้ว นี่คือเรื่องจริง ฟีดเลื่อนไม่รู้จบและการเล่นอัตโนมัติลบช่วงเวลาที่ปกติเราจะหยุดออกไป ความตั้งใจของเราสำคัญ แต่เรากำลังสู้กับฟีเจอร์ที่ทีมใหญ่ ๆ สร้างขึ้นมา"
+},
+"m3": {
+"en": "True or false? Banning phones at school solves the problem.",
+"th": "จริงหรือไม่จริง? การห้ามใช้โทรศัพท์ในโรงเรียนช่วยแก้ปัญหาได้"
+},
+"mf3ok": {
+"en": "That’s right! Right, that’s a myth. Bans cut use in one place. They don’t teach you to spot features, read your own signals or change your settings.",
+"th": "ถูกต้อง! ใช่แล้ว นี่คือความเชื่อผิด ๆ การห้ามช่วยลดการใช้ได้แค่ในที่เดียว แต่ไม่ได้สอนให้เรารู้ทันฟีเจอร์ อ่านสัญญาณของตัวเอง หรือปรับการตั้งค่าเอง"
+},
+"mf3no": {
+"en": "Not quite. Actually, that’s a myth. Bans cut use in one place. They don’t teach you to spot features, read your own signals or change your settings.",
+"th": "ยังไม่ใช่ จริง ๆ แล้ว นี่คือความเชื่อผิด ๆ การห้ามช่วยลดการใช้ได้แค่ในที่เดียว แต่ไม่ได้สอนให้เรารู้ทันฟีเจอร์ อ่านสัญญาณของตัวเอง หรือปรับการตั้งค่าเอง"
+},
+"m4": {
+"en": "True or false? Your feed learns more from what you watch than from what you say you want.",
+"th": "จริงหรือไม่จริง? ฟีดของเราเรียนรู้จากสิ่งที่เราดู มากกว่าสิ่งที่เราบอกว่าอยากดู"
+},
+"mf4ok": {
+"en": "That’s right! Right, that’s a fact. Recommendations follow what you do. In one audit, ‘Not interested’ stopped only about 11% of unwanted videos.",
+"th": "ถูกต้อง! ใช่แล้ว นี่คือเรื่องจริง ระบบแนะนำจะตามสิ่งที่เราทำ ในการตรวจสอบครั้งหนึ่ง ปุ่ม ‘ไม่สนใจ’ หยุดวิดีโอที่ไม่ต้องการได้เพียงประมาณร้อยละ 11"
+},
+"mf4no": {
+"en": "Not quite. Actually, that’s a fact. Recommendations follow what you do. In one audit, ‘Not interested’ stopped only about 11% of unwanted videos.",
+"th": "ยังไม่ใช่ จริง ๆ แล้ว นี่คือเรื่องจริง ระบบแนะนำจะตามสิ่งที่เราทำ ในการตรวจสอบครั้งหนึ่ง ปุ่ม ‘ไม่สนใจ’ หยุดวิดีโอที่ไม่ต้องการได้เพียงประมาณร้อยละ 11"
+},
+"mythSum": {
+"en": "What you found out. Myth: the more hours you spend online, the more harm it does. Fact: many apps are designed to keep you using them past the point you meant to stop. Myth: banning phones at school solves the problem. Fact: your feed learns more from what you watch than from what you say you want.",
+"th": "สิ่งที่เราได้รู้ ความเชื่อผิด ๆ ยิ่งใช้เวลาออนไลน์หลายชั่วโมง ก็ยิ่งเป็นอันตรายมาก เรื่องจริง แอปจำนวนมากถูกออกแบบมาให้เราใช้ต่อไปเกินจุดที่ตั้งใจจะหยุด ความเชื่อผิด ๆ การห้ามใช้โทรศัพท์ในโรงเรียนช่วยแก้ปัญหาได้ เรื่องจริง ฟีดของเราเรียนรู้จากสิ่งที่เราดู มากกว่าสิ่งที่เราบอกว่าอยากดู"
+},
+"st1": {
+"en": "Meet Tilo again. After school she sits down to finish her part of a group project in the class [LINE] group.",
+"th": "มาเจอทิโลกันอีกครั้ง หลังเลิกเรียน เธอนั่งลงเพื่อทำส่วนของตัวเองในงานกลุ่ม ที่คุยกันในกลุ่ม LINE ของห้อง"
+},
+"st2": {
+"en": "But first, “just to check”: [TikTok], then [Instagram], [YouTube], [Facebook]. Each app has its own alerts and its own endless feed.",
+"th": "แต่ก่อนอื่น “ขอเช็กแป๊บเดียว” เปิด TikTok แล้วก็ Instagram, YouTube, Facebook แต่ละแอปมีการแจ้งเตือนและฟีดไม่รู้จบเป็นของตัวเอง"
+},
+"st3": {
+"en": "Two hours disappear. Her class message is buried, and she feels drained, with heavy eyes and a foggy head. But all she did was sit and scroll.",
+"th": "สองชั่วโมงหายไป ข้อความในกลุ่มห้องจมหายไปแล้ว และเธอรู้สึกหมดแรง ตาหนัก หัวมึน ๆ ทั้งที่เธอแค่นั่งเลื่อนฟีดเท่านั้น"
+},
+"fover": {
+"en": "Five designs that hold your attention. You’ll meet each one, then try to spot them. 1. Infinite scroll. 2. Autoplay. 3. Notifications. 4. Engagement bait. 5. Recommendations.",
+"th": "การออกแบบ 5 แบบที่ดึงความสนใจของเรา เราจะได้รู้จักทีละแบบ แล้วลองหาให้เจอ 1. ฟีดเลื่อนไม่รู้จบ 2. เล่นอัตโนมัติ 3. การแจ้งเตือน 4. โพสต์ล่อให้มีส่วนร่วม 5. ระบบแนะนำ"
+},
+"f1": {
+"en": "Infinite scroll. The feed never ends. There’s no last page and no natural place to stop, so you just keep going. You see it in: [TikTok] For You, [Instagram] Reels, [YouTube] Shorts, [Facebook] feed. How it pulls you: “One more” never feels like a decision, so time slips away. Where do you scroll the most? [Instagram] Reels. [TikTok] For You. [YouTube] Shorts.",
+"th": "ฟีดเลื่อนไม่รู้จบ ฟีดไม่มีวันจบ ไม่มีหน้าสุดท้าย และไม่มีจุดให้หยุดตามธรรมชาติ เราจึงเลื่อนต่อไปเรื่อย ๆ เจอได้ใน: For You ของ TikTok, Reels ของ Instagram, Shorts ของ YouTube, ฟีด Facebook ดึงเราอย่างไร: “อีกคลิปเดียว” ไม่เคยรู้สึกเหมือนเป็นการตัดสินใจ เวลาจึงหายไปโดยไม่รู้ตัว เราเลื่อนฟีดที่ไหนมากที่สุด? Reels ของ Instagram For You ของ TikTok Shorts ของ YouTube"
+},
+"e1": {
+"en": "Infinite scroll. Some people feel… Relaxed. Entertained. Others feel… Tired. Guilty. Different people, different feelings. Both are normal. The same feature can feel fun one day and draining the next. What do you usually feel? (Only you see this.) Curious. Happy. Calm. Distracted. Tired. Pressured. Something else.",
+"th": "ฟีดเลื่อนไม่รู้จบ บางคนรู้สึก… ผ่อนคลาย เพลิดเพลิน บางคนรู้สึก… เหนื่อย รู้สึกผิด แต่ละคนรู้สึกไม่เหมือนกัน และเป็นเรื่องปกติทั้งคู่ ฟีเจอร์เดียวกันอาจสนุกในวันหนึ่ง แต่ทำให้เหนื่อยในอีกวัน ปกติเรารู้สึกอย่างไร? (เห็นแค่เราคนเดียว) อยากรู้ มีความสุข สงบ ไม่มีสมาธิ เหนื่อย รู้สึกกดดัน อย่างอื่น"
+},
+"f2": {
+"en": "Autoplay. The next video starts before you decide to watch it. You don’t have to press play. You see it in: [YouTube] “Up next”, [TikTok] and Reels videos that start as they appear. How it pulls you: once a video starts, it’s easy to keep watching. Do you usually let the next video start by itself? Yes. No. Not sure.",
+"th": "เล่นอัตโนมัติ วิดีโอถัดไปเริ่มเล่นก่อนที่เราจะตัดสินใจดู เราไม่ต้องกดเล่นเลย เจอได้ใน: “ถัดไป” ของ YouTube, วิดีโอ TikTok และ Reels ที่เล่นทันทีที่ปรากฏ ดึงเราอย่างไร: พอวิดีโอเริ่มเล่น ก็ดูต่อได้ง่ายมาก ปกติเราปล่อยให้วิดีโอถัดไปเล่นเองไหม? ใช่ ไม่ ไม่แน่ใจ"
+},
+"e2": {
+"en": "Autoplay. Some people feel… Curious. Cosy. Others feel… Stuck. Tired. Different people, different feelings. Both are normal. The same feature can feel fun one day and draining the next. What do you usually feel? (Only you see this.) Curious. Happy. Calm. Distracted. Tired. Pressured. Something else.",
+"th": "เล่นอัตโนมัติ บางคนรู้สึก… อยากรู้ อบอุ่นสบาย บางคนรู้สึก… ติดหนึบ เหนื่อย แต่ละคนรู้สึกไม่เหมือนกัน และเป็นเรื่องปกติทั้งคู่ ฟีเจอร์เดียวกันอาจสนุกในวันหนึ่ง แต่ทำให้เหนื่อยในอีกวัน ปกติเรารู้สึกอย่างไร? (เห็นแค่เราคนเดียว) อยากรู้ มีความสุข สงบ ไม่มีสมาธิ เหนื่อย รู้สึกกดดัน อย่างอื่น"
+},
+"f3": {
+"en": "🔔 [Game] · Your energy is full! Play now. 🔔 [Game] · Your energy is full! Play now. 🔔 [Game] · Your energy is full! Play now. Notifications. Pings, badges and hearts that tell you something happened, designed to bring you back into the app. You see it in: likes, comments, “your friend just posted”, game rewards, streaks. How it pulls you: each ping is a small reason to open the app right now. Which ping is hardest to ignore? Messages. Likes. Games.",
+"th": "🔔 เกม · พลังงานเต็มแล้ว! เล่นเลย 🔔 เกม · พลังงานเต็มแล้ว! เล่นเลย 🔔 เกม · พลังงานเต็มแล้ว! เล่นเลย การแจ้งเตือน เสียงเตือน ตัวเลขแจ้งเตือน และหัวใจที่บอกว่ามีอะไรเกิดขึ้น ถูกออกแบบมาเพื่อดึงเรากลับเข้าแอป เจอได้ใน: ยอดไลก์ คอมเมนต์ “เพื่อนของคุณเพิ่งโพสต์” รางวัลในเกม และสถิติต่อเนื่อง ดึงเราอย่างไร: เสียงเตือนแต่ละครั้งคือเหตุผลเล็ก ๆ ให้เปิดแอปทันที เสียงเตือนแบบไหนที่ทำเป็นไม่สนใจได้ยากที่สุด? ข้อความ ยอดไลก์ เกม"
+},
+"e3": {
+"en": "🔔 [Game] · Your energy is full! Play now. 🔔 [Game] · Your energy is full! Play now. 🔔 [Game] · Your energy is full! Play now. Notifications. Some people feel… Excited. Connected. Others feel… Distracted. Anxious. Different people, different feelings. Both are normal. The same feature can feel fun one day and draining the next. What do you usually feel? (Only you see this.) Curious. Happy. Calm. Distracted. Tired. Pressured. Something else.",
+"th": "🔔 เกม · พลังงานเต็มแล้ว! เล่นเลย 🔔 เกม · พลังงานเต็มแล้ว! เล่นเลย 🔔 เกม · พลังงานเต็มแล้ว! เล่นเลย การแจ้งเตือน บางคนรู้สึก… ตื่นเต้น รู้สึกได้เชื่อมต่อ บางคนรู้สึก… ไม่มีสมาธิ กังวล แต่ละคนรู้สึกไม่เหมือนกัน และเป็นเรื่องปกติทั้งคู่ ฟีเจอร์เดียวกันอาจสนุกในวันหนึ่ง แต่ทำให้เหนื่อยในอีกวัน ปกติเรารู้สึกอย่างไร? (เห็นแค่เราคนเดียว) อยากรู้ มีความสุข สงบ ไม่มีสมาธิ เหนื่อย รู้สึกกดดัน อย่างอื่น"
+},
+"f4": {
+"en": "Engagement bait. Posts made to get a reaction: “Comment YES!”, “Tag 3 friends!”, or headlines that make you shocked or angry. You see it in: challenge posts, shocking news, “you won’t believe…” titles. How it pulls you: strong feelings make us react before we think. Have you ever commented just because a post asked you to? Yes. No. Not sure.",
+"th": "โพสต์ล่อให้มีส่วนร่วม โพสต์ที่ทำมาเพื่อให้เราตอบสนอง เช่น “คอมเมนต์ว่า ใช่!” “แท็กเพื่อน 3 คน!” หรือพาดหัวที่ทำให้ตกใจหรือโกรธ เจอได้ใน: โพสต์ชาเลนจ์ ข่าวช็อก และหัวข้อแบบ “ไม่น่าเชื่อเลย…” ดึงเราอย่างไร: อารมณ์แรง ๆ ทำให้เราตอบโต้ก่อนจะคิด เราเคยคอมเมนต์เพียงเพราะโพสต์บอกให้คอมเมนต์ไหม? ใช่ ไม่ ไม่แน่ใจ"
+},
+"e4": {
+"en": "Engagement bait. Some people feel… Curious. Included. Others feel… Irritated. Angry. Different people, different feelings. Both are normal. The same feature can feel fun one day and draining the next. What do you usually feel? (Only you see this.) Curious. Happy. Calm. Distracted. Tired. Pressured. Something else.",
+"th": "โพสต์ล่อให้มีส่วนร่วม บางคนรู้สึก… อยากรู้ รู้สึกเป็นส่วนหนึ่ง บางคนรู้สึก… หงุดหงิด โกรธ แต่ละคนรู้สึกไม่เหมือนกัน และเป็นเรื่องปกติทั้งคู่ ฟีเจอร์เดียวกันอาจสนุกในวันหนึ่ง แต่ทำให้เหนื่อยในอีกวัน ปกติเรารู้สึกอย่างไร? (เห็นแค่เราคนเดียว) อยากรู้ มีความสุข สงบ ไม่มีสมาธิ เหนื่อย รู้สึกกดดัน อย่างอื่น"
+},
+"f5": {
+"en": "✨ Suggested for you. Recommendations. The app picks what you see next, based on what you watched, liked and searched before. You see it in: For You, Explore, “Suggested for you”, Up next. How it pulls you: it learns from watch time, so a few minutes on one topic can bring many more. It can also help: Tilo found her drawing tutorials this way. Has your feed ever surprised you? Often. Sometimes. Rarely.",
+"th": "✨ แนะนำสำหรับคุณ ระบบแนะนำ แอปเลือกสิ่งที่เราจะเห็นต่อไป จากสิ่งที่เราเคยดู กดไลก์ และค้นหา เจอได้ใน: For You, สำรวจ, “แนะนำสำหรับคุณ”, ถัดไป ดึงเราอย่างไร: ระบบเรียนรู้จากเวลาที่เราดู ดูเรื่องหนึ่งไม่กี่นาทีก็อาจพาเรื่องแบบเดียวกันมาอีกมาก แต่ก็ช่วยเราได้เหมือนกัน ทิโลเจอคลิปสอนวาดรูปด้วยวิธีนี้ ฟีดของเราเคยทำให้แปลกใจไหม? บ่อย บางครั้ง แทบไม่เคย"
+},
+"e5": {
+"en": "✨ Suggested for you. Recommendations. Some people feel… Interested. Inspired. Others feel… Overwhelmed. Insecure. Different people, different feelings. Both are normal. The same feature can feel fun one day and draining the next. What do you usually feel? (Only you see this.) Curious. Happy. Calm. Distracted. Tired. Pressured. Something else.",
+"th": "✨ แนะนำสำหรับคุณ ระบบแนะนำ บางคนรู้สึก… สนใจ ได้แรงบันดาลใจ บางคนรู้สึก… รับไม่ไหว ไม่มั่นใจในตัวเอง แต่ละคนรู้สึกไม่เหมือนกัน และเป็นเรื่องปกติทั้งคู่ ฟีเจอร์เดียวกันอาจสนุกในวันหนึ่ง แต่ทำให้เหนื่อยในอีกวัน ปกติเรารู้สึกอย่างไร? (เห็นแค่เราคนเดียว) อยากรู้ มีความสุข สงบ ไม่มีสมาธิ เหนื่อย รู้สึกกดดัน อย่างอื่น"
+},
+"check": {
+"en": "Quick check: what’s happening here? Drag each name onto its phone, or tap a name and then a phone. +1 diamond for each match. Engagement bait. Infinite scroll. Recommendations. Autoplay. Notifications.",
+"th": "เช็กความเข้าใจ: เกิดอะไรขึ้นตรงนี้? ลากชื่อแต่ละชื่อไปวางบนโทรศัพท์ที่ตรงกัน หรือแตะชื่อแล้วแตะโทรศัพท์ จับคู่ถูกหนึ่งคู่ได้ +1 เพชร โพสต์ล่อให้มีส่วนร่วม ฟีดเลื่อนไม่รู้จบ ระบบแนะนำ เล่นอัตโนมัติ การแจ้งเตือน"
+},
+"lo3": {
+"en": "Good news: your phone also has tools to help you steer. Pick any two tutorials to try. Want more diamonds? Explore as many as you like.",
+"th": "ข่าวดีคือ โทรศัพท์ของเราก็มีเครื่องมือช่วยให้เราควบคุมได้ เลือกบทฝึกไหนก็ได้มาลอง 2 บท อยากได้เพชรเพิ่มไหม? ลองให้มากเท่าที่อยากลองเลย"
+},
+"thub": {
+"en": "Pick a tool to try. Finish any 2 (0 of 2 done). Each one you finish gives +4 diamonds. Do Not Disturb. Android / iPhone. Turn off autoplay. [YouTube], [TikTok], Reels. Tap “Not interested”. [TikTok], [YouTube]. Report harmful content. Any app. Set a daily screen-time limit. [TikTok]. Turn off notifications for one app. Android / iPhone. Turn on Bedtime mode. Android / iPhone (Sleep Focus). Finish 2 to continue. Each extra one = more diamonds!",
+"th": "เลือกเครื่องมือมาลองใช้ ทำบทไหนก็ได้ให้ครบ 2 บท (เสร็จแล้ว 0 จาก 2) ทำเสร็จแต่ละบทได้ +4 เพชร ห้ามรบกวน Android / iPhone ปิดการเล่นอัตโนมัติ YouTube, TikTok, Reels แตะ “ไม่สนใจ” TikTok, YouTube รายงานเนื้อหาที่เป็นอันตราย ทุกแอป ตั้งเวลาหน้าจอต่อวัน TikTok ปิดการแจ้งเตือนของแอปเดียว Android / iPhone เปิดโหมดเวลานอน Android / iPhone (โฟกัสการนอน) ทำให้ครบ 2 บทเพื่อไปต่อ ทำเพิ่มได้เพชรเพิ่ม!"
+},
+"t0_0": {
+"en": "Do Not Disturb. A phone setting that silences calls, alerts and notifications for a while. Messages still arrive; they wait quietly until you check. When it helps. Doing homework, revising for exams, sleeping, or sitting in class while group chats and game alerts keep pinging. You can still let family reach you. You’ll find it in Quick Settings (Android) or Control Center (iPhone).",
+"th": "ห้ามรบกวน การตั้งค่าโทรศัพท์ที่ปิดเสียงสายเรียกเข้า เสียงเตือน และการแจ้งเตือนไว้ชั่วคราว ข้อความยังเข้ามาตามปกติ แค่รออยู่เงียบ ๆ จนกว่าเราจะเปิดดู ช่วยได้เมื่อไร ตอนทำการบ้าน อ่านหนังสือสอบ นอนหลับ หรือนั่งเรียน ในขณะที่แชตกลุ่มและการแจ้งเตือนเกมดังไม่หยุด เรายังให้ครอบครัวติดต่อเราได้อยู่ ฟีเจอร์นี้อยู่ในการตั้งค่าด่วน (Android) หรือศูนย์ควบคุม (iPhone)"
+},
+"t0_1": {
+"en": "Find it. Swipe down from the top of the screen to open Quick Settings (Android) or Control Center (iPhone). Tap Do Not Disturb (or Focus).",
+"th": "หาให้เจอ ปัดลงจากด้านบนของหน้าจอเพื่อเปิดการตั้งค่าด่วน (Android) หรือศูนย์ควบคุม (iPhone) แล้วแตะ ห้ามรบกวน (หรือ โฟกัส)"
+},
+"t0_2": {
+"en": "Turn it on. Switch Do Not Disturb on. To let family through, add them under People.",
+"th": "เปิดใช้ เปิดโหมดห้ามรบกวน ถ้าอยากให้ครอบครัวติดต่อได้ ให้เพิ่มชื่อไว้ในหัวข้อ บุคคล"
+},
+"t0_3": {
+"en": "Check it. A moon icon appears at the top. Alerts wait quietly until you turn it off. Try it during your next homework session. Tutorial complete!",
+"th": "ตรวจดู ไอคอนรูปพระจันทร์จะขึ้นที่ด้านบน การแจ้งเตือนจะรออยู่เงียบ ๆ จนกว่าเราจะปิดโหมดนี้ ลองใช้ตอนทำการบ้านครั้งหน้าดูนะ จบบทฝึกแล้ว!"
+},
+"t1_0": {
+"en": "Turn off autoplay. Autoplay starts the next video by itself when one ends. It’s switched on in many video apps, like [YouTube]. When it helps. Watching drawing tutorials, music videos or shows late at night, when one video quietly turns into ten. Switching it off gives you a pause to choose. You’ll meet autoplay in [YouTube], streaming apps and short-video feeds.",
+"th": "ปิดการเล่นอัตโนมัติ การเล่นอัตโนมัติจะเริ่มวิดีโอถัดไปเองเมื่อคลิปหนึ่งจบ แอปวิดีโอหลายแอป เช่น YouTube เปิดไว้เป็นค่าเริ่มต้น ช่วยได้เมื่อไร ตอนดูคลิปสอนวาดรูป มิวสิกวิดีโอ หรือซีรีส์ดึก ๆ แล้ววิดีโอเดียวค่อย ๆ กลายเป็นสิบคลิป การปิดจะให้เรามีช่วงหยุดเพื่อเลือกเอง เราจะเจอการเล่นอัตโนมัติใน YouTube แอปสตรีมมิง และฟีดวิดีโอสั้น"
+},
+"t1_1": {
+"en": "Find it. In [YouTube], tap your profile picture (You), then Settings (the gear).",
+"th": "หาให้เจอ ใน YouTube แตะรูปโปรไฟล์ (คุณ) แล้วแตะ การตั้งค่า (รูปเฟือง)"
+},
+"t1_2": {
+"en": "Switch it off. Tap Autoplay, then switch off “Autoplay next video”.",
+"th": "ปิด แตะ เล่นอัตโนมัติ แล้วปิด “เล่นวิดีโอถัดไปอัตโนมัติ”"
+},
+"t1_3": {
+"en": "Check it. Play a short video to the end. The next one shouldn’t start by itself. On a shared or signed-out phone, check the switch each time, because it may not save. Tutorial complete!",
+"th": "ตรวจดู เล่นวิดีโอสั้นจนจบ คลิปถัดไปไม่ควรเล่นเอง ถ้าใช้โทรศัพท์ร่วมกับคนอื่นหรือไม่ได้ลงชื่อเข้าใช้ ให้ตรวจสวิตช์ทุกครั้ง เพราะอาจไม่ได้บันทึกไว้ จบบทฝึกแล้ว!"
+},
+"t2_0": {
+"en": "Tap “Not interested”. A button that tells the app you don’t want posts like this one. The app uses it, together with what you watch, to choose what comes next. When it helps. When your For You page fills with things you don’t want, like Tilo’s glow-up videos, prank clips or upsetting news. You’ll find it on posts in [TikTok], [Instagram] and [YouTube].",
+"th": "แตะ “ไม่สนใจ” ปุ่มที่บอกแอปว่าเราไม่อยากเห็นโพสต์แบบนี้ แอปจะใช้ข้อมูลนี้ร่วมกับสิ่งที่เราดู เพื่อเลือกว่าจะแสดงอะไรต่อไป ช่วยได้เมื่อไร เมื่อหน้า For You เต็มไปด้วยสิ่งที่เราไม่อยากเห็น เช่น คลิปโกลว์อัปของทิโล คลิปแกล้งคน หรือข่าวที่ทำให้ไม่สบายใจ ปุ่มนี้อยู่บนโพสต์ใน TikTok, Instagram และ YouTube"
+},
+"t2_1": {
+"en": "Find it. Press and hold the video (on [YouTube], tap ⋮ next to it).",
+"th": "หาให้เจอ กดค้างที่วิดีโอ (ใน YouTube แตะ ⋮ ข้าง ๆ วิดีโอ)"
+},
+"t2_2": {
+"en": "Tap it. Tap “Not interested”. You can also unfollow accounts that make you feel bad.",
+"th": "แตะ แตะ “ไม่สนใจ” เรายังเลิกติดตามบัญชีที่ทำให้รู้สึกแย่ได้ด้วย"
+},
+"t2_3": {
+"en": "Check it. You’ll see fewer posts like it. What you watch counts even more: move on quickly from videos you don’t want, and search for what you do. Tutorial complete!",
+"th": "ตรวจดู เราจะเห็นโพสต์แบบนี้น้อยลง แต่สิ่งที่เราดูมีผลมากกว่า เลื่อนผ่านวิดีโอที่ไม่อยากดูให้เร็ว และค้นหาสิ่งที่อยากดู จบบทฝึกแล้ว!"
+},
+"t3_0": {
+"en": "Report harmful content. Reporting asks the app’s safety team to check a post or comment that may break its rules. When it helps. When you see bullying in the comments, hateful posts, scams (like “free game top-up” offers) or anything that could hurt someone. Not for posts that are just boring: use “Not interested” for those. You’ll find Report in [TikTok], [Facebook], [Instagram], [YouTube] and [LINE] groups.",
+"th": "รายงานเนื้อหาที่เป็นอันตราย การรายงานคือการขอให้ทีมดูแลความปลอดภัยของแอปตรวจโพสต์หรือคอมเมนต์ที่อาจทำผิดกฎ ช่วยได้เมื่อไร เมื่อเห็นการกลั่นแกล้งในคอมเมนต์ โพสต์ที่สร้างความเกลียดชัง การหลอกลวง (เช่น ข้อเสนอ “เติมเกมฟรี”) หรืออะไรก็ตามที่อาจทำร้ายคนอื่น ไม่ได้ใช้กับโพสต์ที่แค่น่าเบื่อ สำหรับโพสต์แบบนั้นให้ใช้ “ไม่สนใจ” ปุ่มรายงานมีอยู่ใน TikTok, Facebook, Instagram, YouTube และกลุ่ม LINE"
+},
+"t3_1": {
+"en": "Find it. Press and hold the post, or tap Share (⋮ on some apps). Then tap Report.",
+"th": "หาให้เจอ กดค้างที่โพสต์ หรือแตะ แชร์ (⋮ ในบางแอป) แล้วแตะ รายงาน"
+},
+"t3_2": {
+"en": "Report it. Choose the reason that fits best, then tap Submit.",
+"th": "รายงาน เลือกเหตุผลที่ตรงที่สุด แล้วแตะ ส่ง"
+},
+"t3_3": {
+"en": "Check it. The platform’s team reviews it. If the post upset you, talk to someone you trust or [localise: helpline]. Tutorial complete!",
+"th": "ตรวจดู ทีมของแพลตฟอร์มจะตรวจสอบ ถ้าโพสต์นั้นทำให้เราไม่สบายใจ ให้คุยกับคนที่ไว้ใจ หรือโทรสายด่วน 1323 จบบทฝึกแล้ว!"
+},
+"t4_0": {
+"en": "Set a daily screen-time limit. A limit that reminds you when you’ve used an app for the time you chose that day. It adds a stopping point to a feed that never ends. When it helps. On school nights and in exam weeks, or when “five more minutes” of [TikTok] keeps turning into an hour. You’ll find it in [TikTok] Settings, or for any app in Digital Wellbeing (Android) or Screen Time (iPhone).",
+"th": "ตั้งเวลาหน้าจอต่อวัน การจำกัดเวลาที่จะเตือนเมื่อเราใช้แอปครบเวลาที่ตั้งไว้ในวันนั้น เป็นการเพิ่มจุดหยุดให้ฟีดที่ไม่มีวันจบ ช่วยได้เมื่อไร ในคืนก่อนวันเรียนและช่วงสัปดาห์สอบ หรือเมื่อ “อีกห้านาที” ใน TikTok กลายเป็นหนึ่งชั่วโมงอยู่เรื่อย ๆ ฟีเจอร์นี้อยู่ในการตั้งค่าของ TikTok หรือตั้งได้กับทุกแอปในดิจิทัลเวลบีอิ้ง (Android) หรือเวลาหน้าจอ (iPhone)"
+},
+"t4_1": {
+"en": "Find it. In [TikTok], tap Profile → menu (☰) → Settings and privacy → Screen time.",
+"th": "หาให้เจอ ใน TikTok แตะ โปรไฟล์ → เมนู (☰) → การตั้งค่าและความเป็นส่วนตัว → เวลาหน้าจอ"
+},
+"t4_2": {
+"en": "Set it. Tap Daily screen time and choose a limit, like 60 minutes.",
+"th": "ตั้งค่า แตะ เวลาหน้าจอต่อวัน แล้วเลือกเวลาที่จำกัด เช่น 60 นาที"
+},
+"t4_3": {
+"en": "Check it. Make sure the setting shows as On. Prefer a phone-level timer? On Android: Settings → Digital Wellbeing → App timers. Tutorial complete!",
+"th": "ตรวจดู ตรวจดูว่าการตั้งค่าขึ้นว่าเปิดอยู่ ถ้าอยากตั้งเวลาทั้งเครื่อง ใน Android: การตั้งค่า → ดิจิทัลเวลบีอิ้ง → ตัวจับเวลาแอป จบบทฝึกแล้ว!"
+},
+"t5_0": {
+"en": "Turn off notifications for one app. Each app has its own notification switch. Turning it off stops that app’s pings, badges and sounds, while other apps can still reach you. When it helps. When a game, shop or video app pings all evening while you study or talk with family, like Mopi’s game alerts. Keep [LINE] on for the messages you need. You’ll find it in Settings → Notifications (Android) or Settings → Apps (iPhone).",
+"th": "ปิดการแจ้งเตือนของแอปเดียว แต่ละแอปมีสวิตช์การแจ้งเตือนของตัวเอง ถ้าปิด แอปนั้นจะหยุดส่งเสียงเตือน ตัวเลขแจ้งเตือน และเสียงต่าง ๆ ส่วนแอปอื่นยังติดต่อเราได้ ช่วยได้เมื่อไร เมื่อแอปเกม แอปช้อปปิง หรือแอปวิดีโอส่งเสียงเตือนทั้งค่ำ ระหว่างที่เราอ่านหนังสือหรือคุยกับครอบครัว เหมือนการแจ้งเตือนเกมของโมปี้ เปิด LINE ไว้สำหรับข้อความที่จำเป็น ฟีเจอร์นี้อยู่ใน การตั้งค่า → การแจ้งเตือน (Android) หรือ การตั้งค่า → แอป (iPhone)"
+},
+"t5_1": {
+"en": "Find it. Android: Settings → Notifications → App notifications. iPhone: Settings → Apps. Then tap the app.",
+"th": "หาให้เจอ Android: การตั้งค่า → การแจ้งเตือน → การแจ้งเตือนของแอป iPhone: การตั้งค่า → แอป แล้วแตะที่แอปนั้น"
+},
+"t5_2": {
+"en": "Switch it off. Switch notifications off (iPhone: Notifications → Allow Notifications).",
+"th": "ปิด ปิดการแจ้งเตือน (iPhone: การแจ้งเตือน → อนุญาตการแจ้งเตือน)"
+},
+"t5_3": {
+"en": "Check it. That app stays quiet; the others still work. Check again tomorrow. Tutorial complete!",
+"th": "ตรวจดู แอปนั้นจะเงียบไป แต่แอปอื่นยังใช้ได้ตามปกติ พรุ่งนี้ลองตรวจดูอีกครั้ง จบบทฝึกแล้ว!"
+},
+"t6_0": {
+"en": "Turn on Bedtime mode. Bedtime mode (Sleep Focus on iPhone) quiets your phone on a schedule and can turn the screen grey, so late-night apps feel less tempting. When it helps. When late-night scrolling or gaming pushes your sleep later before a school day. You’ll find it in Digital Wellbeing & parental controls (Android) or Settings → Focus → Sleep (iPhone).",
+"th": "เปิดโหมดเวลานอน โหมดเวลานอน (โฟกัสการนอนใน iPhone) จะทำให้โทรศัพท์เงียบตามเวลาที่ตั้งไว้ และเปลี่ยนหน้าจอเป็นสีเทาได้ แอปตอนดึกจึงดูน่าเล่นน้อยลง ช่วยได้เมื่อไร เมื่อการเลื่อนฟีดหรือเล่นเกมตอนดึกทำให้เรานอนช้าลงในคืนก่อนวันเรียน ฟีเจอร์นี้อยู่ใน ดิจิทัลเวลบีอิ้งและการควบคุมโดยผู้ปกครอง (Android) หรือ การตั้งค่า → โฟกัส → นอนหลับ (iPhone)"
+},
+"t6_1": {
+"en": "Find it. Android: Settings → Digital Wellbeing & parental controls → Bedtime mode. iPhone: Settings → Focus → Sleep.",
+"th": "หาให้เจอ Android: การตั้งค่า → ดิจิทัลเวลบีอิ้งและการควบคุมโดยผู้ปกครอง → โหมดเวลานอน iPhone: การตั้งค่า → โฟกัส → นอนหลับ"
+},
+"t6_2": {
+"en": "Set it. Use a schedule, like 22:00–06:00 on school nights. Optional: switch on greyscale.",
+"th": "ตั้งค่า ตั้งเวลาอัตโนมัติ เช่น 22:00–06:00 น. ในคืนก่อนวันเรียน จะเปิดโหมดสีเทาด้วยก็ได้"
+},
+"t6_3": {
+"en": "Check it. At 22:00, your phone goes quiet (and grey). Check that it switched on. Tutorial complete!",
+"th": "ตรวจดู พอถึง 22:00 น. โทรศัพท์จะเงียบ (และเป็นสีเทา) ตรวจดูว่าโหมดเปิดแล้ว จบบทฝึกแล้ว!"
+},
+"wrap": {
+"en": "Nice steering! You don’t need every tool. One or two that fit your day can make a real difference. Which tool will you try this week? (Only you see this.) Do Not Disturb. Turn off autoplay. Tap “Not interested”. Report harmful content. Set a daily screen-time limit. Turn off notifications for one app. Turn on Bedtime mode.",
+"th": "ควบคุมได้เยี่ยมเลย! เราไม่จำเป็นต้องใช้ทุกเครื่องมือ แค่หนึ่งหรือสองอย่างที่เข้ากับวันของเราก็ช่วยได้จริง สัปดาห์นี้เราจะลองใช้เครื่องมือไหน? (เห็นแค่เราคนเดียว) ห้ามรบกวน ปิดการเล่นอัตโนมัติ แตะ “ไม่สนใจ” รายงานเนื้อหาที่เป็นอันตราย ตั้งเวลาหน้าจอต่อวัน ปิดการแจ้งเตือนของแอปเดียว เปิดโหมดเวลานอน"
+},
+"finish": {
+"en": "You’ve finished the lesson! You spotted five designs, noticed how they feel, and tried tools that put you back in charge.",
+"th": "เรียนจบบทเรียนแล้ว! เราได้รู้ทันการออกแบบ 5 แบบ สังเกตว่ามันทำให้รู้สึกอย่างไร และได้ลองเครื่องมือที่ทำให้เรากลับมาเป็นผู้ควบคุม"
+},
+"hub2": {
+"en": "Vibe Checking the Web. In this lesson, you’ll see how apps are designed to hold your attention, notice what your mind and body tell you, and practise one setting that puts you back in control. About 30 minutes. Well done! Choose the next box to continue.",
+"th": "เช็กไวบ์โลกออนไลน์ ในบทเรียนนี้ เราจะได้เห็นว่าแอปถูกออกแบบให้ดึงความสนใจของเราไว้อย่างไร สังเกตว่าใจและร่างกายกำลังบอกอะไรเรา และฝึกใช้การตั้งค่าหนึ่งอย่างที่ทำให้เรากลับมาเป็นผู้ควบคุม ใช้เวลาประมาณ 30 นาที เก่งมาก! เลือกกล่องถัดไปเพื่อไปต่อ"
+},
+"hub3": {
+"en": "Vibe Checking the Web. In this lesson, you’ll see how apps are designed to hold your attention, notice what your mind and body tell you, and practise one setting that puts you back in control. About 30 minutes. You’ve finished all three. Select Next to continue.",
+"th": "เช็กไวบ์โลกออนไลน์ ในบทเรียนนี้ เราจะได้เห็นว่าแอปถูกออกแบบให้ดึงความสนใจของเราไว้อย่างไร สังเกตว่าใจและร่างกายกำลังบอกอะไรเรา และฝึกใช้การตั้งค่าหนึ่งอย่างที่ทำให้เรากลับมาเป็นผู้ควบคุม ใช้เวลาประมาณ 30 นาที ทำครบทั้งสามกล่องแล้ว เลือก ถัดไป เพื่อไปต่อ"
+}
+}

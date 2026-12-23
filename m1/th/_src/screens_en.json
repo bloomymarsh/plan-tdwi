@@ -1,0 +1,5292 @@
+{
+"pretest": {
+"story1": {
+"out": [
+{
+"t": "Tilo, 16, lives in [Khon Kaen] and loves drawing. After homework she opens [TikTok] to find ideas from the illustrators she follows.",
+"x": 524.013916015625,
+"y": 750.954833984375,
+"ph": false
+}
+],
+"lab": [
+"Story 1/4 – Tilo reading at home, phone nearby."
+]
+},
+"story2": {
+"out": [
+{
+"t": "Between the drawing videos, her For You page shows a “glow-up” video. Then another. She watches a few, just out of curiosity.",
+"x": 524.013916015625,
+"y": 750.954833984375,
+"ph": false
+}
+],
+"lab": [
+"Story 2/4 – Phone showing a “get ready with me” style video."
+]
+},
+"story3": {
+"out": [
+{
+"t": "Soon her feed is mostly beauty filters and makeovers. She keeps watching, hoping for a tip that will make her feel better, and checks the mirror again.",
+"x": 524.013916015625,
+"y": 750.954833984375,
+"ph": false
+}
+],
+"lab": [
+"Story 3/4 – Tilo looking at her reflection, unhappy."
+]
+},
+"story4": {
+"out": [
+{
+"t": "An hour later, her sketchbook is still closed. She came for drawing ideas and doesn’t remember choosing any of this.",
+"x": 524.013916015625,
+"y": 750.954833984375,
+"ph": false
+}
+],
+"lab": [
+"Story 4/4 – Tilo scrolling in bed at night."
+]
+},
+"kq": {
+"out": [
+{
+"t": "What happened to Tilo?",
+"x": 346.0625,
+"y": 242.01388549804688,
+"ph": false
+},
+{
+"t": "A.",
+"x": 370.0859375,
+"y": 465.87115478515625,
+"ph": false
+},
+{
+"t": "Tilo doesn’t have enough discipline to stay focused on her drawing.",
+"x": 330.9366455078125,
+"y": 423.5242919921875,
+"ph": false
+},
+{
+"t": "B.",
+"x": 370.0859375,
+"y": 618.9093627929688,
+"ph": false
+},
+{
+"t": "Recommendations on her For You page kept pulling her attention away.",
+"x": 330.9366455078125,
+"y": 576.5625,
+"ph": false
+},
+{
+"t": "C.",
+"x": 370.0859375,
+"y": 771.947509765625,
+"ph": false
+},
+{
+"t": "[TikTok] is the problem, so Tilo should just delete it and draw offline.",
+"x": 330.9366455078125,
+"y": 729.6006469726562,
+"ph": false
+}
+],
+"lab": []
+},
+"kfb0": {
+"out": [
+{
+"t": "Not quite",
+"x": 881.1192016601562,
+"y": 170.8333282470703,
+"ph": false
+},
+{
+"t": "Look again at what the app did.",
+"x": 507.9982604980469,
+"y": 242.01388549804688,
+"ph": false
+},
+{
+"t": "Tilo came for drawing ideas, and she still loves them. Her For You page learned from a few glow-up videos and kept serving more.",
+"x": 516.8958129882812,
+"y": 455.5555419921875,
+"ph": false
+}
+],
+"lab": []
+},
+"kfb1": {
+"out": [
+{
+"t": "Almost",
+"x": 893.1934814453125,
+"y": 170.8333282470703,
+"ph": false
+},
+{
+"t": "Look again: is the whole app the problem?",
+"x": 507.9982604980469,
+"y": 242.01388549804688,
+"ph": false
+},
+{
+"t": "You noticed the app played a part. But [TikTok] also gives Tilo her drawing ideas. It’s the recommendations that pulled her away, not the whole app.",
+"x": 516.8958129882812,
+"y": 455.5555419921875,
+"ph": false
+}
+],
+"lab": []
+},
+"kfb2": {
+"out": [
+{
+"t": "That’s right!",
+"x": 1178.2633056640625,
+"y": 170.8333282470703,
+"ph": false
+},
+{
+"t": "You spotted the design.",
+"x": 820.3029174804688,
+"y": 242.01388549804688,
+"ph": false
+},
+{
+"t": "Her feed learns from what she watches. A few glow-up videos brought many more, and the endless feed kept her there. That’s design at work, not a flaw in Tilo.",
+"x": 829.2005004882812,
+"y": 455.5555419921875,
+"ph": false
+}
+],
+"lab": []
+},
+"afeel": {
+"out": [
+{
+"t": "How do these moments make you feel?",
+"x": 657.4774169921875,
+"y": 99.65277099609375,
+"ph": false
+},
+{
+"t": "Tap a sentence, then tap a feeling (or drag a feeling onto it). There are no right or wrong feelings, and you can reuse one.",
+"x": 657.4774169921875,
+"y": 156.5972137451172,
+"ph": false
+},
+{
+"t": "INFINITE SCROLL",
+"x": 682.390625,
+"y": 229.55728149414062,
+"ph": false
+},
+{
+"t": "When my feed never runs out and I keep scrolling, I feel…",
+"x": 682.390625,
+"y": 254.47047424316406,
+"ph": false
+},
+{
+"t": "…",
+"x": 1187.7725830078125,
+"y": 250.9114532470703,
+"ph": false
+},
+{
+"t": "AUTOPLAY",
+"x": 682.390625,
+"y": 370.1388854980469,
+"ph": false
+},
+{
+"t": "When the next video starts by itself, I feel…",
+"x": 682.390625,
+"y": 395.05206298828125,
+"ph": false
+},
+{
+"t": "…",
+"x": 1187.7725830078125,
+"y": 391.4930419921875,
+"ph": false
+},
+{
+"t": "NOTIFICATIONS",
+"x": 682.390625,
+"y": 510.720458984375,
+"ph": false
+},
+{
+"t": "When a notification pops up while I’m doing something else, I feel…",
+"x": 682.390625,
+"y": 535.6336669921875,
+"ph": false
+},
+{
+"t": "…",
+"x": 1187.7725830078125,
+"y": 532.0746459960938,
+"ph": false
+},
+{
+"t": "ENGAGEMENT BAIT",
+"x": 682.390625,
+"y": 651.3020629882812,
+"ph": false
+},
+{
+"t": "When a post says “Comment YES if you agree!”, I feel…",
+"x": 682.390625,
+"y": 676.2152709960938,
+"ph": false
+},
+{
+"t": "…",
+"x": 1187.7725830078125,
+"y": 672.65625,
+"ph": false
+},
+{
+"t": "RECOMMENDATIONS",
+"x": 682.390625,
+"y": 791.8836669921875,
+"ph": false
+},
+{
+"t": "When unexpected content appears on my For You page, I feel…",
+"x": 682.390625,
+"y": 816.796875,
+"ph": false
+},
+{
+"t": "…",
+"x": 1187.7725830078125,
+"y": 813.23779296875,
+"ph": false
+},
+{
+"t": "Feelings",
+"x": 1440.4635009765625,
+"y": 215.3211669921875,
+"ph": false
+},
+{
+"t": "Curious",
+"x": 1440.4635009765625,
+"y": 250.9114532470703,
+"ph": false
+},
+{
+"t": "Interested",
+"x": 1609.517333984375,
+"y": 250.9114532470703,
+"ph": false
+},
+{
+"t": "Excited",
+"x": 1440.4635009765625,
+"y": 338.1076354980469,
+"ph": false
+},
+{
+"t": "Happy",
+"x": 1609.517333984375,
+"y": 338.1076354980469,
+"ph": false
+},
+{
+"t": "Calm",
+"x": 1440.4635009765625,
+"y": 425.3038024902344,
+"ph": false
+},
+{
+"t": "Indifferent",
+"x": 1609.517333984375,
+"y": 425.3038024902344,
+"ph": false
+},
+{
+"t": "Distracted",
+"x": 1440.4635009765625,
+"y": 512.5,
+"ph": false
+},
+{
+"t": "Overwhelmed",
+"x": 1609.517333984375,
+"y": 512.5,
+"ph": false
+},
+{
+"t": "Anxious",
+"x": 1440.4635009765625,
+"y": 599.6961669921875,
+"ph": false
+},
+{
+"t": "Irritated",
+"x": 1609.517333984375,
+"y": 599.6961669921875,
+"ph": false
+},
+{
+"t": "Tired",
+"x": 1440.4635009765625,
+"y": 686.892333984375,
+"ph": false
+},
+{
+"t": "Pressured",
+"x": 1609.517333984375,
+"y": 686.892333984375,
+"ph": false
+},
+{
+"t": "Not sure",
+"x": 1440.4635009765625,
+"y": 774.0885009765625,
+"ph": false
+}
+],
+"lab": [
+"When my feed never runs out and I keep scrolling, I feel… Not filled yet.",
+"When the next video starts by itself, I feel… Not filled yet.",
+"When a notification pops up while I’m doing something else, I feel… Not filled yet.",
+"When a post says “Comment YES if you agree!”, I feel… Not filled yet.",
+"When unexpected content appears on my For You page, I feel… Not filled yet."
+]
+},
+"pract": {
+"out": [
+{
+"t": "Which of these do you usually do to manage your attention on your phone?",
+"x": 657.4774169921875,
+"y": 99.65277099609375,
+"ph": false
+},
+{
+"t": "Choose all that apply.",
+"x": 657.4774169921875,
+"y": 197.52603149414062,
+"ph": false
+},
+{
+"t": "Silence notifications for a while (Do Not Disturb)",
+"x": 746.453125,
+"y": 268.70660400390625,
+"ph": false
+},
+{
+"t": "Turn off autoplay",
+"x": 1307,
+"y": 268.70660400390625,
+"ph": false
+},
+{
+"t": "Tap “Not interested”",
+"x": 746.453125,
+"y": 424.4140625,
+"ph": false
+},
+{
+"t": "Report harmful content",
+"x": 1307,
+"y": 424.4140625,
+"ph": false
+},
+{
+"t": "Set a daily screen-time limit",
+"x": 746.453125,
+"y": 580.1215209960938,
+"ph": false
+},
+{
+"t": "Turn off notifications for one app",
+"x": 1307,
+"y": 580.1215209960938,
+"ph": false
+},
+{
+"t": "Turn on Bedtime mode",
+"x": 746.453125,
+"y": 735.8289794921875,
+"ph": false
+},
+{
+"t": "I don’t usually do anything",
+"x": 1307,
+"y": 735.8289794921875,
+"ph": false
+}
+],
+"lab": [
+"Which of these do you usually do to manage your attention on your phone?"
+]
+},
+"finish": {
+"out": [
+{
+"t": "Check-in done!",
+"x": 657.4774169921875,
+"y": 357.6822814941406,
+"ph": false
+},
+{
+"t": "Thanks. Now let’s find out what’s going on inside your feed.",
+"x": 657.4774169921875,
+"y": 446.657958984375,
+"ph": false
+},
+{
+"t": "Pre-test score: 0 / 4",
+"x": 657.4774169921875,
+"y": 517.8385009765625,
+"ph": false
+}
+],
+"lab": []
+}
+},
+"lesson": {
+"hub": {
+"out": [
+{
+"t": "Vibe Checking the Web",
+"x": 283.7795104980469,
+"y": 170.8333282470703,
+"ph": false
+},
+{
+"t": "In this lesson, you’ll see how apps are designed to hold your attention, notice what your mind and body tell you, and practise one setting that puts you back in control. About 30 minutes.",
+"x": 319.3697814941406,
+"y": 255.3602294921875,
+"ph": false
+},
+{
+"t": "Start with Fun Facts.",
+"x": 319.3697814941406,
+"y": 357.6822814941406,
+"ph": false
+},
+{
+"t": "Fun Facts",
+"x": 316.40631103515625,
+"y": 670.6786499023438,
+"ph": false
+},
+{
+"t": "Flip four cards to see what research says about apps and attention.",
+"x": 316.40631103515625,
+"y": 723.6060791015625,
+"ph": false
+},
+{
+"t": "Start here",
+"x": 316.40631103515625,
+"y": 807.4513549804688,
+"ph": false
+},
+{
+"t": "Why?",
+"x": 805.1770629882812,
+"y": 670.612548828125,
+"ph": false
+},
+{
+"t": "Find out why noticing design matters for your sleep, focus and confidence.",
+"x": 805.1770629882812,
+"y": 721.3287353515625,
+"ph": false
+},
+{
+"t": "Not started",
+"x": 805.1770629882812,
+"y": 801.6709594726562,
+"ph": false
+},
+{
+"t": "Myth or Fact?",
+"x": 1285.645751953125,
+"y": 670.612548828125,
+"ph": false
+},
+{
+"t": "Four things people say about scrolling. Can you tell which are true?",
+"x": 1285.645751953125,
+"y": 721.3287353515625,
+"ph": false
+},
+{
+"t": "Not started",
+"x": 1285.645751953125,
+"y": 801.6709594726562,
+"ph": false
+}
+],
+"lab": [
+"Fun Facts. Flip four cards to see what research says about apps and attention. Start here",
+"Why?. Find out why noticing design matters for your sleep, focus and confidence. Not started",
+"Myth or Fact?. Four things people say about scrolling. Can you tell which are true? Not started"
+]
+},
+"ff": {
+"out": [
+{
+"t": "Did you know?",
+"x": 105.828125,
+"y": 108.55034637451172,
+"ph": false
+},
+{
+"t": "Tap each card to find out.",
+"x": 105.828125,
+"y": 174.39234924316406,
+"ph": false
+},
+{
+"t": "1",
+"x": 191.24478149414062,
+"y": 256.25,
+"ph": false
+},
+{
+"t": "In one study, how many notifications did half of the teens get each day?",
+"x": 203.70138549804688,
+"y": 478.689208984375,
+"ph": false
+},
+{
+"t": "⟳ Tap to flip",
+"x": 168.11111450195312,
+"y": 809.3312377929688,
+"ph": false
+},
+{
+"t": "237+",
+"x": 168.11111450195312,
+"y": 491.14581298828125,
+"ph": false
+},
+{
+"t": "237 or more. About a quarter arrived during school hours.",
+"x": 168.11111450195312,
+"y": 564.1058959960938,
+"ph": false
+},
+{
+"t": "Source: Common Sense Media, 2023 (US data; no Thai data)",
+"x": 168.11111450195312,
+"y": 802.5607299804688,
+"ph": false
+},
+{
+"t": "2",
+"x": 595.1944580078125,
+"y": 256.25,
+"ph": false
+},
+{
+"t": "In a survey of Thai secondary students, which app had the most users?",
+"x": 607.6510009765625,
+"y": 478.689208984375,
+"ph": false
+},
+{
+"t": "⟳ Tap to flip",
+"x": 572.060791015625,
+"y": 809.3312377929688,
+"ph": false
+},
+{
+"t": "Facebook",
+"x": 572.060791015625,
+"y": 491.14581298828125,
+"ph": false
+},
+{
+"t": "Facebook (95.2%), then YouTube (94.0%), LINE (88.6%), TikTok (77.7%) and Instagram (72.6%). Most teens juggle several feeds.",
+"x": 572.060791015625,
+"y": 564.1058959960938,
+"ph": false
+},
+{
+"t": "Source: Jayuphan et al., 2026",
+"x": 572.060791015625,
+"y": 824.8046875,
+"ph": false
+},
+{
+"t": "3",
+"x": 999.14404296875,
+"y": 256.25,
+"ph": false
+},
+{
+"t": "When a feed shows the posts that grab the most attention, what happens?",
+"x": 1011.6006469726562,
+"y": 478.689208984375,
+"ph": false
+},
+{
+"t": "⟳ Tap to flip",
+"x": 976.0103759765625,
+"y": 809.3312377929688,
+"ph": false
+},
+{
+"t": "More anger",
+"x": 976.0103759765625,
+"y": 491.14581298828125,
+"ph": false
+},
+{
+"t": "In one experiment, people saw more angry, emotional posts than in a time-ordered feed, and they said they didn’t prefer them.",
+"x": 976.0103759765625,
+"y": 564.1058959960938,
+"ph": false
+},
+{
+"t": "Source: Milli et al., 2025 (US data; no Thai data)",
+"x": 976.0103759765625,
+"y": 802.5607299804688,
+"ph": false
+},
+{
+"t": "4",
+"x": 1403.09375,
+"y": 256.25,
+"ph": false
+},
+{
+"t": "Does getting notifications in batches help?",
+"x": 1415.55029296875,
+"y": 497.3741149902344,
+"ph": false
+},
+{
+"t": "⟳ Tap to flip",
+"x": 1379.9600830078125,
+"y": 809.3312377929688,
+"ph": false
+},
+{
+"t": "Yes",
+"x": 1379.9600830078125,
+"y": 491.14581298828125,
+"ph": false
+},
+{
+"t": "People who got notifications a few times a day felt better than those who got them as they arrived.",
+"x": 1379.9600830078125,
+"y": 564.1058959960938,
+"ph": false
+},
+{
+"t": "Source: Fitz et al., 2019 (no Thai data)",
+"x": 1379.9600830078125,
+"y": 824.8046875,
+"ph": false
+}
+],
+"lab": [
+"Card 1: In one study, how many notifications did half of the teens get each day?",
+"Card 2: In a survey of Thai secondary students, which app had the most users?",
+"Card 3: When a feed shows the posts that grab the most attention, what happens?",
+"Card 4: Does getting notifications in batches help?"
+]
+},
+"why1": {
+"out": [
+{
+"t": "1/3",
+"x": 182.34722900390625,
+"y": 909.33154296875,
+"ph": false
+},
+{
+"t": "Apps compete for your attention",
+"x": 951.09716796875,
+"y": 305.5063781738281,
+"ph": false
+},
+{
+"t": "Your attention is what every lesson runs on, and apps compete for it. Across OECD countries, about 3 in 10 students were distracted by devices in most maths lessons.",
+"x": 951.09716796875,
+"y": 446.7830810546875,
+"ph": false
+},
+{
+"t": "Source: OECD, 2023 (OECD average; no Thai data)",
+"x": 1096.572509765625,
+"y": 597.5968627929688,
+"ph": false
+}
+],
+"lab": []
+},
+"why2": {
+"out": [
+{
+"t": "2/3",
+"x": 182.34722900390625,
+"y": 909.33154296875,
+"ph": false
+},
+{
+"t": "Your body gives early warnings",
+"x": 967.2101440429688,
+"y": 354.832275390625,
+"ph": false
+},
+{
+"t": "Tired eyes, later nights. In 90% of 67 studies, more screen time went with shorter or later sleep.",
+"x": 951.09716796875,
+"y": 438.8169860839844,
+"ph": false
+},
+{
+"t": "Source: Hale & Guan, 2015",
+"x": 1214.2427978515625,
+"y": 548.257080078125,
+"ph": false
+}
+],
+"lab": []
+},
+"why3": {
+"out": [
+{
+"t": "3/3",
+"x": 182.34722900390625,
+"y": 909.33154296875,
+"ph": false
+},
+{
+"t": "Naming the design puts you in charge",
+"x": 951.09716796875,
+"y": 326.1932373046875,
+"ph": false
+},
+{
+"t": "When you can say ‘that was autoplay’, it becomes a choice, not a weakness.",
+"x": 951.09716796875,
+"y": 467.4699401855469,
+"ph": false
+},
+{
+"t": "Source: Lukoff et al., 2021",
+"x": 1216.898193359375,
+"y": 576.9100341796875,
+"ph": false
+}
+],
+"lab": []
+},
+"mythIntro": {
+"out": [
+{
+"t": "Myth or fact?",
+"x": 782.0433959960938,
+"y": 357.6822814941406,
+"ph": false
+},
+{
+"t": "You’ll see 4 things people say about scrolling. Decide if each one is true or false.",
+"x": 871.0191040039062,
+"y": 455.5555419921875,
+"ph": false
+}
+],
+"lab": []
+},
+"m1": {
+"out": [
+{
+"t": "Myth or fact? · 1 of 4",
+"x": 871.0191040039062,
+"y": 197.52603149414062,
+"ph": false
+},
+{
+"t": "TRUE OR FALSE?",
+"x": 924.4044799804688,
+"y": 313.1944274902344,
+"ph": false
+},
+{
+"t": "The more hours you spend online, the more harm it does.",
+"x": 942.1996459960938,
+"y": 357.6822814941406,
+"ph": false
+},
+{
+"t": "True",
+"x": 1022.2777709960938,
+"y": 766.970458984375,
+"ph": false
+},
+{
+"t": "False",
+"x": 1324.7950439453125,
+"y": 766.970458984375,
+"ph": false
+}
+],
+"lab": []
+},
+"mf1ok": {
+"out": [
+{
+"t": "That’s right!",
+"x": 1168.4759521484375,
+"y": 215.3211669921875,
+"ph": false
+},
+{
+"t": "Right, that’s a myth.",
+"x": 826.53125,
+"y": 286.5017395019531,
+"ph": false
+},
+{
+"t": "Hours matter at the extremes, but how, what, why and with whom matter more. Long hours are often the result of features that remove your stopping points.",
+"x": 853.2239379882812,
+"y": 464.453125,
+"ph": false
+}
+],
+"lab": []
+},
+"mf1no": {
+"out": [
+{
+"t": "Not quite",
+"x": 1183.6365966796875,
+"y": 215.3211669921875,
+"ph": false
+},
+{
+"t": "Actually, that’s a myth.",
+"x": 826.53125,
+"y": 286.5017395019531,
+"ph": false
+},
+{
+"t": "Hours matter at the extremes, but how, what, why and with whom matter more. Long hours are often the result of features that remove your stopping points.",
+"x": 853.2239379882812,
+"y": 464.453125,
+"ph": false
+}
+],
+"lab": []
+},
+"m2": {
+"out": [
+{
+"t": "Myth or fact? · 2 of 4",
+"x": 871.0191040039062,
+"y": 197.52603149414062,
+"ph": false
+},
+{
+"t": "TRUE OR FALSE?",
+"x": 924.4044799804688,
+"y": 313.1944274902344,
+"ph": false
+},
+{
+"t": "Many apps are designed to keep you using them past the point you meant to stop.",
+"x": 942.1996459960938,
+"y": 357.6822814941406,
+"ph": false
+},
+{
+"t": "True",
+"x": 1022.2777709960938,
+"y": 766.970458984375,
+"ph": false
+},
+{
+"t": "False",
+"x": 1324.7950439453125,
+"y": 766.970458984375,
+"ph": false
+}
+],
+"lab": []
+},
+"mf2ok": {
+"out": [
+{
+"t": "That’s right!",
+"x": 1168.4759521484375,
+"y": 215.3211669921875,
+"ph": false
+},
+{
+"t": "Right, that’s a fact.",
+"x": 826.53125,
+"y": 286.5017395019531,
+"ph": false
+},
+{
+"t": "Infinite scroll and autoplay remove the moments where you’d normally stop. Willpower matters, but you’re up against features built by large teams.",
+"x": 853.2239379882812,
+"y": 464.453125,
+"ph": false
+}
+],
+"lab": []
+},
+"mf2no": {
+"out": [
+{
+"t": "Not quite",
+"x": 1183.6365966796875,
+"y": 215.3211669921875,
+"ph": false
+},
+{
+"t": "Actually, that’s a fact.",
+"x": 826.53125,
+"y": 286.5017395019531,
+"ph": false
+},
+{
+"t": "Infinite scroll and autoplay remove the moments where you’d normally stop. Willpower matters, but you’re up against features built by large teams.",
+"x": 853.2239379882812,
+"y": 464.453125,
+"ph": false
+}
+],
+"lab": []
+},
+"m3": {
+"out": [
+{
+"t": "Myth or fact? · 3 of 4",
+"x": 871.0191040039062,
+"y": 197.52603149414062,
+"ph": false
+},
+{
+"t": "TRUE OR FALSE?",
+"x": 924.4044799804688,
+"y": 313.1944274902344,
+"ph": false
+},
+{
+"t": "Banning phones at school solves the problem.",
+"x": 942.1996459960938,
+"y": 357.6822814941406,
+"ph": false
+},
+{
+"t": "True",
+"x": 1022.2777709960938,
+"y": 766.970458984375,
+"ph": false
+},
+{
+"t": "False",
+"x": 1324.7950439453125,
+"y": 766.970458984375,
+"ph": false
+}
+],
+"lab": []
+},
+"mf3ok": {
+"out": [
+{
+"t": "That’s right!",
+"x": 1168.4759521484375,
+"y": 215.3211669921875,
+"ph": false
+},
+{
+"t": "Right, that’s a myth.",
+"x": 826.53125,
+"y": 286.5017395019531,
+"ph": false
+},
+{
+"t": "Bans cut use in one place. They don’t teach you to spot features, read your own signals or change your settings.",
+"x": 853.2239379882812,
+"y": 464.453125,
+"ph": false
+}
+],
+"lab": []
+},
+"mf3no": {
+"out": [
+{
+"t": "Not quite",
+"x": 1183.6365966796875,
+"y": 215.3211669921875,
+"ph": false
+},
+{
+"t": "Actually, that’s a myth.",
+"x": 826.53125,
+"y": 286.5017395019531,
+"ph": false
+},
+{
+"t": "Bans cut use in one place. They don’t teach you to spot features, read your own signals or change your settings.",
+"x": 853.2239379882812,
+"y": 464.453125,
+"ph": false
+}
+],
+"lab": []
+},
+"m4": {
+"out": [
+{
+"t": "Myth or fact? · 4 of 4",
+"x": 871.0191040039062,
+"y": 197.52603149414062,
+"ph": false
+},
+{
+"t": "TRUE OR FALSE?",
+"x": 924.4044799804688,
+"y": 313.1944274902344,
+"ph": false
+},
+{
+"t": "Your feed learns more from what you watch than from what you say you want.",
+"x": 942.1996459960938,
+"y": 357.6822814941406,
+"ph": false
+},
+{
+"t": "True",
+"x": 1022.2777709960938,
+"y": 766.970458984375,
+"ph": false
+},
+{
+"t": "False",
+"x": 1324.7950439453125,
+"y": 766.970458984375,
+"ph": false
+}
+],
+"lab": []
+},
+"mf4ok": {
+"out": [
+{
+"t": "That’s right!",
+"x": 1168.4759521484375,
+"y": 215.3211669921875,
+"ph": false
+},
+{
+"t": "Right, that’s a fact.",
+"x": 826.53125,
+"y": 286.5017395019531,
+"ph": false
+},
+{
+"t": "Recommendations follow what you do. In one audit, ‘Not interested’ stopped only about 11% of unwanted videos.",
+"x": 853.2239379882812,
+"y": 464.453125,
+"ph": false
+}
+],
+"lab": []
+},
+"mf4no": {
+"out": [
+{
+"t": "Not quite",
+"x": 1183.6365966796875,
+"y": 215.3211669921875,
+"ph": false
+},
+{
+"t": "Actually, that’s a fact.",
+"x": 826.53125,
+"y": 286.5017395019531,
+"ph": false
+},
+{
+"t": "Recommendations follow what you do. In one audit, ‘Not interested’ stopped only about 11% of unwanted videos.",
+"x": 853.2239379882812,
+"y": 464.453125,
+"ph": false
+}
+],
+"lab": []
+},
+"mythSum": {
+"out": [
+{
+"t": "What you found out",
+"x": 105.828125,
+"y": 144.140625,
+"ph": false
+},
+{
+"t": "MYTH",
+"x": 372.75518798828125,
+"y": 272.265625,
+"ph": false
+},
+{
+"t": "The more hours you spend online, the more harm it does.",
+"x": 532.9114379882812,
+"y": 278.4939270019531,
+"ph": false
+},
+{
+"t": "FACT",
+"x": 372.75518798828125,
+"y": 414.626708984375,
+"ph": false
+},
+{
+"t": "Many apps are designed to keep you using them past the point you meant to stop.",
+"x": 532.9114379882812,
+"y": 403.94964599609375,
+"ph": false
+},
+{
+"t": "MYTH",
+"x": 372.75518798828125,
+"y": 556.9878540039062,
+"ph": false
+},
+{
+"t": "Banning phones at school solves the problem.",
+"x": 532.9114379882812,
+"y": 563.2161254882812,
+"ph": false
+},
+{
+"t": "FACT",
+"x": 372.75518798828125,
+"y": 699.3489379882812,
+"ph": false
+},
+{
+"t": "Your feed learns more from what you watch than from what you say you want.",
+"x": 532.9114379882812,
+"y": 705.5772094726562,
+"ph": false
+}
+],
+"lab": []
+},
+"st1": {
+"out": [
+{
+"t": "Meet Tilo again. After school she sits down to finish her part of a group project in the class [LINE] group.",
+"x": 524.013916015625,
+"y": 750.954833984375,
+"ph": false
+}
+],
+"lab": [
+"Tilo texting at her desk after school."
+]
+},
+"st2": {
+"out": [
+{
+"t": "But first, “just to check”: [TikTok], then [Instagram], [YouTube], [Facebook]. Each app has its own alerts and its own endless feed.",
+"x": 524.013916015625,
+"y": 750.954833984375,
+"ph": false
+}
+],
+"lab": [
+"A phone showing a “day in my life” style video."
+]
+},
+"st3": {
+"out": [
+{
+"t": "Two hours disappear. Her class message is buried, and she feels drained, with heavy eyes and a foggy head. But all she did was sit and scroll.",
+"x": 524.013916015625,
+"y": 750.954833984375,
+"ph": false
+}
+],
+"lab": [
+"Tilo looking stressed and tired."
+]
+},
+"fover": {
+"out": [
+{
+"t": "Five designs that hold your attention",
+"x": 177.00868225097656,
+"y": 206.42359924316406,
+"ph": false
+},
+{
+"t": "You’ll meet each one, then try to spot them.",
+"x": 177.00868225097656,
+"y": 286.5017395019531,
+"ph": false
+},
+{
+"t": "1. Infinite scroll",
+"x": 256.458984375,
+"y": 688.8396606445312,
+"ph": false
+},
+{
+"t": "Start here",
+"x": 256.458984375,
+"y": 723.7090454101562,
+"ph": false
+},
+{
+"t": "2. Autoplay",
+"x": 545.3680419921875,
+"y": 688.2269897460938,
+"ph": false
+},
+{
+"t": "Not started",
+"x": 545.3680419921875,
+"y": 722.927490234375,
+"ph": false
+},
+{
+"t": "3. Notifications",
+"x": 833.6492919921875,
+"y": 688.2269897460938,
+"ph": false
+},
+{
+"t": "Not started",
+"x": 833.6492919921875,
+"y": 722.927490234375,
+"ph": false
+},
+{
+"t": "4. Engagement bait",
+"x": 1121.9305419921875,
+"y": 688.2269897460938,
+"ph": false
+},
+{
+"t": "Not started",
+"x": 1121.9305419921875,
+"y": 722.927490234375,
+"ph": false
+},
+{
+"t": "5. Recommendations",
+"x": 1410.2117919921875,
+"y": 688.2269897460938,
+"ph": false
+},
+{
+"t": "Not started",
+"x": 1410.2117919921875,
+"y": 722.927490234375,
+"ph": false
+}
+],
+"lab": [
+"1. Infinite scroll. Next up",
+"2. Autoplay. Not started",
+"3. Notifications. Not started",
+"4. Engagement bait. Not started",
+"5. Recommendations. Not started"
+]
+},
+"f1": {
+"out": [
+{
+"t": "FEATURE 1 OF 5",
+"x": 1031.17529296875,
+"y": 135.24305725097656,
+"ph": false
+},
+{
+"t": "1 / 2",
+"x": 1031.17529296875,
+"y": 928.90625,
+"ph": false
+},
+{
+"t": "Infinite scroll",
+"x": 1031.17529296875,
+"y": 242.01388549804688,
+"ph": false
+},
+{
+"t": "The feed never ends. There’s no last page and no natural place to stop, so you just keep going.",
+"x": 1031.17529296875,
+"y": 322.0920104980469,
+"ph": false
+},
+{
+"t": "You see it in: [TikTok] For You, [Instagram] Reels, [YouTube] Shorts, [Facebook] feed.",
+"x": 1031.17529296875,
+"y": 428.8628234863281,
+"ph": false
+},
+{
+"t": "How it pulls you: “One more” never feels like a decision, so time slips away.",
+"x": 1031.17529296875,
+"y": 526.736083984375,
+"ph": false
+},
+{
+"t": "Where do you scroll the most?",
+"x": 1031.17529296875,
+"y": 651.3020629882812,
+"ph": false
+},
+{
+"t": "[Instagram] Reels",
+"x": 1031.17529296875,
+"y": 700.2387084960938,
+"ph": false
+},
+{
+"t": "[TikTok] For You",
+"x": 1276.7481689453125,
+"y": 700.2387084960938,
+"ph": false
+},
+{
+"t": "[YouTube] Shorts",
+"x": 1522.3211669921875,
+"y": 700.2387084960938,
+"ph": false
+}
+],
+"lab": []
+},
+"e1": {
+"out": [
+{
+"t": "FEATURE 1 OF 5 · HOW MIGHT IT FEEL?",
+"x": 1031.17529296875,
+"y": 117.44791412353516,
+"ph": false
+},
+{
+"t": "2 / 2",
+"x": 1031.17529296875,
+"y": 928.90625,
+"ph": false
+},
+{
+"t": "Infinite scroll",
+"x": 1031.17529296875,
+"y": 153.03819274902344,
+"ph": false
+},
+{
+"t": "Some people feel…",
+"x": 1031.17529296875,
+"y": 233.11631774902344,
+"ph": false
+},
+{
+"t": "Relaxed",
+"x": 1031.17529296875,
+"y": 274.0451354980469,
+"ph": false
+},
+{
+"t": "Entertained",
+"x": 1191.33154296875,
+"y": 274.0451354980469,
+"ph": false
+},
+{
+"t": "Others feel…",
+"x": 1422.6683349609375,
+"y": 233.11631774902344,
+"ph": false
+},
+{
+"t": "Tired",
+"x": 1422.6683349609375,
+"y": 274.0451354980469,
+"ph": false
+},
+{
+"t": "Guilty",
+"x": 1582.8245849609375,
+"y": 274.0451354980469,
+"ph": false
+},
+{
+"t": "Different people, different feelings. Both are normal. The same feature can feel fun one day and draining the next.",
+"x": 1031.17529296875,
+"y": 357.6822814941406,
+"ph": false
+},
+{
+"t": "What do you usually feel? (Only you see this.)",
+"x": 1031.17529296875,
+"y": 464.453125,
+"ph": false
+},
+{
+"t": "Curious",
+"x": 1031.17529296875,
+"y": 513.3897705078125,
+"ph": false
+},
+{
+"t": "Happy",
+"x": 1276.7481689453125,
+"y": 513.3897705078125,
+"ph": false
+},
+{
+"t": "Calm",
+"x": 1522.3211669921875,
+"y": 513.3897705078125,
+"ph": false
+},
+{
+"t": "Distracted",
+"x": 1031.17529296875,
+"y": 589.9088134765625,
+"ph": false
+},
+{
+"t": "Tired",
+"x": 1276.7481689453125,
+"y": 589.9088134765625,
+"ph": false
+},
+{
+"t": "Pressured",
+"x": 1522.3211669921875,
+"y": 589.9088134765625,
+"ph": false
+},
+{
+"t": "Something else",
+"x": 1031.17529296875,
+"y": 666.4279174804688,
+"ph": false
+}
+],
+"lab": []
+},
+"f2": {
+"out": [
+{
+"t": "FEATURE 2 OF 5",
+"x": 1031.17529296875,
+"y": 135.24305725097656,
+"ph": false
+},
+{
+"t": "1 / 2",
+"x": 1031.17529296875,
+"y": 928.90625,
+"ph": false
+},
+{
+"t": "Autoplay",
+"x": 1031.17529296875,
+"y": 242.01388549804688,
+"ph": false
+},
+{
+"t": "The next video starts before you decide to watch it. You don’t have to press play.",
+"x": 1031.17529296875,
+"y": 322.0920104980469,
+"ph": false
+},
+{
+"t": "You see it in: [YouTube] “Up next”, [TikTok] and Reels videos that start as they appear.",
+"x": 1031.17529296875,
+"y": 428.8628234863281,
+"ph": false
+},
+{
+"t": "How it pulls you: once a video starts, it’s easy to keep watching.",
+"x": 1031.17529296875,
+"y": 526.736083984375,
+"ph": false
+},
+{
+"t": "Do you usually let the next video start by itself?",
+"x": 1031.17529296875,
+"y": 651.3020629882812,
+"ph": false
+},
+{
+"t": "Yes",
+"x": 1031.17529296875,
+"y": 700.2387084960938,
+"ph": false
+},
+{
+"t": "No",
+"x": 1276.7481689453125,
+"y": 700.2387084960938,
+"ph": false
+},
+{
+"t": "Not sure",
+"x": 1522.3211669921875,
+"y": 700.2387084960938,
+"ph": false
+}
+],
+"lab": []
+},
+"e2": {
+"out": [
+{
+"t": "FEATURE 2 OF 5 · HOW MIGHT IT FEEL?",
+"x": 1031.17529296875,
+"y": 117.44791412353516,
+"ph": false
+},
+{
+"t": "2 / 2",
+"x": 1031.17529296875,
+"y": 928.90625,
+"ph": false
+},
+{
+"t": "Autoplay",
+"x": 1031.17529296875,
+"y": 153.03819274902344,
+"ph": false
+},
+{
+"t": "Some people feel…",
+"x": 1031.17529296875,
+"y": 233.11631774902344,
+"ph": false
+},
+{
+"t": "Curious",
+"x": 1031.17529296875,
+"y": 274.0451354980469,
+"ph": false
+},
+{
+"t": "Cosy",
+"x": 1191.33154296875,
+"y": 274.0451354980469,
+"ph": false
+},
+{
+"t": "Others feel…",
+"x": 1422.6683349609375,
+"y": 233.11631774902344,
+"ph": false
+},
+{
+"t": "Stuck",
+"x": 1422.6683349609375,
+"y": 274.0451354980469,
+"ph": false
+},
+{
+"t": "Tired",
+"x": 1582.8245849609375,
+"y": 274.0451354980469,
+"ph": false
+},
+{
+"t": "Different people, different feelings. Both are normal. The same feature can feel fun one day and draining the next.",
+"x": 1031.17529296875,
+"y": 357.6822814941406,
+"ph": false
+},
+{
+"t": "What do you usually feel? (Only you see this.)",
+"x": 1031.17529296875,
+"y": 464.453125,
+"ph": false
+},
+{
+"t": "Curious",
+"x": 1031.17529296875,
+"y": 513.3897705078125,
+"ph": false
+},
+{
+"t": "Happy",
+"x": 1276.7481689453125,
+"y": 513.3897705078125,
+"ph": false
+},
+{
+"t": "Calm",
+"x": 1522.3211669921875,
+"y": 513.3897705078125,
+"ph": false
+},
+{
+"t": "Distracted",
+"x": 1031.17529296875,
+"y": 589.9088134765625,
+"ph": false
+},
+{
+"t": "Tired",
+"x": 1276.7481689453125,
+"y": 589.9088134765625,
+"ph": false
+},
+{
+"t": "Pressured",
+"x": 1522.3211669921875,
+"y": 589.9088134765625,
+"ph": false
+},
+{
+"t": "Something else",
+"x": 1031.17529296875,
+"y": 666.4279174804688,
+"ph": false
+}
+],
+"lab": []
+},
+"f3": {
+"out": [
+{
+"t": "🔔 [Game] · Your energy is full! Play now",
+"x": 166.8154296875,
+"y": 84.38827514648438,
+"ph": false
+},
+{
+"t": "🔔 [Game] · Your energy is full! Play now",
+"x": 182.8310546875,
+"y": 169.80494689941406,
+"ph": false
+},
+{
+"t": "🔔 [Game] · Your energy is full! Play now",
+"x": 198.8466796875,
+"y": 255.22158813476562,
+"ph": false
+},
+{
+"t": "FEATURE 3 OF 5",
+"x": 1031.17529296875,
+"y": 135.24305725097656,
+"ph": false
+},
+{
+"t": "1 / 2",
+"x": 1031.17529296875,
+"y": 928.90625,
+"ph": false
+},
+{
+"t": "Notifications",
+"x": 1031.17529296875,
+"y": 242.01388549804688,
+"ph": false
+},
+{
+"t": "Pings, badges and hearts that tell you something happened, designed to bring you back into the app.",
+"x": 1031.17529296875,
+"y": 322.0920104980469,
+"ph": false
+},
+{
+"t": "You see it in: likes, comments, “your friend just posted”, game rewards, streaks.",
+"x": 1031.17529296875,
+"y": 428.8628234863281,
+"ph": false
+},
+{
+"t": "How it pulls you: each ping is a small reason to open the app right now.",
+"x": 1031.17529296875,
+"y": 495.5946044921875,
+"ph": false
+},
+{
+"t": "Which ping is hardest to ignore?",
+"x": 1031.17529296875,
+"y": 651.3020629882812,
+"ph": false
+},
+{
+"t": "Messages",
+"x": 1031.17529296875,
+"y": 700.2387084960938,
+"ph": false
+},
+{
+"t": "Likes",
+"x": 1276.7481689453125,
+"y": 700.2387084960938,
+"ph": false
+},
+{
+"t": "Games",
+"x": 1522.3211669921875,
+"y": 700.2387084960938,
+"ph": false
+}
+],
+"lab": []
+},
+"e3": {
+"out": [
+{
+"t": "🔔 [Game] · Your energy is full! Play now",
+"x": 166.8154296875,
+"y": 84.38827514648438,
+"ph": false
+},
+{
+"t": "🔔 [Game] · Your energy is full! Play now",
+"x": 182.8310546875,
+"y": 169.80494689941406,
+"ph": false
+},
+{
+"t": "🔔 [Game] · Your energy is full! Play now",
+"x": 198.8466796875,
+"y": 255.22158813476562,
+"ph": false
+},
+{
+"t": "FEATURE 3 OF 5 · HOW MIGHT IT FEEL?",
+"x": 1031.17529296875,
+"y": 117.44791412353516,
+"ph": false
+},
+{
+"t": "2 / 2",
+"x": 1031.17529296875,
+"y": 928.90625,
+"ph": false
+},
+{
+"t": "Notifications",
+"x": 1031.17529296875,
+"y": 153.03819274902344,
+"ph": false
+},
+{
+"t": "Some people feel…",
+"x": 1031.17529296875,
+"y": 233.11631774902344,
+"ph": false
+},
+{
+"t": "Excited",
+"x": 1031.17529296875,
+"y": 274.0451354980469,
+"ph": false
+},
+{
+"t": "Connected",
+"x": 1191.33154296875,
+"y": 274.0451354980469,
+"ph": false
+},
+{
+"t": "Others feel…",
+"x": 1422.6683349609375,
+"y": 233.11631774902344,
+"ph": false
+},
+{
+"t": "Distracted",
+"x": 1422.6683349609375,
+"y": 274.0451354980469,
+"ph": false
+},
+{
+"t": "Anxious",
+"x": 1582.8245849609375,
+"y": 274.0451354980469,
+"ph": false
+},
+{
+"t": "Different people, different feelings. Both are normal. The same feature can feel fun one day and draining the next.",
+"x": 1031.17529296875,
+"y": 357.6822814941406,
+"ph": false
+},
+{
+"t": "What do you usually feel? (Only you see this.)",
+"x": 1031.17529296875,
+"y": 464.453125,
+"ph": false
+},
+{
+"t": "Curious",
+"x": 1031.17529296875,
+"y": 513.3897705078125,
+"ph": false
+},
+{
+"t": "Happy",
+"x": 1276.7481689453125,
+"y": 513.3897705078125,
+"ph": false
+},
+{
+"t": "Calm",
+"x": 1522.3211669921875,
+"y": 513.3897705078125,
+"ph": false
+},
+{
+"t": "Distracted",
+"x": 1031.17529296875,
+"y": 589.9088134765625,
+"ph": false
+},
+{
+"t": "Tired",
+"x": 1276.7481689453125,
+"y": 589.9088134765625,
+"ph": false
+},
+{
+"t": "Pressured",
+"x": 1522.3211669921875,
+"y": 589.9088134765625,
+"ph": false
+},
+{
+"t": "Something else",
+"x": 1031.17529296875,
+"y": 666.4279174804688,
+"ph": false
+}
+],
+"lab": []
+},
+"f4": {
+"out": [
+{
+"t": "FEATURE 4 OF 5",
+"x": 1031.17529296875,
+"y": 135.24305725097656,
+"ph": false
+},
+{
+"t": "1 / 2",
+"x": 1031.17529296875,
+"y": 928.90625,
+"ph": false
+},
+{
+"t": "Engagement bait",
+"x": 1031.17529296875,
+"y": 242.01388549804688,
+"ph": false
+},
+{
+"t": "Posts made to get a reaction: “Comment YES!”, “Tag 3 friends!”, or headlines that make you shocked or angry.",
+"x": 1031.17529296875,
+"y": 322.0920104980469,
+"ph": false
+},
+{
+"t": "You see it in: challenge posts, shocking news, “you won’t believe…” titles.",
+"x": 1031.17529296875,
+"y": 428.8628234863281,
+"ph": false
+},
+{
+"t": "How it pulls you: strong feelings make us react before we think.",
+"x": 1031.17529296875,
+"y": 495.5946044921875,
+"ph": false
+},
+{
+"t": "Have you ever commented just because a post asked you to?",
+"x": 1031.17529296875,
+"y": 651.3020629882812,
+"ph": false
+},
+{
+"t": "Yes",
+"x": 1031.17529296875,
+"y": 700.2387084960938,
+"ph": false
+},
+{
+"t": "No",
+"x": 1276.7481689453125,
+"y": 700.2387084960938,
+"ph": false
+},
+{
+"t": "Not sure",
+"x": 1522.3211669921875,
+"y": 700.2387084960938,
+"ph": false
+}
+],
+"lab": []
+},
+"e4": {
+"out": [
+{
+"t": "FEATURE 4 OF 5 · HOW MIGHT IT FEEL?",
+"x": 1031.17529296875,
+"y": 117.44791412353516,
+"ph": false
+},
+{
+"t": "2 / 2",
+"x": 1031.17529296875,
+"y": 928.90625,
+"ph": false
+},
+{
+"t": "Engagement bait",
+"x": 1031.17529296875,
+"y": 153.03819274902344,
+"ph": false
+},
+{
+"t": "Some people feel…",
+"x": 1031.17529296875,
+"y": 233.11631774902344,
+"ph": false
+},
+{
+"t": "Curious",
+"x": 1031.17529296875,
+"y": 274.0451354980469,
+"ph": false
+},
+{
+"t": "Included",
+"x": 1191.33154296875,
+"y": 274.0451354980469,
+"ph": false
+},
+{
+"t": "Others feel…",
+"x": 1422.6683349609375,
+"y": 233.11631774902344,
+"ph": false
+},
+{
+"t": "Irritated",
+"x": 1422.6683349609375,
+"y": 274.0451354980469,
+"ph": false
+},
+{
+"t": "Angry",
+"x": 1582.8245849609375,
+"y": 274.0451354980469,
+"ph": false
+},
+{
+"t": "Different people, different feelings. Both are normal. The same feature can feel fun one day and draining the next.",
+"x": 1031.17529296875,
+"y": 357.6822814941406,
+"ph": false
+},
+{
+"t": "What do you usually feel? (Only you see this.)",
+"x": 1031.17529296875,
+"y": 464.453125,
+"ph": false
+},
+{
+"t": "Curious",
+"x": 1031.17529296875,
+"y": 513.3897705078125,
+"ph": false
+},
+{
+"t": "Happy",
+"x": 1276.7481689453125,
+"y": 513.3897705078125,
+"ph": false
+},
+{
+"t": "Calm",
+"x": 1522.3211669921875,
+"y": 513.3897705078125,
+"ph": false
+},
+{
+"t": "Distracted",
+"x": 1031.17529296875,
+"y": 589.9088134765625,
+"ph": false
+},
+{
+"t": "Tired",
+"x": 1276.7481689453125,
+"y": 589.9088134765625,
+"ph": false
+},
+{
+"t": "Pressured",
+"x": 1522.3211669921875,
+"y": 589.9088134765625,
+"ph": false
+},
+{
+"t": "Something else",
+"x": 1031.17529296875,
+"y": 666.4279174804688,
+"ph": false
+}
+],
+"lab": []
+},
+"f5": {
+"out": [
+{
+"t": "✨ Suggested for you",
+"x": 239.29165649414062,
+"y": 161.93576049804688,
+"ph": false
+},
+{
+"t": "FEATURE 5 OF 5",
+"x": 1031.17529296875,
+"y": 135.24305725097656,
+"ph": false
+},
+{
+"t": "1 / 2",
+"x": 1031.17529296875,
+"y": 928.90625,
+"ph": false
+},
+{
+"t": "Recommendations",
+"x": 1031.17529296875,
+"y": 242.01388549804688,
+"ph": false
+},
+{
+"t": "The app picks what you see next, based on what you watched, liked and searched before.",
+"x": 1031.17529296875,
+"y": 322.0920104980469,
+"ph": false
+},
+{
+"t": "You see it in: For You, Explore, “Suggested for you”, Up next.",
+"x": 1031.17529296875,
+"y": 428.8628234863281,
+"ph": false
+},
+{
+"t": "How it pulls you: it learns from watch time, so a few minutes on one topic can bring many more. It can also help: Tilo found her drawing tutorials this way.",
+"x": 1031.17529296875,
+"y": 495.5946044921875,
+"ph": false
+},
+{
+"t": "Has your feed ever surprised you?",
+"x": 1031.17529296875,
+"y": 686.892333984375,
+"ph": false
+},
+{
+"t": "Often",
+"x": 1031.17529296875,
+"y": 731.3801879882812,
+"ph": false
+},
+{
+"t": "Sometimes",
+"x": 1276.7481689453125,
+"y": 731.3801879882812,
+"ph": false
+},
+{
+"t": "Rarely",
+"x": 1522.3211669921875,
+"y": 731.3801879882812,
+"ph": false
+}
+],
+"lab": []
+},
+"e5": {
+"out": [
+{
+"t": "✨ Suggested for you",
+"x": 239.29165649414062,
+"y": 161.93576049804688,
+"ph": false
+},
+{
+"t": "FEATURE 5 OF 5 · HOW MIGHT IT FEEL?",
+"x": 1031.17529296875,
+"y": 117.44791412353516,
+"ph": false
+},
+{
+"t": "2 / 2",
+"x": 1031.17529296875,
+"y": 928.90625,
+"ph": false
+},
+{
+"t": "Recommendations",
+"x": 1031.17529296875,
+"y": 153.03819274902344,
+"ph": false
+},
+{
+"t": "Some people feel…",
+"x": 1031.17529296875,
+"y": 233.11631774902344,
+"ph": false
+},
+{
+"t": "Interested",
+"x": 1031.17529296875,
+"y": 274.0451354980469,
+"ph": false
+},
+{
+"t": "Inspired",
+"x": 1191.33154296875,
+"y": 274.0451354980469,
+"ph": false
+},
+{
+"t": "Others feel…",
+"x": 1422.6683349609375,
+"y": 233.11631774902344,
+"ph": false
+},
+{
+"t": "Overwhelmed",
+"x": 1422.6683349609375,
+"y": 274.0451354980469,
+"ph": false
+},
+{
+"t": "Insecure",
+"x": 1582.8245849609375,
+"y": 274.0451354980469,
+"ph": false
+},
+{
+"t": "Different people, different feelings. Both are normal. The same feature can feel fun one day and draining the next.",
+"x": 1031.17529296875,
+"y": 357.6822814941406,
+"ph": false
+},
+{
+"t": "What do you usually feel? (Only you see this.)",
+"x": 1031.17529296875,
+"y": 464.453125,
+"ph": false
+},
+{
+"t": "Curious",
+"x": 1031.17529296875,
+"y": 513.3897705078125,
+"ph": false
+},
+{
+"t": "Happy",
+"x": 1276.7481689453125,
+"y": 513.3897705078125,
+"ph": false
+},
+{
+"t": "Calm",
+"x": 1522.3211669921875,
+"y": 513.3897705078125,
+"ph": false
+},
+{
+"t": "Distracted",
+"x": 1031.17529296875,
+"y": 589.9088134765625,
+"ph": false
+},
+{
+"t": "Tired",
+"x": 1276.7481689453125,
+"y": 589.9088134765625,
+"ph": false
+},
+{
+"t": "Pressured",
+"x": 1522.3211669921875,
+"y": 589.9088134765625,
+"ph": false
+},
+{
+"t": "Something else",
+"x": 1031.17529296875,
+"y": 666.4279174804688,
+"ph": false
+}
+],
+"lab": []
+},
+"check": {
+"out": [
+{
+"t": "Quick check: what’s happening here?",
+"x": 212.5989532470703,
+"y": 99.65277099609375,
+"ph": false
+},
+{
+"t": "Drag each name onto its phone, or tap a name and then a phone. +1 diamond for each match.",
+"x": 212.5989532470703,
+"y": 160.15625,
+"ph": false
+},
+{
+"t": "Drop a name here",
+"x": 212.5989532470703,
+"y": 606.814208984375,
+"ph": false
+},
+{
+"t": "Drop a name here",
+"x": 515.1163330078125,
+"y": 606.814208984375,
+"ph": false
+},
+{
+"t": "Drop a name here",
+"x": 817.6336669921875,
+"y": 606.814208984375,
+"ph": false
+},
+{
+"t": "Drop a name here",
+"x": 1120.1510009765625,
+"y": 606.814208984375,
+"ph": false
+},
+{
+"t": "Drop a name here",
+"x": 1422.6683349609375,
+"y": 606.814208984375,
+"ph": false
+},
+{
+"t": "Engagement bait",
+"x": 212.5989532470703,
+"y": 766.970458984375,
+"ph": false
+},
+{
+"t": "Infinite scroll",
+"x": 515.1163330078125,
+"y": 766.970458984375,
+"ph": false
+},
+{
+"t": "Recommendations",
+"x": 817.6336669921875,
+"y": 766.970458984375,
+"ph": false
+},
+{
+"t": "Autoplay",
+"x": 1120.1510009765625,
+"y": 766.970458984375,
+"ph": false
+},
+{
+"t": "Notifications",
+"x": 1422.6683349609375,
+"y": 766.970458984375,
+"ph": false
+}
+],
+"lab": [
+"Phone 1: empty",
+"Phone 2: empty",
+"Phone 3: empty",
+"Phone 4: empty",
+"Phone 5: empty"
+]
+},
+"lo3": {
+"out": [
+{
+"t": "Good news: your phone also has tools to help you steer. Pick any two tutorials to try. Want more diamonds? Explore as many as you like.",
+"x": 524.013916015625,
+"y": 750.954833984375,
+"ph": false
+}
+],
+"lab": []
+},
+"thub": {
+"out": [
+{
+"t": "Pick a tool to try",
+"x": 212.5989532470703,
+"y": 96.09375,
+"ph": false
+},
+{
+"t": "Finish any 2 (0 of 2 done). Each one you finish gives +4 diamonds.",
+"x": 212.5989532470703,
+"y": 156.5972137451172,
+"ph": false
+},
+{
+"t": "🌙",
+"x": 242.85069274902344,
+"y": 245.57290649414062,
+"ph": false
+},
+{
+"t": "+4 💎",
+"x": 467.6394348144531,
+"y": 242.01388549804688,
+"ph": false
+},
+{
+"t": "Do Not Disturb",
+"x": 242.85069274902344,
+"y": 354.1232604980469,
+"ph": false
+},
+{
+"t": "Android / iPhone",
+"x": 242.85069274902344,
+"y": 453.7760314941406,
+"ph": false
+},
+{
+"t": "⏸️",
+"x": 625.4461669921875,
+"y": 245.57290649414062,
+"ph": false
+},
+{
+"t": "+4 💎",
+"x": 850.2349243164062,
+"y": 242.01388549804688,
+"ph": false
+},
+{
+"t": "Turn off autoplay",
+"x": 625.4461669921875,
+"y": 354.1232604980469,
+"ph": false
+},
+{
+"t": "[YouTube], [TikTok], Reels",
+"x": 625.4461669921875,
+"y": 453.7760314941406,
+"ph": false
+},
+{
+"t": "👎",
+"x": 1008.0416259765625,
+"y": 245.57290649414062,
+"ph": false
+},
+{
+"t": "+4 💎",
+"x": 1232.8304443359375,
+"y": 242.01388549804688,
+"ph": false
+},
+{
+"t": "Tap “Not interested”",
+"x": 1008.0416259765625,
+"y": 354.1232604980469,
+"ph": false
+},
+{
+"t": "[TikTok], [YouTube]",
+"x": 1008.0416259765625,
+"y": 453.7760314941406,
+"ph": false
+},
+{
+"t": "🚩",
+"x": 1390.6370849609375,
+"y": 245.57290649414062,
+"ph": false
+},
+{
+"t": "+4 💎",
+"x": 1615.4259033203125,
+"y": 242.01388549804688,
+"ph": false
+},
+{
+"t": "Report harmful content",
+"x": 1390.6370849609375,
+"y": 354.1232604980469,
+"ph": false
+},
+{
+"t": "Any app",
+"x": 1390.6370849609375,
+"y": 453.7760314941406,
+"ph": false
+},
+{
+"t": "⏳",
+"x": 242.85069274902344,
+"y": 592.578125,
+"ph": false
+},
+{
+"t": "+4 💎",
+"x": 467.6394348144531,
+"y": 589.0191040039062,
+"ph": false
+},
+{
+"t": "Set a daily screen-time limit",
+"x": 242.85069274902344,
+"y": 701.1284790039062,
+"ph": false
+},
+{
+"t": "[TikTok]",
+"x": 242.85069274902344,
+"y": 800.78125,
+"ph": false
+},
+{
+"t": "🔕",
+"x": 625.4461669921875,
+"y": 592.578125,
+"ph": false
+},
+{
+"t": "+4 💎",
+"x": 850.2349243164062,
+"y": 589.0191040039062,
+"ph": false
+},
+{
+"t": "Turn off notifications for one app",
+"x": 625.4461669921875,
+"y": 701.1284790039062,
+"ph": false
+},
+{
+"t": "Android / iPhone",
+"x": 625.4461669921875,
+"y": 800.78125,
+"ph": false
+},
+{
+"t": "🛏",
+"x": 1008.0416259765625,
+"y": 592.578125,
+"ph": false
+},
+{
+"t": "+4 💎",
+"x": 1232.8304443359375,
+"y": 589.0191040039062,
+"ph": false
+},
+{
+"t": "Turn on Bedtime mode",
+"x": 1008.0416259765625,
+"y": 701.1284790039062,
+"ph": false
+},
+{
+"t": "Android / iPhone (Sleep Focus)",
+"x": 1008.0416259765625,
+"y": 800.78125,
+"ph": false
+},
+{
+"t": "Finish 2 to continue. Each extra one = more diamonds!",
+"x": 212.5989532470703,
+"y": 940.4730834960938,
+"ph": false
+}
+],
+"lab": [
+"Do Not Disturb. Android / iPhone. Plus 4 diamonds",
+"Turn off autoplay. [YouTube], [TikTok], Reels. Plus 4 diamonds",
+"Tap “Not interested”. [TikTok], [YouTube]. Plus 4 diamonds",
+"Report harmful content. Any app. Plus 4 diamonds",
+"Set a daily screen-time limit. [TikTok]. Plus 4 diamonds",
+"Turn off notifications for one app. Android / iPhone. Plus 4 diamonds",
+"Turn on Bedtime mode. Android / iPhone (Sleep Focus). Plus 4 diamonds"
+]
+},
+"t0_0": {
+"out": [
+{
+"t": "Tutorial",
+"x": 959.9947509765625,
+"y": 117.44791412353516,
+"ph": false
+},
+{
+"t": "9:41",
+"x": 364.74737548828125,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "▮▮▮ ◔",
+"x": 641.6425170898438,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "9:41",
+"x": 338.0546875,
+"y": 211.76214599609375,
+"ph": true
+},
+{
+"t": "🎮 [Game] · Your energy is full!",
+"x": 359.4088439941406,
+"y": 345.2256774902344,
+"ph": true
+},
+{
+"t": "▶ [Video app] · Your friend posted",
+"x": 359.4088439941406,
+"y": 430.642333984375,
+"ph": true
+},
+{
+"t": "♪ [TikTok] · 3 new videos",
+"x": 359.4088439941406,
+"y": 516.0590209960938,
+"ph": true
+},
+{
+"t": "💬 [LINE] · [Mae]: voice message",
+"x": 359.4088439941406,
+"y": 601.4756469726562,
+"ph": true
+},
+{
+"t": "Do Not Disturb",
+"x": 959.9947509765625,
+"y": 188.6284637451172,
+"ph": false
+},
+{
+"t": "A phone setting that silences calls, alerts and notifications for a while. Messages still arrive; they wait quietly until you check.",
+"x": 959.9947509765625,
+"y": 259.80902099609375,
+"ph": false
+},
+{
+"t": "When it helps",
+"x": 959.9947509765625,
+"y": 419.96527099609375,
+"ph": false
+},
+{
+"t": "Doing homework, revising for exams, sleeping, or sitting in class while group chats and game alerts keep pinging. You can still let family reach you. You’ll find it in Quick Settings (Android) or Control Center (iPhone).",
+"x": 959.9947509765625,
+"y": 464.453125,
+"ph": false
+},
+{
+"t": "1 Find it",
+"x": 959.9947509765625,
+"y": 713.5850219726562,
+"ph": false
+},
+{
+"t": "2 Turn it on",
+"x": 959.9947509765625,
+"y": 758.0728759765625,
+"ph": false
+},
+{
+"t": "3 Check it",
+"x": 959.9947509765625,
+"y": 802.5607299804688,
+"ph": false
+},
+{
+"t": "Screens may look different on your phone.",
+"x": 959.9947509765625,
+"y": 855.9461669921875,
+"ph": false
+}
+],
+"lab": [
+"Phone screen: Lock screen"
+]
+},
+"t0_1": {
+"out": [
+{
+"t": "Step 1 of 3",
+"x": 959.9947509765625,
+"y": 117.44791412353516,
+"ph": false
+},
+{
+"t": "Find it",
+"x": 959.9947509765625,
+"y": 188.6284637451172,
+"ph": false
+},
+{
+"t": "Swipe down from the top of the screen to open Quick Settings (Android) or Control Center (iPhone). Tap Do Not Disturb (or Focus).",
+"x": 959.9947509765625,
+"y": 268.70660400390625,
+"ph": false
+},
+{
+"t": "9:41",
+"x": 364.74737548828125,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "▮▮▮ ◔",
+"x": 641.6425170898438,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "Quick Settings",
+"x": 359.4088439941406,
+"y": 188.6284637451172,
+"ph": true
+},
+{
+"t": "Wi-Fi",
+"x": 359.4088439941406,
+"y": 247.3524169921875,
+"ph": true
+},
+{
+"t": "Bluetooth",
+"x": 532.466552734375,
+"y": 247.3524169921875,
+"ph": true
+},
+{
+"t": "Torch",
+"x": 359.4088439941406,
+"y": 354.1232604980469,
+"ph": true
+},
+{
+"t": "Do Not Disturb",
+"x": 532.0714721679688,
+"y": 353.8981018066406,
+"ph": true
+},
+{
+"t": "Rotate",
+"x": 359.4088439941406,
+"y": 460.8940734863281,
+"ph": true
+},
+{
+"t": "Battery",
+"x": 532.466552734375,
+"y": 460.8940734863281,
+"ph": true
+}
+],
+"lab": [
+"Phone screen: Quick Settings",
+"Wi-Fi",
+"Bluetooth",
+"Torch",
+"Do Not Disturb",
+"Rotate",
+"Battery"
+]
+},
+"t0_2": {
+"out": [
+{
+"t": "Step 2 of 3",
+"x": 959.9947509765625,
+"y": 117.44791412353516,
+"ph": false
+},
+{
+"t": "Turn it on",
+"x": 959.9947509765625,
+"y": 188.6284637451172,
+"ph": false
+},
+{
+"t": "Switch Do Not Disturb on. To let family through, add them under People.",
+"x": 959.9947509765625,
+"y": 268.70660400390625,
+"ph": false
+},
+{
+"t": "9:41",
+"x": 364.74737548828125,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "▮▮▮ ◔",
+"x": 641.6425170898438,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "←",
+"x": 354.0703125,
+"y": 185.06944274902344,
+"ph": true
+},
+{
+"t": "Do Not Disturb",
+"x": 359.4088439941406,
+"y": 229.55728149414062,
+"ph": true
+},
+{
+"t": "Do Not Disturb",
+"x": 358.5941467285156,
+"y": 298.89349365234375,
+"ph": true
+},
+{
+"t": "People",
+"x": 359.4088439941406,
+"y": 361.2413024902344,
+"ph": true
+},
+{
+"t": "[Mae], [Pa]",
+"x": 637.3744506835938,
+"y": 363.02081298828125,
+"ph": true
+},
+{
+"t": "Apps",
+"x": 359.4088439941406,
+"y": 423.5242919921875,
+"ph": true
+},
+{
+"t": "None",
+"x": 655.1973876953125,
+"y": 425.3038024902344,
+"ph": true
+},
+{
+"t": "Schedules",
+"x": 359.4088439941406,
+"y": 485.8072814941406,
+"ph": true
+},
+{
+"t": "Off",
+"x": 669.9896240234375,
+"y": 487.5867919921875,
+"ph": true
+}
+],
+"lab": [
+"Phone screen: Do Not Disturb",
+"Back",
+"Do Not Disturb, off",
+"People, [Mae], [Pa]",
+"Apps, None",
+"Schedules, Off"
+]
+},
+"t0_3": {
+"out": [
+{
+"t": "Step 3 of 3",
+"x": 959.9947509765625,
+"y": 117.44791412353516,
+"ph": false
+},
+{
+"t": "Check it",
+"x": 959.9947509765625,
+"y": 188.6284637451172,
+"ph": false
+},
+{
+"t": "A moon icon appears at the top. Alerts wait quietly until you turn it off. Try it during your next homework session.",
+"x": 959.9947509765625,
+"y": 268.70660400390625,
+"ph": false
+},
+{
+"t": "9:41",
+"x": 364.74737548828125,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "▮▮▮ ◔",
+"x": 641.6425170898438,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "🌙",
+"x": 338.0546875,
+"y": 211.76214599609375,
+"ph": true
+},
+{
+"t": "🌙 Do Not Disturb is on",
+"x": 359.4088439941406,
+"y": 345.2256774902344,
+"ph": true
+},
+{
+"t": "Notifications are silenced",
+"x": 359.4088439941406,
+"y": 430.642333984375,
+"ph": true
+},
+{
+"t": "+4 💎 Tutorial complete!",
+"x": 959.9947509765625,
+"y": 526.736083984375,
+"ph": false
+}
+],
+"lab": [
+"Phone screen: Lock screen"
+]
+},
+"t1_0": {
+"out": [
+{
+"t": "Tutorial",
+"x": 959.9947509765625,
+"y": 117.44791412353516,
+"ph": false
+},
+{
+"t": "9:41",
+"x": 364.74737548828125,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "▮▮▮ ◔",
+"x": 641.6425170898438,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "←",
+"x": 354.0703125,
+"y": 185.06944274902344,
+"ph": true
+},
+{
+"t": "[YouTube]",
+"x": 359.4088439941406,
+"y": 229.55728149414062,
+"ph": true
+},
+{
+"t": "How to draw hands",
+"x": 359.4088439941406,
+"y": 298.95831298828125,
+"ph": true
+},
+{
+"t": "playing",
+"x": 640.4052124023438,
+"y": 300.7378234863281,
+"ph": true
+},
+{
+"t": "Up next in 5…",
+"x": 359.4088439941406,
+"y": 361.2413024902344,
+"ph": true
+},
+{
+"t": "Turn off autoplay",
+"x": 959.9947509765625,
+"y": 188.6284637451172,
+"ph": false
+},
+{
+"t": "Autoplay starts the next video by itself when one ends. It’s switched on in many video apps, like [YouTube].",
+"x": 959.9947509765625,
+"y": 259.80902099609375,
+"ph": false
+},
+{
+"t": "When it helps",
+"x": 959.9947509765625,
+"y": 419.96527099609375,
+"ph": false
+},
+{
+"t": "Watching drawing tutorials, music videos or shows late at night, when one video quietly turns into ten. Switching it off gives you a pause to choose. You’ll meet autoplay in [YouTube], streaming apps and short-video feeds.",
+"x": 959.9947509765625,
+"y": 464.453125,
+"ph": false
+},
+{
+"t": "1 Find it",
+"x": 959.9947509765625,
+"y": 713.5850219726562,
+"ph": false
+},
+{
+"t": "2 Switch it off",
+"x": 959.9947509765625,
+"y": 758.0728759765625,
+"ph": false
+},
+{
+"t": "3 Check it",
+"x": 959.9947509765625,
+"y": 802.5607299804688,
+"ph": false
+},
+{
+"t": "Screens may look different on your phone.",
+"x": 959.9947509765625,
+"y": 855.9461669921875,
+"ph": false
+}
+],
+"lab": [
+"Phone screen: [YouTube]",
+"Back",
+"How to draw hands, playing",
+"Up next in 5…"
+]
+},
+"t1_1": {
+"out": [
+{
+"t": "Step 1 of 3",
+"x": 959.9947509765625,
+"y": 117.44791412353516,
+"ph": false
+},
+{
+"t": "Find it",
+"x": 959.9947509765625,
+"y": 188.6284637451172,
+"ph": false
+},
+{
+"t": "In [YouTube], tap your profile picture (You), then Settings (the gear).",
+"x": 959.9947509765625,
+"y": 268.70660400390625,
+"ph": false
+},
+{
+"t": "9:41",
+"x": 364.74737548828125,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "▮▮▮ ◔",
+"x": 641.6425170898438,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "←",
+"x": 354.0703125,
+"y": 185.06944274902344,
+"ph": true
+},
+{
+"t": "You",
+"x": 359.4088439941406,
+"y": 229.55728149414062,
+"ph": true
+},
+{
+"t": "⚙ Settings",
+"x": 358.43487548828125,
+"y": 298.8808288574219,
+"ph": true
+},
+{
+"t": "History",
+"x": 359.4088439941406,
+"y": 361.2413024902344,
+"ph": true
+},
+{
+"t": "Playlists",
+"x": 359.4088439941406,
+"y": 423.5242919921875,
+"ph": true
+},
+{
+"t": "Downloads",
+"x": 359.4088439941406,
+"y": 485.8072814941406,
+"ph": true
+}
+],
+"lab": [
+"Phone screen: You",
+"Back",
+"⚙ Settings",
+"History",
+"Playlists",
+"Downloads"
+]
+},
+"t1_2": {
+"out": [
+{
+"t": "Step 2 of 3",
+"x": 959.9947509765625,
+"y": 117.44791412353516,
+"ph": false
+},
+{
+"t": "Switch it off",
+"x": 959.9947509765625,
+"y": 188.6284637451172,
+"ph": false
+},
+{
+"t": "Tap Autoplay, then switch off “Autoplay next video”.",
+"x": 959.9947509765625,
+"y": 268.70660400390625,
+"ph": false
+},
+{
+"t": "9:41",
+"x": 364.74737548828125,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "▮▮▮ ◔",
+"x": 641.6425170898438,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "←",
+"x": 354.0703125,
+"y": 185.06944274902344,
+"ph": true
+},
+{
+"t": "Autoplay",
+"x": 359.4088439941406,
+"y": 229.55728149414062,
+"ph": true
+},
+{
+"t": "Mobile phone/tablet: Autoplay next video",
+"x": 358.5938415527344,
+"y": 291.6500244140625,
+"ph": true
+}
+],
+"lab": [
+"Phone screen: Autoplay",
+"Back",
+"Mobile phone/tablet: Autoplay next video, on"
+]
+},
+"t1_3": {
+"out": [
+{
+"t": "Step 3 of 3",
+"x": 959.9947509765625,
+"y": 117.44791412353516,
+"ph": false
+},
+{
+"t": "Check it",
+"x": 959.9947509765625,
+"y": 188.6284637451172,
+"ph": false
+},
+{
+"t": "Play a short video to the end. The next one shouldn’t start by itself. On a shared or signed-out phone, check the switch each time, because it may not save.",
+"x": 959.9947509765625,
+"y": 268.70660400390625,
+"ph": false
+},
+{
+"t": "9:41",
+"x": 364.74737548828125,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "▮▮▮ ◔",
+"x": 641.6425170898438,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "←",
+"x": 354.0703125,
+"y": 185.06944274902344,
+"ph": true
+},
+{
+"t": "Autoplay",
+"x": 359.4088439941406,
+"y": 229.55728149414062,
+"ph": true
+},
+{
+"t": "Mobile phone/tablet: Autoplay next video",
+"x": 359.4088439941406,
+"y": 291.84027099609375,
+"ph": true
+},
+{
+"t": "+4 💎 Tutorial complete!",
+"x": 959.9947509765625,
+"y": 526.736083984375,
+"ph": false
+}
+],
+"lab": [
+"Phone screen: Autoplay",
+"Back",
+"Mobile phone/tablet: Autoplay next video, off"
+]
+},
+"t2_0": {
+"out": [
+{
+"t": "Tutorial",
+"x": 959.9947509765625,
+"y": 117.44791412353516,
+"ph": false
+},
+{
+"t": "9:41",
+"x": 364.74737548828125,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "▮▮▮ ◔",
+"x": 641.6425170898438,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "For You",
+"x": 338.0546875,
+"y": 183.28993225097656,
+"ph": true
+},
+{
+"t": "▶",
+"x": 354.0703125,
+"y": 229.55728149414062,
+"ph": true
+},
+{
+"t": "GLOW-UP IN 7 DAYS ✨",
+"x": 359.4088439941406,
+"y": 879.079833984375,
+"ph": true
+},
+{
+"t": "Tap “Not interested”",
+"x": 959.9947509765625,
+"y": 188.6284637451172,
+"ph": false
+},
+{
+"t": "A button that tells the app you don’t want posts like this one. The app uses it, together with what you watch, to choose what comes next.",
+"x": 959.9947509765625,
+"y": 259.80902099609375,
+"ph": false
+},
+{
+"t": "When it helps",
+"x": 959.9947509765625,
+"y": 419.96527099609375,
+"ph": false
+},
+{
+"t": "When your For You page fills with things you don’t want, like Tilo’s glow-up videos, prank clips or upsetting news. You’ll find it on posts in [TikTok], [Instagram] and [YouTube].",
+"x": 959.9947509765625,
+"y": 464.453125,
+"ph": false
+},
+{
+"t": "1 Find it",
+"x": 959.9947509765625,
+"y": 713.5850219726562,
+"ph": false
+},
+{
+"t": "2 Tap it",
+"x": 959.9947509765625,
+"y": 758.0728759765625,
+"ph": false
+},
+{
+"t": "3 Check it",
+"x": 959.9947509765625,
+"y": 802.5607299804688,
+"ph": false
+},
+{
+"t": "Screens may look different on your phone.",
+"x": 959.9947509765625,
+"y": 855.9461669921875,
+"ph": false
+}
+],
+"lab": [
+"Phone screen: For You",
+"Video"
+]
+},
+"t2_1": {
+"out": [
+{
+"t": "Step 1 of 3",
+"x": 959.9947509765625,
+"y": 117.44791412353516,
+"ph": false
+},
+{
+"t": "Find it",
+"x": 959.9947509765625,
+"y": 188.6284637451172,
+"ph": false
+},
+{
+"t": "Press and hold the video (on [YouTube], tap ⋮ next to it).",
+"x": 959.9947509765625,
+"y": 268.70660400390625,
+"ph": false
+},
+{
+"t": "9:41",
+"x": 364.74737548828125,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "▮▮▮ ◔",
+"x": 641.6425170898438,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "For You",
+"x": 338.0546875,
+"y": 183.28993225097656,
+"ph": true
+},
+{
+"t": "▶",
+"x": 353.0646057128906,
+"y": 227.8587188720703,
+"ph": true
+},
+{
+"t": "GLOW-UP IN 7 DAYS ✨",
+"x": 359.4088439941406,
+"y": 879.079833984375,
+"ph": true
+}
+],
+"lab": [
+"Phone screen: For You",
+"Video"
+]
+},
+"t2_2": {
+"out": [
+{
+"t": "Step 2 of 3",
+"x": 959.9947509765625,
+"y": 117.44791412353516,
+"ph": false
+},
+{
+"t": "Tap it",
+"x": 959.9947509765625,
+"y": 188.6284637451172,
+"ph": false
+},
+{
+"t": "Tap “Not interested”. You can also unfollow accounts that make you feel bad.",
+"x": 959.9947509765625,
+"y": 268.70660400390625,
+"ph": false
+},
+{
+"t": "9:41",
+"x": 364.74737548828125,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "▮▮▮ ◔",
+"x": 641.6425170898438,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "Save",
+"x": 352.290771484375,
+"y": 540.9722290039062,
+"ph": true
+},
+{
+"t": "Not interested",
+"x": 351.44085693359375,
+"y": 617.3312377929688,
+"ph": true
+},
+{
+"t": "Report",
+"x": 352.290771484375,
+"y": 694.0103759765625,
+"ph": true
+},
+{
+"t": "Why this video",
+"x": 352.290771484375,
+"y": 770.5294799804688,
+"ph": true
+}
+],
+"lab": [
+"Phone screen: Options",
+"Save",
+"Not interested",
+"Report",
+"Why this video"
+]
+},
+"t2_3": {
+"out": [
+{
+"t": "Step 3 of 3",
+"x": 959.9947509765625,
+"y": 117.44791412353516,
+"ph": false
+},
+{
+"t": "Check it",
+"x": 959.9947509765625,
+"y": 188.6284637451172,
+"ph": false
+},
+{
+"t": "You’ll see fewer posts like it. What you watch counts even more: move on quickly from videos you don’t want, and search for what you do.",
+"x": 959.9947509765625,
+"y": 268.70660400390625,
+"ph": false
+},
+{
+"t": "9:41",
+"x": 364.74737548828125,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "▮▮▮ ◔",
+"x": 641.6425170898438,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "For You",
+"x": 338.0546875,
+"y": 183.28993225097656,
+"ph": true
+},
+{
+"t": "▶",
+"x": 354.0703125,
+"y": 229.55728149414062,
+"ph": true
+},
+{
+"t": "How to shade a sketch ✏️",
+"x": 359.4088439941406,
+"y": 879.079833984375,
+"ph": true
+},
+{
+"t": "+4 💎 Tutorial complete!",
+"x": 959.9947509765625,
+"y": 526.736083984375,
+"ph": false
+}
+],
+"lab": [
+"Phone screen: For You",
+"Video"
+]
+},
+"t3_0": {
+"out": [
+{
+"t": "Tutorial",
+"x": 959.9947509765625,
+"y": 117.44791412353516,
+"ph": false
+},
+{
+"t": "9:41",
+"x": 364.74737548828125,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "▮▮▮ ◔",
+"x": 641.6425170898438,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "For You",
+"x": 338.0546875,
+"y": 183.28993225097656,
+"ph": true
+},
+{
+"t": "▶",
+"x": 354.0703125,
+"y": 229.55728149414062,
+"ph": true
+},
+{
+"t": "[harmful post – blurred]",
+"x": 359.4088439941406,
+"y": 879.079833984375,
+"ph": true
+},
+{
+"t": "Report harmful content",
+"x": 959.9947509765625,
+"y": 188.6284637451172,
+"ph": false
+},
+{
+"t": "Reporting asks the app’s safety team to check a post or comment that may break its rules.",
+"x": 959.9947509765625,
+"y": 259.80902099609375,
+"ph": false
+},
+{
+"t": "When it helps",
+"x": 959.9947509765625,
+"y": 419.96527099609375,
+"ph": false
+},
+{
+"t": "When you see bullying in the comments, hateful posts, scams (like “free game top-up” offers) or anything that could hurt someone. Not for posts that are just boring: use “Not interested” for those. You’ll find Report in [TikTok], [Facebook], [Instagram], [YouTube] and [LINE] groups.",
+"x": 959.9947509765625,
+"y": 464.453125,
+"ph": false
+},
+{
+"t": "1 Find it",
+"x": 959.9947509765625,
+"y": 713.5850219726562,
+"ph": false
+},
+{
+"t": "2 Report it",
+"x": 959.9947509765625,
+"y": 758.0728759765625,
+"ph": false
+},
+{
+"t": "3 Check it",
+"x": 959.9947509765625,
+"y": 802.5607299804688,
+"ph": false
+},
+{
+"t": "Screens may look different on your phone.",
+"x": 959.9947509765625,
+"y": 855.9461669921875,
+"ph": false
+}
+],
+"lab": [
+"Phone screen: For You",
+"Video"
+]
+},
+"t3_1": {
+"out": [
+{
+"t": "Step 1 of 3",
+"x": 959.9947509765625,
+"y": 117.44791412353516,
+"ph": false
+},
+{
+"t": "Find it",
+"x": 959.9947509765625,
+"y": 188.6284637451172,
+"ph": false
+},
+{
+"t": "Press and hold the post, or tap Share (⋮ on some apps). Then tap Report.",
+"x": 959.9947509765625,
+"y": 268.70660400390625,
+"ph": false
+},
+{
+"t": "9:41",
+"x": 364.74737548828125,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "▮▮▮ ◔",
+"x": 641.6425170898438,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "Save",
+"x": 352.290771484375,
+"y": 540.9722290039062,
+"ph": true
+},
+{
+"t": "Not interested",
+"x": 352.290771484375,
+"y": 617.4912719726562,
+"ph": true
+},
+{
+"t": "Report",
+"x": 351.5921936035156,
+"y": 693.8788452148438,
+"ph": true
+},
+{
+"t": "Why this video",
+"x": 352.290771484375,
+"y": 770.5294799804688,
+"ph": true
+}
+],
+"lab": [
+"Phone screen: Options",
+"Save",
+"Not interested",
+"Report",
+"Why this video"
+]
+},
+"t3_2": {
+"out": [
+{
+"t": "Step 2 of 3",
+"x": 959.9947509765625,
+"y": 117.44791412353516,
+"ph": false
+},
+{
+"t": "Report it",
+"x": 959.9947509765625,
+"y": 188.6284637451172,
+"ph": false
+},
+{
+"t": "Choose the reason that fits best, then tap Submit.",
+"x": 959.9947509765625,
+"y": 268.70660400390625,
+"ph": false
+},
+{
+"t": "9:41",
+"x": 364.74737548828125,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "▮▮▮ ◔",
+"x": 641.6425170898438,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "←",
+"x": 354.0703125,
+"y": 185.06944274902344,
+"ph": true
+},
+{
+"t": "Report",
+"x": 359.4088439941406,
+"y": 229.55728149414062,
+"ph": true
+},
+{
+"t": "Bullying or harassment",
+"x": 359.4088439941406,
+"y": 298.95831298828125,
+"ph": true
+},
+{
+"t": "Hate",
+"x": 359.4088439941406,
+"y": 361.2413024902344,
+"ph": true
+},
+{
+"t": "Scam or fraud",
+"x": 359.4088439941406,
+"y": 423.5242919921875,
+"ph": true
+},
+{
+"t": "✓",
+"x": 682.4601440429688,
+"y": 425.3038024902344,
+"ph": true
+},
+{
+"t": "Something else",
+"x": 359.4088439941406,
+"y": 485.8072814941406,
+"ph": true
+},
+{
+"t": "Submit",
+"x": 358.59320068359375,
+"y": 548.0253295898438,
+"ph": true
+}
+],
+"lab": [
+"Phone screen: Report",
+"Back",
+"Bullying or harassment",
+"Hate",
+"Scam or fraud, ✓",
+"Something else",
+"Submit"
+]
+},
+"t3_3": {
+"out": [
+{
+"t": "Step 3 of 3",
+"x": 959.9947509765625,
+"y": 117.44791412353516,
+"ph": false
+},
+{
+"t": "Check it",
+"x": 959.9947509765625,
+"y": 188.6284637451172,
+"ph": false
+},
+{
+"t": "The platform’s team reviews it. If the post upset you, talk to someone you trust or [localise: helpline].",
+"x": 959.9947509765625,
+"y": 268.70660400390625,
+"ph": false
+},
+{
+"t": "9:41",
+"x": 364.74737548828125,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "▮▮▮ ◔",
+"x": 641.6425170898438,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "9:41",
+"x": 338.0546875,
+"y": 211.76214599609375,
+"ph": true
+},
+{
+"t": "✓ Thanks for reporting",
+"x": 359.4088439941406,
+"y": 345.2256774902344,
+"ph": true
+},
+{
+"t": "We’ll review this post",
+"x": 359.4088439941406,
+"y": 430.642333984375,
+"ph": true
+},
+{
+"t": "+4 💎 Tutorial complete!",
+"x": 959.9947509765625,
+"y": 526.736083984375,
+"ph": false
+}
+],
+"lab": [
+"Phone screen: Lock screen"
+]
+},
+"t4_0": {
+"out": [
+{
+"t": "Tutorial",
+"x": 959.9947509765625,
+"y": 117.44791412353516,
+"ph": false
+},
+{
+"t": "9:41",
+"x": 364.74737548828125,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "▮▮▮ ◔",
+"x": 641.6425170898438,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "For You",
+"x": 338.0546875,
+"y": 183.28993225097656,
+"ph": true
+},
+{
+"t": "▶",
+"x": 354.0703125,
+"y": 229.55728149414062,
+"ph": true
+},
+{
+"t": "…and another one",
+"x": 359.4088439941406,
+"y": 879.079833984375,
+"ph": true
+},
+{
+"t": "Set a daily screen-time limit",
+"x": 959.9947509765625,
+"y": 188.6284637451172,
+"ph": false
+},
+{
+"t": "A limit that reminds you when you’ve used an app for the time you chose that day. It adds a stopping point to a feed that never ends.",
+"x": 959.9947509765625,
+"y": 259.80902099609375,
+"ph": false
+},
+{
+"t": "When it helps",
+"x": 959.9947509765625,
+"y": 419.96527099609375,
+"ph": false
+},
+{
+"t": "On school nights and in exam weeks, or when “five more minutes” of [TikTok] keeps turning into an hour. You’ll find it in [TikTok] Settings, or for any app in Digital Wellbeing (Android) or Screen Time (iPhone).",
+"x": 959.9947509765625,
+"y": 464.453125,
+"ph": false
+},
+{
+"t": "1 Find it",
+"x": 959.9947509765625,
+"y": 713.5850219726562,
+"ph": false
+},
+{
+"t": "2 Set it",
+"x": 959.9947509765625,
+"y": 758.0728759765625,
+"ph": false
+},
+{
+"t": "3 Check it",
+"x": 959.9947509765625,
+"y": 802.5607299804688,
+"ph": false
+},
+{
+"t": "Screens may look different on your phone.",
+"x": 959.9947509765625,
+"y": 855.9461669921875,
+"ph": false
+}
+],
+"lab": [
+"Phone screen: For You",
+"Video"
+]
+},
+"t4_1": {
+"out": [
+{
+"t": "Step 1 of 3",
+"x": 959.9947509765625,
+"y": 117.44791412353516,
+"ph": false
+},
+{
+"t": "Find it",
+"x": 959.9947509765625,
+"y": 188.6284637451172,
+"ph": false
+},
+{
+"t": "In [TikTok], tap Profile → menu (☰) → Settings and privacy → Screen time.",
+"x": 959.9947509765625,
+"y": 268.70660400390625,
+"ph": false
+},
+{
+"t": "9:41",
+"x": 364.74737548828125,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "▮▮▮ ◔",
+"x": 641.6425170898438,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "←",
+"x": 354.0703125,
+"y": 185.06944274902344,
+"ph": true
+},
+{
+"t": "Settings and privacy",
+"x": 359.4088439941406,
+"y": 229.55728149414062,
+"ph": true
+},
+{
+"t": "Account",
+"x": 359.4088439941406,
+"y": 298.95831298828125,
+"ph": true
+},
+{
+"t": "Privacy",
+"x": 359.4088439941406,
+"y": 361.2413024902344,
+"ph": true
+},
+{
+"t": "Screen time",
+"x": 358.434814453125,
+"y": 423.44677734375,
+"ph": true
+},
+{
+"t": "Notifications",
+"x": 359.4088439941406,
+"y": 485.8072814941406,
+"ph": true
+}
+],
+"lab": [
+"Phone screen: Settings and privacy",
+"Back",
+"Account",
+"Privacy",
+"Screen time",
+"Notifications"
+]
+},
+"t4_2": {
+"out": [
+{
+"t": "Step 2 of 3",
+"x": 959.9947509765625,
+"y": 117.44791412353516,
+"ph": false
+},
+{
+"t": "Set it",
+"x": 959.9947509765625,
+"y": 188.6284637451172,
+"ph": false
+},
+{
+"t": "Tap Daily screen time and choose a limit, like 60 minutes.",
+"x": 959.9947509765625,
+"y": 268.70660400390625,
+"ph": false
+},
+{
+"t": "9:41",
+"x": 364.74737548828125,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "▮▮▮ ◔",
+"x": 641.6425170898438,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "←",
+"x": 354.0703125,
+"y": 185.06944274902344,
+"ph": true
+},
+{
+"t": "Daily screen time",
+"x": 359.4088439941406,
+"y": 229.55728149414062,
+"ph": true
+},
+{
+"t": "40 minutes",
+"x": 359.4088439941406,
+"y": 298.95831298828125,
+"ph": true
+},
+{
+"t": "60 minutes",
+"x": 358.59381103515625,
+"y": 361.17645263671875,
+"ph": true
+},
+{
+"t": "90 minutes",
+"x": 359.4088439941406,
+"y": 423.5242919921875,
+"ph": true
+},
+{
+"t": "Custom",
+"x": 359.4088439941406,
+"y": 485.8072814941406,
+"ph": true
+}
+],
+"lab": [
+"Phone screen: Daily screen time",
+"Back",
+"40 minutes",
+"60 minutes",
+"90 minutes",
+"Custom"
+]
+},
+"t4_3": {
+"out": [
+{
+"t": "Step 3 of 3",
+"x": 959.9947509765625,
+"y": 117.44791412353516,
+"ph": false
+},
+{
+"t": "Check it",
+"x": 959.9947509765625,
+"y": 188.6284637451172,
+"ph": false
+},
+{
+"t": "Make sure the setting shows as On. Prefer a phone-level timer? On Android: Settings → Digital Wellbeing → App timers.",
+"x": 959.9947509765625,
+"y": 268.70660400390625,
+"ph": false
+},
+{
+"t": "9:41",
+"x": 364.74737548828125,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "▮▮▮ ◔",
+"x": 641.6425170898438,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "←",
+"x": 354.0703125,
+"y": 185.06944274902344,
+"ph": true
+},
+{
+"t": "Screen time",
+"x": 359.4088439941406,
+"y": 229.55728149414062,
+"ph": true
+},
+{
+"t": "Daily screen time",
+"x": 359.4088439941406,
+"y": 298.95831298828125,
+"ph": true
+},
+{
+"t": "60 min · On",
+"x": 610.9876098632812,
+"y": 300.7378234863281,
+"ph": true
+},
+{
+"t": "Screen time breaks",
+"x": 359.4088439941406,
+"y": 361.2413024902344,
+"ph": true
+},
+{
+"t": "Off",
+"x": 669.9896240234375,
+"y": 363.02081298828125,
+"ph": true
+},
+{
+"t": "+4 💎 Tutorial complete!",
+"x": 959.9947509765625,
+"y": 526.736083984375,
+"ph": false
+}
+],
+"lab": [
+"Phone screen: Screen time",
+"Back",
+"Daily screen time, 60 min · On",
+"Screen time breaks, Off"
+]
+},
+"t5_0": {
+"out": [
+{
+"t": "Tutorial",
+"x": 959.9947509765625,
+"y": 117.44791412353516,
+"ph": false
+},
+{
+"t": "9:41",
+"x": 364.74737548828125,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "▮▮▮ ◔",
+"x": 641.6425170898438,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "9:41",
+"x": 338.0546875,
+"y": 211.76214599609375,
+"ph": true
+},
+{
+"t": "🎮 [Game] · 12 new alerts",
+"x": 359.4088439941406,
+"y": 345.2256774902344,
+"ph": true
+},
+{
+"t": "▶ [Video app] · 5 new alerts",
+"x": 359.4088439941406,
+"y": 430.642333984375,
+"ph": true
+},
+{
+"t": "💬 [LINE] · [Mae]",
+"x": 359.4088439941406,
+"y": 516.0590209960938,
+"ph": true
+},
+{
+"t": "Turn off notifications for one app",
+"x": 959.9947509765625,
+"y": 188.6284637451172,
+"ph": false
+},
+{
+"t": "Each app has its own notification switch. Turning it off stops that app’s pings, badges and sounds, while other apps can still reach you.",
+"x": 959.9947509765625,
+"y": 259.80902099609375,
+"ph": false
+},
+{
+"t": "When it helps",
+"x": 959.9947509765625,
+"y": 419.96527099609375,
+"ph": false
+},
+{
+"t": "When a game, shop or video app pings all evening while you study or talk with family, like Mopi’s game alerts. Keep [LINE] on for the messages you need. You’ll find it in Settings → Notifications (Android) or Settings → Apps (iPhone).",
+"x": 959.9947509765625,
+"y": 464.453125,
+"ph": false
+},
+{
+"t": "1 Find it",
+"x": 959.9947509765625,
+"y": 713.5850219726562,
+"ph": false
+},
+{
+"t": "2 Switch it off",
+"x": 959.9947509765625,
+"y": 758.0728759765625,
+"ph": false
+},
+{
+"t": "3 Check it",
+"x": 959.9947509765625,
+"y": 802.5607299804688,
+"ph": false
+},
+{
+"t": "Screens may look different on your phone.",
+"x": 959.9947509765625,
+"y": 855.9461669921875,
+"ph": false
+}
+],
+"lab": [
+"Phone screen: Lock screen"
+]
+},
+"t5_1": {
+"out": [
+{
+"t": "Step 1 of 3",
+"x": 959.9947509765625,
+"y": 117.44791412353516,
+"ph": false
+},
+{
+"t": "Find it",
+"x": 959.9947509765625,
+"y": 188.6284637451172,
+"ph": false
+},
+{
+"t": "Android: Settings → Notifications → App notifications. iPhone: Settings → Apps. Then tap the app.",
+"x": 959.9947509765625,
+"y": 268.70660400390625,
+"ph": false
+},
+{
+"t": "9:41",
+"x": 364.74737548828125,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "▮▮▮ ◔",
+"x": 641.6425170898438,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "←",
+"x": 354.0703125,
+"y": 185.06944274902344,
+"ph": true
+},
+{
+"t": "App notifications",
+"x": 359.4088439941406,
+"y": 229.55728149414062,
+"ph": true
+},
+{
+"t": "[Game]",
+"x": 358.73895263671875,
+"y": 298.905029296875,
+"ph": true
+},
+{
+"t": "[LINE]",
+"x": 359.4088439941406,
+"y": 361.2413024902344,
+"ph": true
+},
+{
+"t": "[TikTok]",
+"x": 359.4088439941406,
+"y": 423.5242919921875,
+"ph": true
+},
+{
+"t": "[YouTube]",
+"x": 359.4088439941406,
+"y": 485.8072814941406,
+"ph": true
+}
+],
+"lab": [
+"Phone screen: App notifications",
+"Back",
+"[Game], on",
+"[LINE], on",
+"[TikTok], on",
+"[YouTube], on"
+]
+},
+"t5_2": {
+"out": [
+{
+"t": "Step 2 of 3",
+"x": 959.9947509765625,
+"y": 117.44791412353516,
+"ph": false
+},
+{
+"t": "Switch it off",
+"x": 959.9947509765625,
+"y": 188.6284637451172,
+"ph": false
+},
+{
+"t": "Switch notifications off (iPhone: Notifications → Allow Notifications).",
+"x": 959.9947509765625,
+"y": 268.70660400390625,
+"ph": false
+},
+{
+"t": "9:41",
+"x": 364.74737548828125,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "▮▮▮ ◔",
+"x": 641.6425170898438,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "←",
+"x": 354.0703125,
+"y": 185.06944274902344,
+"ph": true
+},
+{
+"t": "[Game]",
+"x": 359.4088439941406,
+"y": 229.55728149414062,
+"ph": true
+},
+{
+"t": "Allow notifications",
+"x": 358.73858642578125,
+"y": 298.9049987792969,
+"ph": true
+}
+],
+"lab": [
+"Phone screen: [Game]",
+"Back",
+"Allow notifications, on"
+]
+},
+"t5_3": {
+"out": [
+{
+"t": "Step 3 of 3",
+"x": 959.9947509765625,
+"y": 117.44791412353516,
+"ph": false
+},
+{
+"t": "Check it",
+"x": 959.9947509765625,
+"y": 188.6284637451172,
+"ph": false
+},
+{
+"t": "That app stays quiet; the others still work. Check again tomorrow.",
+"x": 959.9947509765625,
+"y": 268.70660400390625,
+"ph": false
+},
+{
+"t": "9:41",
+"x": 364.74737548828125,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "▮▮▮ ◔",
+"x": 641.6425170898438,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "←",
+"x": 354.0703125,
+"y": 185.06944274902344,
+"ph": true
+},
+{
+"t": "App notifications",
+"x": 359.4088439941406,
+"y": 229.55728149414062,
+"ph": true
+},
+{
+"t": "[Game]",
+"x": 359.4088439941406,
+"y": 298.95831298828125,
+"ph": true
+},
+{
+"t": "[LINE]",
+"x": 359.4088439941406,
+"y": 361.2413024902344,
+"ph": true
+},
+{
+"t": "[TikTok]",
+"x": 359.4088439941406,
+"y": 423.5242919921875,
+"ph": true
+},
+{
+"t": "[YouTube]",
+"x": 359.4088439941406,
+"y": 485.8072814941406,
+"ph": true
+},
+{
+"t": "+4 💎 Tutorial complete!",
+"x": 959.9947509765625,
+"y": 526.736083984375,
+"ph": false
+}
+],
+"lab": [
+"Phone screen: App notifications",
+"Back",
+"[Game], off",
+"[LINE], on",
+"[TikTok], on",
+"[YouTube], on"
+]
+},
+"t6_0": {
+"out": [
+{
+"t": "Tutorial",
+"x": 959.9947509765625,
+"y": 117.44791412353516,
+"ph": false
+},
+{
+"t": "9:41",
+"x": 364.74737548828125,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "▮▮▮ ◔",
+"x": 641.6425170898438,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "9:41",
+"x": 338.0546875,
+"y": 211.76214599609375,
+"ph": true
+},
+{
+"t": "11:48 pm",
+"x": 359.4088439941406,
+"y": 345.2256774902344,
+"ph": true
+},
+{
+"t": "♪ [TikTok] · new videos for you",
+"x": 359.4088439941406,
+"y": 430.642333984375,
+"ph": true
+},
+{
+"t": "Turn on Bedtime mode",
+"x": 959.9947509765625,
+"y": 188.6284637451172,
+"ph": false
+},
+{
+"t": "Bedtime mode (Sleep Focus on iPhone) quiets your phone on a schedule and can turn the screen grey, so late-night apps feel less tempting.",
+"x": 959.9947509765625,
+"y": 259.80902099609375,
+"ph": false
+},
+{
+"t": "When it helps",
+"x": 959.9947509765625,
+"y": 419.96527099609375,
+"ph": false
+},
+{
+"t": "When late-night scrolling or gaming pushes your sleep later before a school day. You’ll find it in Digital Wellbeing & parental controls (Android) or Settings → Focus → Sleep (iPhone).",
+"x": 959.9947509765625,
+"y": 464.453125,
+"ph": false
+},
+{
+"t": "1 Find it",
+"x": 959.9947509765625,
+"y": 713.5850219726562,
+"ph": false
+},
+{
+"t": "2 Set it",
+"x": 959.9947509765625,
+"y": 758.0728759765625,
+"ph": false
+},
+{
+"t": "3 Check it",
+"x": 959.9947509765625,
+"y": 802.5607299804688,
+"ph": false
+},
+{
+"t": "Screens may look different on your phone.",
+"x": 959.9947509765625,
+"y": 855.9461669921875,
+"ph": false
+}
+],
+"lab": [
+"Phone screen: Lock screen"
+]
+},
+"t6_1": {
+"out": [
+{
+"t": "Step 1 of 3",
+"x": 959.9947509765625,
+"y": 117.44791412353516,
+"ph": false
+},
+{
+"t": "Find it",
+"x": 959.9947509765625,
+"y": 188.6284637451172,
+"ph": false
+},
+{
+"t": "Android: Settings → Digital Wellbeing & parental controls → Bedtime mode. iPhone: Settings → Focus → Sleep.",
+"x": 959.9947509765625,
+"y": 268.70660400390625,
+"ph": false
+},
+{
+"t": "9:41",
+"x": 364.74737548828125,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "▮▮▮ ◔",
+"x": 641.6425170898438,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "←",
+"x": 354.0703125,
+"y": 185.06944274902344,
+"ph": true
+},
+{
+"t": "Digital Wellbeing",
+"x": 359.4088439941406,
+"y": 229.55728149414062,
+"ph": true
+},
+{
+"t": "Dashboard",
+"x": 359.4088439941406,
+"y": 298.95831298828125,
+"ph": true
+},
+{
+"t": "Bedtime mode",
+"x": 358.59356689453125,
+"y": 361.17645263671875,
+"ph": true
+},
+{
+"t": "Off",
+"x": 670.6840209960938,
+"y": 362.9646301269531,
+"ph": true
+},
+{
+"t": "Focus mode",
+"x": 359.4088439941406,
+"y": 423.5242919921875,
+"ph": true
+}
+],
+"lab": [
+"Phone screen: Digital Wellbeing",
+"Back",
+"Dashboard",
+"Bedtime mode, Off",
+"Focus mode"
+]
+},
+"t6_2": {
+"out": [
+{
+"t": "Step 2 of 3",
+"x": 959.9947509765625,
+"y": 117.44791412353516,
+"ph": false
+},
+{
+"t": "Set it",
+"x": 959.9947509765625,
+"y": 188.6284637451172,
+"ph": false
+},
+{
+"t": "Use a schedule, like 22:00–06:00 on school nights. Optional: switch on greyscale.",
+"x": 959.9947509765625,
+"y": 268.70660400390625,
+"ph": false
+},
+{
+"t": "9:41",
+"x": 364.74737548828125,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "▮▮▮ ◔",
+"x": 641.6425170898438,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "←",
+"x": 354.0703125,
+"y": 185.06944274902344,
+"ph": true
+},
+{
+"t": "Bedtime mode",
+"x": 359.4088439941406,
+"y": 229.55728149414062,
+"ph": true
+},
+{
+"t": "Use a schedule",
+"x": 358.43475341796875,
+"y": 298.88079833984375,
+"ph": true
+},
+{
+"t": "22:00 – 06:00",
+"x": 359.4088439941406,
+"y": 361.2413024902344,
+"ph": true
+},
+{
+"t": "Sun–Thu",
+"x": 631.2017822265625,
+"y": 363.02081298828125,
+"ph": true
+},
+{
+"t": "Greyscale",
+"x": 359.4088439941406,
+"y": 423.5242919921875,
+"ph": true
+}
+],
+"lab": [
+"Phone screen: Bedtime mode",
+"Back",
+"Use a schedule, off",
+"22:00 – 06:00, Sun–Thu",
+"Greyscale, off"
+]
+},
+"t6_3": {
+"out": [
+{
+"t": "Step 3 of 3",
+"x": 959.9947509765625,
+"y": 117.44791412353516,
+"ph": false
+},
+{
+"t": "Check it",
+"x": 959.9947509765625,
+"y": 188.6284637451172,
+"ph": false
+},
+{
+"t": "At 22:00, your phone goes quiet (and grey). Check that it switched on.",
+"x": 959.9947509765625,
+"y": 268.70660400390625,
+"ph": false
+},
+{
+"t": "9:41",
+"x": 364.74737548828125,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "▮▮▮ ◔",
+"x": 641.6425170898438,
+"y": 145.92013549804688,
+"ph": true
+},
+{
+"t": "🌙",
+"x": 338.0546875,
+"y": 211.76214599609375,
+"ph": true
+},
+{
+"t": "🌙 Bedtime mode is on",
+"x": 359.4088439941406,
+"y": 345.2256774902344,
+"ph": true
+},
+{
+"t": "Sleep well!",
+"x": 359.4088439941406,
+"y": 430.642333984375,
+"ph": true
+},
+{
+"t": "+4 💎 Tutorial complete!",
+"x": 959.9947509765625,
+"y": 526.736083984375,
+"ph": false
+}
+],
+"lab": [
+"Phone screen: Lock screen"
+]
+},
+"wrap": {
+"out": [
+{
+"t": "Nice steering!",
+"x": 782.0433959960938,
+"y": 188.6284637451172,
+"ph": false
+},
+{
+"t": "You don’t need every tool. One or two that fit your day can make a real difference.",
+"x": 782.0433959960938,
+"y": 259.80902099609375,
+"ph": false
+},
+{
+"t": "Which tool will you try this week? (Only you see this.)",
+"x": 782.0433959960938,
+"y": 384.375,
+"ph": false
+},
+{
+"t": "Do Not Disturb",
+"x": 782.0433959960938,
+"y": 428.8628234863281,
+"ph": false
+},
+{
+"t": "Turn off autoplay",
+"x": 979.7918701171875,
+"y": 428.8628234863281,
+"ph": false
+},
+{
+"t": "Tap “Not interested”",
+"x": 1198.6998291015625,
+"y": 428.8628234863281,
+"ph": false
+},
+{
+"t": "Report harmful content",
+"x": 782.0433959960938,
+"y": 496.484375,
+"ph": false
+},
+{
+"t": "Set a daily screen-time limit",
+"x": 1062.483642578125,
+"y": 496.484375,
+"ph": false
+},
+{
+"t": "Turn off notifications for one app",
+"x": 782.0433959960938,
+"y": 564.1058959960938,
+"ph": false
+},
+{
+"t": "Turn on Bedtime mode",
+"x": 1148.4146728515625,
+"y": 564.1058959960938,
+"ph": false
+}
+],
+"lab": []
+},
+"finish": {
+"out": [
+{
+"t": "You’ve finished the lesson!",
+"x": 871.0191040039062,
+"y": 313.1944274902344,
+"ph": false
+},
+{
+"t": "You spotted five designs, noticed how they feel, and tried tools that put you back in charge.",
+"x": 906.609375,
+"y": 402.1701354980469,
+"ph": false
+},
+{
+"t": "0",
+"x": 1342.937744140625,
+"y": 562.3263549804688,
+"ph": false
+},
+{
+"t": "3D diamond: “Blue Diamond – Free Giveaway” by Kugatsu Tsukai 3D Models Hub (Sketchfab), CC BY 4.0",
+"x": 906.609375,
+"y": 980.5121459960938,
+"ph": false
+}
+],
+"lab": [
+"Total diamonds: 0"
+]
+}
+},
+"posttest": {
+"story1": {
+"out": [
+{
+"t": "Mopi, 15, lives with his grandparents in [Udon Thani] while his parents work in [Bangkok]. Tonight he starts his homework and keeps [LINE] on for [Mae]’s voice messages.",
+"x": 524.013916015625,
+"y": 750.954833984375,
+"ph": false
+}
+],
+"lab": [
+"Story 1/4 – Mopi typing homework at a desk."
+]
+},
+"story2": {
+"out": [
+{
+"t": "His phone buzzes: “Your energy is full! Play now.” Then a video app: “Your friend just posted!” He picks it up, just to check.",
+"x": 524.013916015625,
+"y": 750.954833984375,
+"ph": false
+}
+],
+"lab": [
+"Story 2/4 – Phone showing a game reward screen."
+]
+},
+"story3": {
+"out": [
+{
+"t": "One quick match turns into three. It’s past 11 pm, his homework isn’t finished, and [Mae]’s voice message is buried under game alerts.",
+"x": 524.013916015625,
+"y": 750.954833984375,
+"ph": false
+}
+],
+"lab": [
+"Story 3/4 – Mopi stuck on his phone at night."
+]
+},
+"story4": {
+"out": [
+{
+"t": "“Still on that phone?” [Ta] asks. Mopi sighs. He feels tired and annoyed, but he can’t say why. He only meant to check once.",
+"x": 524.013916015625,
+"y": 750.954833984375,
+"ph": false
+}
+],
+"lab": [
+"Story 4/4 – Mopi scrolling late at night."
+]
+},
+"kq": {
+"out": [
+{
+"t": "What happened to Mopi?",
+"x": 346.0625,
+"y": 242.01388549804688,
+"ph": false
+},
+{
+"t": "A.",
+"x": 370.0859375,
+"y": 465.87115478515625,
+"ph": false
+},
+{
+"t": "Game and video notifications kept pulling his attention away from homework.",
+"x": 330.9366455078125,
+"y": 423.5242919921875,
+"ph": false
+},
+{
+"t": "B.",
+"x": 370.0859375,
+"y": 618.9093627929688,
+"ph": false
+},
+{
+"t": "Mopi wasn’t trying hard enough to stay focused on finishing his homework.",
+"x": 330.9366455078125,
+"y": 576.5625,
+"ph": false
+},
+{
+"t": "C.",
+"x": 370.0859375,
+"y": 771.947509765625,
+"ph": false
+},
+{
+"t": "His phone is the problem, so he should switch off every single alert it gets.",
+"x": 330.9366455078125,
+"y": 729.6006469726562,
+"ph": false
+}
+],
+"lab": []
+},
+"kfb0": {
+"out": [
+{
+"t": "Not quite",
+"x": 881.1192016601562,
+"y": 170.8333282470703,
+"ph": false
+},
+{
+"t": "Look again at what the app did.",
+"x": 507.9982604980469,
+"y": 242.01388549804688,
+"ph": false
+},
+{
+"t": "Mopi wanted to finish his homework and hear from [Mae]. The game and video alerts kept calling him back.",
+"x": 516.8958129882812,
+"y": 455.5555419921875,
+"ph": false
+}
+],
+"lab": []
+},
+"kfb1": {
+"out": [
+{
+"t": "Almost",
+"x": 893.1934814453125,
+"y": 170.8333282470703,
+"ph": false
+},
+{
+"t": "Look again: is every alert the problem?",
+"x": 507.9982604980469,
+"y": 242.01388549804688,
+"ph": false
+},
+{
+"t": "You spotted the alerts. But switching off every alert would also block [Mae]’s voice messages. It’s the game and video alerts that pulled him away.",
+"x": 516.8958129882812,
+"y": 455.5555419921875,
+"ph": false
+}
+],
+"lab": []
+},
+"kfb2": {
+"out": [
+{
+"t": "That’s right!",
+"x": 1178.2633056640625,
+"y": 170.8333282470703,
+"ph": false
+},
+{
+"t": "You spotted the design.",
+"x": 820.3029174804688,
+"y": 242.01388549804688,
+"ph": false
+},
+{
+"t": "Each alert was designed to get him to open the app. One “just to check” turned into a whole evening. That’s design at work, not a flaw in Mopi.",
+"x": 829.2005004882812,
+"y": 455.5555419921875,
+"ph": false
+}
+],
+"lab": []
+},
+"afeel": {
+"out": [
+{
+"t": "How do these moments make you feel?",
+"x": 657.4774169921875,
+"y": 99.65277099609375,
+"ph": false
+},
+{
+"t": "Tap a sentence, then tap a feeling (or drag a feeling onto it). There are no right or wrong feelings, and you can reuse one.",
+"x": 657.4774169921875,
+"y": 156.5972137451172,
+"ph": false
+},
+{
+"t": "INFINITE SCROLL",
+"x": 682.390625,
+"y": 229.55728149414062,
+"ph": false
+},
+{
+"t": "When I look up and realise I’ve scrolled for an hour, I feel…",
+"x": 682.390625,
+"y": 254.47047424316406,
+"ph": false
+},
+{
+"t": "…",
+"x": 1187.7725830078125,
+"y": 250.9114532470703,
+"ph": false
+},
+{
+"t": "AUTOPLAY",
+"x": 682.390625,
+"y": 370.1388854980469,
+"ph": false
+},
+{
+"t": "When I meant to watch one video but three have played, I feel…",
+"x": 682.390625,
+"y": 395.05206298828125,
+"ph": false
+},
+{
+"t": "…",
+"x": 1187.7725830078125,
+"y": 391.4930419921875,
+"ph": false
+},
+{
+"t": "NOTIFICATIONS",
+"x": 682.390625,
+"y": 510.720458984375,
+"ph": false
+},
+{
+"t": "When my phone buzzes during homework, I feel…",
+"x": 682.390625,
+"y": 535.6336669921875,
+"ph": false
+},
+{
+"t": "…",
+"x": 1187.7725830078125,
+"y": 532.0746459960938,
+"ph": false
+},
+{
+"t": "ENGAGEMENT BAIT",
+"x": 682.390625,
+"y": 651.3020629882812,
+"ph": false
+},
+{
+"t": "When a video ends with “Tag 3 friends who need this!”, I feel…",
+"x": 682.390625,
+"y": 676.2152709960938,
+"ph": false
+},
+{
+"t": "…",
+"x": 1187.7725830078125,
+"y": 672.65625,
+"ph": false
+},
+{
+"t": "RECOMMENDATIONS",
+"x": 682.390625,
+"y": 791.8836669921875,
+"ph": false
+},
+{
+"t": "When my feed suddenly fills with one kind of video, I feel…",
+"x": 682.390625,
+"y": 816.796875,
+"ph": false
+},
+{
+"t": "…",
+"x": 1187.7725830078125,
+"y": 813.23779296875,
+"ph": false
+},
+{
+"t": "Feelings",
+"x": 1440.4635009765625,
+"y": 215.3211669921875,
+"ph": false
+},
+{
+"t": "Curious",
+"x": 1440.4635009765625,
+"y": 250.9114532470703,
+"ph": false
+},
+{
+"t": "Interested",
+"x": 1609.517333984375,
+"y": 250.9114532470703,
+"ph": false
+},
+{
+"t": "Excited",
+"x": 1440.4635009765625,
+"y": 338.1076354980469,
+"ph": false
+},
+{
+"t": "Happy",
+"x": 1609.517333984375,
+"y": 338.1076354980469,
+"ph": false
+},
+{
+"t": "Calm",
+"x": 1440.4635009765625,
+"y": 425.3038024902344,
+"ph": false
+},
+{
+"t": "Indifferent",
+"x": 1609.517333984375,
+"y": 425.3038024902344,
+"ph": false
+},
+{
+"t": "Distracted",
+"x": 1440.4635009765625,
+"y": 512.5,
+"ph": false
+},
+{
+"t": "Overwhelmed",
+"x": 1609.517333984375,
+"y": 512.5,
+"ph": false
+},
+{
+"t": "Anxious",
+"x": 1440.4635009765625,
+"y": 599.6961669921875,
+"ph": false
+},
+{
+"t": "Irritated",
+"x": 1609.517333984375,
+"y": 599.6961669921875,
+"ph": false
+},
+{
+"t": "Tired",
+"x": 1440.4635009765625,
+"y": 686.892333984375,
+"ph": false
+},
+{
+"t": "Pressured",
+"x": 1609.517333984375,
+"y": 686.892333984375,
+"ph": false
+},
+{
+"t": "Not sure",
+"x": 1440.4635009765625,
+"y": 774.0885009765625,
+"ph": false
+}
+],
+"lab": [
+"When I look up and realise I’ve scrolled for an hour, I feel… Not filled yet.",
+"When I meant to watch one video but three have played, I feel… Not filled yet.",
+"When my phone buzzes during homework, I feel… Not filled yet.",
+"When a video ends with “Tag 3 friends who need this!”, I feel… Not filled yet.",
+"When my feed suddenly fills with one kind of video, I feel… Not filled yet."
+]
+},
+"pract": {
+"out": [
+{
+"t": "Which of these would you use, or think about using, next time?",
+"x": 657.4774169921875,
+"y": 99.65277099609375,
+"ph": false
+},
+{
+"t": "Choose all that apply.",
+"x": 657.4774169921875,
+"y": 197.52603149414062,
+"ph": false
+},
+{
+"t": "Silence notifications for a while (Do Not Disturb)",
+"x": 746.453125,
+"y": 268.70660400390625,
+"ph": false
+},
+{
+"t": "Turn off autoplay",
+"x": 1307,
+"y": 268.70660400390625,
+"ph": false
+},
+{
+"t": "Tap “Not interested”",
+"x": 746.453125,
+"y": 424.4140625,
+"ph": false
+},
+{
+"t": "Report harmful content",
+"x": 1307,
+"y": 424.4140625,
+"ph": false
+},
+{
+"t": "Set a daily screen-time limit",
+"x": 746.453125,
+"y": 580.1215209960938,
+"ph": false
+},
+{
+"t": "Turn off notifications for one app",
+"x": 1307,
+"y": 580.1215209960938,
+"ph": false
+},
+{
+"t": "Turn on Bedtime mode",
+"x": 746.453125,
+"y": 735.8289794921875,
+"ph": false
+},
+{
+"t": "I don’t usually do anything",
+"x": 1307,
+"y": 735.8289794921875,
+"ph": false
+}
+],
+"lab": [
+"Which of these would you use, or think about using, next time?"
+]
+},
+"finish": {
+"out": [
+{
+"t": "Not quite",
+"x": 881.1192016601562,
+"y": 170.8333282470703,
+"ph": false
+},
+{
+"t": "Looks like you haven’t learned this yet",
+"x": 507.9982604980469,
+"y": 242.01388549804688,
+"ph": false
+},
+{
+"t": "Post-test score: 0 out of 4.",
+"x": 516.8958129882812,
+"y": 455.5555419921875,
+"ph": false
+},
+{
+"t": "Go back to the course to look at the five designs again, then try once more.",
+"x": 516.8958129882812,
+"y": 526.736083984375,
+"ph": false
+}
+],
+"lab": []
+}
+}
+}

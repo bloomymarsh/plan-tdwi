@@ -1,0 +1,62 @@
+{
+"story1": {
+"en": "Mopi, 15, lives with his grandparents in [Udon Thani] while his parents work in [Bangkok]. Tonight he starts his homework and keeps [LINE] on for [Mae]’s voice messages.",
+"th": "โมปี้ อายุ 15 ปี อยู่กับตายายที่อุดรธานี ส่วนพ่อแม่ทำงานอยู่ที่กรุงเทพฯ คืนนี้เขาเริ่มทำการบ้าน และเปิด LINE ไว้เพื่อรอข้อความเสียงจากแม่"
+},
+"story2": {
+"en": "His phone buzzes: “Your energy is full! Play now.” Then a video app: “Your friend just posted!” He picks it up, just to check.",
+"th": "โทรศัพท์ของเขาสั่น: “พลังงานเต็มแล้ว! เล่นเลย” แล้วก็แอปวิดีโอ: “เพื่อนของคุณเพิ่งโพสต์!” เขาหยิบโทรศัพท์ขึ้นมา แค่จะเช็กดู"
+},
+"story3": {
+"en": "One quick match turns into three. It’s past 11 pm, his homework isn’t finished, and [Mae]’s voice message is buried under game alerts.",
+"th": "เกมเดียวสั้น ๆ กลายเป็นสามเกม ตอนนี้เลยห้าทุ่มแล้ว การบ้านยังไม่เสร็จ และข้อความเสียงจากแม่ก็จมอยู่ใต้การแจ้งเตือนของเกม"
+},
+"story4": {
+"en": "“Still on that phone?” [Ta] asks. Mopi sighs. He feels tired and annoyed, but he can’t say why. He only meant to check once.",
+"th": "“ยังเล่นโทรศัพท์อยู่อีกเหรอ?” ตาถาม โมปี้ถอนหายใจ เขารู้สึกเหนื่อยและหงุดหงิด แต่ก็บอกไม่ได้ว่าทำไม เขาแค่ตั้งใจจะเช็กแค่ครั้งเดียว"
+},
+"kq": {
+"en": "What happened to Mopi? A. Game and video notifications kept pulling his attention away from homework. B. Mopi wasn’t trying hard enough to stay focused on finishing his homework. C. His phone is the problem, so he should switch off every single alert it gets.",
+"th": "เกิดอะไรขึ้นกับโมปี้? ตัวเลือก A: การแจ้งเตือนจากเกมและวิดีโอคอยดึงความสนใจของเขาออกจากการบ้าน ตัวเลือก B: โมปี้พยายามไม่มากพอที่จะตั้งใจทำการบ้านให้เสร็จ ตัวเลือก C: โทรศัพท์คือตัวปัญหา เขาจึงควรปิดการแจ้งเตือนทุกอย่างให้หมด"
+},
+"kfb0": {
+"en": "Not quite. Look again at what the app did. Mopi wanted to finish his homework and hear from [Mae]. The game and video alerts kept calling him back.",
+"th": "ยังไม่ใช่ ลองดูอีกครั้งว่าแอปทำอะไร โมปี้อยากทำการบ้านให้เสร็จและรอฟังข้อความจากแม่ แต่การแจ้งเตือนจากเกมและวิดีโอคอยเรียกเขากลับไปเรื่อย ๆ"
+},
+"kfb1": {
+"en": "Almost. Look again: is every alert the problem? You spotted the alerts. But switching off every alert would also block [Mae]’s voice messages. It’s the game and video alerts that pulled him away.",
+"th": "เกือบแล้ว ลองดูอีกครั้ง: การแจ้งเตือนทุกอย่างเป็นปัญหาจริงหรือ? เราเห็นการแจ้งเตือนแล้ว แต่ถ้าปิดการแจ้งเตือนทุกอย่าง ข้อความเสียงจากแม่ก็จะเงียบไปด้วย สิ่งที่ดึงเขาออกไปคือการแจ้งเตือนจากเกมและวิดีโอ"
+},
+"kfb2": {
+"en": "That’s right! You spotted the design. Each alert was designed to get him to open the app. One “just to check” turned into a whole evening. That’s design at work, not a flaw in Mopi.",
+"th": "ถูกต้อง! เรารู้ทันการออกแบบแล้ว การแจ้งเตือนแต่ละอันถูกออกแบบมาให้เขาเปิดแอป “ขอเช็กแป๊บเดียว” ครั้งเดียวกลายเป็นทั้งค่ำ นี่คือผลของการออกแบบ ไม่ใช่ข้อบกพร่องของโมปี้"
+},
+"afeel": {
+"en": "How do these moments make you feel? Tap a sentence, then tap a feeling (or drag a feeling onto it). There are no right or wrong feelings, and you can reuse one. When I look up and realise I’ve scrolled for an hour, I feel… When I meant to watch one video but three have played, I feel… When my phone buzzes during homework, I feel… When a video ends with “Tag 3 friends who need this!”, I feel… When my feed suddenly fills with one kind of video, I feel… Feelings: Curious, Interested, Excited, Happy, Calm, Indifferent, Distracted, Overwhelmed, Anxious, Irritated, Tired, Pressured, Not sure.",
+"th": "ช่วงเวลาเหล่านี้ทำให้เรารู้สึกอย่างไร? แตะประโยค แล้วแตะความรู้สึก (หรือลากความรู้สึกไปวางบนประโยค) ความรู้สึกไม่มีถูกหรือผิด และใช้ความรู้สึกเดิมซ้ำได้ เมื่อเงยหน้าขึ้นมาแล้วรู้ตัวว่าเลื่อนฟีดไปหนึ่งชั่วโมงแล้ว ฉันรู้สึก… เมื่อตั้งใจจะดูแค่คลิปเดียว แต่เล่นไปแล้วสามคลิป ฉันรู้สึก… เมื่อโทรศัพท์สั่นตอนทำการบ้าน ฉันรู้สึก… เมื่อวิดีโอจบด้วย “แท็กเพื่อน 3 คนที่ต้องดูคลิปนี้!” ฉันรู้สึก… เมื่อฟีดของฉันเต็มไปด้วยวิดีโอแบบเดียวกันแบบกะทันหัน ฉันรู้สึก… ความรู้สึก: อยากรู้ สนใจ ตื่นเต้น มีความสุข สงบ เฉย ๆ ไม่มีสมาธิ รับไม่ไหว กังวล หงุดหงิด เหนื่อย รู้สึกกดดัน ไม่แน่ใจ"
+},
+"pract": {
+"en": "Which of these would you use, or think about using, next time? Choose all that apply. Silence notifications for a while (Do Not Disturb). Turn off autoplay. Tap “Not interested”. Report harmful content. Set a daily screen-time limit. Turn off notifications for one app. Turn on Bedtime mode. I don’t usually do anything.",
+"th": "ครั้งหน้าเราจะใช้ หรือคิดจะใช้ข้อไหนบ้าง? เลือกได้ทุกข้อที่ตรงกับเรา ปิดเสียงการแจ้งเตือนชั่วคราว (ห้ามรบกวน) ปิดการเล่นอัตโนมัติ แตะ “ไม่สนใจ” รายงานเนื้อหาที่เป็นอันตราย ตั้งเวลาหน้าจอต่อวัน ปิดการแจ้งเตือนของแอปเดียว เปิดโหมดเวลานอน ปกติไม่ได้ทำอะไร"
+},
+"fin0_0": {
+"en": "Not quite. Looks like you haven’t learned this yet. Post-test score: 0 out of 4. Go back to the course to look at the five designs again, then try once more.",
+"th": "ยังไม่ใช่ ดูเหมือนเรายังไม่ได้เรียนรู้เรื่องนี้ คะแนนแบบทดสอบหลังเรียน: 0 จาก 4 กลับไปที่บทเรียนเพื่อดูการออกแบบทั้ง 5 แบบอีกครั้ง แล้วลองทำใหม่"
+},
+"fin0_1": {
+"en": "Not quite. Looks like you haven’t learned this yet. Post-test score: 1 out of 4. Go back to the course to look at the five designs again, then try once more.",
+"th": "ยังไม่ใช่ ดูเหมือนเรายังไม่ได้เรียนรู้เรื่องนี้ คะแนนแบบทดสอบหลังเรียน: 1 จาก 4 กลับไปที่บทเรียนเพื่อดูการออกแบบทั้ง 5 แบบอีกครั้ง แล้วลองทำใหม่"
+},
+"fin0_2": {
+"en": "Not quite. Looks like you haven’t learned this yet. Post-test score: 2 out of 4. Go back to the course to look at the five designs again, then try once more.",
+"th": "ยังไม่ใช่ ดูเหมือนเรายังไม่ได้เรียนรู้เรื่องนี้ คะแนนแบบทดสอบหลังเรียน: 2 จาก 4 กลับไปที่บทเรียนเพื่อดูการออกแบบทั้ง 5 แบบอีกครั้ง แล้วลองทำใหม่"
+},
+"fin1_3": {
+"en": "Almost. You could do even better. Post-test score: 3 out of 4. You’re close. Look back at the course, or try again to raise your score.",
+"th": "เกือบแล้ว เราทำได้ดีกว่านี้อีก คะแนนแบบทดสอบหลังเรียน: 3 จาก 4 ใกล้แล้ว ลองย้อนดูบทเรียน หรือทำใหม่เพื่อเพิ่มคะแนน"
+},
+"fin2_4": {
+"en": "Great job! Good job, you’ve learned a lot!. Post-test score: 4 out of 4. You can go back to the course or finish here.",
+"th": "เยี่ยมมาก! เก่งมาก เราได้เรียนรู้อะไรเยอะเลย! คะแนนแบบทดสอบหลังเรียน: 4 จาก 4 จะกลับไปที่บทเรียน หรือจบตรงนี้ก็ได้"
+}
+}
