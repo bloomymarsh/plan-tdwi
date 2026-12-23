@@ -1,5 +1,6 @@
 """Animated autoplay card (img/f_auto_a.webp): each clip plays 2 s, then a 5-second "up next" countdown, then the next clip
-(dog -> kitten -> baby elephant -> dog). The kitten and elephant screens are ElevenLabs image edits of f_auto (anim_src/).
+(dog -> kitten -> baby elephant -> dog). The kitten and elephant screens are ElevenLabs image edits of f_auto; each animal moves
+from a 4-second ElevenLabs clip (anim_src/<name>.mp4, Seedance 2.5 Flash, start frame anim_src/<name>_up.jpg), played forward then back.
   python3 anim_auto.py"""
 import pathlib, math
 import numpy as np, cv2
@@ -39,22 +40,41 @@ def zoom(v, z):   # slow push-in so a still reads as a playing video
     M = cv2.getRotationMatrix2D((W / 2, H / 2), 0, z); return cv2.warpAffine(v, M, (W, H), borderMode=cv2.BORDER_REFLECT)
 
 
+def clip(name):
+    """Frames of anim_src/<name>.mp4 sized to the video area, or None when there is no clip."""
+    f = SRC / "anim_src" / f"{name}.mp4"
+    if not f.exists(): return None
+    cap, out = cv2.VideoCapture(str(f)), []
+    while True:
+        ok, fr = cap.read()
+        if not ok: break
+        out.append(cv2.resize(fr, (W, H), interpolation=cv2.INTER_AREA))
+    return out
+
+
+def at(frames, still, t, z):
+    if not frames: return zoom(still, z)
+    n = len(frames); i = int(t * 24) % (2 * n - 2)       # ping-pong so the loop has no jump
+    return frames[i if i < n else 2 * n - 2 - i]
+
+
 def main():
     base = cv2.cvtColor(np.asarray(Image.open(IMG / "f_auto.webp").convert("RGB")), cv2.COLOR_RGB2BGR)
-    V = [rectify(p, q) for _, p, q in CLIPS]
+    V = [rectify(p, q) for _, p, q in CLIPS]; M = [clip(n) for n, _, _ in CLIPS]
     to = cv2.getPerspectiveTransform(UP, np.float32(DOG_Q))
     mask = np.zeros((H, W), np.uint8); cv2.rectangle(mask, (2, 2), (W - 3, H - 3), 255, -1)
     mask = cv2.warpPerspective(cv2.GaussianBlur(mask, (5, 5), 0), to, base.shape[1::-1]).astype(np.float32)[..., None] / 255
     seg = PLAY + COUNT; out = []
     for c in range(len(V)):
-        cur, nxt = V[c], V[(c + 1) % len(V)]
+        cur, nxt = V[c], V[(c + 1) % len(V)]; mv, nmv = M[c], M[(c + 1) % len(V)]
+        if nmv: nxt = nmv[0]
         for f in range(int(seg * FPS)):
-            t = f / FPS; v = zoom(cur, 1 + 0.04 * t / seg)
+            t = f / FPS; v = at(mv, cur, t, 1 + 0.04 * t / seg)
             if t >= PLAY: v = overlay(v, PLAY + COUNT - t, nxt)
             out.append(v)
         for f in range(int(SWIPE * FPS)):   # next clip slides up, like the feed moving on
             k = (f + 1) / (SWIPE * FPS); k = 1 - (1 - k) ** 2; dy = int(H * k)
-            v = np.vstack([zoom(cur, 1.04), nxt])[dy:dy + H]; out.append(v)
+            v = np.vstack([at(mv, cur, seg, 1.04), nxt])[dy:dy + H]; out.append(v)
     frames = []
     for v in out:
         w = cv2.warpPerspective(v, to, base.shape[1::-1], flags=cv2.INTER_LINEAR)
