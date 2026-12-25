@@ -159,6 +159,7 @@ def main():
         if extra: s = s.replace("const IMG = {", "const IMG = {" + ", ".join(f'"{k}": "img/{k}.webp"' for k in extra) + ", ", 1)
         s, miss = idify(s, part)
         s = audio_tables(s, part)
+        s = s.replace("tr_extra.js?v=20261230", "tr_extra.js?v=20261225r1").replace("addon.js?v=20261230", "addon.js?v=20261225r1")   # new files after revision 1
         (d / "index.html").write_text(s)
         shutil.copy(ROOT / "m0/th/_src/addon.js", d / "addon.js")
         (d / "tr_extra.js").write_text(
