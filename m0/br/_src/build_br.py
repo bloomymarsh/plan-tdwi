@@ -8,9 +8,14 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "th/_src")); sys.path.insert(0, str(HERE.parents[1] / "id/_src"))
 import patch as P            # the Thailand build steps (common read-aloud fixes, layout, results, empty plan…)
 import content_br as C
+sys.path.insert(0, str(HERE.parents[1] / "_country")); import rev1 as R1
 from content_id import IDC
 
 ROOT = P.ROOT
+MYTH_ITEMS = [("Digital wellbeing simply means less screen time.", False, "Time is only one signal, and a weak one. How, why and with whom you use technology matters more, and whether it fits your values and your offline life."),
+              ("Spending hours online doesn’t automatically mean you’re addicted.", True, "A lot of use is normal at your age. A real problem means losing control, letting it push out other things that matter, and carrying on even when it clearly hurts you, for a long time."),
+              ("Strict rules and bans are all teens need to stay safe online.", False, "Rules can help, but on their own they don’t build skills or trust. Studies in many countries found teens with very strict rules had weaker digital skills, and weren’t much safer."),
+              ("Knowing your values can help you make good choices online, even when no adult is watching.", True, "Rules work while someone checks. Your values come with you into private chats, games and late nights. Teens in one study were more motivated by their values than by warnings.")]
 OUT = ROOT / "m0/br"
 from ms_generic import M
 DICT = {e: M[i] for i, e in enumerate(json.loads((HERE / "en_generic.json").read_text()))}
@@ -23,6 +28,9 @@ VT = {"Authenticity": "Keaslian Diri", "Balance": "Keseimbangan", "Connection": 
 DAYS = {"Monday": "Isnin", "Tuesday": "Selasa", "Wednesday": "Rabu", "Thursday": "Khamis", "Friday": "Jumaat"}
 DICT = {**DICT, **VT, **{f"Looks like you prioritize {e}!": f"Nampaknya kamu mengutamakan {i}!" for e, i in VT.items()}}
 DICT.update({"On " + e: "Pada hari " + i for e, i in DAYS.items()})
+DICT = R1.dict_rev(DICT, "ms")
+_lo = R1.T["lo_head"] + " " + R1.LO[0] + "."   # the hub voice-over joins the heading and the first objective
+if all(k in DICT for k in (R1.T["lo_head"], R1.LO[0])): DICT[_lo] = DICT[R1.T["lo_head"]] + " " + DICT[R1.LO[0]] + "."
 XPAT = [["^Myth or fact\\? · (\\d+) of (\\d+)$", "Mitos atau fakta? · $1 daripada $2"],
         ["^Post-test score: (\\d+) / 4$", "Markah ujian akhir: $1 / 4"],
         ["^Post-test score: (\\d+) out of 4$", "Markah ujian akhir: $1 daripada 4"],
@@ -79,6 +87,7 @@ def narr_en(part):
     N = {}
     if part == "lesson":
         for i, t in enumerate(C.LESSON_STORY): N[f"st{i + 1}"] = NB(t)
+        N.update(R1.narr_lesson(C)); N.update(R1.narr_myth(MYTH_ITEMS))
         return N
     st, K = (C.PRE_STORY, C.PRE_K) if part == "pretest" else (C.POST_STORY, C.POST_K)
     for i, t in enumerate(st): N[f"story{i + 1}"] = NB(t)
@@ -143,6 +152,11 @@ def main():
             else: __import__("PIL.Image").Image.open(src).convert("RGB").save(d / "img" / (name + ".webp"), quality=82)
         s = P.orig(part); s = P.common(s)
         s = P.lesson(s) if part == "lesson" else P.prepost(s, part == "posttest")
+        s = R1.lesson(s, C) if part == "lesson" else R1.prepost(s, part == "posttest")
+        extra = getattr(C, {"pretest": "PRE", "lesson": "LESSON", "posttest": "POST"}[part] + "_EXTRA_IMG", {})
+        for name, src in extra.items():
+            shutil.copy(HERE / "scenes" / src, d / "img" / (name + ".webp"))
+        if extra: s = s.replace("const IMG = {", "const IMG = {" + ", ".join(f'"{k}": "img/{k}.webp"' for k in extra) + ", ", 1)
         s, miss = idify(s, part)
         s = audio_tables(s, part)
         (d / "index.html").write_text(s)
