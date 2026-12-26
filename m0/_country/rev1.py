@@ -75,7 +75,7 @@ T = {  # every new or changed English line of revision 1 (screen = voice)
     "rings_b0": "How each layer shapes your digital wellbeing will be shown here.", "rings_m0": "How each layer shapes Mopi’s digital wellbeing will be shown here.",
     "me_title": "Our feelings, body, and values", "places_body": "Where you are changes how and when you use your digital tools, such as phones, laptops and tablets.",
     "ecob": "Great job! Now that you know what shapes digital wellbeing, help Mopi spot when technology helps him and when it doesn’t.",
-    "mark_t": "Support ★ or Challenge ⚠︎", "mark_q": "Which activities show how technology supports or challenges Mopi’s digital wellbeing?",
+    "mark_t": "Support ★ or Challenge ⚠️", "mk_put_star": "You put the Support symbol", "mk_put_bang": "You put the Challenge symbol", "mark_q": "Which activities show how technology supports or challenges Mopi’s digital wellbeing?",
     "mark_h1": "Pick the star symbol and put it on the circle of a card that shows support.", "mark_h2": "Pick the exclamation mark symbol and put it on the circle of a card that shows a challenge.",
     "pick_sym": "Pick a symbol",
     "why_q": "Why is knowing your values important?", "why_a": "Knowing your values helps you make good choices online, even when no adult is watching.",
@@ -110,6 +110,8 @@ def lesson(s, C):
     s = rep(s, '.hbox h2 { font-size: 34px; font-weight: 800; color: var(--P); margin: 24px 0 14px; }', '.hbox h2 { font-size: 32px; font-weight: 800; color: var(--P); margin: 14px 0 8px; }')
     s = rep(s, '.hbox p { font-size: 22px;', '.hbox p { font-size: 20px;')
     s = rep(s, '.hbox .state { position: absolute; left: 46px; bottom: 36px;', '.hbox .state { position: absolute; left: 36px; bottom: 22px;')
+    s = s.replace("</style>", ".award .gemBig { animation: gemspin var(--spin, 1.6s) steps(23) infinite; } #rings .ring:focus { outline: none !important; }</style>", 1)   # award gem keeps spinning; no box outline on clicked rings
+    s = rep(s, '"You marked it " + (marks[i] === "star" ? "★" : "!")', '(marks[i] === "star" ? ' + js(T["mk_put_star"]) + ' : ' + js(T["mk_put_bang"]) + ')')
     s = s.replace("</style>", "#planMopi .chip, #planMe .chip { top: 461px !important; height: 100px; } #planMopi .chip img, #planMe .chip img, #planMopi .chip .ph, #planMe .chip .ph { width: 76px; height: 76px; } #planMopi .day, #planMe .day { top: 596px !important; height: 306px; } #planMopi .dfull .vs, #planMe .dfull .vs { font-size: 16px; line-height: 1.28; } #planMopi .day h3, #planMe .day h3 { height: 70px; }"
                   " #planMopi .dslot, #planMe .dslot, #planMopi .dfull, #planMe .dfull { top: 80px; height: 212px; } #planMopi .dfull, #planMe .dfull { padding-top: 14px !important; } #planMopi .dfull img, #planMe .dfull img, #planMopi .dfull .ph, #planMe .dfull .ph { display: none; } #planMopi .dslot, #planMe .dslot { gap: 8px; }</style>", 1)
     s = rep(s, 'y = i < 3 ? 318 : 624;', 'y = i < 3 ? 344 : 644;')
@@ -158,30 +160,37 @@ LESSON_JS = r"""
       const w = Math.max(280, Math.min(560, 80 + hg.textContent.length * 16)); hg.style.width = w + "px"; hg.style.left = (1748 - w) + "px"; }; }
 
   /* ---- myth or fact: question and feedback screens rebuilt to the storyboard (no intro screen) ---- */
-  const pill = (n, x, y, w, h, fs) => { const b = txt("div", "abs", `left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${h / 2}px;background:var(--P);color:#fff;font-size:${fs}px;font-weight:800;display:flex;align-items:center;justify-content:center;z-index:1`, n + RT.of4);
-    b.appendChild(el("span", null, `position:absolute;right:${Math.round(w * .16)}px;bottom:-${Math.round(h * .17)}px;width:${Math.round(h * .38)}px;height:${Math.round(h * .38)}px;background:var(--P);transform:skewX(-28deg);border-radius:0 0 6px 0;z-index:-1`)); return b; };
+  // white 3D speech bubble (tail to Mopi) holding "n of 4" in purple
+  const pill = (n, x, y) => { const b = el("div", "abs", `left:${x}px;top:${y}px;width:230px;height:213px;background:center/contain no-repeat url(${IMG.bubble});z-index:2;filter:drop-shadow(0 8px 14px rgba(0,0,0,.10))`);
+    b.appendChild(txt("span", null, "position:absolute;left:0;top:0;width:100%;height:91%;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:800;color:var(--P)", n + RT.of4)); return b; };
+  // one column for title, card and buttons so every myth/fact screen keeps the same gaps
+  const col = (x, w) => el("div", "abs", `left:${x}px;top:0;width:${w}px;height:1000px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:36px`);
+  const inRow = b => { b.style.position = "relative"; b.style.left = "auto"; b.style.top = "auto"; return b; };
   MYTH.items.forEach((m, i) => { const n = i + 1, q = screens["m" + n]; q.innerHTML = ""; q.className = "screen"; q._bg = null; q._bgCss = "#9FE4F6";
     q.appendChild(img("big_mopi", "abs", "left:20px;top:290px;height:1000px"));
-    q.appendChild(pill(n, 548, 322, 212, 132, 44));
-    q.appendChild(focusable(txt("h1", "abs", "left:850px;top:330px;width:760px;text-align:center;font-size:72px;font-weight:800;color:var(--P)", RT.mf_q)));
-    q.appendChild(txt("p", "abs", "left:696px;top:430px;width:916px;min-height:216px;box-sizing:border-box;padding:30px 56px;border-radius:24px;background:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-size:44px;font-weight:700;line-height:1.4;color:var(--g1)", m.st));
-    const tf = []; [[RT.myth_b, false], [RT.fact_b, true]].forEach(([lab, v], k) => { const b = txt("button", "tfbtn", `left:${845 + k * 317}px;top:677px;width:280px;height:86px;font-size:38px`, lab); b._v = v; tf.push(b);
-      b.addEventListener("click", () => { if (mythAns[i] !== undefined) return; const ok = v === m.fact; mythAns[i] = ok; mythPick[i] = v; saveSoon(); go("mf" + n + (ok ? "ok" : "no")); }); q.appendChild(b); });
-    const sf = btn(q, 1004, 790, 300, 76, "primary", RT.see_fb, () => go("mf" + n + (mythAns[i] ? "ok" : "no")), 30); sf.style.display = "none";
+    const c = col(696, 916); q.appendChild(c);
+    const hd = el("div", null, "position:relative;width:100%"); c.appendChild(hd);   // bubble rides with the title
+    hd.appendChild(focusable(txt("h1", null, "margin:0;text-align:center;font-size:72px;font-weight:800;line-height:1.1;color:var(--P)", RT.mf_q))); hd.appendChild(pill(n, -190, -96));
+    c.appendChild(txt("p", null, "margin:0;width:100%;box-sizing:border-box;padding:34px 56px;border-radius:24px;background:#fff;text-align:center;font-size:44px;font-weight:700;line-height:1.35;color:var(--g1)", m.st));
+    const row = el("div", null, "display:flex;gap:36px;justify-content:center"); c.appendChild(row);
+    const tf = []; [[RT.myth_b, false], [RT.fact_b, true]].forEach(([lab, v]) => { const b = inRow(txt("button", "tfbtn", "width:280px;height:86px;font-size:38px", lab)); b._v = v; tf.push(b);
+      b.addEventListener("click", () => { if (mythAns[i] !== undefined) return; const ok = v === m.fact; mythAns[i] = ok; mythPick[i] = v; saveSoon(); go("mf" + n + (ok ? "ok" : "no")); }); row.appendChild(b); });
+    const sf = inRow(btn(q, 0, 0, 300, 76, "primary", RT.see_fb, () => go("mf" + n + (mythAns[i] ? "ok" : "no")), 30)); sf.style.display = "none"; c.appendChild(sf);
     const dots = el("div", "abs", "left:991px;top:952px;display:flex;gap:46px"); q.appendChild(dots);
     q._enter = () => { dots.innerHTML = ""; MYTH.items.forEach((_, k) => { dots.appendChild(el("span", null, "width:62px;height:62px;border-radius:50%;box-sizing:border-box;" +
         (k === i ? "background:#fff;border:5px solid #1EA7E8" : mythAns[k] !== undefined ? "background:#B9DCC9;border:4px solid #7FB89A" : "background:rgba(255,255,255,.75);border:4px solid #fff"))); });
       const done = mythAns[i] !== undefined; sf.style.display = done ? "flex" : "none";
       tf.forEach(b => { const me = done && b._v === mythPick[i]; b.style.background = me ? "var(--P)" : "#fff"; b.style.color = me ? "#fff" : "var(--P)"; b.style.opacity = done && !me ? ".55" : "1"; b.setAttribute("aria-pressed", me); }); };
     [true, false].forEach(ok => { const f = screens["mf" + n + (ok ? "ok" : "no")]; f.innerHTML = ""; f.className = "screen"; f._bg = null; f._bgCss = ok ? "#E2F2DA" : "#F0E5F4";
-      f.appendChild(img("big_mopi", "abs", "left:20px;top:280px;height:1000px"));
-      f.appendChild(pill(n, 490, 320, 208, 148, 44));
-      const head = RT[(m.fact ? "fact" : "myth") + (ok ? "_ok" : "_no")];
-      f.appendChild(focusable(txt("h1", "abs", "left:740px;top:250px;width:1060px;text-align:center;white-space:pre-line;font-size:72px;font-weight:800;line-height:1.5;color:var(--P)", head)));
-      const card = txt("p", "abs", "left:634px;top:500px;width:1130px;box-sizing:border-box;padding:46px 62px;border-radius:24px;background:#fff;font-size:36px;font-weight:600;line-height:1.5;color:var(--g1)", m.body); f.appendChild(card);
-      const bb = btn(f, 972, 960, 214, 76, "outline back", "Back", () => go("m" + n), 32);
-      const nb2 = btn(f, 1216, 960, 214, 76, "primary", "Next", () => go(n < MYTH.items.length ? "m" + (n + 1) : "mythSum"), 32);
-      f._enter = () => { const y = Math.max(960, card.offsetTop + card.offsetHeight + 60); const t = Math.min(y, 990) + "px"; bb.style.top = t; nb2.style.top = t; }; }); });
+      f.appendChild(img(ok ? "mopi_happy" : "big_mopi", "abs", "left:20px;top:280px;height:1000px"));   // correct answers get a happy Mopi
+      const c2 = col(634, 1130); f.appendChild(c2);
+      const hd2 = el("div", null, "position:relative;width:100%"); c2.appendChild(hd2);
+      hd2.appendChild(focusable(txt("h1", null, "margin:0;text-align:center;white-space:pre-line;font-size:72px;font-weight:800;line-height:1.25;color:var(--P)", RT[(m.fact ? "fact" : "myth") + (ok ? "_ok" : "_no")]))); hd2.appendChild(pill(n, -190, -40));
+      c2.appendChild(txt("p", null, "margin:0;width:100%;box-sizing:border-box;padding:40px 60px;border-radius:24px;background:#fff;font-size:36px;font-weight:600;line-height:1.5;color:var(--g1)", m.body));
+      const r2 = el("div", null, "display:flex;gap:30px;justify-content:center"); c2.appendChild(r2);
+      r2.appendChild(inRow(btn(f, 0, 0, 214, 76, "outline back", "Back", () => go("m" + n), 32)));
+      r2.appendChild(inRow(btn(f, 0, 0, 214, 76, "primary", "Next", () => go(n < MYTH.items.length ? "m" + (n + 1) : "mythSum"), 32)));
+      }); });
 
   /* ---- story: Back from part 1 goes to the introduction ---- */
 
@@ -244,9 +253,20 @@ LESSON_JS = r"""
     s.querySelectorAll(".narr, .ntext, .btn").forEach(e => e.style.zIndex = 5); }
 
   /* ---- support or challenge: the question, then one line for each symbol ---- */
-  { const s = screens.mark; const p = s.querySelector(":scope > p.abs"); p.textContent = ""; p.style.top = "92px";
-    p.appendChild(txt("span", null, "display:block;font-size:27px;font-weight:800;color:var(--g1);margin-bottom:10px", RT.mark_q));
-    p.appendChild(txt("span", null, "display:block", RT.mark_h1)); p.appendChild(txt("span", null, "display:block", RT.mark_h2)); }
+  /* ---- support or challenge: layout as designed (title, question, hints, symbol pill, wide 3x2 cards, buttons centred) ---- */
+  { const s = screens.mark; const p = s.querySelector(":scope > p.abs"); p.textContent = ""; p.style.top = "222px";
+    s.querySelector(":scope > h1").style.cssText += ";top:146px;font-size:46px";
+    p.appendChild(txt("span", null, "display:block;font-size:30px;font-weight:800;color:var(--g1);margin-bottom:30px", RT.mark_q));
+    p.appendChild(txt("span", null, "display:block;font-size:22px", RT.mark_h1)); p.appendChild(txt("span", null, "display:block;font-size:22px", RT.mark_h2));
+    const bg = [...s.children].find(e => e.style.borderRadius === "52px"); bg.style.cssText += ";left:566px;top:392px;width:788px;height:96px;border-radius:48px";
+    bg.nextElementSibling.style.cssText += ";left:600px;top:426px";
+    s.querySelectorAll(".mpick").forEach((b, k) => { b.style.cssText += `;left:${k ? 1072 : 820}px;top:404px;width:${k ? 264 : 230}px;height:72px`; });
+    s.querySelectorAll(".mcard").forEach((d, i) => { d.style.cssText += `;left:${[144, 698, 1250][i % 3]}px;top:${i < 3 ? 532 : 734}px;width:526px;height:188px;border-radius:24px`;
+      d.children[0].style.cssText += ";left:32px;top:51px;width:86px;height:86px";
+      d.children[1].style.cssText += ";left:146px;top:0;width:350px;height:188px;font-size:29px;font-weight:700;line-height:1.3"; });
+    const ck = prim("mark"); ck.style.cssText += ";left:876px;top:966px;width:412px;height:78px";
+    const bk = s.querySelector(":scope > .btn.back"); if (bk) bk.style.cssText += ";left:632px;top:966px;width:214px;height:78px";
+    const pp = s.querySelector(".pop"); if (pp) pp.style.width = "1480px"; }
 
   /* ---- Mopi wonders about his values; why values matter ---- */
   { const s = screen("mopiVals", null, "Mopi’s values"); s._bgImg = IMG.vals; const ov = el("div", "ov", "inset:0"); ov.setAttribute("aria-hidden", "true"); s.appendChild(ov);

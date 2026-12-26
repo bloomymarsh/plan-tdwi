@@ -50,7 +50,7 @@ LESSON_ALT = [
 ]
 LESSON_IMG = {"st1": "lesson_st1.png", "st2": "lesson_st2.png", "st3": "lesson_st3.png",
               "st4": "lesson_st4.png", "st5": "m0/th/lesson/img/st5.webp", "vals": "lesson_vals.png", "plans": "lesson_plan.png", "ecob": "grad_bg.png"}
-LESSON_EXTRA_IMG = {"clock": "clock.webp", "ic3_heart": "ic3_heart.webp", "ic3_mag": "ic3_mag.webp", "ic3_compass": "ic3_compass.webp",
+LESSON_EXTRA_IMG = {"clock": "clock3d.webp", "mopi_happy": "mopi_happy.webp", "bubble": "bubble.webp", "ic3_heart": "ic3_heart.webp", "ic3_mag": "ic3_mag.webp", "ic3_compass": "ic3_compass.webp",
                     "why_vals": "why_vals.webp", "duo_fist": "duo_fist.webp", "web_bg": "web_bg.webp", "mopi_cross": "mopi_cross.webp"}
 LESSON_BRIDGE_ALT = None
 RINGS_MOPI = {
@@ -131,7 +131,7 @@ PRE_OV = r'''[
 LESSON_OV = r'''[
     ov => { ov.appendChild(D(txt("div", "tagname", "left:960px;top:84px", "📍 Bandar Seri Begawan, Brunei"), .1)); },
     () => {},
-    ov => { const ck = D(el("img", null, "position:absolute;left:423px;top:103px;width:262px;height:262px;filter:drop-shadow(0 10px 20px rgba(0,0,0,.35)) brightness(.82)"), .3); ck.src = IMG.clock; ck.alt = ""; ov.appendChild(ck); },
+    ov => { const ck = D(el("img", null, "position:absolute;left:380px;top:96px;width:240px;height:240px;filter:drop-shadow(0 12px 18px rgba(0,0,0,.4)) brightness(.86)"), .3); ck.src = IMG.clock; ck.alt = ""; ov.appendChild(ck); },
     () => {},
     () => {}
   ]'''
@@ -193,7 +193,7 @@ MS = {
     "In Mopi’s case, he feels happy when he watches football clips and calls his cousin, and he feels lazy and tired after late-night scrolling.": "Dalam kes Mopi, dia berasa gembira apabila menonton klip bola sepak dan menelefon sepupunya, dan dia berasa malas serta letih selepas menatal hingga lewat malam.",
     "In Mopi’s case, there are phone limits at school and at home, but nobody talks about how he uses it.": "Dalam kes Mopi, ada had penggunaan telefon di sekolah dan di rumah, tetapi tiada sesiapa yang bercakap tentang cara dia menggunakannya.",
     "Great job! Now that you know what shapes digital wellbeing, help Mopi spot when technology helps him and when it doesn’t.": "Syabas! Sekarang kamu tahu apa yang membentuk kesejahteraan digital, bantu Mopi mengenal pasti bila teknologi membantunya dan bila tidak.",
-    "Support ★ or Challenge ⚠︎": "Sokongan ★ atau Cabaran ⚠︎",
+    "Support ★ or Challenge ⚠️": "Sokongan ★ atau Cabaran ⚠️", "You put the Support symbol": "Kamu letak simbol Sokongan", "You put the Challenge symbol": "Kamu letak simbol Cabaran",
     "Which activities show how technology supports or challenges Mopi’s digital wellbeing?": "Aktiviti manakah yang menunjukkan bagaimana teknologi menyokong atau mencabar kesejahteraan digital Mopi?",
     "Pick the star symbol and put it on the circle of a card that shows support.": "Pilih simbol bintang dan letakkannya pada bulatan kad yang menunjukkan sokongan.",
     "Pick the exclamation mark symbol and put it on the circle of a card that shows a challenge.": "Pilih simbol tanda seru dan letakkannya pada bulatan kad yang menunjukkan cabaran.",
