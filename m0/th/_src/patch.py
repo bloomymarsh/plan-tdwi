@@ -2,7 +2,7 @@
 Reads each index.html from git (commit 2b3a28b, the untouched builds) so it can be re-run safely.
 Run from m0/th:  python3 _src/patch.py
 """
-import subprocess, shutil, json, pathlib
+import subprocess, shutil, json, pathlib, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]   # repo root
 BASE = "2b3a28b"
@@ -377,11 +377,46 @@ PAT = [["^Myth or fact\\? · (\\d+) of (\\d+)$", "เรื่องจริง
        ["^(\\d+) of (\\d+) chosen$", "เลือกแล้ว $1 จาก $2"],
        ["^Total diamonds: (\\d+)$", "เพชรทั้งหมด $1 เม็ด"]]
 
+def rev1(s, part):
+    """Revision 1 of the M0 web objects (m0/_country/rev1.py), with Thai for the new lines; returns the page and the extra Thai lines."""
+    import re as _re
+    sys.path.insert(0, str(ROOT / "m0/_country")); sys.path.insert(0, str(ROOT / "m0/th/_src"))
+    import rev1 as R1, rev1_tr as R1T, content_th as CT
+    i = s.index("const RD = ") + 11; R, j = json.JSONDecoder().raw_decode(s[i:])
+    D = dict(R["tr"])
+    for f in ("tr_extra_shared.json", f"tr_extra_{part}.json"):
+        x = ROOT / "m0/th/_src" / f
+        if x.exists(): D.update(json.loads(x.read_text()))
+    D.update({"fun facts": "เรื่องน่ารู้", "why?": "ทำไม?", "myth or fact?": "เรื่องจริงหรือความเชื่อผิด ๆ?"})
+    box = {"Fun Facts": D["fun facts"], "Why?": D["why?"], "Myth or Fact?": D["myth or fact?"]}
+    rev = R1T.lines("th", box); rev.update(CT.TH)
+    s = R1.lesson(s, CT) if part == "lesson" else R1.prepost(s, part == "posttest")
+    if part == "lesson":
+        s = R1.add_images(s, ROOT / "m0/th/lesson")
+        nrm = lambda t: _re.sub(r"[\s.!?…:;,]+$", "", _re.sub(r"\s+", " ", t).strip()).lower()
+        DN = {nrm(k): v for k, v in {**D, **rev}.items()}
+        def to_th(t):
+            if nrm(t) in DN: return DN[nrm(t)]
+            parts = [x.strip() for x in _re.sub(r'([.!?…]["”’)]*)\s+', "\\1\x01", _re.sub(r"\s+", " ", t).strip()).split("\x01") if x.strip()]
+            out = [DN.get(nrm(x)) for x in parts]
+            return " ".join(out) if all(out) else None
+        i = s.index("const NARR = ") + 13; N, j = json.JSONDecoder().raw_decode(s[i:])
+        new = {**R1.narr_lesson(CT), **R1.narr_myth(R1.MYTH_ITEMS)}
+        for k, t in new.items():
+            n = N.setdefault(k, {})
+            if n.get("en") != t: n["en"] = t; n["th"] = to_th(t) or t
+        s = s[:i] + json.dumps(N, ensure_ascii=False) + s[i + j:]
+        print("  thai voice-over lines without Thai:", [k for k in new if N[k]["th"] == N[k]["en"]])
+    s = s.replace("tr_extra.js?v=20261230", "tr_extra.js?v=20261226r3").replace("addon.js?v=20261230", "addon.js?v=20261226r3")
+    return s, rev
+
+
 def main():
   for part in ("pretest", "lesson", "posttest"):
       s = orig(part)
       s = common(s)
       s = lesson(s) if part == "lesson" else prepost(s, part == "posttest")
+      s, rev = rev1(s, part)
       s = audio_tables(s, part)
       (ROOT / "m0/th" / part / "index.html").write_text(s)
       shutil.copy(ROOT / "m0/th/_src/addon.js", ROOT / "m0/th" / part / "addon.js")
@@ -397,6 +432,7 @@ def main():
       shared = ROOT / "m0/th/_src/tr_extra_shared.json"
       if shared.exists():
           extra = {**json.loads(shared.read_text()), **extra}
+      extra.update(rev)
       (ROOT / "m0/th" / part / "tr_extra.js").write_text(
           "/* Thai for on-screen text that has no line in the recorded translation table. Native review needed. */\n"
           "window.TDWI_EXTRA = " + json.dumps(extra, ensure_ascii=False, indent=0) + ";\n"

@@ -7,6 +7,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "th/_src"))
 import patch as P            # the Thailand build steps (common read-aloud fixes, layout, results, empty plan…)
 import content_id as C
+sys.path.insert(0, str(HERE.parents[1] / "_country")); import rev1 as R1, rev1_tr as R1T
 
 ROOT = P.ROOT
 OUT = ROOT / "m0/id"
@@ -17,6 +18,7 @@ VT = {"Authenticity": "Keaslian Diri", "Balance": "Keseimbangan", "Connection": 
       "Spirituality": "Spiritualitas"}
 DICT = {**DICT, **VT, **{f"Looks like you prioritize {e}!": f"Sepertinya kamu mengutamakan {i}!" for e, i in VT.items()}}
 DICT.update({"On " + e: "Pada hari " + i for e, i in [("Monday", "Senin"), ("Tuesday", "Selasa"), ("Wednesday", "Rabu"), ("Thursday", "Kamis"), ("Friday", "Jumat")]})
+DICT.update(R1T.lines("id", DICT)); DICT.update(C.REV_ID); DICT = R1.dict_rev(DICT, "id")   # revision 1
 XPAT = [["^Myth or fact\\? · (\\d+) of (\\d+)$", "Mitos atau fakta? · $1 dari $2"],
         ["^Post-test score: (\\d+) / 4$", "Skor tes akhir: $1 / 4"],
         ["^Post-test score: (\\d+) out of 4$", "Skor tes akhir: $1 dari 4"],
@@ -73,6 +75,7 @@ def narr_en(part):
     N = {}
     if part == "lesson":
         for i, t in enumerate(C.LESSON_STORY): N[f"st{i + 1}"] = NB(t)
+        N.update(R1.narr_lesson(C)); N.update(R1.narr_myth(R1.MYTH_ITEMS))
         return N
     st, K = (C.PRE_STORY, C.PRE_K) if part == "pretest" else (C.POST_STORY, C.POST_K)
     for i, t in enumerate(st): N[f"story{i + 1}"] = NB(t)
@@ -131,7 +134,10 @@ def main():
             for k in narr_en(part): (d / "audio/en" / f"{k}.mp3").unlink(missing_ok=True)   # Thai-story recordings no longer match
         s = P.orig(part); s = P.common(s)
         s = P.lesson(s) if part == "lesson" else P.prepost(s, part == "posttest")
+        s = R1.lesson(s, C) if part == "lesson" else R1.prepost(s, part == "posttest")
+        if part == "lesson": s = R1.add_images(s, d)
         s, miss = idify(s, part)
+        s = s.replace("tr_extra.js?v=20261230", "tr_extra.js?v=20261226r3").replace("addon.js?v=20261230", "addon.js?v=20261226r3")
         s = audio_tables(s, part)
         (d / "index.html").write_text(s)
         shutil.copy(ROOT / "m0/th/_src/addon.js", d / "addon.js")

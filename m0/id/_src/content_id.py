@@ -125,3 +125,22 @@ POST_OV = r'''[
     ov => { IDT(ov, 1180, 60, 700, .4, "“It’s only a game.”");
             IDC(ov, 1240, 290, 620, 1.8, [{ av: "av_shone", who: "Raka", msg: "Cheap diamonds! 👉 link", bg: "#FFEBEE" }, { av: "av_bank2", who: "Dimas", msg: "Cheap diamonds! 👉 link", bg: "#FFEBEE" }]); }
   ]'''
+
+
+# revision 1 (ID draft from the agreed story; needs review by the ID lead and the Indonesia country team)
+WEB_NOTES = {
+    "school": "Sari needs the phone to finish her homework.",
+    "people": "He video-calls Ayah every Sunday and plans activities with his mosque youth group.",
+    "rules": "There’s no family agreement on phone turns or data, and Mopi stays quiet instead of asking for one.",
+    "phone": "Tutorials teach him motorbike repair, but short videos play one after another at night.",
+    "home": "In the village, the whole family shares one phone and one data plan.",
+}
+VALS_THOUGHTS = ["“I feel happy when I call Ayah.”", "“I feel guilty when the data runs out.”"]
+REV_ID = dict(zip(list(WEB_NOTES.values()) + VALS_THOUGHTS, [
+    "Sari butuh HP untuk menyelesaikan PR-nya.",
+    "Dia video call dengan Ayah setiap Minggu dan merencanakan kegiatan bersama remaja masjid.",
+    "Tidak ada kesepakatan keluarga soal giliran HP atau kuota, dan Mopi diam saja alih-alih memintanya.",
+    "Tutorial mengajarinya memperbaiki motor, tapi video pendek terus berputar satu demi satu di malam hari.",
+    "Di desa, seluruh keluarga berbagi satu HP dan satu paket data.",
+    "“Aku senang saat menelepon Ayah.”",
+    "“Aku merasa bersalah saat kuotanya habis.”"]))

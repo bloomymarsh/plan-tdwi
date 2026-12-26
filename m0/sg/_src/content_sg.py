@@ -320,3 +320,32 @@ LOCAL = {"ms": MS, "zh": ZH}
 VO_QUOTES = {"posttest": {"story4": ["am_puck", 0.98]}}
 # Two second languages: each has its own build (m0/sg/ms, m0/sg/zh); the language menus link to the other one.
 SIBLINGS = {"ms": ("Bahasa Melayu", "../ms/"), "zh": ("华文", "../zh/")}
+
+
+# revision 1 (ID draft from the agreed story; needs review by the ID lead and the country team)
+WEB_NOTES = {
+    "school": "At 13, Mopi still lives by the phone rules the adults around him set.",
+    "people": "His father works long hours, and his sister laughs along when Mopi speaks up.",
+    "rules": "The family’s phones-away rule applies to the kids, but not to their father.",
+    "phone": "His father’s work chats keep buzzing late into the night, even at dinner.",
+    "home": "The dinner table is where the family is meant to talk, and where the phones come out."
+}
+VALS_THOUGHTS = ["“I like it when we talk at dinner.”", "“I feel annoyed when rules aren’t fair.”"]
+LOCAL.setdefault('ms', {}).update({
+    "At 13, Mopi still lives by the phone rules the adults around him set.": "Pada usia 13 tahun, Mopi masih mengikut peraturan telefon yang ditetapkan oleh orang dewasa di sekelilingnya.",
+    "His father works long hours, and his sister laughs along when Mopi speaks up.": "Ayahnya bekerja berjam-jam lamanya, dan kakaknya ikut ketawa apabila Mopi bersuara.",
+    "The family’s phones-away rule applies to the kids, but not to their father.": "Peraturan simpan telefon keluarga itu terpakai untuk anak-anak, tetapi tidak untuk ayah mereka.",
+    "His father’s work chats keep buzzing late into the night, even at dinner.": "Sembang kerja ayahnya terus berbunyi hingga lewat malam, malah semasa makan malam.",
+    "The dinner table is where the family is meant to talk, and where the phones come out.": "Meja makan malam sepatutnya tempat keluarga berbual, tetapi di situlah telefon dikeluarkan.",
+    "“I like it when we talk at dinner.”": "“Aku suka bila kami berbual semasa makan malam.”",
+    "“I feel annoyed when rules aren’t fair.”": "“Aku rasa geram bila peraturan tidak adil.”"
+})
+LOCAL.setdefault('zh', {}).update({
+    "At 13, Mopi still lives by the phone rules the adults around him set.": "Mopi 才 13 岁，还得遵守身边大人定下的手机规矩。",
+    "His father works long hours, and his sister laughs along when Mopi speaks up.": "他的爸爸工作时间很长，Mopi 开口说话时，姐姐也跟着笑。",
+    "The family’s phones-away rule applies to the kids, but not to their father.": "家里“收起手机”的规矩只管孩子，不管爸爸。",
+    "His father’s work chats keep buzzing late into the night, even at dinner.": "爸爸的工作群聊到深夜还在响，连吃晚饭时也一样。",
+    "The dinner table is where the family is meant to talk, and where the phones come out.": "饭桌本来是一家人聊天的地方，手机却总在那里拿出来。",
+    "“I like it when we talk at dinner.”": "“我喜欢我们在晚饭时聊天。”",
+    "“I feel annoyed when rules aren’t fair.”": "“规矩不公平时，我会觉得很烦。”"
+})

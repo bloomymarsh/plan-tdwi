@@ -13,6 +13,7 @@ M0 = HERE.parent
 sys.path[:0] = [str(M0 / "th/_src"), str(M0 / "id/_src"), str(HERE)]
 import patch as P
 from content_id import IDC
+import rev1 as R1, rev1_tr as R1T
 
 CC, LANG = sys.argv[1], sys.argv[2]
 SUB = sys.argv[3] if len(sys.argv) > 3 else ""
@@ -32,6 +33,8 @@ DICT.update({NB(k): NB(v) for k, v in LOC.items() if "[" in k})
 DICT.update(L.VT)
 DICT.update({f"Looks like you prioritize {e}!": L.LOOKS.format(v=i) for e, i in L.VT.items()})
 DICT.update({"On " + e: L.ON_DAY.format(d=i) for e, i in L.DAYS.items()})
+DICT.update(R1T.lines(LANG, DICT))   # revision 1 lines (hub, myth/fact, new screens); story lines come from LOCAL
+DICT = R1.dict_rev(DICT, LANG)
 for i in (1, 2, 3):   # three-slide stories: "Story, part 1 of 3" from the "of 4" line
     t = DICT[f"Story, part {i} of 4"]; k = t.rfind("4"); DICT[f"Story, part {i} of 3"] = t[:k] + "3" + t[k + 1:]
 
@@ -63,6 +66,7 @@ def narr_en(part):
     N = {}
     if part == "lesson":
         for i, t in enumerate(C.LESSON_STORY): N[f"st{i + 1}"] = NB(t)
+        N.update(R1.narr_lesson(C)); N.update(R1.narr_myth(R1.MYTH_ITEMS))
         return N
     st, K = (C.PRE_STORY, C.PRE_K) if part == "pretest" else (C.POST_STORY, C.POST_K)
     for i, t in enumerate(st): N[f"story{i + 1}"] = NB(t)
@@ -94,7 +98,6 @@ def localize(s, part):
             s = P.rep(s, "overlays[i](ov);", "overlays[i === NS ? 4 : i](ov);")
             s = P.rep(s, 'go(i === 0 ? "hub" : i === 4 ? "mark" : storyIds[i - 1])', 'go(i === 0 ? "hub" : i === NS ? "mark" : storyIds[i - 1])')
             s = P.rep(s, 'go(i < 3 ? storyIds[i + 1] : i === 3 ? "web" : "pickMopi")', 'go(i < NS - 1 ? storyIds[i + 1] : i === NS - 1 ? "web" : "pickMopi")')
-            s = P.rep(s, '["web", "st4", 170]', '["web", "st3", 170]')
             s = s.replace('"st3", "st4", "web"', '"st3", "web"').replace('"st3", "st4", "st5"', '"st3", "st5"')
     s = P.rep(s, 'DT = { Monday: "วันจันทร์", Tuesday: "วันอังคาร", Wednesday: "วันพุธ", Thursday: "วันพฤหัสบดี", Friday: "วันศุกร์" };',
               "DT = " + js(L.DAYS) + ";")
@@ -146,7 +149,10 @@ def main():
             else: __import__("PIL.Image").Image.open(src).convert("RGB").save(d / "img" / (name + ".webp"), quality=82)
         s = P.orig(part); s = P.common(s)
         s = P.lesson(s) if part == "lesson" else P.prepost(s, part == "posttest")
+        s = R1.lesson(s, C) if part == "lesson" else R1.prepost(s, part == "posttest")
+        if part == "lesson": s = R1.add_images(s, d)
         s, miss = localize(s, part)
+        s = s.replace("tr_extra.js?v=20261230", "tr_extra.js?v=20261226r3").replace("addon.js?v=20261230", "addon.js?v=20261226r3")   # new files after revision 1
         s = audio_tables(s, part)
         if hasattr(L, "FONT"):   # script font for the second language (subset Noto, OFL), used only for its unicode range
             shutil.copy(HERE / "fonts" / L.FONT[0], d / "fonts" / L.FONT[0])

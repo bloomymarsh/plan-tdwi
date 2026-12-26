@@ -223,3 +223,23 @@ MY = {
 }
 LOCAL = {"my": MY}
 VO_QUOTES = {"pretest": {"story4": ["af_sky", 0.98]}, "posttest": {"story4": ["am_puck", 0.98]}}
+
+
+# revision 1 (ID draft from the agreed story; needs review by the ID lead and the country team)
+WEB_NOTES = {
+    "school": "His teacher takes his phone for the day after he falls asleep in class.",
+    "people": "He plays guitar for his grandmother, his classmates message late, and his brother tells him to mute the group.",
+    "rules": "No one has agreed when the class chat goes quiet at night.",
+    "phone": "Online videos teach him guitar, but the class group chat keeps buzzing until late.",
+    "home": "At night, his phone sits on his pillow, so every buzz wakes him."
+}
+VALS_THOUGHTS = ["“I feel happy when I play guitar for my grandmother.”", "“I feel sleepy in morning class.”"]
+LOCAL.setdefault('my', {}).update({
+    "His teacher takes his phone for the day after he falls asleep in class.": "အတန်းထဲမှာ အိပ်ပျော်သွားလို့ ဆရာက သူ့ဖုန်းကို တစ်နေ့လုံး သိမ်းထားတယ်။",
+    "He plays guitar for his grandmother, his classmates message late, and his brother tells him to mute the group.": "သူက အဖွားအတွက် ဂီတာတီးပေးတယ်၊ အတန်းဖော်တွေက ညနက်အထိ မက်ဆေ့ချ်ပို့တယ်၊ အစ်ကိုက group ကို mute လုပ်လိုက်ဖို့ ပြောတယ်။",
+    "No one has agreed when the class chat goes quiet at night.": "ညဘက် အတန်း chat ဘယ်အချိန် ငြိမ်သွားမလဲဆိုတာ ဘယ်သူမှ သဘောမတူညီရသေးဘူး။",
+    "Online videos teach him guitar, but the class group chat keeps buzzing until late.": "အွန်လိုင်းဗီဒီယိုတွေက ဂီတာ သင်ပေးတယ်၊ ဒါပေမဲ့ အတန်း group chat က ညနက်အထိ မြည်နေတယ်။",
+    "At night, his phone sits on his pillow, so every buzz wakes him.": "ညဘက် သူ့ဖုန်းက ခေါင်းအုံးပေါ်မှာ ရှိနေလို့ မြည်တိုင်း နိုးလာတယ်။",
+    "“I feel happy when I play guitar for my grandmother.”": "“အဖွားအတွက် ဂီတာတီးပေးရရင် ပျော်တယ်။”",
+    "“I feel sleepy in morning class.”": "“မနက်အတန်းမှာ အိပ်ငိုက်နေတယ်။”"
+})

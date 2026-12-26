@@ -33,7 +33,7 @@ def prepost(s, post):
 
 
 # second-language lines derived from existing ones (rank-1 message wording, shorter Connection statement)
-CONN_L2 = {"ms": "Aku membina hubungan rapat dengan kawan dan keluarga"}
+from rev1_tr import CONN_L2
 
 
 def dict_rev(D, lang):
@@ -42,7 +42,7 @@ def dict_rev(D, lang):
     for k, v in list(D.items()):
         if "” first." in k: D[k.replace("” first.", "” in the first rank.")] = v
     if old and new:
-        o = old.rstrip(".")
+        o = old.rstrip(".。။")
         for k, v in list(D.items()):
             if CONN_OLD in k and o in v: D[k.replace(CONN_OLD, CONN_NEW)] = v.replace(o, new)
     return D
@@ -110,7 +110,7 @@ def lesson(s, C):
     s = rep(s, '.hbox h2 { font-size: 34px; font-weight: 800; color: var(--P); margin: 24px 0 14px; }', '.hbox h2 { font-size: 32px; font-weight: 800; color: var(--P); margin: 14px 0 8px; }')
     s = rep(s, '.hbox p { font-size: 22px;', '.hbox p { font-size: 20px;')
     s = rep(s, '.hbox .state { position: absolute; left: 46px; bottom: 36px;', '.hbox .state { position: absolute; left: 36px; bottom: 22px;')
-    s = s.replace("</style>", ".award .gemBig { animation: gemspin var(--spin, 1.6s) steps(23) infinite; } #rings .ring:focus { outline: none !important; }</style>", 1)   # award gem keeps spinning; no box outline on clicked rings
+    s = s.replace("</style>", ".award .gemBig { animation: gemspin var(--spin, 1.6s) steps(23) infinite; } #rings .ring:focus { outline: none !important; } html[lang=my] .revlo, html[lang=lo] .revlo, html[lang=th] .revlo { line-height: 1.55 !important; }</style>", 1)   # award gem keeps spinning; no box outline on clicked rings
     s = rep(s, '"You marked it " + (marks[i] === "star" ? "★" : "!")', '(marks[i] === "star" ? ' + js(T["mk_put_star"]) + ' : ' + js(T["mk_put_bang"]) + ')')
     s = s.replace("</style>", "#planMopi .chip, #planMe .chip { top: 461px !important; height: 100px; } #planMopi .chip img, #planMe .chip img, #planMopi .chip .ph, #planMe .chip .ph { width: 76px; height: 76px; } #planMopi .day, #planMe .day { top: 596px !important; height: 306px; } #planMopi .dfull .vs, #planMe .dfull .vs { font-size: 16px; line-height: 1.28; } #planMopi .day h3, #planMe .day h3 { height: 70px; }"
                   " #planMopi .dslot, #planMe .dslot, #planMopi .dfull, #planMe .dfull { top: 80px; height: 212px; } #planMopi .dfull, #planMe .dfull { padding-top: 14px !important; } #planMopi .dfull img, #planMe .dfull img, #planMopi .dfull .ph, #planMe .dfull .ph { display: none; } #planMopi .dslot, #planMe .dslot { gap: 8px; }</style>", 1)
@@ -132,7 +132,8 @@ def lesson(s, C):
     s = rep(s, '["web", "st4", 170], ', '')
     s = rep(s, '["mark", "rings", 230, 1], ["pickMopi", "st5", 200], ["planMopi", "pickMopi", 200], ["compass", "planMopi"],',
             '["mark", "ecoBridge", 230, 1], ["pickMopi", "valuesWhy", 200], ["planMopi", "planStory", 200],')
-    cfg = {"T": T, "LO": LO, "WEB": C.WEB_NOTES, "VT": C.VALS_THOUGHTS, "VN": C.VALS_NARR, "PC": C.PLANS_CHIP, "PN": C.PLANS_NARR, "RM": C.RINGS_MOPI}
+    cfg = {"T": T, "LO": LO, "WEB": C.WEB_NOTES, "VT": vals_thoughts(C), "VN": getattr(C, "VALS_NARR", VALS_NARR), "PC": getattr(C, "PLANS_CHIP", PLANS_CHIP),
+           "PN": getattr(C, "PLANS_NARR", PLANS_NARR), "RM": getattr(C, "RINGS_MOPI", {})}
     s = rep(s, "\n  // c = the primary was centred in its container", "\n  const RV = " + js(cfg) + ";\n" + LESSON_JS + "\n  // c = the primary was centred in its container")
     return s
 
@@ -146,23 +147,37 @@ LESSON_JS = r"""
   const prim = id => [...screens[id].querySelectorAll(":scope > .btn.primary")].pop();
   const INTRO = /^(hub|ff|why\d|m\d|mf\d(ok|no)|mythSum)$/;
   const ctEl = document.getElementById("ctitle");
-  const go0 = go; go = id => { if (id === "mythIntro") id = "m1"; if (id === "st5") id = "mopiVals"; go0(id); ctEl.textContent = COURSE_TITLE + (INTRO.test(id) ? " " + RT.intro : ""); };
+  // longer languages: shrink a text box's type until it fits its space (runs on screen entry and when the language changes)
+  const FITS = [];
+  const fitNow = ([e, mw, mh, min, pre]) => { if (!e.offsetParent) return; let f = e._fs || (e._fs = parseFloat(e.style.fontSize) || parseFloat(getComputedStyle(e).fontSize)); e.style.fontSize = f + "px";
+    if (pre) mw = pre(e);
+    const wide = () => { if (!mw) return false; const r = document.createRange(); r.selectNodeContents(e); const k = e.getBoundingClientRect().width / e.offsetWidth || 1, cs = getComputedStyle(e);
+      return e.scrollWidth > mw + 1 || r.getBoundingClientRect().width / k > mw - 2 * Math.max(parseFloat(cs.paddingLeft), /btn/.test(e.className) ? e.offsetHeight * .35 : 0) + 1; };   // pill buttons keep room at their round ends   // centred content can overflow on both sides
+    while (f > min && (wide() || (mh && e.scrollHeight > mh + 1))) { f -= 1; e.style.fontSize = f + "px"; } };
+  // a pill button first grows (up to half again its width; Back buttons grow to the left), then its type shrinks if still needed
+  const growBtn = b => { const w0 = b._w0 || (b._w0 = parseFloat(b.style.width)); if (b._l0 === undefined) b._l0 = b.style.left; b.style.width = w0 + "px"; b.style.left = b._l0;
+    const r = document.createRange(); r.selectNodeContents(b); const k = b.getBoundingClientRect().width / b.offsetWidth || 1, need = r.getBoundingClientRect().width / k + b.offsetHeight * .75;
+    if (need > w0) { const w = Math.min(need, w0 * 1.5); b.style.width = w + "px"; if (b.classList.contains("back") && /px$/.test(b._l0)) b.style.left = (parseFloat(b._l0) - (w - w0)) + "px"; }
+    return parseFloat(b.style.width); };
+  const fitT = (e, mw, mh, min, pre) => { const it = [e, mw, mh, min || 16, pre]; FITS.push(it); new MutationObserver(() => fitNow(it)).observe(e, { childList: true, characterData: true, subtree: true }); return e; };
+  const go0 = go; go = id => { if (id === "mythIntro") id = "m1"; if (id === "st5") id = "mopiVals"; go0(id); ctEl.textContent = COURSE_TITLE + (INTRO.test(id) ? " " + RT.intro : "");
+    const run = () => FITS.forEach(fitNow); run(); setTimeout(run, 60); setTimeout(run, 400); };
 
   /* ---- hub: storyboard layout (objectives at left, smaller boxes, one button under them) ---- */
   { const s = screens.hub; const ps = s.querySelectorAll(":scope > p.abs"); ps[0].style.display = "none"; ps[1].style.display = "none";
     s.querySelector("h1").style.top = "160px";
-    const lo = el("div", "abs", "left:264px;top:302px;width:1420px;color:var(--g1)"); lo.appendChild(txt("p", null, "font-size:30px;font-weight:800;margin:0 0 2px", RT.lo_head));
-    const ul = el("ul", null, "margin:0;padding-left:72px;font-size:29px;line-height:1.16;color:var(--g1)"); RV.LO.forEach(t => ul.appendChild(txt("li", null, null, t))); lo.appendChild(ul); s.appendChild(lo);
-    s.querySelectorAll(":scope > .hbox").forEach((b, i) => { b.style.left = (247 + i * 507) + "px"; });
+    const lo = el("div", "abs", "left:264px;top:302px;width:1420px;font-size:29px;color:var(--g1)"); lo.appendChild(txt("p", null, "font-size:1.03em;font-weight:800;margin:0 0 2px", RT.lo_head));
+    const ul = el("ul", null, "margin:0;padding-left:72px;font-size:1em;line-height:1.16;color:var(--g1)"); ul.className = "revlo"; RV.LO.forEach(t => ul.appendChild(txt("li", null, null, t))); lo.appendChild(ul); s.appendChild(fitT(lo, 0, 232, 18));
+    s.querySelectorAll(":scope > .hbox").forEach((b, i) => { b.style.left = (247 + i * 507) + "px"; fitT(b.querySelector("p"), 0, 90, 12); });
     const hg = btn(s, 1360, 900, 388, 76, "primary", "", () => { const nx = HUB.boxes.find(b => !hubDone[b.id]); go(!nx ? "st1" : nx.id === "ff" ? "ff" : nx.id === "why" ? "why1" : "m1"); }, 30);
     const e0 = s._enter; s._enter = () => { e0(); s.querySelectorAll(":scope > .btn").forEach(b => { if (b !== hg) b.style.display = "none"; });
       const nx = HUB.boxes.find(b => !hubDone[b.id]); label(hg, nx ? RT.go_to + nx.title : RT.lms);
-      const w = Math.max(280, Math.min(560, 80 + hg.textContent.length * 16)); hg.style.width = w + "px"; hg.style.left = (1748 - w) + "px"; }; }
+      hg.style.cssText += ";width:auto;min-width:280px;left:auto;right:172px;padding:0 44px;white-space:nowrap"; }; }
 
   /* ---- myth or fact: question and feedback screens rebuilt to the storyboard (no intro screen) ---- */
   // white 3D speech bubble (tail to Mopi) holding "n of 4" in purple
   const pill = (n, x, y) => { const b = el("div", "abs", `left:${x}px;top:${y}px;width:230px;height:213px;background:center/contain no-repeat url(${IMG.bubble});z-index:2;filter:drop-shadow(0 8px 14px rgba(0,0,0,.10))`);
-    b.appendChild(txt("span", null, "position:absolute;left:0;top:0;width:100%;height:91%;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:800;color:var(--P)", n + RT.of4)); return b; };
+    b.appendChild(txt("span", null, "position:absolute;left:17px;top:0;width:196px;height:91%;display:flex;align-items:center;justify-content:center;white-space:nowrap;font-size:44px;font-weight:800;color:var(--P)", n + RT.of4)); fitT(b.lastChild, 196, 0, 20); return b; };
   // one column for title, card and buttons so every myth/fact screen keeps the same gaps
   const col = (x, w) => el("div", "abs", `left:${x}px;top:0;width:${w}px;height:1000px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:36px`);
   const inRow = b => { b.style.position = "relative"; b.style.left = "auto"; b.style.top = "auto"; return b; };
@@ -198,16 +213,16 @@ LESSON_JS = r"""
   { const s = screens.web; s.innerHTML = ""; const seen = new Set(); s.className = "screen";
     const bgi = el("img", "abs", "left:0;top:0;width:1920px;height:1080px;object-fit:cover"); bgi.src = IMG.web_bg; bgi.alt = ""; s.appendChild(bgi);
     s.appendChild(el("div", "abs card", "left:78px;top:93px;width:1100px;height:942px;border-radius:40px"));
-    s.appendChild(focusable(txt("h1", "abs", "left:78px;top:168px;width:1100px;text-align:center;font-size:52px;font-weight:800;color:var(--P)", RT.web_t)));
-    s.appendChild(txt("p", "abs", "left:78px;top:240px;width:1100px;text-align:center;font-size:27px;color:var(--g2)", RT.web_h));
+    s.appendChild(focusable(txt("h1", "abs", "left:98px;top:168px;width:1060px;text-align:center;font-size:52px;font-weight:800;white-space:nowrap;color:var(--P)", RT.web_t))); fitT(s.lastChild, 1060, 0, 30);
+    s.appendChild(txt("p", "abs", "left:98px;top:240px;width:1060px;text-align:center;font-size:27px;line-height:1.25;color:var(--g2)", RT.web_h)); fitT(s.lastChild, 0, 70, 18);
     const Q = [["st1", 99, 357], ["st2", 645, 357], ["st3", 99, 674], ["st4", 645, 674]], QW = 528, QH = 300;
     const panes = Q.map(([k, x, y]) => { const w = el("div", "abs", `left:${x}px;top:${y}px;width:${QW}px;height:${QH}px;overflow:hidden`);
-      const im = el("img", null, "width:100%;height:100%;object-fit:cover"); im.src = IMG[k]; im.alt = ""; w.appendChild(im);
+      const im = el("img", null, "width:100%;height:100%;object-fit:cover"); im.src = IMG[k] || IMG.st5; im.alt = ""; w.appendChild(im);
       const ov = txt("div", null, "position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:30px 70px;background:rgba(33,33,33,.72);color:#fff;font-size:28px;font-weight:600;line-height:1.35", ""); w.appendChild(ov); w._ov = ov; s.appendChild(w); return w; });
     const cbox = txt("div", "abs", "left:380px;top:540px;width:600px;display:none;padding:30px 44px;background:rgba(33,33,33,.86);color:#fff;font-size:28px;font-weight:600;line-height:1.35;text-align:center;z-index:3", ""); s.appendChild(cbox);
     const N = [["school", "ic_school", 115, 368, 0], ["people", "ic_people", 1162, 368, 1], ["rules", "ic_scale", 628, 664, -1], ["phone", "ic_phone", 115, 959, 2], ["home", "ic_house", 1162, 959, 3]];
     const nb = btn(s, 1600, 984, 222, 84, "white", "Next", () => give("web", seen.size, () => go("rings")), 32);
-    btn(s, 1356, 984, 222, 84, "white back", "Back", () => go("st4"), 32);
+    btn(s, 1356, 984, 222, 84, "white back", "Back", () => go(STORY.length === 3 ? "st3" : "st4"), 32);
     let rulesBtn = null;
     N.forEach(([k, ic, cx, cy, qi]) => { const t = RV.WEB[k]; const b = el("button", "node", `left:${cx - 79}px;top:${cy - 79}px;width:158px;height:158px;background:#fff;z-index:4;transition:left .35s ease,top .35s ease`);
       b.appendChild(img(ic, null, "width:100px;height:100px")); b.appendChild(txt("span", "seen-mark", null, "✓")); b.setAttribute("aria-label", t); b._home = [cx - 79, cy - 79];
@@ -256,8 +271,8 @@ LESSON_JS = r"""
   /* ---- support or challenge: layout as designed (title, question, hints, symbol pill, wide 3x2 cards, buttons centred) ---- */
   { const s = screens.mark; const p = s.querySelector(":scope > p.abs"); p.textContent = ""; p.style.top = "222px";
     s.querySelector(":scope > h1").style.cssText += ";top:146px;font-size:46px";
-    p.appendChild(txt("span", null, "display:block;font-size:30px;font-weight:800;color:var(--g1);margin-bottom:30px", RT.mark_q));
-    p.appendChild(txt("span", null, "display:block;font-size:22px", RT.mark_h1)); p.appendChild(txt("span", null, "display:block;font-size:22px", RT.mark_h2));
+    p.style.fontSize = "22px"; p.appendChild(txt("span", null, "display:block;font-size:1.36em;font-weight:800;color:var(--g1);margin-bottom:1.36em", RT.mark_q));
+    p.appendChild(txt("span", null, "display:block", RT.mark_h1)); p.appendChild(txt("span", null, "display:block", RT.mark_h2)); fitT(p, 0, 160, 15);
     const bg = [...s.children].find(e => e.style.borderRadius === "52px"); bg.style.cssText += ";left:566px;top:392px;width:788px;height:96px;border-radius:48px";
     bg.nextElementSibling.style.cssText += ";left:600px;top:426px";
     s.querySelectorAll(".mpick").forEach((b, k) => { b.style.cssText += `;left:${k ? 1072 : 820}px;top:404px;width:${k ? 264 : 230}px;height:72px`; });
@@ -271,7 +286,7 @@ LESSON_JS = r"""
   /* ---- Mopi wonders about his values; why values matter ---- */
   { const s = screen("mopiVals", null, "Mopi’s values"); s._bgImg = IMG.vals; const ov = el("div", "ov", "inset:0"); ov.setAttribute("aria-hidden", "true"); s.appendChild(ov);
     [["ic3_heart", 0, .3], ["ic3_mag", 1, 1.3], ["ic3_compass", 2, 2.3]].forEach(([ic, k, d]) => { const y = 201 + k * 113;
-      ov.appendChild(D(txt("div", null, `position:absolute;left:1264px;top:${y}px;width:504px;height:74px;border-radius:12px;background:#fff;box-shadow:0 6px 16px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;padding-left:70px;box-sizing:border-box;font-size:23px;font-weight:800;color:var(--g1)`, RV.VT[k]), d));
+      ov.appendChild(D(txt("div", null, `position:absolute;left:1264px;top:${y}px;width:504px;height:74px;border-radius:12px;background:#fff;box-shadow:0 6px 16px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;padding-left:70px;box-sizing:border-box;font-size:23px;font-weight:800;color:var(--g1)`, RV.VT[k]), d)); fitT(ov.lastChild, 0, 74, 14);
       ov.appendChild(D(img(ic, null, `position:absolute;left:1208px;top:${y - 18}px;width:107px;height:107px;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0,0,0,.18))`), d)); });
     s.appendChild(img("nar_tilo", "narr")); s.appendChild(focusable(txt("p", "ntext", null, RV.VN)));
     btn(s, 1380, 975, 240, 80, "white back", "Back", () => go("mark"), 32); btn(s, 1640, 975, 240, 80, "white", "Next", () => go("valuesWhy"), 32);
@@ -289,7 +304,7 @@ LESSON_JS = r"""
   ["planMopi", "planMe"].forEach(id => { const s = screens[id]; const b = prim(id); b.style.top = "982px"; b.style.left = "1522px"; b.style.width = "240px"; b.style.height = "80px";
     s.insertBefore(el("div", "abs card", "left:144px;top:167px;width:1622px;height:196px;border-radius:30px"), s.firstChild);
     const av = s.querySelector("img.abs:not(.card)"); if (av) { av.style.left = "180px"; av.style.top = "180px"; av.style.height = "170px"; }
-    const h = s.querySelector("h1"); h.style.left = "400px"; h.style.top = "214px"; h.style.width = "1330px";
+    const h = s.querySelector("h1"); h.style.left = "400px"; h.style.top = "214px"; h.style.width = "1330px"; fitT(h, 0, 96, 24);
     const hn = s.querySelector("#" + id + "H"); if (hn) { hn.style.left = "400px"; hn.style.width = "1330px"; }
     s.querySelector("h2").style.top = "420px"; s.querySelector("h2").style.fontSize = "20px"; s.classList.add("planC"); });
   { const av = screens.planMe.querySelector("img.abs"); av.style.visibility = "hidden";
@@ -297,7 +312,7 @@ LESSON_JS = r"""
 
   /* ---- Mopi opens his calendar (story screen before his plan) ---- */
   { const s = screen("planStory", null, "Mopi plans his week"); s._bgImg = IMG.plans; const ov = el("div", "ov", "inset:0"); ov.setAttribute("aria-hidden", "true"); s.appendChild(ov);
-    ov.appendChild(D(txt("div", null, "position:absolute;left:116px;top:302px;padding:14px 30px;border-radius:40px;background:#fff;box-shadow:0 6px 16px rgba(0,0,0,.12);font-size:28px;font-weight:500;color:var(--g1);white-space:nowrap", "📅 " + RV.PC), .3));
+    ov.appendChild(D(txt("div", null, "position:absolute;left:116px;top:302px;padding:14px 30px;border-radius:40px;background:#fff;box-shadow:0 6px 16px rgba(0,0,0,.12);font-size:28px;font-weight:500;color:var(--g1);white-space:nowrap", ""), .3)); ov.lastChild.appendChild(txt("span", null, "margin-right:10px", "📅")); ov.lastChild.appendChild(txt("span", null, null, RV.PC));
     s.appendChild(img("nar_tilo", "narr")); s.appendChild(focusable(txt("p", "ntext", null, RV.PN)));
     btn(s, 1380, 975, 240, 80, "white back", "Back", () => go("pickMopi"), 32); btn(s, 1640, 975, 240, 80, "white", "Next", () => go("planMopi"), 32);
     s._enter = () => replay(ov); }
@@ -308,10 +323,38 @@ LESSON_JS = r"""
     const ban = el("div", "abs", "left:930px;top:190px;width:680px;height:200px;border-radius:30px;background:var(--P);transform:rotate(-4deg);box-shadow:0 14px 30px rgba(101,0,147,.25);display:flex;flex-direction:column;justify-content:center;padding-left:60px;box-sizing:border-box;color:#fff"); s.appendChild(ban);
     ban.appendChild(txt("div", null, "font-size:40px;font-weight:800;letter-spacing:.03em", RT.yt_a)); ban.appendChild(txt("div", null, "font-size:84px;font-weight:800;line-height:1;letter-spacing:.02em", RT.yt_b));
     s.appendChild(img("ic3_compass", "abs", "left:1540px;top:110px;width:190px;height:190px;object-fit:contain;transform:rotate(12deg)"));
-    s.appendChild(focusable(txt("h1", "abs", "left:950px;top:450px;width:860px;font-size:46px;font-weight:800;line-height:1.2;color:var(--P)", RT.yt_t)));
-    s.appendChild(txt("p", "abs", "left:950px;top:580px;width:860px;font-size:30px;line-height:1.45;color:var(--g2)", RT.yt_body));
+    s.appendChild(focusable(txt("h1", "abs", "left:950px;top:450px;width:860px;height:112px;font-size:46px;font-weight:800;line-height:1.2;color:var(--P)", RT.yt_t))); fitT(s.lastChild, 0, 112, 28);
+    s.appendChild(txt("p", "abs", "left:950px;top:580px;width:860px;height:290px;font-size:30px;line-height:1.45;color:var(--g2)", RT.yt_body)); fitT(s.lastChild, 0, 290, 20);
     btn(s, 1380, 900, 230, 84, "outline back", "Back", () => go("planMopi"), 32); btn(s, 1640, 900, 230, 84, "primary", "Next", () => go("pickMe"), 32); }
+
+  Object.values(screens).forEach(sc => sc.querySelectorAll(".btn, .tfbtn, .mpick").forEach(b => { const w = parseFloat(b.style.width); if (!w) return; b.style.whiteSpace = "nowrap"; fitT(b, w, 0, 18, b.classList.contains("btn") ? growBtn : null); }));
 """
+
+
+# shared story-screen lines (a country may override them in its content module)
+VALS_NARR = "Now Mopi knows that our feelings, body and values are part of the ecosystem too. He realises he doesn’t know his values yet."
+PLANS_CHIP = "Opens his calendar app to plan his values to-do list"
+PLANS_NARR = "Mopi now knows which values can help his digital wellbeing. He plans to work on them over the next 5 days."
+VT3 = "But what are my values?"
+vals_thoughts = lambda C: list(C.VALS_THOUGHTS) + ([VT3] if len(C.VALS_THOUGHTS) == 2 else [])
+MYTH_ITEMS = [("Digital wellbeing simply means less screen time.", False, "Time is only one signal, and a weak one. How, why and with whom you use technology matters more, and whether it fits your values and your offline life."),
+              ("Spending hours online doesn’t automatically mean you’re addicted.", True, "A lot of use is normal at your age. A real problem means losing control, letting it push out other things that matter, and carrying on even when it clearly hurts you, for a long time."),
+              ("Strict rules and bans are all teens need to stay safe online.", False, "Rules can help, but on their own they don’t build skills or trust. Studies in many countries found teens with very strict rules had weaker digital skills, and weren’t much safer."),
+              ("Knowing your values can help you make good choices online, even when no adult is watching.", True, "Rules work while someone checks. Your values come with you into private chats, games and late nights. Teens in one study were more motivated by their values than by warnings.")]
+# shared pictures (Mopi/Tilo assets and ElevenLabs scenes made for Brunei), copied into every country build
+SCN = pathlib.Path(__file__).resolve().parents[1] / "br/_src/scenes"
+GEN_LESSON_IMG = {"vals": "lesson_vals.png", "plans": "lesson_plan.png", "ecob": "grad_bg.png"}
+GEN_EXTRA_IMG = {"ic3_heart": "ic3_heart.webp", "ic3_mag": "ic3_mag.webp", "ic3_compass": "ic3_compass.webp", "why_vals": "why_vals.webp", "duo_fist": "duo_fist.webp",
+                 "web_bg": "web_bg.webp", "mopi_cross": "mopi_cross.webp", "mopi_happy": "mopi_happy.webp", "bubble": "bubble.webp"}
+
+
+def add_images(s, d, extra=None):
+    """Copy the shared lesson pictures into build folder d (lesson) and list them in IMG."""
+    from PIL import Image
+    for k, f in GEN_LESSON_IMG.items(): Image.open(SCN / f).convert("RGB").save(d / "img" / (k + ".webp"), quality=82)
+    ex = {k: SCN / f for k, f in GEN_EXTRA_IMG.items()}; ex.update(extra or {})
+    for k, f in ex.items(): __import__("shutil").copy(f, d / "img" / (k + ".webp"))
+    return s.replace("const IMG = {", "const IMG = {" + ", ".join(f'"{k}": "img/{k}.webp"' for k in ex) + ", ", 1)
 
 
 def narr_lesson(C):
@@ -321,9 +364,9 @@ def narr_lesson(C):
          "web": T["web_t"] + ". " + T["web_h"] + " " + T["web_q"],
          "rings": T["rings_t"] + ". " + T["rings_h0"] + ". " + T["rings_b0"] + " " + T["rings_m0"],
          "ecoBridge": T["ecob"], "mark": "Support or challenge? " + T["mark_q"] + " " + T["mark_h1"] + " " + T["mark_h2"],
-         "mopiVals": C.VALS_NARR, "valuesWhy": T["why_q"] + " " + T["why_a"],
+         "mopiVals": getattr(C, "VALS_NARR", VALS_NARR), "valuesWhy": T["why_q"] + " " + T["why_a"],
          "pickMopi": T["pick_mopi"] + ". Tap a card to see what it means. There are no right or wrong answers.",
-         "planStory": C.PLANS_NARR, "planMopi": "What would these values look like in Mopi’s next 5 days? " + T["plan_hint"],
+         "planStory": getattr(C, "PLANS_NARR", PLANS_NARR), "planMopi": "What would these values look like in Mopi’s next 5 days? " + T["plan_hint"],
          "compass": "Now it’s your turn! " + T["yt_t"] + ". " + T["yt_body"],
          "pickMe": T["pick_me"] + ". Tap a card to see what it means. There are no right or wrong answers.",
          "planMe": T["plan_me"] + " " + T["plan_hint"]}

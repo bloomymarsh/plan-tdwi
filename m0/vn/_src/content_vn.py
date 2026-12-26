@@ -235,3 +235,23 @@ VI = {
 }
 LOCAL = {"vi": VI}
 VO_QUOTES = {"posttest": {"story4": ["am_puck", 0.98]}}
+
+
+# revision 1 (ID draft from the agreed story; needs review by the ID lead and the country team)
+WEB_NOTES = {
+    "school": "His classmates are his teammates in the game, where he practises teamwork and English.",
+    "people": "His closest friends talk in the game, his grandmother calls him to dinner, and his father threatens to sell the computer.",
+    "rules": "The only rule is his father’s threat, so Mopi logs back in when no one is watching.",
+    "phone": "A 120-day login streak with rare rewards keeps pulling him back to the game.",
+    "home": "At home, he eats at his desk instead of at the family table."
+}
+VALS_THOUGHTS = ["“I feel close to my friends when we play together.”", "“I feel bad when I miss dinner with my family.”"]
+LOCAL.setdefault('vi', {}).update({
+    "His classmates are his teammates in the game, where he practises teamwork and English.": "Các bạn cùng lớp là đồng đội của cậu ấy trong game, nơi cậu ấy rèn kỹ năng làm việc nhóm và tiếng Anh.",
+    "His closest friends talk in the game, his grandmother calls him to dinner, and his father threatens to sell the computer.": "Những người bạn thân nhất trò chuyện trong game, bà gọi cậu ấy ăn tối, còn bố dọa sẽ bán máy tính.",
+    "The only rule is his father’s threat, so Mopi logs back in when no one is watching.": "Quy định duy nhất là lời dọa của bố, nên Mopi lại đăng nhập khi không ai để ý.",
+    "A 120-day login streak with rare rewards keeps pulling him back to the game.": "Chuỗi đăng nhập 120 ngày với phần thưởng hiếm cứ kéo cậu ấy quay lại game.",
+    "At home, he eats at his desk instead of at the family table.": "Ở nhà, cậu ấy ăn ở bàn học thay vì ngồi ăn cùng cả nhà.",
+    "“I feel close to my friends when we play together.”": "“Mình thấy gần gũi với bạn bè khi cả nhóm cùng chơi.”",
+    "“I feel bad when I miss dinner with my family.”": "“Mình thấy áy náy khi bỏ bữa tối với gia đình.”"
+})

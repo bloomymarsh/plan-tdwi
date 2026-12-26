@@ -230,3 +230,23 @@ LO = {
 }
 LOCAL = {"lo": LO}
 VO_QUOTES = {"pretest": {"story4": ["af_sky", 0.98]}, "posttest": {"story4": ["am_puck", 0.98]}}
+
+
+# revision 1 (ID draft from the agreed story; needs review by the ID lead and the country team)
+WEB_NOTES = {
+    "school": "In ICT class, half the class laughs about not being able to stop scrolling.",
+    "people": "His grandfather needs his help to video-call relatives in Champasak.",
+    "rules": "The class talks about scrolling, but nothing at home decides when the phone goes down.",
+    "phone": "He loves editing videos, but TikTok’s autoplay keeps going long after one video.",
+    "home": "At night, his phone is with him in bed, and one video turns into many."
+}
+VALS_THOUGHTS = ["“I feel happy when I edit my videos.”", "“I feel too tired for morning football.”"]
+LOCAL.setdefault('lo', {}).update({
+    "In ICT class, half the class laughs about not being able to stop scrolling.": "ໃນຊົ່ວໂມງ ICT, ເຄິ່ງໜຶ່ງຂອງຫ້ອງຫົວເລາະວ່າຢຸດເລື່ອນໜ້າຈໍບໍ່ໄດ້.",
+    "His grandfather needs his help to video-call relatives in Champasak.": "ພໍ່ຕູ້ຂອງລາວຕ້ອງການໃຫ້ລາວຊ່ວຍໂທວິດີໂອຫາຍາດພີ່ນ້ອງຢູ່ຈຳປາສັກ.",
+    "The class talks about scrolling, but nothing at home decides when the phone goes down.": "ໃນຫ້ອງຮຽນມີການລົມກັນເລື່ອງການເລື່ອນໜ້າຈໍ, ແຕ່ຢູ່ເຮືອນບໍ່ມີຫຍັງກຳນົດວ່າເມື່ອໃດຕ້ອງວາງໂທລະສັບ.",
+    "He loves editing videos, but TikTok’s autoplay keeps going long after one video.": "ລາວມັກຕັດຕໍ່ວິດີໂອ, ແຕ່ການຫຼິ້ນອັດຕະໂນມັດຂອງ TikTok ສືບຕໍ່ໄປດົນ ຫຼັງຈາກວິດີໂອດຽວ.",
+    "At night, his phone is with him in bed, and one video turns into many.": "ຕອນກາງຄືນ, ໂທລະສັບຢູ່ນຳລາວເທິງຕຽງ, ແລະ ວິດີໂອດຽວກາຍເປັນຫຼາຍວິດີໂອ.",
+    "“I feel happy when I edit my videos.”": "“ຂ້ອຍມີຄວາມສຸກເວລາຕັດຕໍ່ວິດີໂອຂອງຂ້ອຍ.”",
+    "“I feel too tired for morning football.”": "“ຂ້ອຍເມື່ອຍເກີນໄປສຳລັບບານເຕະຕອນເຊົ້າ.”"
+})

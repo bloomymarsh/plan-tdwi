@@ -237,3 +237,23 @@ MS = {
 LOCAL = {"ms": MS}
 # English voice-over: quoted speech performed by a character voice (Kokoro voice, speed)
 VO_QUOTES = {"pretest": {"story4": ["af_sky", 0.98]}, "posttest": {"story4": ["am_puck", 0.98]}}
+
+
+# revision 1 (ID draft from the agreed story; needs review by the ID lead and the country team)
+WEB_NOTES = {
+    "school": "Exams are two months away, so school sets the pace of Mopi’s days.",
+    "people": "His friends use the same study app, and his mother checks in on him at night.",
+    "rules": "Exam pressure sets the pace, but nobody has agreed when his phone goes away at night.",
+    "phone": "The focus timer helps him study, but TikTok keeps playing after every break.",
+    "home": "At home, his phone sits right beside his revision."
+}
+VALS_THOUGHTS = ["“I feel good when the focus timer helps me study.”", "“My eyes hurt when I scroll past midnight.”"]
+LOCAL.setdefault('ms', {}).update({
+    "Exams are two months away, so school sets the pace of Mopi’s days.": "Peperiksaan tinggal dua bulan lagi, jadi sekolah menentukan rentak hari-hari Mopi.",
+    "His friends use the same study app, and his mother checks in on him at night.": "Kawan-kawannya menggunakan aplikasi belajar yang sama, dan ibunya menjenguknya pada waktu malam.",
+    "Exam pressure sets the pace, but nobody has agreed when his phone goes away at night.": "Tekanan peperiksaan menentukan rentak, tetapi tiada siapa yang bersetuju bila telefonnya perlu disimpan pada waktu malam.",
+    "The focus timer helps him study, but TikTok keeps playing after every break.": "Pemasa fokus membantunya belajar, tetapi TikTok terus bermain selepas setiap rehat.",
+    "At home, his phone sits right beside his revision.": "Di rumah, telefonnya terletak betul-betul di sebelah ulang kajinya.",
+    "“I feel good when the focus timer helps me study.”": "“Aku rasa seronok bila pemasa fokus membantu aku belajar.”",
+    "“My eyes hurt when I scroll past midnight.”": "“Mataku sakit bila aku skrol melepasi tengah malam.”"
+})

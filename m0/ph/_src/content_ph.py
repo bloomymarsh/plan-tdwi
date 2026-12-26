@@ -230,3 +230,23 @@ FIL = {
 }
 LOCAL = {"fil": FIL}
 VO_QUOTES = {"pretest": {"story4": ["af_sky", 0.98]}, "posttest": {"story4": ["am_puck", 0.98]}}
+
+
+# revision 1 (ID draft from the agreed story; needs review by the ID lead and the country team)
+WEB_NOTES = {
+    "school": "He wants to make his school’s basketball team, and the coach benches him when he misses easy shots.",
+    "people": "His coach and his mother want him to do well, but his mother just tells him to stop using the phone.",
+    "rules": "Deleting the app is the only rule at home, and it lasts two days.",
+    "phone": "YouTube teaches him new drills, but autoplay rolls one video into the next.",
+    "home": "At night, he takes his phone to bed “just to check one thing.”"
+}
+VALS_THOUGHTS = ["“I feel proud when I learn a new drill.”", "“I feel tired at morning practice.”"]
+LOCAL.setdefault('fil', {}).update({
+    "He wants to make his school’s basketball team, and the coach benches him when he misses easy shots.": "Gusto niyang makapasok sa basketball team ng school, at bine-bench siya ng coach kapag nami-miss niya ang madadaling tira.",
+    "His coach and his mother want him to do well, but his mother just tells him to stop using the phone.": "Gusto ng coach at ng nanay niya na gumaling siya, pero sinasabi lang ng nanay niya na tumigil na siya sa paggamit ng phone.",
+    "Deleting the app is the only rule at home, and it lasts two days.": "Ang pagbura ng app ang tanging rule sa bahay, at dalawang araw lang ito tumatagal.",
+    "YouTube teaches him new drills, but autoplay rolls one video into the next.": "Tinuturuan siya ng YouTube ng mga bagong drill, pero dinudugtong ng autoplay ang isang video sa susunod.",
+    "At night, he takes his phone to bed “just to check one thing.”": "Sa gabi, dinadala niya ang phone sa kama “para i-check lang ang isang bagay.”",
+    "“I feel proud when I learn a new drill.”": "“Proud ako kapag may natututunan akong bagong drill.”",
+    "“I feel tired at morning practice.”": "“Pagod ako sa morning practice.”"
+})

@@ -233,3 +233,23 @@ TET = {
 }
 LOCAL = {"tet": TET}
 VO_QUOTES = {"posttest": {"story4": ["am_puck", 0.98]}}
+
+
+# revision 1 (ID draft from the agreed story; needs review by the ID lead and the country team)
+WEB_NOTES = {
+    "school": "His sister needs the phone to download her homework.",
+    "people": "His father checks work messages, his sister does homework, and they all share one phone.",
+    "rules": "The family buys data each week, but no one has agreed how to share it.",
+    "phone": "Skills videos help him train for football, but one video leads to the next.",
+    "home": "At home, one phone and one week of data have to cover everyone."
+}
+VALS_THOUGHTS = ["“I feel strong when I train with skills videos.”", "“I feel bad when the data runs out.”"]
+LOCAL.setdefault('tet', {}).update({
+    "His sister needs the phone to download her homework.": "Nia maun-feto presiza telefone hodi download nia TPC.",
+    "His father checks work messages, his sister does homework, and they all share one phone.": "Nia aman haree mensajen servisu, nia maun-feto halo TPC, no sira hotu fahe telefone ida de'it.",
+    "The family buys data each week, but no one has agreed how to share it.": "Família sosa dadus kada semana, maibé la iha ema ida mak konkorda oinsá atu fahe.",
+    "Skills videos help him train for football, but one video leads to the next.": "Vídeu abilidade sira ajuda nia treina ba futeból, maibé vídeu ida lori ba vídeu seluk.",
+    "At home, one phone and one week of data have to cover everyone.": "Iha uma, telefone ida no dadus ba semana ida tenke to'o ba ema hotu.",
+    "“I feel strong when I train with skills videos.”": "“Ha'u sente forte bainhira ha'u treina ho vídeu abilidade.”",
+    "“I feel bad when the data runs out.”": "“Ha'u sente la di'ak bainhira dadus hotu.”"
+})
