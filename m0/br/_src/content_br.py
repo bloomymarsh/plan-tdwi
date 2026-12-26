@@ -51,7 +51,7 @@ LESSON_ALT = [
 LESSON_IMG = {"st1": "lesson_st1.png", "st2": "lesson_st2.png", "st3": "lesson_st3.png",
               "st4": "lesson_st4.png", "st5": "m0/th/lesson/img/st5.webp", "vals": "lesson_vals.png", "plans": "lesson_plan.png", "ecob": "grad_bg.png"}
 LESSON_EXTRA_IMG = {"clock": "clock.webp", "ic3_heart": "ic3_heart.webp", "ic3_mag": "ic3_mag.webp", "ic3_compass": "ic3_compass.webp",
-                    "why_vals": "why_vals.webp", "duo_fist": "duo_fist.webp"}
+                    "why_vals": "why_vals.webp", "duo_fist": "duo_fist.webp", "web_bg": "web_bg.webp", "mopi_cross": "mopi_cross.webp"}
 LESSON_BRIDGE_ALT = None
 RINGS_MOPI = {
     "me": "In Mopi’s case, he feels happy when he watches football clips and calls his cousin, and he feels lazy and tired after late-night scrolling.",

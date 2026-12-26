@@ -165,12 +165,12 @@ button:focus-visible, textarea:focus-visible, input:focus-visible, [role="button
 .narr { position: absolute; left: 60px; bottom: -6px; height: 440px; }
 .ntext { position: absolute; left: 470px; top: 772px; width: 1390px; height: 190px; display: flex; align-items: center; color: #fff; font-size: 40px; line-height: 1.15; }
 /* hub */
-.hbox { position: absolute; top: 470px; width: 520px; height: 420px; border-radius: 40px; background: #fff; text-align: left; padding: 50px 46px; box-shadow: 0 10px 30px rgba(0,0,0,.08); transition: box-shadow .2s; }
-.hbox img.ic { width: 120px; height: 95px; object-fit: contain; }
-.hbox h2 { font-size: 34px; font-weight: 800; color: var(--P); margin: 24px 0 14px; }
-.hbox p { font-size: 22px; line-height: 1.4; color: var(--g2); }
+.hbox { position: absolute; top: 550px; width: 486px; height: 318px; border-radius: 30px; background: #fff; text-align: left; padding: 26px 36px; box-shadow: 0 10px 30px rgba(0,0,0,.08); transition: box-shadow .2s; }
+.hbox img.ic { width: 90px; height: 70px; object-fit: contain; }
+.hbox h2 { font-size: 32px; font-weight: 800; color: var(--P); margin: 14px 0 8px; }
+.hbox p { font-size: 20px; line-height: 1.4; color: var(--g2); }
 .hbox .gem { position: absolute; right: -10px; top: -22px; width: 76px; }
-.hbox .state { position: absolute; left: 46px; bottom: 36px; font-size: 20px; font-weight: 800; color: var(--P); }
+.hbox .state { position: absolute; left: 36px; bottom: 22px; font-size: 20px; font-weight: 800; color: var(--P); }
 .hbox.next { animation: breathe 1.6s ease-in-out infinite; box-shadow: 0 0 0 6px var(--P), 0 16px 40px rgba(101,0,147,.25); }
 .hbox.locked { opacity: .55; }
 .hbox.done .state { color: #1E7F5C; }
@@ -356,7 +356,7 @@ button:focus-visible, textarea:focus-visible, input:focus-visible, [role="button
 .welcome .bar i { display: block; height: 100%; background: var(--P); border-radius: 11px; }
 .welcome .row { display: flex; gap: 24px; justify-content: center; margin-top: 40px; }
 .welcome .btn { position: relative; height: 84px; padding: 0 46px; font-size: 32px; }
-</style>
+#planMopi .chip, #planMe .chip { top: 461px !important; height: 100px; } #planMopi .chip img, #planMe .chip img, #planMopi .chip .ph, #planMe .chip .ph { width: 76px; height: 76px; } #planMopi .day, #planMe .day { top: 596px !important; height: 306px; } #planMopi .dfull .vs, #planMe .dfull .vs { font-size: 16px; line-height: 1.28; } #planMopi .day h3, #planMe .day h3 { height: 70px; } #planMopi .dslot, #planMe .dslot, #planMopi .dfull, #planMe .dfull { top: 80px; height: 212px; } #planMopi .dfull, #planMe .dfull { padding-top: 14px !important; } #planMopi .dfull img, #planMe .dfull img, #planMopi .dfull .ph, #planMe .dfull .ph { display: none; } #planMopi .dslot, #planMe .dslot { gap: 8px; }</style>
 </head>
 <body>
 <div id="backdrop" aria-hidden="true"></div>
@@ -364,7 +364,7 @@ button:focus-visible, textarea:focus-visible, input:focus-visible, [role="button
 <main id="stage"></main>
 <div class="sr" role="status" aria-live="polite" id="live"></div>
 <script>
-const IMG = {"clock": "img/clock.webp", "ic3_heart": "img/ic3_heart.webp", "ic3_mag": "img/ic3_mag.webp", "ic3_compass": "img/ic3_compass.webp", "why_vals": "img/why_vals.webp", "duo_fist": "img/duo_fist.webp", "ic_myth": "img/ic_myth.webp", "mfb_1_ok": "img/mfb_1_ok.webp", "needle": "img/needle.webp", "why_1": "img/why_1.webp", "ff_2": "img/ff_2.webp", "mopi_center": "img/mopi_center.webp", "ic_school": "img/ic_school.webp", "big_tilo": "img/big_tilo.webp", "ic_house": "img/ic_house.webp", "st3": "img/st3.webp", "ff_3": "img/ff_3.webp", "st2_phone": "img/st2_phone.webp", "ff_1": "img/ff_1.webp", "ic_phone": "img/ic_phone.webp", "ic_why": "img/ic_why.webp", "st2": "img/st2.webp", "mfb_4_ok": "img/mfb_4_ok.webp", "head_mopi": "img/head_mopi.webp", "ic_scale": "img/ic_scale.webp", "ic_ff": "img/ic_ff.webp", "mfb_3_ok": "img/mfb_3_ok.webp", "mfb_4_no": "img/mfb_4_no.webp", "st1": "img/st1.webp", "mfb_2_no": "img/mfb_2_no.webp", "nar_mopi": "img/nar_mopi.webp", "mfb_1_no": "img/mfb_1_no.webp", "nar_tilo": "img/nar_tilo.webp", "av_bank2": "img/av_bank2.webp", "av_tilo": "img/av_tilo.webp", "st4": "img/st4.webp", "big_mopi": "img/big_mopi.webp", "mfb_3_no": "img/mfb_3_no.webp", "duo_walk": "img/duo_walk.webp", "ic_people": "img/ic_people.webp", "mfb_2_ok": "img/mfb_2_ok.webp", "why_3": "img/why_3.webp", "mopi_wk": "img/mopi_wk.webp", "ff_4": "img/ff_4.webp", "diamond": "img/diamond.webp", "st5": "img/st5.webp", "gem_strip": "img/gem_strip.webp", "why_2": "img/why_2.webp", "wd_authenticity": "img/wd_authenticity.webp", "sq_authenticity": "img/sq_authenticity.webp", "wd_balance": "img/wd_balance.webp", "sq_balance": "img/sq_balance.webp", "wd_connection": "img/wd_connection.webp", "sq_connection": "img/sq_connection.webp", "wd_emotional_health": "img/wd_emotional_health.webp", "sq_emotional_health": "img/sq_emotional_health.webp", "wd_gratitude": "img/wd_gratitude.webp", "sq_gratitude": "img/sq_gratitude.webp", "wd_hard_work": "img/wd_hard_work.webp", "sq_hard_work": "img/sq_hard_work.webp", "wd_independence": "img/wd_independence.webp", "sq_independence": "img/sq_independence.webp", "wd_justice": "img/wd_justice.webp", "sq_justice": "img/sq_justice.webp", "wd_kindness": "img/wd_kindness.webp", "sq_kindness": "img/sq_kindness.webp", "wd_open_mindedness": "img/wd_open_mindedness.webp", "sq_open_mindedness": "img/sq_open_mindedness.webp", "wd_physical_health": "img/wd_physical_health.webp", "sq_physical_health": "img/sq_physical_health.webp", "wd_presence": "img/wd_presence.webp", "sq_presence": "img/sq_presence.webp", "wd_privacy": "img/wd_privacy.webp", "sq_privacy": "img/sq_privacy.webp", "wd_spirituality": "img/wd_spirituality.webp", "sq_spirituality": "img/sq_spirituality.webp"};
+const IMG = {"clock": "img/clock.webp", "ic3_heart": "img/ic3_heart.webp", "ic3_mag": "img/ic3_mag.webp", "ic3_compass": "img/ic3_compass.webp", "why_vals": "img/why_vals.webp", "duo_fist": "img/duo_fist.webp", "web_bg": "img/web_bg.webp", "mopi_cross": "img/mopi_cross.webp", "ic_myth": "img/ic_myth.webp", "mfb_1_ok": "img/mfb_1_ok.webp", "needle": "img/needle.webp", "why_1": "img/why_1.webp", "ff_2": "img/ff_2.webp", "mopi_center": "img/mopi_center.webp", "ic_school": "img/ic_school.webp", "big_tilo": "img/big_tilo.webp", "ic_house": "img/ic_house.webp", "st3": "img/st3.webp", "ff_3": "img/ff_3.webp", "st2_phone": "img/st2_phone.webp", "ff_1": "img/ff_1.webp", "ic_phone": "img/ic_phone.webp", "ic_why": "img/ic_why.webp", "st2": "img/st2.webp", "mfb_4_ok": "img/mfb_4_ok.webp", "head_mopi": "img/head_mopi.webp", "ic_scale": "img/ic_scale.webp", "ic_ff": "img/ic_ff.webp", "mfb_3_ok": "img/mfb_3_ok.webp", "mfb_4_no": "img/mfb_4_no.webp", "st1": "img/st1.webp", "mfb_2_no": "img/mfb_2_no.webp", "nar_mopi": "img/nar_mopi.webp", "mfb_1_no": "img/mfb_1_no.webp", "nar_tilo": "img/nar_tilo.webp", "av_bank2": "img/av_bank2.webp", "av_tilo": "img/av_tilo.webp", "st4": "img/st4.webp", "big_mopi": "img/big_mopi.webp", "mfb_3_no": "img/mfb_3_no.webp", "duo_walk": "img/duo_walk.webp", "ic_people": "img/ic_people.webp", "mfb_2_ok": "img/mfb_2_ok.webp", "why_3": "img/why_3.webp", "mopi_wk": "img/mopi_wk.webp", "ff_4": "img/ff_4.webp", "diamond": "img/diamond.webp", "st5": "img/st5.webp", "gem_strip": "img/gem_strip.webp", "why_2": "img/why_2.webp", "wd_authenticity": "img/wd_authenticity.webp", "sq_authenticity": "img/sq_authenticity.webp", "wd_balance": "img/wd_balance.webp", "sq_balance": "img/sq_balance.webp", "wd_connection": "img/wd_connection.webp", "sq_connection": "img/sq_connection.webp", "wd_emotional_health": "img/wd_emotional_health.webp", "sq_emotional_health": "img/sq_emotional_health.webp", "wd_gratitude": "img/wd_gratitude.webp", "sq_gratitude": "img/sq_gratitude.webp", "wd_hard_work": "img/wd_hard_work.webp", "sq_hard_work": "img/sq_hard_work.webp", "wd_independence": "img/wd_independence.webp", "sq_independence": "img/sq_independence.webp", "wd_justice": "img/wd_justice.webp", "sq_justice": "img/sq_justice.webp", "wd_kindness": "img/wd_kindness.webp", "sq_kindness": "img/sq_kindness.webp", "wd_open_mindedness": "img/wd_open_mindedness.webp", "sq_open_mindedness": "img/sq_open_mindedness.webp", "wd_physical_health": "img/wd_physical_health.webp", "sq_physical_health": "img/sq_physical_health.webp", "wd_presence": "img/wd_presence.webp", "sq_presence": "img/sq_presence.webp", "wd_privacy": "img/wd_privacy.webp", "sq_privacy": "img/sq_privacy.webp", "wd_spirituality": "img/wd_spirituality.webp", "sq_spirituality": "img/sq_spirituality.webp"};
 </script>
 <script>
 (function () {
@@ -835,64 +835,72 @@ const IDC = (ov, x, y, w, d, items) => { const c = D(el("div", "ov", `left:${x}p
   const ctEl = document.getElementById("ctitle");
   const go0 = go; go = id => { if (id === "mythIntro") id = "m1"; if (id === "st5") id = "mopiVals"; go0(id); ctEl.textContent = COURSE_TITLE + (INTRO.test(id) ? " " + RT.intro : ""); };
 
-  /* ---- hub: learning objectives; one button that leads to the next box, then back to the LMS ---- */
+  /* ---- hub: storyboard layout (objectives at left, smaller boxes, one button under them) ---- */
   { const s = screens.hub; const ps = s.querySelectorAll(":scope > p.abs"); ps[0].style.display = "none"; ps[1].style.display = "none";
-    const lo = el("div", "abs", "left:330px;top:205px;width:1260px;color:var(--g1)"); lo.appendChild(txt("p", null, "font-size:26px;font-weight:800;margin:0 0 10px", RT.lo_head));
-    const ul = el("ul", null, "margin:0;padding-left:34px;font-size:23px;line-height:1.4;color:var(--g2)"); RV.LO.forEach(t => ul.appendChild(txt("li", null, null, t))); lo.appendChild(ul); s.appendChild(lo);
-    s.querySelectorAll(":scope > .btn").forEach(b => b.style.display = "none");
-    const hg = btn(s, 1300, 950, 560, 84, "primary", "", () => { const nx = HUB.boxes.find(b => !hubDone[b.id]); go(!nx ? "st1" : nx.id === "ff" ? "ff" : nx.id === "why" ? "why1" : "m1"); }, 32);
-    const e0 = s._enter; s._enter = () => { e0(); const nx = HUB.boxes.find(b => !hubDone[b.id]); label(hg, nx ? RT.go_to + nx.title : RT.lms);
-      const w = Math.max(300, Math.min(560, 90 + hg.textContent.length * 17)); hg.style.width = w + "px"; hg.style.left = (1860 - w) + "px"; }; }
+    s.querySelector("h1").style.top = "160px";
+    const lo = el("div", "abs", "left:264px;top:302px;width:1420px;color:var(--g1)"); lo.appendChild(txt("p", null, "font-size:30px;font-weight:800;margin:0 0 2px", RT.lo_head));
+    const ul = el("ul", null, "margin:0;padding-left:72px;font-size:29px;line-height:1.16;color:var(--g1)"); RV.LO.forEach(t => ul.appendChild(txt("li", null, null, t))); lo.appendChild(ul); s.appendChild(lo);
+    s.querySelectorAll(":scope > .hbox").forEach((b, i) => { b.style.left = (247 + i * 507) + "px"; });
+    const hg = btn(s, 1360, 900, 388, 76, "primary", "", () => { const nx = HUB.boxes.find(b => !hubDone[b.id]); go(!nx ? "st1" : nx.id === "ff" ? "ff" : nx.id === "why" ? "why1" : "m1"); }, 30);
+    const e0 = s._enter; s._enter = () => { e0(); s.querySelectorAll(":scope > .btn").forEach(b => { if (b !== hg) b.style.display = "none"; });
+      const nx = HUB.boxes.find(b => !hubDone[b.id]); label(hg, nx ? RT.go_to + nx.title : RT.lms);
+      const w = Math.max(280, Math.min(560, 80 + hg.textContent.length * 16)); hg.style.width = w + "px"; hg.style.left = (1748 - w) + "px"; }; }
 
-  /* ---- myth or fact: question and feedback screens rebuilt (no intro screen) ---- */
+  /* ---- myth or fact: question and feedback screens rebuilt to the storyboard (no intro screen) ---- */
+  const pill = (n, x, y, w, h, fs) => { const b = txt("div", "abs", `left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${h / 2}px;background:var(--P);color:#fff;font-size:${fs}px;font-weight:800;display:flex;align-items:center;justify-content:center;z-index:1`, n + RT.of4);
+    b.appendChild(el("span", null, `position:absolute;right:${Math.round(w * .16)}px;bottom:-${Math.round(h * .17)}px;width:${Math.round(h * .38)}px;height:${Math.round(h * .38)}px;background:var(--P);transform:skewX(-28deg);border-radius:0 0 6px 0;z-index:-1`)); return b; };
   MYTH.items.forEach((m, i) => { const n = i + 1, q = screens["m" + n]; q.innerHTML = ""; q.className = "screen"; q._bg = null; q._bgCss = "#9FE4F6";
-    q.appendChild(img("big_" + m.who, "abs", "left:150px;bottom:-60px;height:930px"));
-    const bub = txt("div", "abs", "left:760px;top:262px;width:170px;height:96px;border-radius:48px;background:var(--P);color:#fff;font-size:36px;font-weight:800;display:flex;align-items:center;justify-content:center", n + RT.of4);
-    bub.appendChild(el("span", null, "position:absolute;left:18px;bottom:-14px;width:34px;height:34px;background:var(--P);transform:rotate(45deg);border-radius:4px;z-index:-1")); q.appendChild(bub);
-    q.appendChild(focusable(txt("h1", "abs", "left:960px;top:262px;width:760px;height:96px;display:flex;align-items:center;font-size:64px;font-weight:800;color:var(--P)", RT.mf_q)));
-    q.appendChild(txt("p", "abs", "left:860px;top:400px;width:920px;min-height:170px;box-sizing:border-box;padding:38px 56px;border-radius:40px;background:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-size:38px;font-weight:700;line-height:1.35;color:var(--g1)", m.st));
-    const tf = []; [[RT.myth_b, false], [RT.fact_b, true]].forEach(([lab, v], k) => { const b = txt("button", "tfbtn", `left:${1040 + k * 320}px;top:660px;width:280px;height:90px`, lab); b._v = v; tf.push(b);
+    q.appendChild(img("big_mopi", "abs", "left:20px;top:290px;height:1000px"));
+    q.appendChild(pill(n, 548, 322, 212, 132, 44));
+    q.appendChild(focusable(txt("h1", "abs", "left:850px;top:330px;width:760px;text-align:center;font-size:72px;font-weight:800;color:var(--P)", RT.mf_q)));
+    q.appendChild(txt("p", "abs", "left:696px;top:430px;width:916px;min-height:216px;box-sizing:border-box;padding:30px 56px;border-radius:24px;background:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-size:44px;font-weight:700;line-height:1.4;color:var(--g1)", m.st));
+    const tf = []; [[RT.myth_b, false], [RT.fact_b, true]].forEach(([lab, v], k) => { const b = txt("button", "tfbtn", `left:${845 + k * 317}px;top:677px;width:280px;height:86px;font-size:38px`, lab); b._v = v; tf.push(b);
       b.addEventListener("click", () => { if (mythAns[i] !== undefined) return; const ok = v === m.fact; mythAns[i] = ok; mythPick[i] = v; saveSoon(); go("mf" + n + (ok ? "ok" : "no")); }); q.appendChild(b); });
-    const sf = btn(q, 1185, 800, 300, 80, "primary", RT.see_fb, () => go("mf" + n + (mythAns[i] ? "ok" : "no")), 30); sf.style.display = "none";
-    const dots = el("div", "abs", "left:1170px;top:950px;display:flex;gap:30px"); q.appendChild(dots);
-    q._enter = () => { dots.innerHTML = ""; MYTH.items.forEach((_, k) => { const d = el("span", null, "width:44px;height:44px;border-radius:50%;box-sizing:border-box;" +
-        (k === i ? "background:#fff;border:5px solid #1EA7E8" : mythAns[k] !== undefined ? "background:#B9DCC9;border:4px solid #7FB89A" : "background:rgba(255,255,255,.75);border:4px solid #fff")); dots.appendChild(d); });
+    const sf = btn(q, 1004, 790, 300, 76, "primary", RT.see_fb, () => go("mf" + n + (mythAns[i] ? "ok" : "no")), 30); sf.style.display = "none";
+    const dots = el("div", "abs", "left:991px;top:952px;display:flex;gap:46px"); q.appendChild(dots);
+    q._enter = () => { dots.innerHTML = ""; MYTH.items.forEach((_, k) => { dots.appendChild(el("span", null, "width:62px;height:62px;border-radius:50%;box-sizing:border-box;" +
+        (k === i ? "background:#fff;border:5px solid #1EA7E8" : mythAns[k] !== undefined ? "background:#B9DCC9;border:4px solid #7FB89A" : "background:rgba(255,255,255,.75);border:4px solid #fff"))); });
       const done = mythAns[i] !== undefined; sf.style.display = done ? "flex" : "none";
       tf.forEach(b => { const me = done && b._v === mythPick[i]; b.style.background = me ? "var(--P)" : "#fff"; b.style.color = me ? "#fff" : "var(--P)"; b.style.opacity = done && !me ? ".55" : "1"; b.setAttribute("aria-pressed", me); }); };
     [true, false].forEach(ok => { const f = screens["mf" + n + (ok ? "ok" : "no")]; f.innerHTML = ""; f.className = "screen"; f._bg = null; f._bgCss = ok ? "#E2F2DA" : "#F0E5F4";
-      f.appendChild(img(`mfb_${n}_${ok ? "ok" : "no"}`, "abs", "left:-40px;top:80px;width:833px;height:1000px"));
-      const b2 = txt("div", "abs", "left:700px;top:150px;width:150px;height:86px;border-radius:43px;background:var(--P);color:#fff;font-size:32px;font-weight:800;display:flex;align-items:center;justify-content:center", n + RT.of4);
-      b2.appendChild(el("span", null, "position:absolute;left:16px;bottom:-12px;width:30px;height:30px;background:var(--P);transform:rotate(45deg);border-radius:4px;z-index:-1")); f.appendChild(b2);
+      f.appendChild(img("big_mopi", "abs", "left:20px;top:280px;height:1000px"));
+      f.appendChild(pill(n, 490, 320, 208, 148, 44));
       const head = RT[(m.fact ? "fact" : "myth") + (ok ? "_ok" : "_no")];
-      f.appendChild(focusable(txt("h1", "abs", "left:880px;top:80px;width:880px;text-align:center;white-space:pre-line;font-size:58px;font-weight:800;line-height:1.2;color:var(--P)", head)));
-      const card = txt("p", "abs", "left:820px;top:270px;width:1000px;box-sizing:border-box;padding:40px 56px;border-radius:40px;background:#fff;font-size:33px;font-weight:600;line-height:1.45;color:var(--g1)", m.body); f.appendChild(card);
-      const bb = btn(f, 1060, 700, 230, 84, "outline back", "Back", () => go("m" + n), 32);
-      const nb2 = btn(f, 1320, 700, 230, 84, "primary", "Next", () => go(n < MYTH.items.length ? "m" + (n + 1) : "mythSum"), 32);
-      f._enter = () => { const y = Math.max(600, card.offsetTop + card.offsetHeight + 50) + "px"; bb.style.top = y; nb2.style.top = y; }; }); });
+      f.appendChild(focusable(txt("h1", "abs", "left:740px;top:250px;width:1060px;text-align:center;white-space:pre-line;font-size:72px;font-weight:800;line-height:1.5;color:var(--P)", head)));
+      const card = txt("p", "abs", "left:634px;top:500px;width:1130px;box-sizing:border-box;padding:46px 62px;border-radius:24px;background:#fff;font-size:36px;font-weight:600;line-height:1.5;color:var(--g1)", m.body); f.appendChild(card);
+      const bb = btn(f, 972, 960, 214, 76, "outline back", "Back", () => go("m" + n), 32);
+      const nb2 = btn(f, 1216, 960, 214, 76, "primary", "Next", () => go(n < MYTH.items.length ? "m" + (n + 1) : "mythSum"), 32);
+      f._enter = () => { const y = Math.max(960, card.offsetTop + card.offsetHeight + 60); const t = Math.min(y, 990) + "px"; bb.style.top = t; nb2.style.top = t; }; }); });
 
   /* ---- story: Back from part 1 goes to the introduction ---- */
 
-  /* ---- many things shape our digital life: collage of Mopi's story with five icons ---- */
-  { const s = screens.web; s.innerHTML = ""; const seen = new Set();
-    s.appendChild(el("div", "abs card", "left:60px;top:90px;width:1210px;height:900px;border-radius:50px"));
-    s.appendChild(focusable(txt("h1", "abs", "left:120px;top:130px;width:1100px;font-size:46px;font-weight:800;color:var(--P)", RT.web_t)));
-    s.appendChild(txt("p", "abs", "left:120px;top:196px;width:1100px;font-size:26px;color:var(--g2)", RT.web_h));
-    const Q = [["st1", 120, 290], ["st2", 680, 290], ["st3", 120, 625], ["st4", 680, 625]], QW = 530, QH = 305;
-    const panes = Q.map(([k, x, y]) => { const w = el("div", "abs", `left:${x}px;top:${y}px;width:${QW}px;height:${QH}px;border-radius:28px;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.12)`);
+  /* ---- many things shape our digital life: kitchen background, collage of Mopi's story, five icons ---- */
+  { const s = screens.web; s.innerHTML = ""; const seen = new Set(); s.className = "screen";
+    const bgi = el("img", "abs", "left:0;top:0;width:1920px;height:1080px;object-fit:cover"); bgi.src = IMG.web_bg; bgi.alt = ""; s.appendChild(bgi);
+    s.appendChild(el("div", "abs card", "left:78px;top:93px;width:1100px;height:942px;border-radius:40px"));
+    s.appendChild(focusable(txt("h1", "abs", "left:78px;top:168px;width:1100px;text-align:center;font-size:52px;font-weight:800;color:var(--P)", RT.web_t)));
+    s.appendChild(txt("p", "abs", "left:78px;top:240px;width:1100px;text-align:center;font-size:27px;color:var(--g2)", RT.web_h));
+    const Q = [["st1", 99, 357], ["st2", 645, 357], ["st3", 99, 674], ["st4", 645, 674]], QW = 528, QH = 300;
+    const panes = Q.map(([k, x, y]) => { const w = el("div", "abs", `left:${x}px;top:${y}px;width:${QW}px;height:${QH}px;overflow:hidden`);
       const im = el("img", null, "width:100%;height:100%;object-fit:cover"); im.src = IMG[k]; im.alt = ""; w.appendChild(im);
-      const ov = txt("div", null, "position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:30px 40px;background:rgba(33,33,33,.74);color:#fff;font-size:27px;font-weight:700;line-height:1.35", ""); w.appendChild(ov); w._ov = ov; s.appendChild(w); return w; });
-    const cbox = txt("div", "abs", "left:395px;top:512px;width:560px;display:none;padding:28px 36px;border-radius:28px;background:rgba(33,33,33,.86);color:#fff;font-size:27px;font-weight:700;line-height:1.35;text-align:center;z-index:3", ""); s.appendChild(cbox);
-    const N = [["school", "ic_school", 120, 300, 0], ["people", "ic_people", 1210, 300, 1], ["rules", "ic_scale", 675, 610, -1], ["phone", "ic_phone", 120, 920, 2], ["home", "ic_house", 1210, 920, 3]];
-    const nb = btn(s, 1640, 975, 240, 80, "primary", "Next", () => give("web", seen.size, () => go("rings")), 32);
-    btn(s, 1380, 975, 240, 80, "outline back", "Back", () => go("st4"), 32);
-    N.forEach(([k, ic, cx, cy, qi]) => { const t = RV.WEB[k]; const b = el("button", "node", `left:${cx - 66}px;top:${cy - 66}px;width:132px;height:132px;background:#fff;z-index:4`);
-      b.appendChild(img(ic, null, "width:92px;height:92px")); b.appendChild(txt("span", "seen-mark", null, "✓")); b.setAttribute("aria-label", t);
+      const ov = txt("div", null, "position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:30px 70px;background:rgba(33,33,33,.72);color:#fff;font-size:28px;font-weight:600;line-height:1.35", ""); w.appendChild(ov); w._ov = ov; s.appendChild(w); return w; });
+    const cbox = txt("div", "abs", "left:380px;top:540px;width:600px;display:none;padding:30px 44px;background:rgba(33,33,33,.86);color:#fff;font-size:28px;font-weight:600;line-height:1.35;text-align:center;z-index:3", ""); s.appendChild(cbox);
+    const N = [["school", "ic_school", 115, 368, 0], ["people", "ic_people", 1162, 368, 1], ["rules", "ic_scale", 628, 664, -1], ["phone", "ic_phone", 115, 959, 2], ["home", "ic_house", 1162, 959, 3]];
+    const nb = btn(s, 1600, 984, 222, 84, "white", "Next", () => give("web", seen.size, () => go("rings")), 32);
+    btn(s, 1356, 984, 222, 84, "white back", "Back", () => go("st4"), 32);
+    let rulesBtn = null;
+    N.forEach(([k, ic, cx, cy, qi]) => { const t = RV.WEB[k]; const b = el("button", "node", `left:${cx - 79}px;top:${cy - 79}px;width:158px;height:158px;background:#fff;z-index:4;transition:left .35s ease,top .35s ease`);
+      b.appendChild(img(ic, null, "width:100px;height:100px")); b.appendChild(txt("span", "seen-mark", null, "✓")); b.setAttribute("aria-label", t); b._home = [cx - 79, cy - 79];
+      if (k === "rules") rulesBtn = b;
       b.addEventListener("click", () => { panes.forEach(p => p._ov.style.display = "none"); cbox.style.display = "none"; s.querySelectorAll(".node.show").forEach(n => n.classList.remove("show")); b.classList.add("show");
-        if (qi >= 0) { panes[qi]._ov.textContent = t; panes[qi]._ov.style.display = "flex"; } else { cbox.textContent = t; cbox.style.display = "block"; }
+        rulesBtn.style.left = rulesBtn._home[0] + "px"; rulesBtn.style.top = rulesBtn._home[1] + "px";
+        if (qi >= 0) { panes[qi]._ov.textContent = t; panes[qi]._ov.style.display = "flex"; }
+        else { cbox.textContent = t; cbox.style.display = "block"; b.style.left = "190px"; b.style.top = (540 + cbox.offsetHeight / 2 - 79) + "px"; }   // the scale icon steps aside so its note can be read
         if (!seen.has(k)) { seen.add(k); b.classList.add("seen"); } say(t); nb.disabled = seen.size !== N.length; }); s.appendChild(b); });
-    s.appendChild(img("big_tilo", "abs", "left:1440px;top:250px;height:700px"));
-    const bq = txt("div", "abs", "left:1300px;top:110px;width:520px;padding:30px 36px;border-radius:40px;background:#fff;box-shadow:0 10px 24px rgba(0,0,0,.1);font-size:34px;font-weight:800;line-height:1.3;color:var(--P);text-align:center", RT.web_q);
-    bq.appendChild(el("span", null, "position:absolute;left:300px;bottom:-16px;width:36px;height:36px;background:#fff;transform:rotate(45deg)")); s.appendChild(bq);
+    s.appendChild(img("big_tilo", "abs", "left:1479px;top:140px;width:441px;height:940px;object-fit:contain"));
+    const bq = txt("div", "abs", "left:1220px;top:104px;width:413px;padding:24px 26px;background:#fff;font-size:38px;font-weight:500;line-height:1.25;color:var(--g1);text-align:center", RT.web_q);
+    bq.appendChild(el("span", null, "position:absolute;left:300px;bottom:-30px;width:0;height:0;border-left:16px solid transparent;border-right:34px solid transparent;border-top:32px solid #fff")); s.appendChild(bq);
+    s.querySelectorAll(":scope > .btn").forEach(b => { b.style.zIndex = 6; s.appendChild(b); });
     s._enter = () => { nb.disabled = seen.size !== N.length; }; }
 
   /* ---- rings: one panel (title, layer, general note in a box, Mopi's case), the layer's icon in the centre ---- */
@@ -914,12 +922,15 @@ const IDC = (ov, x, y, w, d, items) => { const c = D(el("div", "ov", `left:${x}p
       g.addEventListener("click", () => show(L.id)); g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") show(L.id); }); });
     fresh(prim("rings"), () => give("rings", seenR.size, () => go("ecoBridge"))); }
 
-  /* ---- narration screen after the rings ---- */
-  { const s = screen("ecoBridge", null, "Great job"); s._bgImg = IMG.ecob;
-    const sv = screens.rings.querySelector("svg").cloneNode(true); sv.setAttribute("aria-hidden", "true"); sv.style.cssText = "left:380px;top:70px;transform:scale(.6);transform-origin:0 0"; s.appendChild(sv);
-    s.appendChild(img("big_mopi", "abs", "left:1260px;top:90px;height:680px"));
+  /* ---- narration screen after the rings (rings with Mopi in the centre, Mopi with arms crossed) ---- */
+  { const s = screen("ecoBridge", null, "Great job"); s._bgCss = "linear-gradient(180deg,#fff 0%,#B2EBE1 55%,#91E1F6 100%)";
+    const sv = screens.rings.querySelector("svg").cloneNode(true); sv.setAttribute("aria-hidden", "true"); sv.style.cssText = "left:304px;top:12px;transform:scale(.904);transform-origin:0 0"; s.appendChild(sv);
+    const c = el("div", "abs", "left:720px;top:400px;width:232px;height:232px;border-radius:50%;background:var(--P);overflow:hidden;display:flex;justify-content:center"); c.appendChild(img("mopi_center", null, "height:250px;margin-top:40px")); s.appendChild(c);
+    s.appendChild(img("mopi_cross", "abs", "left:1000px;top:150px;width:376px;height:1448px;object-fit:contain"));
+    s.appendChild(el("div", "abs", "left:0;top:740px;width:1920px;height:340px;background:rgba(0,0,0,.7)"));   // rings sit under the narration bar, as in the storyboard
     s.appendChild(img("nar_tilo", "narr")); s.appendChild(focusable(txt("p", "ntext", null, RT.ecob)));
-    btn(s, 1380, 975, 240, 80, "white back", "Back", () => go("rings"), 32); btn(s, 1640, 975, 240, 80, "white", "Next", () => go("mark"), 32); }
+    btn(s, 1380, 975, 240, 80, "white back", "Back", () => go("rings"), 32); btn(s, 1640, 975, 240, 80, "white", "Next", () => go("mark"), 32);
+    s.querySelectorAll(".narr, .ntext, .btn").forEach(e => e.style.zIndex = 5); }
 
   /* ---- support or challenge: the question, then one line for each symbol ---- */
   { const s = screens.mark; const p = s.querySelector(":scope > p.abs"); p.textContent = ""; p.style.top = "92px";
@@ -928,8 +939,9 @@ const IDC = (ov, x, y, w, d, items) => { const c = D(el("div", "ov", `left:${x}p
 
   /* ---- Mopi wonders about his values; why values matter ---- */
   { const s = screen("mopiVals", null, "Mopi’s values"); s._bgImg = IMG.vals; const ov = el("div", "ov", "inset:0"); ov.setAttribute("aria-hidden", "true"); s.appendChild(ov);
-    IDC(ov, 1180, 70, 680, .3, [{ av: "ic3_heart", msg: RV.VT[0], bg: "#FFF0F0" }]); IDC(ov, 1180, 250, 680, 1.4, [{ av: "ic3_mag", msg: RV.VT[1], bg: "#FFF6E6" }]);
-    IDC(ov, 1180, 430, 680, 2.5, [{ av: "ic3_compass", msg: RV.VT[2], big: 1, bg: "#E3F7FD", fg: "var(--P)" }]);
+    [["ic3_heart", 0, .3], ["ic3_mag", 1, 1.3], ["ic3_compass", 2, 2.3]].forEach(([ic, k, d]) => { const y = 201 + k * 113;
+      ov.appendChild(D(txt("div", null, `position:absolute;left:1264px;top:${y}px;width:504px;height:74px;border-radius:12px;background:#fff;box-shadow:0 6px 16px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;padding-left:70px;box-sizing:border-box;font-size:23px;font-weight:800;color:var(--g1)`, RV.VT[k]), d));
+      ov.appendChild(D(img(ic, null, `position:absolute;left:1208px;top:${y - 18}px;width:107px;height:107px;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0,0,0,.18))`), d)); });
     s.appendChild(img("nar_tilo", "narr")); s.appendChild(focusable(txt("p", "ntext", null, RV.VN)));
     btn(s, 1380, 975, 240, 80, "white back", "Back", () => go("mark"), 32); btn(s, 1640, 975, 240, 80, "white", "Next", () => go("valuesWhy"), 32);
     s._enter = () => replay(ov); }
@@ -940,17 +952,21 @@ const IDC = (ov, x, y, w, d, items) => { const c = D(el("div", "ov", `left:${x}p
     const im = el("img", "abs", "left:950px;top:170px;width:880px;height:640px;object-fit:cover;border-radius:50px;box-shadow:0 14px 36px rgba(0,0,0,.12)"); im.src = IMG.why_vals; im.alt = ""; s.appendChild(im);
     btn(s, 1360, 900, 230, 84, "outline back", "Back", () => go("mopiVals"), 32); btn(s, 1620, 900, 230, 84, "primary", "Next", () => go("pickMopi"), 32); }
 
-  /* ---- pick and plan: Back + Continue at the bottom right ---- */
+  /* ---- pick: Back + Continue at the bottom right ---- */
   ["pickMopi", "pickMe"].forEach(id => { const s = screens[id]; const b = prim(id); b.style.top = "960px"; s.querySelector("h1").style.width = "1300px"; });
-  ["planMopi", "planMe"].forEach(id => { const s = screens[id]; const b = prim(id); b.style.top = "960px";
-    s.insertBefore(el("div", "abs card", "left:70px;top:26px;width:1780px;height:170px;border-radius:36px"), s.firstChild);
-    const h = s.querySelector("h1"); h.style.width = "1450px"; const hn = s.querySelector("#" + id + "H"); if (hn) hn.style.width = "1450px"; });
+  /* ---- plan: header card, tray and compact day columns as designed; buttons below the columns ---- */
+  ["planMopi", "planMe"].forEach(id => { const s = screens[id]; const b = prim(id); b.style.top = "982px"; b.style.left = "1522px"; b.style.width = "240px"; b.style.height = "80px";
+    s.insertBefore(el("div", "abs card", "left:144px;top:167px;width:1622px;height:196px;border-radius:30px"), s.firstChild);
+    const av = s.querySelector("img.abs:not(.card)"); if (av) { av.style.left = "180px"; av.style.top = "180px"; av.style.height = "170px"; }
+    const h = s.querySelector("h1"); h.style.left = "400px"; h.style.top = "214px"; h.style.width = "1330px";
+    const hn = s.querySelector("#" + id + "H"); if (hn) { hn.style.left = "400px"; hn.style.width = "1330px"; }
+    s.querySelector("h2").style.top = "420px"; s.querySelector("h2").style.fontSize = "20px"; s.classList.add("planC"); });
   { const av = screens.planMe.querySelector("img.abs"); av.style.visibility = "hidden";
-    screens.planMe.appendChild(img("ic3_compass", "abs", "left:96px;top:42px;width:138px;height:138px;object-fit:contain")); }
+    screens.planMe.appendChild(img("ic3_compass", "abs", "left:186px;top:186px;width:158px;height:158px;object-fit:contain")); }
 
   /* ---- Mopi opens his calendar (story screen before his plan) ---- */
   { const s = screen("planStory", null, "Mopi plans his week"); s._bgImg = IMG.plans; const ov = el("div", "ov", "inset:0"); ov.setAttribute("aria-hidden", "true"); s.appendChild(ov);
-    IDC(ov, 120, 130, 620, .3, [{ icon: "📅", msg: RV.PC, big: 1, bg: "#F0E5F4", fg: "var(--P)" }]);
+    ov.appendChild(D(txt("div", null, "position:absolute;left:116px;top:302px;padding:14px 30px;border-radius:40px;background:#fff;box-shadow:0 6px 16px rgba(0,0,0,.12);font-size:28px;font-weight:500;color:var(--g1);white-space:nowrap", "📅 " + RV.PC), .3));
     s.appendChild(img("nar_tilo", "narr")); s.appendChild(focusable(txt("p", "ntext", null, RV.PN)));
     btn(s, 1380, 975, 240, 80, "white back", "Back", () => go("pickMopi"), 32); btn(s, 1640, 975, 240, 80, "white", "Next", () => go("planMopi"), 32);
     s._enter = () => replay(ov); }
@@ -1075,7 +1091,7 @@ const IDC = (ov, x, y, w, d, items) => { const c = D(el("div", "ov", `left:${x}p
 })();
 </script>
 <script>window.TDWI_L2 = "ms";</script>
-<script src="tr_extra.js?v=20261225r1"></script>
+<script src="tr_extra.js?v=20261226r2"></script>
 <!-- ============ CC + AUDIO + READ-ALOUD (controlled by Storyline, no buttons in this page) ============
      Storyline Text variables read by this page:
        CCLang    = "Off" | "English" | "Thai"     (captions)
@@ -1295,6 +1311,6 @@ const IDC = (ov, x, y, w, d, items) => { const c = D(el("div", "ov", `left:${x}p
 <!-- ======================= END CC + AUDIO + READ-ALOUD ======================= -->
 
 <script>(function(){function go(){const L=Object.values(typeof IMG==="object"?IMG:{});let i=0;(function nx(){if(i>=L.length)return;const im=new Image();im.onload=im.onerror=()=>setTimeout(nx,60);im.src=L[i++];})();}addEventListener("load",()=>setTimeout(go,1500));})();</script>
-<script src="addon.js?v=20261225r1"></script>
+<script src="addon.js?v=20261226r2"></script>
 </body>
 </html>
