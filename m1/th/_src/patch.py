@@ -3,7 +3,8 @@ Reads each index.html from git (commit 294de35, the Module 1 builds before this 
 Shared engine changes (read-aloud, captions, language, focus) are taken from m0/th/_src/patch.py, read-only.
 Run from the repo root:  python3 m1/th/_src/patch.py
 """
-import subprocess, shutil, json, pathlib
+import subprocess, shutil, json, pathlib, sys
+sys.dont_write_bytecode = True
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]   # repo root
 BASE = "294de35"
@@ -150,13 +151,18 @@ def lesson(s):
     s = rep(s, "    if (i === 2) [0, 1, 2].forEach(", '    if (i === 2 && matchMedia("(prefers-reduced-motion: reduce)").matches) [0, 1, 2].forEach(')
     # fun facts: Back + Next pair centred where Next was
     s = rep(s, '\n  /* ============ RESUME + PROGRESS ============ */', '''
-  // pictures with English baked in: Thai mode shows the Thai version (img/<name>_th.webp);
-  // design cards play their animated version (img/<name>[_th]_a.webp) unless the learner asked for reduced motion; the quick-check phones stay still
-  { const TH_IMG = ["f_bait", "f_recs", "f_notif"], ANIM_IMG = ["f_scroll", "f_auto", "f_notif"], MOVE = !matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setInterval(() => { const l = document.documentElement.lang;   // every tick: screens such as the design menu draw their cards late
-      document.querySelectorAll("#stage img").forEach(im => { const m = im.getAttribute("src") && im.getAttribute("src").match(/img[/](f_scroll|f_auto|f_bait|f_recs|f_notif)(_th)?(_a)?[.]webp/); if (!m) return;
-        const a = MOVE && ANIM_IMG.includes(m[1]) && im.style.height !== "430px";
-        const want = "img/" + m[1] + (l === "th" && TH_IMG.includes(m[1]) ? "_th" : "") + (a ? "_a" : "") + ".webp";
+  // pictures with English baked in: Thai mode shows the Thai version; design cards play their animated version unless the learner
+  // asked for reduced motion; the quick-check phones stay still. Paths are written out in full so the Storyline packer can inline them.
+  { const V = { f_scroll: ["img/f_scroll.webp", "img/f_scroll.webp", "img/f_scroll_a.webp", "img/f_scroll_a.webp"],
+                f_auto: ["img/f_auto.webp", "img/f_auto.webp", "img/f_auto_a.webp", "img/f_auto_a.webp"],
+                f_bait: ["img/f_bait.webp", "img/f_bait_th.webp", "img/f_bait.webp", "img/f_bait_th.webp"],
+                f_recs: ["img/f_recs.webp", "img/f_recs_th.webp", "img/f_recs.webp", "img/f_recs_th.webp"],
+                f_notif: ["img/f_notif.webp", "img/f_notif_th.webp", "img/f_notif_a.webp", "img/f_notif_th_a.webp"] };   // [en, th, en moving, th moving]
+    const OF = new Map(); Object.entries(V).forEach(([k, a]) => a.forEach(u => OF.set(u, k)));
+    const MOVE = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setInterval(() => { const th = document.documentElement.lang === "th" ? 1 : 0;   // every tick: screens such as the design menu draw their cards late
+      document.querySelectorAll("#stage img").forEach(im => { const k = im._fk || (im._fk = OF.get(im.getAttribute("src"))); if (!k) return;
+        const want = V[k][th + (MOVE && im.style.height !== "430px" ? 2 : 0)];
         if (im.getAttribute("src") !== want) im.src = want; }); }, 300); }
   [["ff", "hub", 230, 1]].forEach(([id, to, w, c]) => {
     const sc = screens[id], nb = [...sc.querySelectorAll(":scope > .btn.primary")].pop(); if (!nb) return;
@@ -184,27 +190,61 @@ def shell():
     (HERE / "index.html").write_text(t)
 
 
+def narr_align(s, part):
+    """Voice-over lines changed by the alignment; brackets (local words) never reach the captions. Changed keys -> /tmp/m1_changed_<part>.json."""
+    import re
+    D = {}
+    for f in ("tr_shared.json", f"tr_{part}.json"):
+        if (SRC / f).exists(): D.update(json.loads((SRC / f).read_text()))
+    D.update(A.thai_lines())
+    nrm = lambda t: re.sub(r"[\s.!?…:;,]+$", "", re.sub(r"\s+", " ", t.replace("[", "").replace("]", "")).strip()).lower()
+    DN = {nrm(k): v for k, v in D.items()}
+    def th(t):
+        if nrm(t) in DN: return DN[nrm(t)]
+        parts = [x.strip() for x in re.sub(r'([.!?…]["”’)]*)\s+', "\\1\x01", re.sub(r"\s+", " ", t).strip()).split("\x01") if x.strip()]
+        out = [DN.get(nrm(x)) for x in parts]
+        return " ".join(out) if all(out) else None
+    i = s.index("const NARR = ") + 13; N, j = json.JSONDecoder().raw_decode(s[i:])
+    changed = []
+    for k, n in A.narr_updates(s, part, th).items():
+        if n["th"] is None: n["th"] = th(n["en"])
+        assert n["th"], (part, k, n["en"])
+        if N.get(k, {}).get("en") != n["en"]: changed.append(k)
+        N[k] = n
+    for k, cuts in A.CUT.get(part, {}).items():
+        for e, t in cuts:
+            assert e in N[k]["en"] and t in N[k]["th"], (k, e); N[k]["en"] = N[k]["en"].replace(e, ""); N[k]["th"] = N[k]["th"].replace(t, ""); changed.append(k)
+    for n in N.values():
+        for l in ("en", "th"): n[l] = n[l].replace("[", "").replace("]", "")
+    pathlib.Path(f"/tmp/m1_changed_{part}.json").write_text(json.dumps(changed))
+    return s[:i] + json.dumps(N, ensure_ascii=False) + s[i + j:]
+
+
 PAT = json.loads((SRC / "pat.json").read_text()) if (SRC / "pat.json").exists() else []
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(SRC)); import align as A
     for part in ("pretest", "lesson", "posttest"):
         s = orig(part)
         s = common(s)
         s = s.replace('<script src="tr_extra.js?v=20261230"></script>\n', '').replace('addon.js?v=20261230', f'addon.js?v={VER}')
         i = s.index("<script"); s = s[:i] + f'<script src="tr_extra.js?v={VER}"></script>\n' + s[i:]   # loaded first: the lesson reads TDWI_BAKED while it builds
         s = lesson(s) if part == "lesson" else prepost(s, part == "posttest")
+        s = A.lesson(s) if part == "lesson" else A.prepost(s, part)   # Stage A: Module 0 standard (align.py)
         s = narr(s, part)
+        s = narr_align(s, part)
         s = audio_tables(s, part)
         (HERE / part / "index.html").write_text(s)
         shutil.copy(SRC / "addon.js", HERE / part / "addon.js")
         extra = {}
         for f in ("tr_shared.json", f"tr_{part}.json"):
             if (SRC / f).exists(): extra.update(json.loads((SRC / f).read_text()))
+        extra.update(A.thai_lines())
         sec = SRC / f"sec_{part}.json"; baked = SRC / f"baked_{part}.json"
         (HERE / part / "tr_extra.js").write_text(
             "/* Thai for every on-screen line of Module 1 (written for this demo; native review needed). */\n"
             "window.TDWI_EXTRA = " + json.dumps(extra, ensure_ascii=False, indent=0) + ";\n"
-            "window.TDWI_PAT = " + json.dumps(PAT, ensure_ascii=False) + ";\n"
+            "window.TDWI_PAT = " + json.dumps(A.PAT + PAT, ensure_ascii=False) + ";\n"
             "window.TDWI_SEC = " + (sec.read_text() if sec.exists() else "{}") + ";\n"
             "window.TDWI_BAKED = " + (baked.read_text() if baked.exists() else "{}") + ";\n")
         print("patched", part)

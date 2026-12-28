@@ -31,7 +31,9 @@ def silences(f, db, d=0.3):
 def dur(f): return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(f)], capture_output=True, text=True).stdout)
 
 
-NARR = {p: json.loads((SRC / f"narr_{p}.json").read_text()) for p in ("pretest", "lesson", "posttest")}
+def _narr(p):   # the built page: narr_<part>.json plus the Stage A changes
+    h = (HERE / p / "index.html").read_text(); i = h.index("const NARR = ") + 13; return json.JSONDecoder().raw_decode(h[i:])[0]
+NARR = {p: _narr(p) for p in ("pretest", "lesson", "posttest")}
 
 
 def align(S, chars, D):
@@ -53,6 +55,9 @@ def align(S, chars, D):
 if __name__ == "__main__":
   for t in T:
       f = pathlib.Path(sys.argv[1]) / f"take_{t['n']}.mp3"
+      if len(t["keys"]) == 1:   # one screen: the whole take
+          if f.exists(): subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(f), "-b:a", "64k", str(HERE / t["part"] / "audio/th" / f"{t['keys'][0]}.mp3")], check=True); print(f"take {t['n']} {t['keys'][0]}: whole")
+          continue
       if not f.exists(): continue
       need = len(t["keys"]) - 1; ch = [len(NARR[t["part"]][k]["th"]) for k in t["keys"]]; D = dur(f); best = None
       for S in [abs_sil(f, db) for db in (-45, -38, -32)] + [silences(f, db) for db in (-44, -38, -32, -28)]:   # several pause detectors:

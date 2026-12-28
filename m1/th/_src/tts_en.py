@@ -64,7 +64,8 @@ def save(a, sr, dst):
 if __name__ == "__main__":
     if sys.argv[1] == "narr":
         for part in ("pretest", "lesson", "posttest"):
-            N = json.loads((SRC / f"narr_{part}.json").read_text())
+            h = (HERE / part / "index.html").read_text(); i = h.index("const NARR = ") + 13
+            N = json.JSONDecoder().raw_decode(h[i:])[0]   # the built page: narr_<part>.json plus the alignment changes
             for k, n in N.items():
                 dst = HERE / part / "audio/en" / f"{k}.mp3"
                 if dst.exists(): continue
