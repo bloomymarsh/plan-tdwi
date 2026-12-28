@@ -42,7 +42,7 @@ def dict_rev(D, lang):
     for k, v in list(D.items()):
         if "” first." in k: D[k.replace("” first.", "” in the first rank.")] = v
     if old and new:
-        o = old.rstrip(".。။")
+        o = old.rstrip(".。။។")
         for k, v in list(D.items()):
             if CONN_OLD in k and o in v: D[k.replace(CONN_OLD, CONN_NEW)] = v.replace(o, new)
     return D

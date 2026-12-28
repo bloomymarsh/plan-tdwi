@@ -189,7 +189,7 @@ def shell(langs=None):
     if "data-sib" in t:
         t = t.replace('  $("start").onclick =', '  document.querySelectorAll("[data-sib]").forEach(b => b.onclick = e => { e.stopPropagation(); location.href = b.dataset.sib + (part >= 0 ? "&part=" + (part + 1) : ""); });\n  $("start").onclick =', 1)
     has_audio = any((OUT / "pretest/audio/th").glob("*.mp3"))
-    if not has_audio:
+    if not has_audio and not getattr(L, "TTS", False):   # TTS packs keep the menu item: the engine reads with the device voice
         t = re.sub(r'<button data-au="' + re.escape(L.NAME) + r'" role="menuitemradio">[^<]*</button>', "", t)
     if hasattr(L, "FONT"): t = t.replace('font-family: "PJS", "Plus Jakarta Sans"', 'font-family: "PJS", "TDWIL2", "Plus Jakarta Sans"'); t = t.replace('  @font-face { font-family: "PJS"; src: url("pretest/fonts/pjs0.woff2")', "  " + face(L.FONT[0], "pretest/fonts/") + '\n  @font-face { font-family: "PJS"; src: url("pretest/fonts/pjs0.woff2")', 1)
     (OUT / "index.html").write_text(t)
