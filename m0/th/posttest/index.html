@@ -237,7 +237,7 @@ const IMG = {"s1": "img/s1.webp", "s2": "img/s2.webp", "s3": "img/s3.webp", "nar
   const S = { k: null, a: 0, p: 0, ranks: [null, null, null, null, null], pickedCard: null, plan: {}, notes: {}, pickedChip: null };
   const byKey = k => VALUES.find(v => v.key === k);
   const POSTK = "tdwi_m0y_th_post"; let POSTREC = null; try { POSTREC = JSON.parse(localStorage.getItem(POSTK) || "null"); } catch (e) {}
-  const FREE = !!(POSTREC && POSTREC.n >= 1);   // after the first take: every screen can be skipped and revisited
+  const FREE = !!(POSTREC && POSTREC.first != null);   // after the first take: every screen can be skipped and revisited
   const say = t => { const l = document.getElementById("live"); l.textContent = ""; setTimeout(() => l.textContent = t, 30); };
   const el = (tag, cls, css, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (css) e.style.cssText = css; if (html !== undefined) e.innerHTML = html; return e; };
   const txt = (tag, cls, css, t) => { const e = el(tag, cls, css); e.textContent = t; return e; };
@@ -263,7 +263,7 @@ const IMG = {"s1": "img/s1.webp", "s2": "img/s2.webp", "s3": "img/s3.webp", "nar
     return null; }
   function setSL(n, v) { const p = player(); if (!p) return false; try { p.SetVar(n, v); return true; } catch (e) { return false; } }
   const total = () => (S.k || 0) + S.a + S.p;
-  function pushTotal() { setSL("totalposttest", total()); }
+  function pushTotal() {}
 
   /* ---------- pointer drag (mouse, touch, pen) with a ghost that follows the pointer ---------- */
   function draggable(node, key, dropSel, onDrop) {
@@ -361,7 +361,7 @@ const IMG = {"s1": "img/s1.webp", "s2": "img/s2.webp", "s3": "img/s3.webp", "nar
     const grp = el("div", null, null); grp.setAttribute("role", "radiogroup"); grp.setAttribute("aria-labelledby", "kqTitle"); s.appendChild(grp);
     nextBtn(s, 700, 935, 230, 84, "outline back", "Back", () => go("story3"), 34);
     const note = txt("p", "abs", "left:253px;top:356px;width:1416px;margin:0;text-align:center;font-size:22px;font-weight:700;color:var(--g3)", ""); s.appendChild(note);
-    const opts = [], nb = nextBtn(s, 990, 935, 230, 84, "primary", "Next", () => { if (S.k === null) { go("sort"); return; } S.kDone = true; setSL("K_post", S.k); pushTotal(); go("kfb" + S.k); }, 34);
+    const opts = [], nb = nextBtn(s, 990, 935, 230, 84, "primary", "Next", () => { if (S.k === null) { go("sort"); return; } S.kDone = true; pushTotal(); go("kfb" + S.k); }, 34);
     nb.disabled = true;
     function pick(i) { if (S.kDone) return; S.k = K.options[i].score; S.kIdx = i; opts.forEach((x, j) => { x.classList.toggle("sel", j === i); x.setAttribute("aria-checked", j === i); x.tabIndex = j === i ? 0 : -1; }); nb.disabled = false; }
     K.options.forEach((o, i) => { const b = el("button", "opt", `top:${404 + i * 172}px`); b.appendChild(txt("span", "lt", null, "ABCD"[i] + ". ")); b.appendChild(document.createTextNode(o.text)); b.setAttribute("role", "radio"); b.setAttribute("aria-checked", "false"); b.tabIndex = i ? -1 : 0;
@@ -434,7 +434,7 @@ const IMG = {"s1": "img/s1.webp", "s2": "img/s2.webp", "s3": "img/s3.webp", "nar
     const h = focusable(txt("h1", "fhead", "left:990px;top:300px;width:830px;height:190px", "")); s.appendChild(h);
     const b = txt("p", "fbody", "left:1000px;top:500px;width:810px;text-align:left;line-height:1.3;font-size:30px", ""); s.appendChild(b);
     nextBtn(s, 990, 880, 230, 84, "outline back", "Back", () => go("sort"), 34);
-    nextBtn(s, 1250, 880, 230, 84, "primary", "Next", () => { S.a = 1; setSL("A_post", 1); pushTotal(); go("plan"); }, 34);
+    nextBtn(s, 1250, 880, 230, 84, "primary", "Next", () => { S.a = 1; pushTotal(); go("plan"); }, 34);
     s._enter = () => { const v = byKey(S.ranks[0]); vi.src = IMG["wd_" + v.key]; vn.textContent = v.name; h.textContent = "Looks like you prioritize " + v.name + "!"; b.textContent = ""; b.appendChild(txt("span", null, "display:block;font-weight:800;margin-bottom:22px", "You put “" + v.st.replace(/\.$/, "") + "” in the first rank.")); b.appendChild(txt("span", null, "display:block;font-weight:500;font-size:27px;line-height:1.4", v.body)); }; }
 
   /* ---------- 10 P planner ---------- */
@@ -480,7 +480,7 @@ const IMG = {"s1": "img/s1.webp", "s2": "img/s2.webp", "s3": "img/s3.webp", "nar
 
   /* ---------- 11 P message (same for every answer) ---------- */
   fbScreen("pmsg", P_MSG, true, 803, [{ img: "fb2l", x: 37, h: 1061 }], () => {
-    S.p = Object.keys(S.plan).length === 5 ? 1 : 0; setSL("P_post", S.p); setSL("totalposttest", total()); setSL("PosttestDone", true); go("finish"); }, "plan");
+    S.p = Object.keys(S.plan).length === 5 ? 1 : 0; setSL("PosttestDone", true); go("finish"); }, "plan");
 
   /* ---------- 12 result: layout and message follow the score; retake ---------- */
   { const s = screen("finish", "lav", "Finished"); const box = el("div", "abs", "inset:0"); s.appendChild(box);
@@ -492,12 +492,12 @@ const IMG = {"s1": "img/s1.webp", "s2": "img/s2.webp", "s3": "img/s3.webp", "nar
       { pill: "Great job!", ok: true, x0: 803, chars: [{ img: "fb2l", x: 37, h: 1061 }],
         head: "Good job, you’ve learned a lot!", body: "You can go back to the course or finish here." }];
     const sl = (n, v) => setSL(n, v);
-    s._enter = () => { const t = total(), met = S.k !== null && S.k > 0;   // the score-0 answer to the knowledge question means the requirement is not met
-      if (!S.rec) { S.rec = true;
-        const r = POSTREC || { first: null, last: null, n: 0, firstMet: null, lastMet: null };
-        r.n += 1; if (r.first === null) { r.first = t; r.firstMet = met; } r.last = t; r.lastMet = met; r.t = Date.now(); POSTREC = r;
-        try { localStorage.setItem(POSTK, JSON.stringify(r)); } catch (e) {}
-        sl("PostFirst", r.first); sl("PostLast", r.last); sl("PostLastAttempt", r.n > 1 ? r.n : ""); sl("PostAvg", (r.first + r.last) / 2); sl("PostMet", met); }
+    s._enter = () => { const t = total();
+      if (!S.rec) { S.rec = true;   // retakes are unlimited; only the first and the latest attempt are kept, plus their average
+        const r = POSTREC && POSTREC.first != null ? POSTREC : { first: t };
+        r.last = t; r.avg = (r.first + r.last) / 2; POSTREC = r;
+        try { localStorage.setItem(POSTK, JSON.stringify({ first: r.first, last: r.last, avg: r.avg })); } catch (e) {}
+        sl("PostFirst", r.first); sl("PostLast", r.last); sl("PostAvg", r.avg); }
       const v = t >= 4 ? 2 : t === 3 ? 1 : 0, f = R[v], cx = f.x0 + 508, score = "Post-test score: " + t + " out of 4.";
       box.innerHTML = "";
       f.chars.forEach(c => { const im = el("img", "ch", c.right ? "right:0" : `left:${c.x}px`); im.src = IMG[c.img]; im.alt = ""; im.style.height = px(c.h); box.appendChild(im); });
@@ -512,7 +512,7 @@ const IMG = {"s1": "img/s1.webp", "s2": "img/s2.webp", "s3": "img/s3.webp", "nar
       window.__NARR["fin" + v + "_" + t] = window.__NARR["fin" + v]; s.dataset.narr = "fin" + v + "_" + t;   // one recording per score
       const B = [["outline", "Back to course", 330, () => { if (!sl("PosttestBackToCourse", true)) location.reload(); }],
                  ["outline", "Try again", 250, () => { sl("PosttestRetry", true); location.reload(); }],
-                 ["primary", "Back to Digital You", 400, () => { say("Closing…"); if (!setSL("PosttestExit", true)) { try { window.top.close(); } catch (e) {} } }]].filter((b, i) => v < 2 || i !== 1);
+                 ["primary", "Back to Digital You", 400, () => { say("Closing…"); if (!setSL("PosttestExit", true)) { try { window.top.close(); } catch (e) {} } }]];
       const G = 30, W = B.reduce((a, b) => a + b[2], 0) + G * (B.length - 1); let x = cx - W / 2;
       B.forEach(([k, l, w, fn]) => { nextBtn(box, x, 740, w, 84, k, l, fn, 30); x += w + G; }); }; }
 

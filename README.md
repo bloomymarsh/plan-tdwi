@@ -12,7 +12,7 @@ Player bar: Language (English / ไทย), CC on/off, Audio on/off, Results (CS
 Course behaviour in this demo:
 - Language: every on-screen text switches between English and Thai. Thai comes from the same table the Thai captions and voice-over use (`tr_extra.js` adds lines that table lacked).
 - Navigation: every lesson screen can be skipped and revisited. The pre-test and post-test allow this after the first take.
-- Post-test: picking the score-0 answer to the knowledge question means the requirement is not met. The result screen shows the score with Back to course, Try again and Back to Digital You. Only the first and the latest attempt are kept; Results exports `first_post_test,last_post_test,last_attempt,average` (`last_attempt` blank when there was only one attempt).
+- Post-test: picking the score-0 answer to the knowledge question means the requirement is not met. The result screen shows the score with Back to course, Try again and Back to Digital You. Try again is always offered, so retakes are unlimited. Only the first and the latest attempt are kept: the post-test reports three scores, `PostFirst`, `PostLast` and `PostAvg` (average of the two; with one attempt all three are equal).
 - Keyboard: Tab moves top-left to bottom-right through the screen (or the open dialog), then on to the player bar.
 
 Source of the changes: `m0/th/_src/` (`patch.py` rebuilds the three `index.html` files from the original builds; `addon.js`; Thai additions in `tr_extra_*.json`).

@@ -118,7 +118,7 @@ def prepost(s, post):
     pts = "post" if post else "pts"
     if post:
         flag = ('  const POSTK = "tdwi_m0y_th_post"; let POSTREC = null; try { POSTREC = JSON.parse(localStorage.getItem(POSTK) || "null"); } catch (e) {}\n'
-                '  const FREE = !!(POSTREC && POSTREC.n >= 1);   // after the first take: every screen can be skipped and revisited\n')
+                '  const FREE = !!(POSTREC && POSTREC.first != null);   // after the first take: every screen can be skipped and revisited\n')
     else:
         flag = ('  const PREK = "tdwi_m0y_th_pre_done"; let FREE = false; try { FREE = localStorage.getItem(PREK) === "1"; } catch (e) {}   // after the first take: skip and revisit freely\n')
     s = rep(s, "  const byKey = k => VALUES.find(v => v.key === k);\n", "  const byKey = k => VALUES.find(v => v.key === k);\n" + flag)
@@ -155,6 +155,11 @@ def prepost(s, post):
         a = s.index("  /* ---------- 12 finish ---------- */")
         b = s.index("  if (FREE) [[")
         s = s[:a] + POST_FINISH + "\n" + s[b:]
+    if post:   # the post-test reports three scores only: PostFirst, PostLast, PostAvg (set on the result screen)
+        s = rep(s, 'function pushTotal() { setSL("totalposttest", total()); }', "function pushTotal() {}")
+        s = rep(s, 'setSL("K_post", S.k); ', "")
+        s = rep(s, 'S.a = 1; setSL("A_post", 1); ', "S.a = 1; ")
+        s = rep(s, 'setSL("P_post", S.p); setSL("totalposttest", total()); ', "")
     s = s.replace("FINISH_BACK", "null")
     # planner: tray card = value name, then the I-statement chosen in the ranking; scheduled card = I-statement, then value name
     s = rep(s, 't.appendChild(txt("b", null, null, v.name)); t.appendChild(txt("small", null, null, "Rank " + (i + 1))); c.appendChild(t);',
@@ -201,12 +206,12 @@ POST_FINISH = r'''  /* ---------- 12 result: layout and message follow the score
       { pill: "Great job!", ok: true, x0: 803, chars: [{ img: "fb2l", x: 37, h: 1061 }],
         head: "Good job, you’ve learned a lot!", body: "You can go back to the course or finish here." }];
     const sl = (n, v) => setSL(n, v);
-    s._enter = () => { const t = total(), met = S.k !== null && S.k > 0;   // the score-0 answer to the knowledge question means the requirement is not met
-      if (!S.rec) { S.rec = true;
-        const r = POSTREC || { first: null, last: null, n: 0, firstMet: null, lastMet: null };
-        r.n += 1; if (r.first === null) { r.first = t; r.firstMet = met; } r.last = t; r.lastMet = met; r.t = Date.now(); POSTREC = r;
-        try { localStorage.setItem(POSTK, JSON.stringify(r)); } catch (e) {}
-        sl("PostFirst", r.first); sl("PostLast", r.last); sl("PostLastAttempt", r.n > 1 ? r.n : ""); sl("PostAvg", (r.first + r.last) / 2); sl("PostMet", met); }
+    s._enter = () => { const t = total();
+      if (!S.rec) { S.rec = true;   // retakes are unlimited; only the first and the latest attempt are kept, plus their average
+        const r = POSTREC && POSTREC.first != null ? POSTREC : { first: t };
+        r.last = t; r.avg = (r.first + r.last) / 2; POSTREC = r;
+        try { localStorage.setItem(POSTK, JSON.stringify({ first: r.first, last: r.last, avg: r.avg })); } catch (e) {}
+        sl("PostFirst", r.first); sl("PostLast", r.last); sl("PostAvg", r.avg); }
       const v = t >= 4 ? 2 : t === 3 ? 1 : 0, f = R[v], cx = f.x0 + 508, score = "Post-test score: " + t + " out of 4.";
       box.innerHTML = "";
       f.chars.forEach(c => { const im = el("img", "ch", c.right ? "right:0" : `left:${c.x}px`); im.src = IMG[c.img]; im.alt = ""; im.style.height = px(c.h); box.appendChild(im); });
@@ -221,7 +226,7 @@ POST_FINISH = r'''  /* ---------- 12 result: layout and message follow the score
       window.__NARR["fin" + v + "_" + t] = window.__NARR["fin" + v]; s.dataset.narr = "fin" + v + "_" + t;   // one recording per score
       const B = [["outline", "Back to course", 330, () => { if (!sl("PosttestBackToCourse", true)) location.reload(); }],
                  ["outline", "Try again", 250, () => { sl("PosttestRetry", true); location.reload(); }],
-                 ["primary", "Back to Digital You", 400, () => { say("Closing…"); if (!setSL("PosttestExit", true)) { try { window.top.close(); } catch (e) {} } }]].filter((b, i) => v < 2 || i !== 1);
+                 ["primary", "Back to Digital You", 400, () => { say("Closing…"); if (!setSL("PosttestExit", true)) { try { window.top.close(); } catch (e) {} } }]];
       const G = 30, W = B.reduce((a, b) => a + b[2], 0) + G * (B.length - 1); let x = cx - W / 2;
       B.forEach(([k, l, w, fn]) => { nextBtn(box, x, 740, w, 84, k, l, fn, 30); x += w + G; }); }; }
 '''
