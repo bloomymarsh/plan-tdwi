@@ -401,7 +401,7 @@ const IMG = {"ic3_heart": "img/ic3_heart.webp", "ic3_mag": "img/ic3_mag.webp", "
 
   /* ---------- Storyline bridge ---------- */
   function player() { let w = window; for (let i = 0; i < 6; i++) { try { if (typeof w.GetPlayer === "function") return w.GetPlayer(); } catch (e) {} if (w === w.parent) break; w = w.parent; } return null; }
-  function setSL(n, v) { const p = player(); if (!p) return false; try { p.SetVar(n, v); return true; } catch (e) { return false; } }
+  function setSL(n, v) { const p = player(); if (!p) return false; try { p.SetVar(n, v); if (n === "totalscore") p.SetVar("ContentResults", JSON.stringify({ Diamond: v })); return true; } catch (e) { return false; } }
 
   const gem = (cls, css) => { const g = el("span", "gem " + (cls || ""), css); g.style.backgroundImage = `url(${IMG.gem_strip})`; g.setAttribute("aria-hidden", "true"); return g; };
   { const ct = el("div"); ct.id = "ctitle"; ct.textContent = COURSE_TITLE; stage.appendChild(ct); }

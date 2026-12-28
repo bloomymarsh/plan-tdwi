@@ -260,7 +260,7 @@ const IMG = {"s1": "img/s1.webp", "s2": "img/s2.webp", "s3": "img/s3.webp", "av_
     return null; }
   function setSL(n, v) { const p = player(); if (!p) return false; try { p.SetVar(n, v); return true; } catch (e) { return false; } }
   const total = () => (S.k || 0) + S.a + S.p;
-  function pushTotal() { setSL("totalpretest", total()); }
+  function pushTotal() { setSL("totalpretest", total()); setSL("PreResults", JSON.stringify({ K: S.k || 0, A: S.a, P: S.p, Total: total() })); }
 
   /* ---------- pointer drag (mouse, touch, pen) with a ghost that follows the pointer ---------- */
   function draggable(node, key, dropSel, onDrop) {
@@ -476,7 +476,7 @@ const IMG = {"s1": "img/s1.webp", "s2": "img/s2.webp", "s3": "img/s3.webp", "av_
 
   /* ---------- 11 P message (same for every answer) ---------- */
   window.__pdone = () => {
-    S.p = Object.keys(S.plan).length === 5 ? 1 : 0; setSL("P_pts", S.p); setSL("totalpretest", total()); setSL("PretestDone", true); try { localStorage.setItem(PREK, "1"); } catch (e) {} go("finish"); };
+    S.p = Object.keys(S.plan).length === 5 ? 1 : 0; setSL("P_pts", S.p); pushTotal(); setSL("PretestDone", true); try { localStorage.setItem(PREK, "1"); } catch (e) {} go("finish"); };
 
   /* ---------- 12 finish ---------- */
   { const s = screen("finish", "grad", "Finished");

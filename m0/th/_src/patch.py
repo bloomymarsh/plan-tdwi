@@ -155,11 +155,10 @@ def prepost(s, post):
         a = s.index("  /* ---------- 12 finish ---------- */")
         b = s.index("  if (FREE) [[")
         s = s[:a] + POST_FINISH + "\n" + s[b:]
-    if post:   # the post-test reports three scores only: PostFirst, PostLast, PostAvg (set on the result screen)
-        s = rep(s, 'function pushTotal() { setSL("totalposttest", total()); }', "function pushTotal() {}")
-        s = rep(s, 'setSL("K_post", S.k); ', "")
-        s = rep(s, 'S.a = 1; setSL("A_post", 1); ', "S.a = 1; ")
-        s = rep(s, 'setSL("P_post", S.p); setSL("totalposttest", total()); ', "")
+    if not post:   # results as JSON with the report columns: PreResults = {"K","A","P","Total"}
+        s = rep(s, 'function pushTotal() { setSL("totalpretest", total()); }',
+                'function pushTotal() { setSL("totalpretest", total()); setSL("PreResults", JSON.stringify({ K: S.k || 0, A: S.a, P: S.p, Total: total() })); }')
+        s = rep(s, 'setSL("P_pts", S.p); setSL("totalpretest", total());', 'setSL("P_pts", S.p); pushTotal();')
     s = s.replace("FINISH_BACK", "null")
     # planner: tray card = value name, then the I-statement chosen in the ranking; scheduled card = I-statement, then value name
     s = rep(s, 't.appendChild(txt("b", null, null, v.name)); t.appendChild(txt("small", null, null, "Rank " + (i + 1))); c.appendChild(t);',
@@ -207,11 +206,14 @@ POST_FINISH = r'''  /* ---------- 12 result: layout and message follow the score
         head: "Good job, you’ve learned a lot!", body: "You can go back to the course or finish here." }];
     const sl = (n, v) => setSL(n, v);
     s._enter = () => { const t = total();
-      if (!S.rec) { S.rec = true;   // retakes are unlimited; only the first and the latest attempt are kept, plus their average
-        const r = POSTREC && POSTREC.first != null ? POSTREC : { first: t };
-        r.last = t; r.avg = (r.first + r.last) / 2; POSTREC = r;
+      if (!S.rec) { S.rec = true;   // retakes are unlimited; only the first and the latest attempt are kept (K, A, P, Total each), plus their average
+        const now = { K: S.k || 0, A: S.a, P: S.p, Total: t };
+        const r = POSTREC && POSTREC.first && typeof POSTREC.first === "object" ? POSTREC : { first: now };
+        r.last = now; r.avg = {}; ["K", "A", "P", "Total"].forEach(c => { r.avg[c] = (r.first[c] + r.last[c]) / 2; }); POSTREC = r;
+        const json = { "First": r.first, "Last": r.last, "Post Avg.": r.avg };
         try { localStorage.setItem(POSTK, JSON.stringify({ first: r.first, last: r.last, avg: r.avg })); } catch (e) {}
-        sl("PostFirst", r.first); sl("PostLast", r.last); sl("PostAvg", r.avg); }
+        sl("PostResults", JSON.stringify(json));
+        [["PostFirst", r.first], ["PostLast", r.last], ["PostAvg", r.avg]].forEach(([n, o]) => ["K", "A", "P", "Total"].forEach(c => sl(n + c, o[c]))); }
       const v = t >= 4 ? 2 : t === 3 ? 1 : 0, f = R[v], cx = f.x0 + 508, score = "Post-test score: " + t + " out of 4.";
       box.innerHTML = "";
       f.chars.forEach(c => { const im = el("img", "ch", c.right ? "right:0" : `left:${c.x}px`); im.src = IMG[c.img]; im.alt = ""; im.style.height = px(c.h); box.appendChild(im); });
@@ -234,6 +236,8 @@ POST_FINISH = r'''  /* ---------- 12 result: layout and message follow the score
 
 # ---------- lesson ----------
 def lesson(s):
+    s = rep(s, "function setSL(n, v) { const p = player(); if (!p) return false; try { p.SetVar(n, v); return true; } catch (e) { return false; } }",
+            "function setSL(n, v) { const p = player(); if (!p) return false; try { p.SetVar(n, v); if (n === \"totalscore\") p.SetVar(\"ContentResults\", JSON.stringify({ Diamond: v })); return true; } catch (e) { return false; } }")   # results as JSON with the report column
     s = rep(s, "    b.addEventListener(\"click\", fn); parent.appendChild(b); return b; }\n  const D = (n, d)",
             "    Object.defineProperty(b, \"disabled\", { get: () => false, set: () => {} });   // every screen can be skipped\n"
             "    b.addEventListener(\"click\", fn); parent.appendChild(b); return b; }\n  const D = (n, d)")
