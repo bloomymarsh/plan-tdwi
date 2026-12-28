@@ -18,7 +18,8 @@ left = re.findall(r'["\'(](?:img|fonts)/[^"\')]*', s) + re.findall(r'<script src
 assert not left, f"not inlined: {left[:5]}"
 
 with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
-    z.writestr("index.html", s)
+    zi = zipfile.ZipInfo("index.html", __import__("time").localtime()[:6]); zi.external_attr = 0o100644 << 16; zi.compress_type = zipfile.ZIP_DEFLATED   # regular file, rw-r--r-- (some unzip tools skip entries without a file type)
+    z.writestr(zi, s)
     for f in sorted((src / "audio").rglob("*")):
         if f.is_file(): z.write(f, f.relative_to(src).as_posix())
 print(out, f"{out.stat().st_size / 1e6:.1f} MB, index.html {len(s) / 1e6:.1f} MB")
