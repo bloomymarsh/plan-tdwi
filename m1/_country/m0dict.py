@@ -10,6 +10,9 @@ EN = json.loads((M0C / "en_list.json").read_text())
 
 
 def m0_dict(lang):
+    if lang == "id":   # Indonesia: dictionary of the M0 Indonesia build
+        sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); L = importlib.import_module("lang_id")
+        return dict(L.DICT0), L
     L = importlib.import_module(f"lang_{lang}")
     D = {EN[int(i)]: v for i, v in L.T.items()}
     D.update(L.VT)

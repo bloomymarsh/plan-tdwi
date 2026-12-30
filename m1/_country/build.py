@@ -24,9 +24,11 @@ PARTS = ("pretest", "lesson", "posttest")
 D0, L = m0dict.m0_dict(LANG)
 DICT = dict(D0)
 def _story_tr():
-    f = HERE / "tr_src" / f"{CC}_{LANG}.py"
+    f = HERE / "tr_src" / f"{CC}_{LANG}.py"; c = HERE / "tr_src" / f"common_{LANG}.py"
     if not f.exists(): return C.LOCAL.get(LANG, {})
-    g = {}; exec(f.read_text(), g); T = g["T"]
+    T = {}
+    for x in (c, f):   # lines shared by every country in this language, then the country's own lines
+        if x.exists(): g = {}; exec(x.read_text(), g); T.update(g["T"])
     import story_lines
     miss = [t for t in story_lines.lines(CC) if t not in T]
     assert not miss, ("story lines without translation", miss[:5])
@@ -41,6 +43,7 @@ LOC = LOC_T
 DICT.update({NB(k): NB(v) for k, v in LOC.items()})   # local words are bracketed in the source table only; never on screen
 DICT.update({k: NB(v) for k, v in LOC.items()})
 DICT = {k: NB(v) for k, v in DICT.items()}   # values never show [brackets]
+if "Tap the red-boxed control" in DICT: DICT[DICT["Tap the red-boxed control"]] = DICT["Tap the red-boxed control"]   # label is translated twice by the tutorial
 for i in (1, 2, 3):   # three-slide stories: "Story, part 1 of 3" from the "of 4" line
     t = DICT.get(f"Story, part {i} of 4")
     if t: k = t.rfind("4"); DICT[f"Story, part {i} of 3"] = t[:k] + "3" + t[k + 1:]
@@ -215,6 +218,8 @@ def pats():
 
 def main():
     report = {}
+    (OUT / "_src").mkdir(parents=True, exist_ok=True)
+    if not (OUT / "_src/VERSION").exists(): (OUT / "_src/VERSION").write_text("20261230a\n")
     for part in PARTS:
         d = OUT / part
         if d.exists(): shutil.rmtree(d / "img"); shutil.rmtree(d / "fonts", ignore_errors=True)
@@ -228,7 +233,7 @@ def main():
         for n, src in zip(names, C.IMG[key]):
             src = ROOT / src
             im = __import__("PIL.Image").Image.open(src).convert("RGB")
-            if im.size != (1920, 1080): im = fit169(im)
+            if abs(im.width / im.height - 16 / 9) > .02: im = fit169(im)
             im.save(d / "img" / f"{n}.webp", quality=82)
         base_s = (TH / part / "index.html").read_text()
         base, _, _ = jblock(base_s, "const NARR = ")

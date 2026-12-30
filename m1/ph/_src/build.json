@@ -1,0 +1,41 @@
+{
+ "pretest": {
+  "narr_without_l2": [],
+  "en_rerecord": [
+   "kq",
+   "kfb0",
+   "kfb1",
+   "kfb2",
+   "story1",
+   "story2",
+   "story3",
+   "story4"
+  ]
+ },
+ "lesson": {
+  "narr_without_l2": [],
+  "en_rerecord": [
+   "f5",
+   "t2_0",
+   "t3_0",
+   "t3_3",
+   "t5_0",
+   "st1",
+   "st2",
+   "st3"
+  ]
+ },
+ "posttest": {
+  "narr_without_l2": [],
+  "en_rerecord": [
+   "kq",
+   "kfb0",
+   "kfb1",
+   "kfb2",
+   "story1",
+   "story2",
+   "story3",
+   "story4"
+  ]
+ }
+}
