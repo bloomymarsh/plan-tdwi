@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>window.TDWI_L2 = "ms";</script>
+<script src="tr_extra.js?v=20261228a"></script>
+<script>(function(){const ce=document.createElement.bind(document);document.createElement=function(t,o){const e=ce(t,o);if(String(t).toLowerCase()==="img"){e.loading="lazy";e.decoding="async";}return e;};})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M1 Pre-test – Brunei</title>
+<script>
+/* =========================== EDIT CONTENT HERE =========================== */
+const CONFIG = { lang: "en" };
+const COURSE_TITLE = "START: Vibe Checking the Web – Pre Test";   // page language for screen readers (e.g. "th" for Thai)
+const STORY = ["Tilo, 15, goes to a government secondary school in [Tutong]. One night she searches [YouTube] for a chemistry revision video.", "The video ends. Before she can put the phone down, a funny cooking clip starts by itself.", "Forty minutes later she is still watching. Her chemistry notes haven’t been touched."];
+// Text alternative for each story picture (read by screen readers; describes text shown inside the picture)
+const STORY_ALT = ["Story 1/3 – Tilo at her laptop in her bedroom.", "Story 2/3 – Tilo staring at her phone as a new clip plays.", "Story 3/3 – Tilo on her bed, still watching."];
+// Chat panels and thought bubble shown on the story slides (animated). Edit the text here.
+const STORY_UI = {"slides": [[], [], []]};
+const K = {"question": "What best explains what’s happening to Tilo?", "options": [{"score": 0, "text": "Tilo has no self-control, so the lost study time is her own fault."}, {"score": 1, "text": "[YouTube] is the problem, so Tilo should delete it and study offline."}, {"score": 2, "text": "Autoplay kept starting new videos, so she had no point to stop."}], "feedback": {"0": {"pill": "Not quite", "head": "Look again at what the app did.", "body": "Self-control matters, but it’s not the whole story. Tilo chose one revision video; autoplay started the rest."}, "1": {"pill": "Almost", "head": "Look again: is the whole app the problem?", "body": "[YouTube] is also where Tilo finds her revision. It’s autoplay that kept her watching, not the whole app."}, "2": {"pill": "That’s right!", "head": "You spotted the design.", "body": "Search helped her find the revision video. Autoplay started the next one without asking. The design pulls, but Tilo still chooses when to stop. Spotting the pull makes that choice easier."}}};
+// A part 1 (link signals) + A part 2 (if–then plan): A = 1 only if every link is accepted (one “Not sure” allowed) AND the valid plan is picked
+// P part 1 (setting card) + P part 2 (phone simulation, ids: r<row>, r<row>b<button>, hr header action, hb back, n<nav>, i<icon>): P = 1 if the right card AND done with ≤ 2 wrong taps
+const VALUES = [];
+const A_LINK = {};
+const A_PLAN = {};
+const P_CARDS = {};
+const P_GOAL = {};
+const STEPS = {};
+const P_MSG = {"pill": "Answer saved", "head": "Thanks for sharing your thinking.", "body": "There’s no grade here. We’ll come back to a story like Tilo’s at the end of this module, and you can see if your thinking has changed."};
+const A_FEEL = {"title": "How do these moments make you feel?", "hint": "Tap a sentence, then tap a feeling (or drag a feeling onto it). There are no right or wrong feelings, and you can reuse one.", "feats": ["Infinite scroll", "Autoplay", "Notifications", "Engagement bait", "Recommendations"], "sentences": ["When my feed never runs out and I keep scrolling, I feel…", "When the next video starts by itself, I feel…", "When a notification pops up while I’m doing something else, I feel…", "When a post says “Comment YES if you agree!”, I feel…", "When unexpected content appears on my For You page, I feel…"], "feelings": ["Curious", "Interested", "Excited", "Happy", "Calm", "Indifferent", "Distracted", "Overwhelmed", "Anxious", "Irritated", "Tired", "Pressured", "Not sure"], "art": "aff"};
+const P_PRAC = {"title": "Which of these do you usually do to manage your attention on your phone?", "options": ["Silence notifications for a while (Do Not Disturb)", "Turn off autoplay", "Tap “Not interested”", "Report harmful content", "Set a daily screen-time limit", "Turn off notifications for one app", "Turn on Bedtime mode", "I don’t usually do anything"], "art": "prac"};
+const FINISH = {"head": "You’ve finished the pre-test", "body": "Thanks! Let’s start the lesson."};
+/* ===================== (no edits needed below this line) ===================== */
+</script>
+<style>
+@font-face { font-family: "PJS"; src: url("fonts/pjs0.woff2") format("woff2"); font-weight: 400 500; }
+@font-face { font-family: "PJS"; src: url("fonts/pjs1.woff2") format("woff2"); font-weight: 600 700; }
+@font-face { font-family: "PJS"; src: url("fonts/pjs2.woff2") format("woff2"); font-weight: 800 900; }
+:root { --P:#650093; --aP:#F0E5F4; --aB:#E3F7FD; --g1:#212121; --g2:#404040; --g3:#696969; --g4:#D0D0D0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #91E1F6; font-family: "PJS", Arial, sans-serif; color: var(--g1); }
+#backdrop { position: fixed; inset: 0; background-size: cover; background-position: center; }
+#backdrop.blur { filter: blur(24px) brightness(.85); transform: scale(1.1); }
+#stripeFull { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,.7); display: none; }
+#stage { position: absolute; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; }
+.screen { position: absolute; inset: 0; display: none; }
+.screen.on { display: block; }
+.grad { background: linear-gradient(180deg, #FFFFFF 0%, #B2EBE1 55%, #91E1F6 100%); }
+.lav { background: var(--aP); }
+.abs { position: absolute; }
+button { font-family: inherit; cursor: pointer; border: 0; padding: 0; }
+button:focus-visible, textarea:focus-visible { outline: 5px solid #1EA7E8; outline-offset: 4px; }
+[data-focus]:focus { outline: none; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+.btn { position: absolute; border-radius: 999px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 12px; }
+.btn.primary { background: var(--P); color: #fff; }
+.btn.white { background: #fff; color: var(--g1); }
+.btn:disabled { background: #E3E3E3; color: #8A8A8A; cursor: default; }
+/* story */
+.bgimg { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; }
+.stripe { position: absolute; left: 0; top: 750px; width: 1920px; height: 330px; background: rgba(0,0,0,.7); }
+.narr { position: absolute; left: 60px; bottom: -6px; height: 440px; }
+.ntext { position: absolute; left: 470px; top: 772px; width: 1390px; height: 190px; display: flex; align-items: center; color: #fff; font-size: 40px; line-height: 1.15; margin: 0; }
+/* question */
+.qcard { left: 94px; top: 108px; width: 1744px; height: 877px; background: #fff; border-radius: 60px; }
+.qtitle { left: 270px; top: 200px; width: 1400px; height: 150px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 46px; font-weight: 800; color: var(--P); margin: 0; }
+.opt { position: absolute; left: 253px; width: 1416px; height: 140px; border-radius: 70px; background: var(--aP); color: var(--g2); font-size: 34px; text-align: left; padding: 0 44px; line-height: 1.2; }
+.opt.sel { box-shadow: inset 0 0 0 14px var(--P); }
+/* feedback */
+.pill { position: absolute; height: 56px; padding: 0 30px; border-radius: 28px; display: flex; align-items: center; font-size: 26px; font-weight: 700; color: #fff; transform: translateX(-50%); }
+.fhead { position: absolute; width: 1016px; height: 203px; top: 200px; background: #fff; border-radius: 50px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 50px; font-size: 46px; font-weight: 800; color: var(--P); margin: 0; }
+.fbody { position: absolute; width: 996px; top: 440px; text-align: center; font-size: 34px; font-weight: 700; color: var(--P); line-height: 1.25; margin: 0; }
+.ch { position: absolute; bottom: 0; }
+/* sort */
+.stitle { left: 60px; top: 26px; width: 1150px; font-size: 36px; font-weight: 800; color: var(--P); margin: 0; min-height: 110px; display: flex; align-items: center; }
+.shint { left: 60px; top: 136px; font-size: 20px; color: var(--g2); margin: 0; }
+.scard { position: absolute; width: 560px; height: 104px; border-radius: 20px; background: #fff; box-shadow: inset 0 0 0 2px var(--g4); display: flex; align-items: center; gap: 16px; padding: 0 44px 0 22px; text-align: left; font-size: 20px; color: var(--g1); line-height: 1.3; }
+.scard img { width: 84px; height: 84px; border-radius: 14px; flex: none; }
+.scard.sel { background: var(--aP); box-shadow: inset 0 0 0 5px var(--P); }
+.scard.used { background: #F4F4F4; box-shadow: inset 0 0 0 2px var(--g4); justify-content: center; color: var(--g3); font-weight: 700; cursor: default; padding: 0; }
+.grip { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); width: 18px; height: 34px;
+  background: radial-gradient(circle, var(--g4) 3.5px, transparent 4px) 0 0 / 10px 12px; }
+.panel { left: 1240px; top: 40px; width: 630px; height: 1000px; background: #fff; border-radius: 40px; box-shadow: 0 10px 30px rgba(0,0,0,.06); }
+.slotnum { position: absolute; width: 48px; height: 48px; border-radius: 50%; background: var(--aP); color: var(--P); font-weight: 800; font-size: 24px; display: flex; align-items: center; justify-content: center; }
+.slotnum.on { background: var(--P); color: #fff; }
+.slot { position: absolute; left: 1346px; width: 492px; height: 120px; border-radius: 20px; background: #FAFAFA; border: 3px dashed var(--g4); color: var(--g3); font-size: 22px; font-weight: 700; }
+.slot.ready { background: var(--aB); border-color: var(--P); color: var(--P); }
+.slot.over { background: var(--aP); }
+.slot.full { background: var(--aP); border: 3px solid var(--P); display: flex; align-items: center; gap: 14px; padding: 0 50px 0 14px; text-align: left; font-size: 18px; font-weight: 500; color: var(--g1); line-height: 1.3; }
+.slot.full img { width: 92px; height: 92px; border-radius: 14px; flex: none; }
+.slot .rm { position: absolute; right: 8px; top: 8px; width: 44px; height: 44px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 2px var(--g3); color: var(--g2); font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+/* A message */
+.vframe { left: 110px; top: 190px; width: 780px; height: 600px; background: #fff; border-radius: 44px; }
+.vimg { left: 150px; top: 230px; width: 700px; height: 372px; border-radius: 30px; object-fit: cover; object-position: center bottom; }
+.vname { left: 150px; top: 630px; width: 700px; text-align: center; font-size: 44px; font-weight: 800; color: var(--P); margin: 0; }
+/* planner */
+.chip { position: absolute; top: 230px; width: 330px; height: 112px; border-radius: 20px; background: #fff; box-shadow: inset 0 0 0 2px var(--g4); display: flex; align-items: center; gap: 16px; padding: 12px; text-align: left; }
+.chip img { width: 88px; height: 88px; border-radius: 14px; }
+.chip b { display: block; font-size: 22px; } .chip small { display: block; font-size: 18px; color: var(--g3); font-weight: 700; margin-top: 4px; }
+.chip.sel { background: var(--aP); box-shadow: inset 0 0 0 5px var(--P); }
+.chip.used { background: #F4F4F4; justify-content: center; color: var(--g3); font-weight: 700; font-size: 20px; cursor: default; }
+.day { position: absolute; top: 420px; width: 330px; height: 560px; background: #fff; border-radius: 28px; overflow: hidden; }
+.day h3 { margin: 0; height: 80px; background: var(--P); color: #fff; font-size: 26px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.dslot { position: absolute; left: 20px; top: 104px; width: 290px; height: 436px; border-radius: 20px; border: 3px dashed var(--g4); background: #FAFAFA; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; color: var(--g3); font-size: 22px; font-weight: 700; }
+.dslot.ready { border-color: var(--P); background: var(--aB); color: var(--P); }
+.dslot.over { background: var(--aP); }
+.plus { width: 60px; height: 60px; border-radius: 50%; background: var(--g4); color: #fff; font-size: 40px; display: flex; align-items: center; justify-content: center; }
+.dslot.ready .plus { background: var(--P); }
+.dfull { position: absolute; left: 20px; top: 104px; width: 290px; height: 436px; border-radius: 20px; border: 3px solid var(--P); background: var(--aP); padding: 20px 16px; text-align: center; }
+.dfull { display: flex; flex-direction: column; align-items: center; padding-top: 34px !important; }
+.dfull img { width: 190px; height: 190px; border-radius: 22px; }
+.dfull .rk { margin: 0 0 12px; padding: 4px 16px; border-radius: 16px; background: var(--P); color: #fff; font-size: 17px; font-weight: 800; }
+.dfull .vs { margin: 0; font-size: 18px; line-height: 1.35; color: var(--g2); text-align: center; }
+.dfull .vn { font-size: 26px; font-weight: 800; color: var(--P); margin: 12px 0 8px; }
+.dfull label { display: block; text-align: left; font-size: 18px; font-weight: 700; color: var(--g2); margin-bottom: 8px; }
+.dfull textarea { width: 100%; height: 110px; border-radius: 14px; border: 2px solid var(--g4); padding: 10px 12px; font: 500 18px "PJS", Arial, sans-serif; resize: none; }
+.dfull .rm { position: absolute; right: 6px; top: 6px; width: 44px; height: 44px; font-size: 18px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 2px var(--g3); font-weight: 800; color: var(--g2); }
+/* story overlays + animation */
+.ov { position: absolute; }
+.chat { background: #fff; border-radius: 36px; box-shadow: 0 12px 30px rgba(0,0,0,.12); overflow: hidden; }
+.chat .hd { height: 82px; border-bottom: 2px solid var(--g4); display: flex; align-items: center; justify-content: space-between; padding: 0 30px; }
+.chat .hd b { font-size: 26px; font-weight: 800; } .chat .hd span { font-size: 20px; font-weight: 700; color: var(--g3); }
+.row { position: absolute; }
+.bub { display: inline-flex; align-items: center; height: 50px; padding: 0 22px; border-radius: 25px; font-size: 24px; font-weight: 600; white-space: nowrap; }
+.bars { position: absolute; display: flex; align-items: center; gap: 5px; height: 34px; }
+.bars i { width: 7px; border-radius: 3px; background: #2E9E7E; display: block; }
+.voice { display: inline-flex; align-items: center; gap: 6px; height: 46px; padding: 0 14px 0 16px; border-radius: 23px; background: var(--aB); }
+.voice .play { width: 0; height: 0; border-left: 14px solid var(--P); border-top: 9px solid transparent; border-bottom: 9px solid transparent; margin-right: 6px; }
+.voice i { width: 6px; border-radius: 3px; background: var(--P); display: block; }
+.voice small { font-size: 16px; color: var(--g3); font-weight: 700; margin-left: 6px; }
+.thought { background: #fff; border-radius: 70px; box-shadow: 0 12px 30px rgba(0,0,0,.12); display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 150px; font-size: 32px; font-weight: 800; line-height: 1.45; text-wrap: balance; }
+.dot { position: absolute; border-radius: 50%; background: #fff; box-shadow: 0 6px 16px rgba(0,0,0,.12); }
+.rbcard { background: #fff; border-radius: 30px; box-shadow: 0 12px 30px rgba(0,0,0,.12); display: flex; align-items: center; gap: 15px; padding: 0 25px; }
+.rbcard .chipg { width: 120px; height: 60px; border-radius: 16px; background: var(--g4); color: var(--g3); font-size: 20px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.rbcard .st { font-size: 24px; font-weight: 700; color: var(--g2); margin-left: 5px; }
+@keyframes popIn { from { opacity: 0; transform: translateY(18px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes shake { 0%,100% { transform: none; } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+@keyframes talk { 0%,100% { transform: scaleY(.45); } 50% { transform: scaleY(1); } }
+.anim .a { opacity: 0; animation: popIn .45s cubic-bezier(.2,.8,.3,1.2) forwards; }
+.anim .a.hit { animation: popIn .45s cubic-bezier(.2,.8,.3,1.2) forwards, shake .35s ease-in-out .5s; animation-delay: inherit; }
+.anim .bars i, .anim .voice.playing i { animation: talk .9s ease-in-out infinite; transform-origin: center; }
+@media (prefers-reduced-motion: reduce) { .anim .a { opacity: 1; animation: none !important; } .anim .bars i, .anim .voice i { animation: none !important; } }
+/* drag */
+.ghost { position: absolute; z-index: 50; pointer-events: none; box-shadow: 0 16px 40px rgba(0,0,0,.25) !important; transform: rotate(-1.5deg); }
+.dragging-src { background: #E6E6E6 !important; box-shadow: inset 0 0 0 2px var(--g4) !important; }
+.dragging-src > * { visibility: hidden; }
+.slot.over, .dslot.over, .dfull.over { box-shadow: 0 0 0 5px #1EA7E8; }
+/* finish */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* v3: header band with course title, drag hardening */
+#stage { height: 1152px !important; }
+.screen { inset: auto !important; left: 0 !important; top: 72px !important; width: 1920px !important; height: 1080px !important; }
+.screen.grad, .screen.lav { background: transparent !important; }
+.btn.outline { background: #fff; color: var(--P); box-shadow: inset 0 0 0 4px var(--P); }
+#ctitle { position: absolute; left: 36px; top: 12px; height: 48px; padding: 0 22px; border-radius: 24px; background: rgba(255,255,255,.9); color: #650093; font: 800 24px "PJS", Arial, sans-serif; display: flex; align-items: center; z-index: 20; box-shadow: 0 2px 10px rgba(0,0,0,.06); white-space: nowrap; }
+.drag-src-el, .scard, .chip, .mpick { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+#stage img { -webkit-user-drag: none; user-select: none; }
+.btn.locked, .opt[aria-disabled="true"] { cursor: default; }
+.opt[aria-disabled="true"]:not(.sel) { opacity: .55; }
+[data-id]:focus-visible { outline: 4px solid #1EA7E8; outline-offset: -4px; }
+.opt .lt { font-weight: 800; color: var(--P); margin-right: 14px; }
+.tagname { position: absolute; padding: 10px 24px; border-radius: 26px; background: #fff; font-size: 26px; font-weight: 800; box-shadow: 0 8px 20px rgba(0,0,0,.15); white-space: nowrap; transform: translateX(-50%); }
+.tagname::after { content: ""; position: absolute; left: 50%; bottom: -12px; margin-left: -12px; border: 12px solid transparent; border-bottom: 0; border-top-color: #fff; }
+.tagname.a { transform: none; }
+</style>
+</head>
+<body>
+<div id="backdrop" aria-hidden="true"></div>
+<div id="stripeFull" aria-hidden="true"></div>
+<main id="stage"></main>
+<div class="sr" role="status" aria-live="polite" id="live"></div>
+<script>
+const IMG = {"fb0l": "img/fb0l.webp", "fb0r": "img/fb0r.webp", "fb1l": "img/fb1l.webp", "fb1r": "img/fb1r.webp", "fb2l": "img/fb2l.webp", "nar": "img/nar.webp", "s1": "img/s1.webp", "s2": "img/s2.webp", "s3": "img/s3.webp", "clockface": "img/clockface.webp", "aff": "img/aff.webp", "prac": "img/prac.webp"};
+</script>
+<script>
+(function () {
+  document.documentElement.lang = CONFIG.lang || "en";
+  const stage = document.getElementById("stage"), backdrop = document.getElementById("backdrop");
+  const S = { k: null, a: 0, p: 0, ranks: [null, null, null, null, null], pickedCard: null, plan: {}, notes: {}, pickedChip: null };
+  const byKey = k => VALUES.find(v => v.key === k);
+  const PREK = "tdwi_m1y_th_pre_done"; let FREE = false; try { FREE = localStorage.getItem(PREK) === "1"; } catch (e) {}   // after the first take: skip and revisit freely
+  const say = t => { const l = document.getElementById("live"); l.textContent = ""; setTimeout(() => l.textContent = t, 30); };
+  const el = (tag, cls, css, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (css) e.style.cssText = css; if (html !== undefined) e.innerHTML = html; return e; };
+  const txt = (tag, cls, css, t) => { const e = el(tag, cls, css); e.textContent = t; return e; };
+  const px = n => n + "px";
+
+  /* ---------- fit: 16:9 content, background fills the whole window ---------- */
+  let scale = 1;
+  const VH = () => innerHeight - (window.__capH || 0);
+  function fit() { scale = Math.min(innerWidth / 1920, VH() / 1152);
+    const T = (VH() - 1152 * scale) / 2;
+    stage.style.transform = `scale(${scale})`; stage.style.left = px((innerWidth - 1920 * scale) / 2); stage.style.top = px(T);
+    const sf = document.getElementById("stripeFull"); sf.style.top = px(T + 822 * scale); sf.style.bottom = (window.__capH || 0) + "px"; }
+  addEventListener("resize", fit); fit();
+  const BG = { grad: "linear-gradient(180deg,#FFFFFF 0%,#B2EBE1 55%,#91E1F6 100%)", lav: "#F0E5F4" };
+  function setBackdrop(s) { backdrop.className = "";
+    const sf = document.getElementById("stripeFull");
+    if (s._bgImg) { backdrop.style.background = `center / cover no-repeat url(${s._bgImg})`; sf.style.display = "block"; }
+    else { backdrop.style.background = BG[s._bg] || "#fff"; sf.style.display = "none"; } }
+
+  /* ---------- Storyline bridge (the only reporting route) ---------- */
+  function player() { let w = window;
+    for (let i = 0; i < 6; i++) { try { if (typeof w.GetPlayer === "function") return w.GetPlayer(); } catch (e) {} if (w === w.parent) break; w = w.parent; }
+    return null; }
+  function setSL(n, v) { const p = player(); if (!p) return false; try { p.SetVar(n, v); return true; } catch (e) { return false; } }
+  const total = () => (S.k || 0) + S.a + S.p;
+  function pushTotal() { setSL("totalpretest", total()); setSL("PreResults", JSON.stringify({ K: S.k || 0, A: S.a, P: S.p, Total: total() })); }
+
+  /* ---------- pointer drag (mouse, touch, pen) with a ghost that follows the pointer ---------- */
+  function draggable(node, key, dropSel, onDrop) {
+    let st = null;
+    node.addEventListener("dragstart", e => e.preventDefault());
+    node.querySelectorAll("img").forEach(i => { i.draggable = false; });
+    const clear = () => stage.querySelectorAll(".over").forEach(n => n.classList.remove("over"));
+    const end = drop => { if (!st) return; const s = st; st = null;
+      try { if (node.hasPointerCapture && node.hasPointerCapture(s.id)) node.releasePointerCapture(s.id); } catch (e) {}
+      if (!s.on) return;
+      node._justDragged = true; setTimeout(() => node._justDragged = false, 50);
+      if (s.g) s.g.remove(); node.classList.remove("dragging-src"); clear();
+      if (drop && s.hit && document.body.contains(s.hit)) onDrop(key, s.hit); };
+    node.addEventListener("pointerdown", e => { if (st || (e.pointerType === "mouse" && e.button !== 0)) return;
+      st = { x: e.clientX, y: e.clientY, on: false, id: e.pointerId };
+      try { node.setPointerCapture(e.pointerId); } catch (err) {} });
+    node.addEventListener("pointermove", e => { if (!st || e.pointerId !== st.id) return;
+      if (!st.on) { if (Math.hypot(e.clientX - st.x, e.clientY - st.y) < 8) return;
+        st.on = true; const r = node.getBoundingClientRect();
+        st.dx = (st.x - r.left) / scale; st.dy = (st.y - r.top) / scale;
+        st.g = node.cloneNode(true); st.g.classList.add("ghost"); st.g.classList.remove("sel"); st.g.setAttribute("aria-hidden", "true"); st.g.removeAttribute("id");
+        st.g.style.width = px(r.width / scale); st.g.style.height = px(r.height / scale); stage.appendChild(st.g); node.classList.add("dragging-src"); }
+      e.preventDefault();
+      const sr = stage.getBoundingClientRect();
+      st.g.style.left = px((e.clientX - sr.left) / scale - st.dx); st.g.style.top = px((e.clientY - sr.top) / scale - st.dy);
+      const hit = document.elementsFromPoint(e.clientX, e.clientY).map(n => n.closest && n.closest(dropSel)).find(n => n && n.closest("section.on"));
+      stage.querySelectorAll(".over").forEach(n => n !== hit && n.classList.remove("over")); if (hit) hit.classList.add("over"); st.hit = hit; });
+    node.addEventListener("pointerup", e => { if (st && e.pointerId === st.id) end(true); });
+    node.addEventListener("pointercancel", () => end(false));
+    node.addEventListener("lostpointercapture", () => { if (st && st.on) end(true); else st = null; });
+    node.addEventListener("keydown", e => { if (e.key === "Escape" && st) end(false); });
+  }
+
+  { const ct = document.createElement("div"); ct.id = "ctitle"; ct.textContent = COURSE_TITLE; stage.appendChild(ct); }
+  /* ---------- navigation ---------- */
+  const screens = {};
+  function go(id) { Object.values(screens).forEach(s => { s.classList.remove("on"); s.setAttribute("aria-hidden", "true"); });
+    const s = screens[id]; s.classList.add("on"); s.removeAttribute("aria-hidden"); setBackdrop(s);
+    if (s._enter) s._enter(); const h = s.querySelector("[data-focus]"); if (h) h.focus({ preventScroll: true }); }
+  function screen(id, bg, label) { const s = el("section", "screen" + (bg && !bg.startsWith("img") ? " " + bg : "")); s.id = id; s._bg = bg;
+    s.setAttribute("aria-label", label); stage.appendChild(s); screens[id] = s; return s; }
+  function focusable(node) { node.tabIndex = -1; node.setAttribute("data-focus", ""); return node; }
+  function nextBtn(parent, x, y, w, h, kind, label, fn, size) { const b = el("button", "btn " + kind, `left:${x}px;top:${y}px;width:${w}px;height:${h}px;font-size:${size || Math.round(h * .4)}px`);
+    if (kind.includes("back")) { b.innerHTML = `<span aria-hidden="true">←</span><span></span>`; b.lastChild.textContent = label; }
+    else { b.innerHTML = `<span></span><span aria-hidden="true">→</span>`; b.firstChild.textContent = label; }
+    if (FREE) Object.defineProperty(b, "disabled", { get: () => false, set: () => {} });
+    b.addEventListener("click", fn); parent.appendChild(b); return b; }
+
+  /* ---------- 1–3 story ---------- */
+  /* ---------- animated story overlays ---------- */
+  const D = (n, d) => { n.classList.add("a"); n.style.animationDelay = d + "s"; return n; };
+  // Generic story overlay renderer (Indonesia version). Each slide = list of items.
+  function drawSpec(ov, items) {
+    const mk = (tag, css, html) => { const n = document.createElement(tag); if (css) n.style.cssText = css; if (html != null) n.innerHTML = html; return n; };
+    const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    const A = (n, d) => { n.classList.add("a"); n.style.animationDelay = d + "s"; return n; };
+    const card = "position:absolute;background:#fff;border-radius:36px;box-shadow:0 12px 30px rgba(0,0,0,.15);overflow:hidden;font-family:inherit;color:#212121";
+    items.forEach(it => {
+      const d0 = it.d || .2;
+      if (it.t === "tags") it.items.forEach(([t, x, y], k) => ov.appendChild(A(mk("div", `position:absolute;left:${x}px;top:${y}px;padding:10px 24px;border-radius:26px;background:#fff;font-size:26px;font-weight:800;box-shadow:0 8px 20px rgba(0,0,0,.15);white-space:nowrap;color:#212121`, esc(t)), d0 + k * .45)));
+      if (it.t === "chat") {
+        const c = A(mk("div", `${card};left:${it.x}px;top:${it.y}px;width:${it.w}px;height:${it.h}px`), d0); ov.appendChild(c);
+        c.appendChild(mk("div", "height:82px;border-bottom:2px solid #D0D0D0;display:flex;align-items:center;justify-content:space-between;padding:0 30px", `<b style="font-size:26px;font-weight:800">${esc(it.title)}</b><span style="font-size:20px;font-weight:700;color:#696969">${esc(it.app || "")}</span>`));
+        let y = 104;
+        it.rows.forEach((r, k) => {
+          const rh = r.photo ? 300 : 100;
+          const row = A(mk("div", `position:absolute;left:0;top:${y}px;width:${it.w}px;height:${rh}px`), d0 + .5 + k * .55);
+          if (r.av) { const im = mk("img", "position:absolute;left:26px;top:4px;width:76px;height:76px"); im.src = IMG[r.av]; im.alt = ""; row.appendChild(im); }
+          else row.appendChild(mk("div", "position:absolute;left:34px;top:12px;width:60px;height:60px;border-radius:50%;background:#D0D0D0"));
+          row.appendChild(mk("div", "position:absolute;left:120px;top:4px;font-size:20px;font-weight:800;color:#404040", esc(r.who)));
+          if (r.photo) {
+            const f = mk("div", "position:absolute;left:120px;top:38px;width:300px;height:236px;border-radius:20px;overflow:hidden;background:#F0E5F4");
+            const im = mk("img", "position:absolute;left:30px;top:-10px;height:280px;transform:scaleX(1.55) scaleY(.82) rotate(-8deg);filter:saturate(1.6) hue-rotate(25deg)"); im.src = IMG[r.photo]; im.alt = ""; f.appendChild(im);
+            f.appendChild(mk("div", "position:absolute;right:12px;bottom:6px;font-size:64px", "😂"));
+            row.appendChild(f);
+            if (r.react) row.appendChild(A(mk("div", "position:absolute;left:440px;top:220px;padding:6px 16px;border-radius:20px;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.15);font-size:24px;font-weight:800", esc(r.react)), d0 + 1.6));
+          } else row.appendChild(mk("div", `position:absolute;left:120px;top:36px;display:inline-flex;align-items:center;height:48px;padding:0 20px;border-radius:24px;font-size:22px;font-weight:600;white-space:nowrap;background:${r.bad ? "#E3F7FD" : r.me ? "#F0E5F4" : "#ECFAF7"}`, esc(r.msg)));
+          c.appendChild(row); y += rh + 12; });
+        if (it.note) c.appendChild(A(mk("div", `position:absolute;left:30px;top:${it.h - 150}px;width:${it.w - 60}px;height:120px;border-radius:24px;background:#F0E5F4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px`, `<div style="font-size:22px;font-weight:800;color:#650093">${esc(it.note[0])}</div><div style="font-size:26px;font-weight:800">${esc(it.note[1])}</div>`), d0 + 2.6));
+      }
+      if (it.t === "thought") {
+        (it.dots || []).forEach(([x, y, s], k) => ov.appendChild(A(mk("div", `position:absolute;left:${x}px;top:${y}px;width:${s}px;height:${s}px;border-radius:50%;background:#fff;box-shadow:0 6px 16px rgba(0,0,0,.12)`), d0 + k * .3)));
+        ov.appendChild(A(mk("div", `position:absolute;left:${it.x}px;top:${it.y}px;width:${it.w}px;height:${it.h}px;padding:0 70px;box-sizing:border-box;background:#fff;border-radius:70px;box-shadow:0 12px 30px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;text-align:center;font-size:32px;font-weight:800;line-height:1.4;color:#212121`, esc(it.text)), d0 + .7));
+      }
+      if (it.t === "pill") {
+        const c = A(mk("div", `${card};left:${it.x}px;top:${it.y}px;width:${it.w}px;height:${it.h || 110}px;border-radius:30px;display:flex;align-items:center;gap:18px;padding:0 26px;box-sizing:border-box`), d0);
+        c.appendChild(mk("div", "font-size:42px", it.icon || ""));
+        c.appendChild(mk("div", "", `<div style="font-size:25px;font-weight:800">${esc(it.l1)}</div>${it.l2 ? `<div style="font-size:21px;font-weight:700;color:${it.warn ? "#C62828" : "#696969"}">${esc(it.l2)}</div>` : ""}`));
+        ov.appendChild(c);
+      }
+      if (it.t === "btns") {
+        const c = A(mk("div", `${card};left:${it.x}px;top:${it.y}px;width:${it.w}px;height:110px;border-radius:30px;display:flex;align-items:center;gap:15px;padding:0 25px;box-sizing:border-box`), d0);
+        it.buttons.forEach(b => c.appendChild(mk("div", "min-width:120px;padding:0 14px;height:60px;border-radius:16px;background:#D0D0D0;color:#696969;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center;white-space:nowrap", esc(b))));
+        c.appendChild(mk("div", "font-size:24px;font-weight:700;color:#404040;margin-left:5px;white-space:nowrap", esc(it.status)));
+        ov.appendChild(c);
+      }
+    });
+  }
+  
+const IDC = (ov, x, y, w, d, items) => { const c = D(el("div", "ov", `left:${x}px;top:${y}px;width:${w}px;background:#fff;border-radius:32px;box-shadow:0 12px 30px rgba(0,0,0,.15);padding:24px 28px;display:flex;flex-direction:column;gap:14px;box-sizing:border-box`), d); ov.appendChild(c);
+    items.forEach((it, k) => { const r = D(el("div", null, "display:flex;align-items:center;gap:16px"), d + .5 + k * .6);
+      if (it.av) { const a = el("img", null, "width:72px;height:72px;border-radius:50%;flex:none;object-fit:cover"); a.src = IMG[it.av]; a.alt = ""; r.appendChild(a); }
+      if (it.icon) r.appendChild(txt("div", null, "font-size:44px;flex:none;width:72px;text-align:center", it.icon));
+      const t = el("div", null, "display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0");
+      if (it.who) t.appendChild(txt("div", null, "font-size:22px;font-weight:800;color:var(--g3)", it.who));
+      if (it.msg) t.appendChild(txt("div", null, `font-size:26px;font-weight:${it.big ? 800 : 600};line-height:1.3;padding:10px 20px;border-radius:22px;background:${it.bg || "#ECFAF7"};color:${it.fg || "#212121"}`, it.msg));
+      r.appendChild(t); c.appendChild(r); }); return c; };
+  const IDT = (ov, x, y, w, d, text) => ov.appendChild(D(txt("div", "ov thought", `left:${x}px;top:${y}px;width:${w}px;height:150px;padding:0 50px;box-sizing:border-box`, text), d));
+  const CLK = (ov, x, y, w, d, hh, mm) => { const c = D(el("div", null, `position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${w}px;filter:drop-shadow(0 12px 18px rgba(0,0,0,.35))`), d); ov.appendChild(c);
+    const f = el("img", null, "position:absolute;inset:0;width:100%;height:100%"); f.src = IMG.clockface; f.alt = ""; c.appendChild(f);
+    [[(hh % 12 + mm / 60) * 30, .25, .05], [mm * 6, .36, .034]].forEach(([deg, L, W]) => c.appendChild(el("div", null,
+      `position:absolute;left:${w * (.5 - W / 2)}px;top:${w * (.495 - L)}px;width:${w * W}px;height:${w * (L + .04)}px;border-radius:${w * W}px;background:#1F2A5A;transform-origin:50% ${w * L}px;transform:rotate(${deg}deg);box-shadow:2px 3px 3px rgba(0,0,0,.25)`)));
+    c.appendChild(el("div", null, `position:absolute;left:${w * .46}px;top:${w * .455}px;width:${w * .08}px;height:${w * .08}px;border-radius:50%;background:#650093`)); };
+  const buildOverlay = [
+    ov => { ov.appendChild(D(txt("div", "tagname", "left:330px;top:120px", "📍 Tutong, Brunei"), .1)); IDC(ov, 1340, 80, 520, 0.4, [{"icon": "🔎", "who": "[YouTube]", "msg": "Chemistry revision", "big": 1, "bg": "#F0E5F4", "fg": "var(--P)"}]); },
+    ov => { IDC(ov, 60, 60, 560, 0.3, [{"icon": "▶", "msg": "Up next in 5…", "big": 1, "bg": "#F0E5F4", "fg": "var(--P)"}, {"icon": "🍳", "msg": "Funny cooking clip"}]); },
+    ov => { IDC(ov, 80, 80, 560, 0.3, [{"icon": "⏳", "msg": "Forty minutes later", "big": 1, "bg": "#F4F4F4"}, {"icon": "📓", "msg": "Chemistry notes untouched", "bg": "#FFEBEE", "fg": "#C62828"}]); }
+  ];
+  function replay(ov) { ov.classList.remove("anim"); void ov.offsetWidth; ov.classList.add("anim"); }
+
+  STORY.forEach((t, i) => { const s = screen("story" + (i + 1), null, "Story, part " + (i + 1) + " of " + STORY.length); s._bgImg = IMG["s" + (i + 1)];
+    const ov = el("div", "ov", "inset:0"); ov.setAttribute("aria-hidden", "true"); s.appendChild(ov); buildOverlay[i](ov); s._ov = ov;
+    const alt = el("span", "sr"); alt.setAttribute("role", "img"); alt.setAttribute("aria-label", STORY_ALT[i] || ""); s.appendChild(alt);
+    const n = el("img", "narr"); n.src = IMG.nar; n.alt = ""; s.appendChild(n);
+    s.appendChild(focusable(txt("p", "ntext", t.length > 190 ? "font-size:34px" : null, t)));
+    if (i > 0) nextBtn(s, 1380, 975, 240, 80, "white back", "Back", () => go("story" + i), 32);
+    nextBtn(s, 1640, 975, 240, 80, "white", "Next", () => go(i < STORY.length - 1 ? "story" + (i + 2) : "kq"), 32);
+    s._enter = () => replay(ov); });
+
+  /* ---------- 4 K question (radio group) ---------- */
+  { const s = screen("kq", "grad", "Question"); s.appendChild(el("div", "abs qcard"));
+    const q = focusable(txt("h1", "abs qtitle", null, K.question)); q.id = "kqTitle"; s.appendChild(q);
+    const grp = el("div", null, null); grp.setAttribute("role", "radiogroup"); grp.setAttribute("aria-labelledby", "kqTitle"); s.appendChild(grp);
+    nextBtn(s, 700, 935, 230, 84, "outline back", "Back", () => go("story" + STORY.length), 34);
+    const note = txt("p", "abs", "left:253px;top:356px;width:1416px;margin:0;text-align:center;font-size:22px;font-weight:700;color:var(--g3)", ""); s.appendChild(note);
+    const opts = [], nb = nextBtn(s, 990, 935, 230, 84, "primary", "Next", () => { if (S.k === null) { go("afeel"); return; } S.kDone = true; setSL("K_pts", S.k); pushTotal(); go("kfb" + S.k); }, 34);
+    nb.disabled = true;
+    function pick(i) { if (S.kDone) return; S.k = K.options[i].score; S.kIdx = i; opts.forEach((x, j) => { x.classList.toggle("sel", j === i); x.setAttribute("aria-checked", j === i); x.tabIndex = j === i ? 0 : -1; }); nb.disabled = false; }
+    K.options.forEach((o, i) => { const b = el("button", "opt", `top:${404 + i * 172}px`); b.appendChild(txt("span", "lt", null, "ABCD"[i] + ". ")); b.appendChild(document.createTextNode(o.text)); b.setAttribute("role", "radio"); b.setAttribute("aria-checked", "false"); b.tabIndex = i ? -1 : 0;
+      b.addEventListener("click", () => pick(i));
+      b.addEventListener("keydown", e => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+        if (d) { e.preventDefault(); const j = (i + d + opts.length) % opts.length; pick(j); opts[j].focus(); } });
+      opts.push(b); grp.appendChild(b); });
+    s._enter = () => { if (!S.kDone) return; opts.forEach((x, j) => { x.setAttribute("aria-disabled", "true"); x.classList.toggle("sel", j === S.kIdx); x.setAttribute("aria-checked", j === S.kIdx); });
+      note.textContent = "Your answer is saved. Select Next to read the feedback again."; nb.disabled = false; }; }
+
+  /* ---------- 5–7 K feedback, 11 P message ---------- */
+  function fbScreen(id, f, ok, x0, chars, onNext, back) { const s = screen(id, "lav", f.pill);
+    chars.forEach(c => { const im = el("img", "ch", c.right ? "right:0" : `left:${c.x}px`); im.src = IMG[c.img]; im.alt = ""; im.style.height = px(c.h); s.appendChild(im); });
+    const cx = x0 + 508; s.appendChild(txt("div", "pill", `left:${cx}px;top:120px;background:${ok ? "var(--P)" : "var(--g3)"}`, f.pill));
+    s.appendChild(focusable(txt("h1", "fhead", `left:${x0}px`, f.head))); s.appendChild(txt("p", "fbody", `left:${x0 + 10}px`, f.body));
+    if (back) { nextBtn(s, cx - 245, 884, 230, 84, "outline back", "Back", () => go(back), 34); nextBtn(s, cx + 15, 884, 230, 84, "primary", "Next", onNext, 34); }
+    else nextBtn(s, cx - 115, 884, 230, 84, "primary", "Next", onNext, 34); }
+  fbScreen("kfb0", K.feedback[0], false, 640, [{ img: "fb0l", x: 0, h: 757 }], () => go("afeel"), "kq");
+  fbScreen("kfb1", K.feedback[1], false, 640, [{ img: "fb1l", x: 19, h: 677 }], () => go("afeel"), "kq");
+  fbScreen("kfb2", K.feedback[2], true, 803, [{ img: "fb2l", x: 37, h: 1061 }], () => go("afeel"), "kq");
+
+  /* ===== M1 kit: icons, hand-held phone simulator, signal-link picker (shared by pre-test, lesson, post-test) ===== */
+const M1K = (function () {
+  const svg = (body, bg) => "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="60" fill="${bg || "#650093"}"/>${body}</svg>`);
+  const W = 'stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+  const IC = {
+    scroll: svg(`<rect x="38" y="22" width="44" height="76" rx="8" ${W}/><path d="M50 44h20M50 58h20M50 72h20" ${W}/><path d="M60 100v8M54 102l6 7 6-7" ${W}/>`),
+    autoplay: svg(`<path d="M44 36l36 24-36 24z" fill="#fff"/><path d="M30 92a42 42 0 0 1 0-64" ${W}/>`),
+    bell: svg(`<path d="M38 78V56a22 22 0 0 1 44 0v22l8 8H30z" ${W}/><path d="M52 92a8 8 0 0 0 16 0" ${W}/><circle cx="84" cy="34" r="10" fill="#FF6B6B"/>`),
+    bait: svg(`<path d="M28 52l40-16v48L28 68z" ${W}/><path d="M68 44c10 2 16 8 16 16s-6 14-16 16" ${W}/><path d="M36 70l6 20h10l-4-18" ${W}/>`),
+    recs: svg(`<path d="M60 26l8 20 22 2-17 14 5 22-18-12-18 12 5-22-17-14 22-2z" fill="#fff"/>`)
+  };
+  const mk = (tag, css, html) => { const n = document.createElement(tag); if (css) n.style.cssText = css; if (html != null) n.innerHTML = html; return n; };
+  const tx = (tag, css, t) => { const n = mk(tag, css); n.textContent = t; return n; };
+
+  /* ---- hand-held phone: studio image + an HTML screen laid on top (screen 425 x 907 px at height 1000) ---- */
+  const SX = 74 / 500, SY = 26 / 730, SW = 310 / 500, SH = 662 / 730;
+  function toggle(on, os) { const t = mk("span", `position:absolute;right:22px;top:50%;margin-top:-19px;width:66px;height:38px;border-radius:19px;background:${on ? (os === "ios" ? "#34C759" : "#0B57D0") : "#C9C9CE"}`);
+    t.appendChild(mk("span", `position:absolute;top:3px;${on ? "right:3px" : "left:3px"};width:32px;height:32px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25)`)); return t; }
+  /* step = { k: "list"|"yt_home"|"yt_you", os, title, back, rows, right, tgt, note }   tap(id) is called with the tapped id */
+  function phone(parent, x, y, step, tap, opts) {
+    opts = opts || {}; const H = 1000, Wd = Math.round(H * 500 / 730);
+    const wrap = mk("div", `position:absolute;left:${x}px;top:${y}px;width:${Wd}px;height:${H}px`); parent.appendChild(wrap);
+    const im = mk("img", `position:absolute;left:0;top:0;width:${Wd}px;height:${H}px`); im.src = IMG.phone_hand; im.alt = ""; wrap.appendChild(im);
+    const os = step.os, ios = os === "ios";
+    const sc = mk("div", `position:absolute;left:${Math.round(Wd * SX)}px;top:${Math.round(H * SY)}px;width:${Math.round(Wd * SW)}px;height:${Math.round(H * SH)}px;border-radius:40px;overflow:hidden;background:${ios && step.k === "list" ? "#F2F2F7" : "#FFFFFF"};font-family:${ios ? "-apple-system,'PJS',Arial,sans-serif" : "'PJS',Roboto,Arial,sans-serif"};color:#1C1B1F`);
+    sc.setAttribute("role", "group"); sc.setAttribute("aria-label", "Phone screen: " + (step.title || "")); wrap.appendChild(sc);
+    const SWp = Math.round(Wd * SW);
+    sc.appendChild(tx("div", "position:absolute;left:30px;top:16px;font-size:20px;font-weight:700", "9:41"));
+    sc.appendChild(tx("div", "position:absolute;right:30px;top:16px;font-size:18px;font-weight:700;letter-spacing:2px", "▮▮▮ ◔"));
+    const B = (id, css, label, inner) => { const b = mk("button", "position:absolute;background:transparent;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;" + css, inner);
+      b.dataset.id = id; if (id === step.tgt) b.dataset.target = "1"; b.setAttribute("aria-label", label);
+      b.addEventListener("click", e => { e.stopPropagation(); tap(id, b); }); sc.appendChild(b); return b; };
+    let y0 = 60;
+    if (step.k === "list") {
+      if (step.back) B("hb", `left:18px;top:${y0}px;height:44px;font-size:${ios ? 22 : 30}px;color:${ios ? "#007AFF" : "#1C1B1F"};font-weight:${ios ? 500 : 400}`, "Back", ios ? "‹ " + step.back : "←");
+      if (step.right) B("hr", `right:20px;top:${y0}px;height:44px;font-size:22px;font-weight:700;color:#007AFF`, step.right, "").textContent = step.right;
+      y0 += 50;
+      sc.appendChild(tx("div", `position:absolute;left:24px;top:${y0}px;width:${SWp - 48}px;font-size:${ios ? 32 : 30}px;font-weight:${ios ? 800 : 500};line-height:1.15`, step.title));
+      y0 += step.title.length > 22 ? 96 : 60;
+      if (step.note) { sc.appendChild(tx("div", `position:absolute;left:24px;top:${y0}px;width:${SWp - 48}px;font-size:17px;line-height:1.35;color:#6B6B70`, step.note)); y0 += 74; }
+      let gTop = y0, inGroup = false;
+      const rowH = r => (r.t && r.t.length > 28 ? 108 : r.s ? 84 : 66);
+      step.rows.forEach((r, i) => {
+        if (r.sec) { sc.appendChild(tx("div", `position:absolute;left:${ios ? 36 : 24}px;top:${y0 + 8}px;font-size:16px;font-weight:700;color:${ios ? "#6B6B70" : "#0B57D0"};text-transform:${ios ? "uppercase" : "none"}`, r.sec)); y0 += 40; return; }
+        if (r.btns) { r.btns.forEach((t, j) => { const w = 120; B("r" + i + "b" + j, `left:${SWp - 30 - (r.btns.length - j) * (w + 12)}px;top:${y0 + 10}px;width:${w}px;height:54px;border-radius:27px;text-align:center;font-size:21px;font-weight:700;${j === r.btns.length - 1 ? "background:#0B57D0;color:#fff" : "color:#0B57D0"}`, t, "").textContent = t; }); y0 += 80; return; }
+        const h = rowH(r), L = ios ? 16 : 0, Wr = SWp - 2 * L;
+        if (ios && !inGroup) { gTop = y0; inGroup = true; }
+        const b = B("r" + i, `left:${L}px;top:${y0}px;width:${Wr}px;height:${h}px;${ios ? "background:#fff" : ""}`, r.t + (r.s ? ", " + r.s : "") + (r.v ? ", " + r.v : "") + (r.tog !== undefined ? (r.tog ? ", on" : ", off") : ""), "");
+        if (ios) { if (i === 0 || (step.rows[i - 1] && step.rows[i - 1].sec)) b.style.borderRadius = "16px 16px 0 0"; const nx = step.rows[i + 1]; if (!nx || nx.sec || nx.btns) { b.style.borderRadius = b.style.borderRadius ? "16px" : "0 0 16px 16px"; inGroup = false; } }
+        let tl = ios ? 18 : 24;
+        if (r.ic) { b.appendChild(tx("span", ios ? `position:absolute;left:14px;top:${(h - 38) / 2}px;width:38px;height:38px;border-radius:9px;background:${r.icbg || "#8E8E93"};display:flex;align-items:center;justify-content:center;font-size:21px`
+          : `position:absolute;left:18px;top:${(h - 46) / 2}px;width:46px;height:46px;border-radius:50%;background:${r.icbg || "#E8DEF8"};display:flex;align-items:center;justify-content:center;font-size:23px`, r.ic)); tl = ios ? 66 : 82; }
+        if (r.radio !== undefined) { b.appendChild(mk("span", `position:absolute;left:22px;top:${(h - 30) / 2}px;width:30px;height:30px;border-radius:50%;box-sizing:border-box;border:3px solid ${r.radio ? "#0B57D0" : "#79747E"};${r.radio ? "box-shadow:inset 0 0 0 5px #fff;background:#0B57D0" : ""}`)); tl = 72; }
+        if (r.check !== undefined) { b.appendChild(tx("span", `position:absolute;left:16px;top:${(h - 30) / 2}px;width:30px;height:30px;border-radius:50%;background:${r.check ? "#007AFF" : "#fff"};box-shadow:inset 0 0 0 2px ${r.check ? "#007AFF" : "#C7C7CC"};color:#fff;font-size:18px;font-weight:800;display:flex;align-items:center;justify-content:center`, r.check ? "✓" : "")); tl = Math.max(tl, 58); }
+        const rr = r.tog !== undefined ? 100 : r.v ? 130 : 36;
+        const two = r.t.length > 28; b.appendChild(tx("span", `position:absolute;left:${tl}px;top:${two ? 10 : r.s ? 12 : (h - 30) / 2}px;width:${Wr - tl - rr}px;font-size:21px;font-weight:${r.b ? 700 : 500};line-height:1.25;${two ? "" : "white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"}color:${r.blue ? "#007AFF" : "#1C1B1F"}`, r.t));
+        if (r.s) b.appendChild(tx("span", `position:absolute;left:${tl}px;top:${r.t.length > 28 ? 68 : 44}px;width:${Wr - tl - rr}px;font-size:16px;color:#6B6B70;white-space:nowrap;overflow:hidden;text-overflow:ellipsis`, r.s));
+        if (r.v) b.appendChild(tx("span", `position:absolute;right:${ios ? 34 : 22}px;top:${(h - 26) / 2}px;font-size:18px;color:#6B6B70;white-space:nowrap`, r.v));
+        if (r.tog !== undefined) b.appendChild(toggle(r.tog, os));
+        else if (ios && r.check === undefined && !r.blue && !r.v) b.appendChild(tx("span", `position:absolute;right:14px;top:${(h - 30) / 2}px;font-size:26px;color:#C7C7CC`, "›"));
+        if (ios && step.rows[i + 1] && !step.rows[i + 1].sec && !step.rows[i + 1].btns) b.appendChild(mk("span", `position:absolute;left:${tl}px;right:0;bottom:0;height:1px;background:#E5E5EA`));
+        y0 += h + (ios ? 0 : 4); if (ios && !inGroup) y0 += 18;
+      });
+    } else if (step.k === "yt_home") {
+      sc.appendChild(tx("div", "position:absolute;left:22px;top:58px;font-size:26px;font-weight:800", "▶ YouTube"));
+      [0, 1].forEach(j => { sc.appendChild(mk("div", `position:absolute;left:0;top:${118 + j * 330}px;width:${SWp}px;height:236px;background:${j ? "#DCD3E6" : "#CFE7F2"}`));
+        sc.appendChild(tx("div", `position:absolute;left:18px;top:${364 + j * 330}px;width:${SWp - 36}px;font-size:19px;font-weight:700;line-height:1.3`, j ? "Shading in 60 seconds" : "How to draw hands, step by step")); });
+      const nav = ["Home", "Shorts", "+", "Subscriptions", "You"], nw = SWp / 5;
+      sc.appendChild(mk("div", `position:absolute;left:0;bottom:0;width:${SWp}px;height:92px;background:#fff;border-top:1px solid #E5E5EA`));
+      nav.forEach((t, j) => { const b = B("n" + j, `left:${j * nw}px;bottom:8px;width:${nw}px;height:78px;text-align:center;font-size:14px;font-weight:600`, t === "You" ? "You (profile picture)" : t === "+" ? "Create" : t, "");
+        b.appendChild(tx("span", "display:block;font-size:26px;line-height:34px", ["⌂", "⚡", "⊕", "▤", "●"][j])); b.appendChild(tx("span", "display:block", t === "+" ? "" : t)); });
+    } else if (step.k === "yt_you") {
+      ["📺", "🔔", "🔍", "⚙️"].forEach((t, j) => { B("i" + j, `left:${SWp - 4 * 58 - 10 + j * 58}px;top:56px;width:52px;height:52px;border-radius:26px;text-align:center;font-size:26px`, ["Cast", "Notifications", "Search", "Settings"][j], "").textContent = t; });
+      sc.appendChild(tx("div", "position:absolute;left:22px;top:128px;width:96px;height:96px;border-radius:50%;background:#650093;color:#fff;font-size:44px;font-weight:800;display:flex;align-items:center;justify-content:center", "Y"));
+      sc.appendChild(tx("div", "position:absolute;left:136px;top:140px;font-size:26px;font-weight:800", "You"));
+      sc.appendChild(tx("div", "position:absolute;left:136px;top:178px;font-size:17px;color:#6B6B70", "@you · View channel ›"));
+      ["History", "Playlists", "Your videos", "Downloads"].forEach((t, j) => sc.appendChild(tx("div", `position:absolute;left:22px;top:${270 + j * 70}px;font-size:22px;font-weight:600`, t)));
+    }
+    if (step.done) sc.appendChild(tx("div", "position:absolute;left:24px;right:24px;bottom:28px;padding:14px 18px;border-radius:18px;background:#1C1B1F;color:#fff;font-size:18px;font-weight:600;text-align:center", step.done));
+    return { wrap, sc };
+  }
+
+  /* ---- signal-link picker: tap a signal, then tap what caused it ---- */
+  function linker(parent, cfg, state, onChange, say) {
+    const box = mk("div", "position:absolute;inset:0"); parent.appendChild(box); let cur = null;
+    function render() { box.innerHTML = "";
+      box.appendChild(tx("div", `position:absolute;left:${cfg.x}px;top:${cfg.y}px;font-size:24px;font-weight:800;color:#696969`, cfg.colA || "Signals"));
+      cfg.signals.forEach((s, i) => { const y = cfg.y + 44 + i * (cfg.rh + 16), ch = state[i];
+        const b = mk("button", `position:absolute;left:${cfg.x}px;top:${y}px;width:${cfg.w}px;height:${cfg.rh}px;border-radius:24px;background:${cur === i ? "#F0E5F4" : "#fff"};box-shadow:inset 0 0 0 ${cur === i ? 5 : 2}px ${cur === i ? "#650093" : "#D0D0D0"};text-align:left;padding:0 24px;font:inherit;color:#212121`);
+        b.appendChild(tx("span", `position:absolute;left:24px;top:${ch != null ? 14 : (cfg.rh - 30) / 2}px;width:${cfg.w - 48}px;font-size:${cfg.fs || 24}px;font-weight:700;line-height:1.25`, s.t || s));
+        if (ch != null) b.appendChild(tx("span", `position:absolute;left:24px;bottom:12px;padding:4px 16px;border-radius:16px;background:#650093;color:#fff;font-size:19px;font-weight:800;white-space:nowrap`, "→ " + cfg.choices[ch]));
+        b.setAttribute("aria-pressed", cur === i); b.setAttribute("aria-label", (s.t || s) + (ch != null ? ". Linked to " + cfg.choices[ch] : ". Not linked yet"));
+        b.addEventListener("click", () => { cur = cur === i ? null : i; render(); if (cur != null && say) say("Now choose what caused it."); }); box.appendChild(b); });
+      const cx = cfg.cx, cw = cfg.cw;
+      box.appendChild(tx("div", `position:absolute;left:${cx}px;top:${cfg.y}px;font-size:24px;font-weight:800;color:#696969`, cfg.colB || "What caused it?"));
+      cfg.choices.forEach((c, j) => { const b = mk("button", `position:absolute;left:${cx}px;top:${cfg.y + 44 + j * (cfg.ch || 84)}px;width:${cw}px;height:${(cfg.ch || 84) - 14}px;border-radius:35px;background:${cur != null ? "#E3F7FD" : "#fff"};box-shadow:inset 0 0 0 2px ${cur != null ? "#650093" : "#D0D0D0"};font:inherit;font-size:22px;font-weight:700;color:${cur != null ? "#650093" : "#696969"}`);
+        b.textContent = c; b.disabled = cur == null; b.setAttribute("aria-label", c + (cur == null ? " (pick a signal first)" : ""));
+        b.addEventListener("click", () => { if (cur == null) return; state[cur] = j; const n = cfg.signals.length, done = state.filter(v => v != null).length; if (say) say("Linked to " + c + ". " + done + " of " + n + " linked.");
+          const nx = state.findIndex(v => v == null); cur = nx >= 0 ? nx : null; render(); onChange(); }); box.appendChild(b); }); }
+    render(); return { render };
+  }
+  return { IC, phone, linker, mk, tx };
+})();
+
+/* ---------- 8 A: match a feeling to each moment (1 point for completing, any feelings) ---------- */
+  const SLV = {"A": "A_pts", "P": "P_pts", "total": "totalpretest", "done": "PretestDone"};
+  const pimg = (k, css) => { const i = el("img", null, css); i.src = IMG[k]; i.alt = ""; return i; };
+  { const s = screen("afeel", "grad", A_FEEL.title); S.feel = A_FEEL.sentences.map(() => null); let cur = 0;
+    s.appendChild(focusable(txt("h1", "abs", "left:116px;top:110px;width:1060px;margin:0;font-size:44px;font-weight:800;color:var(--P)", A_FEEL.title)));
+    s.appendChild(txt("p", "abs", "left:116px;top:176px;width:1060px;margin:0;font-size:22px;line-height:1.35;color:var(--g2)", A_FEEL.hint));
+    s.appendChild(el("div", "abs", "left:1222px;top:105px;width:590px;height:937px;border-radius:44px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.06)"));
+    s.appendChild(txt("h2", "abs", "left:1278px;top:140px;margin:0;font-size:36px;font-weight:800;color:var(--P)", "Feelings"));
+    const cnt = txt("div", "abs", "left:1280px;top:196px;font-size:22px;font-weight:700;color:var(--g3)", "0 of 5 placed"); s.appendChild(cnt);
+    const box = el("div"); s.appendChild(box);
+    const nb = nextBtn(s, 1378, 940, 280, 78, "primary", "Continue", () => { S.a = S.feel.every(v => v != null) ? 1 : 0; setSL(SLV.A, S.a); pushTotal(); go("pract"); }, 34);
+    function render() { box.innerHTML = ""; nb.disabled = S.feel.some(v => v == null); cnt.textContent = S.feel.filter(v => v != null).length + " of 5 placed";
+      A_FEEL.sentences.forEach((t, i) => { const y = 268 + i * 154, on = cur === i, v = S.feel[i];
+        const b = el("button", null, `position:absolute;left:116px;top:${y}px;width:1060px;height:136px;border-radius:18px;background:${on ? "var(--aP)" : "#fff"};box-shadow:inset 0 0 0 ${on ? 5 : 2}px ${on ? "var(--P)" : "var(--g4)"};font:inherit;color:var(--g1);text-align:left`);
+        b.appendChild(txt("span", null, "position:absolute;left:28px;top:16px;font-size:16px;font-weight:800;color:var(--P);letter-spacing:1px", A_FEEL.feats[i].toUpperCase()));
+        b.appendChild(txt("span", null, "position:absolute;left:28px;top:44px;width:740px;font-size:23px;font-weight:600;line-height:1.3", t));
+        b.appendChild(txt("span", null, `position:absolute;right:24px;top:40px;width:220px;height:60px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;${v == null ? "border:3px dashed var(--g4);color:var(--g4)" : "background:var(--P);color:#fff"}`, v == null ? "…" : A_FEEL.feelings[v]));
+        b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", t + (v == null ? " Not filled yet." : " " + A_FEEL.feelings[v]));
+        b.addEventListener("click", () => { cur = i; render(); say("Now tap a feeling."); });
+        b.addEventListener("dragover", e => e.preventDefault()); b.addEventListener("drop", e => { e.preventDefault(); S.feel[i] = +e.dataTransfer.getData("text"); next(); });
+        box.appendChild(b); });
+      A_FEEL.feelings.forEach((f, j) => { const c = txt("button", null, `position:absolute;left:${1270 + (j % 2) * 252}px;top:${250 + Math.floor(j / 2) * 96}px;width:236px;height:80px;border-radius:18px;background:var(--aB);font:inherit;font-size:21px;font-weight:700;color:var(--g1)`, f);
+        c.draggable = true; c.addEventListener("dragstart", e => e.dataTransfer.setData("text", String(j)));
+        c.addEventListener("click", () => { S.feel[cur] = j; say(A_FEEL.feats[cur] + ": " + f); next(); }); box.appendChild(c); }); }
+    function next() { const n = S.feel.findIndex(v => v == null); cur = n < 0 ? cur : n; render(); }
+    s._enter = render; }
+
+  /* ---------- 9 P: which of these do you do? (1 point for completing, any choice) ---------- */
+  { const s = screen("pract", "grad", P_PRAC.title); S.prac = [];
+    s.appendChild(focusable(txt("h1", "abs", "left:116px;top:110px;width:1690px;margin:0;font-size:44px;font-weight:800;color:var(--P);line-height:1.2", P_PRAC.title)));
+    s.appendChild(txt("p", "abs", "left:116px;top:176px;width:1200px;margin:0;font-size:22px;color:var(--g2)", "Choose all that apply."));
+    const cnt = txt("div", "abs", "left:116px;top:970px;font-size:22px;font-weight:700;color:var(--g3)", ""); s.appendChild(cnt);
+    const box = el("div"); box.setAttribute("role", "group"); box.setAttribute("aria-label", P_PRAC.title); s.appendChild(box);
+    const nb = nextBtn(s, 1580, 960, 280, 84, "primary", "Continue", () => { S.p = S.prac.some(i => i !== NONE) ? 1 : 0; setSL(SLV.P, S.p); pushTotal(); setSL(SLV.total, total()); setSL(SLV.done, true); try { localStorage.setItem(PREK, "1"); } catch (e) {} go("finish"); }, 34);
+    const NONE = P_PRAC.options.length - 1;
+    function render() { box.innerHTML = ""; nb.disabled = !S.prac.length; cnt.textContent = S.prac.length + " of " + P_PRAC.options.length + " chosen";
+      P_PRAC.options.forEach((t, i) => { const on = S.prac.includes(i), x = 116 + (i % 2) * 852, y = 240 + Math.floor(i / 2) * 170;
+        const b = el("button", null, `position:absolute;left:${x}px;top:${y}px;width:826px;height:148px;border-radius:18px;background:${on ? "var(--aP)" : "#fff"};box-shadow:inset 0 0 0 ${on ? 5 : 2}px ${on ? "var(--P)" : "var(--g4)"};font:inherit;color:var(--g1);text-align:left`);
+        b.appendChild(txt("span", null, `position:absolute;left:28px;top:51px;width:48px;height:48px;border-radius:12px;box-shadow:inset 0 0 0 4px var(--P);background:${on ? "var(--P)" : "#fff"};color:#fff;font-size:30px;font-weight:800;display:flex;align-items:center;justify-content:center`, on ? "✓" : ""));
+        b.appendChild(txt("span", null, `position:absolute;left:100px;top:20px;width:690px;height:110px;display:flex;align-items:center;font-size:24px;font-weight:${i === NONE ? 800 : 600};line-height:1.25`, t));
+        b.setAttribute("role", "checkbox"); b.setAttribute("aria-checked", on);
+        b.addEventListener("click", () => { const k = S.prac.indexOf(i); if (k >= 0) S.prac.splice(k, 1); else if (i === NONE) S.prac = [i]; else { S.prac = S.prac.filter(v => v !== NONE); S.prac.push(i); } render(); });
+        box.appendChild(b); }); }
+    s._enter = render; }
+
+
+/* ---------- 12 finish ---------- */
+  { const s = screen("finish", "grad", "Finished");
+    const im = el("img", "abs", "left:60px;bottom:0;height:900px"); im.src = IMG.fb2l; im.alt = ""; s.appendChild(im);
+    s.appendChild(focusable(txt("h1", "abs", "left:620px;top:330px;width:1200px;margin:0;font-size:56px;font-weight:800;color:var(--P);text-align:center", FINISH.head)));
+    s.appendChild(txt("p", "abs", "left:620px;top:430px;width:1200px;margin:0;font-size:32px;color:var(--g2);text-align:center", FINISH.body));
+    const sc = txt("p", "abs", "left:620px;top:510px;width:1200px;margin:0;font-size:36px;font-weight:800;color:var(--P);text-align:center", ""); s.appendChild(sc);
+    s._enter = () => { sc.textContent = "Pre-test score: " + total() + " / 4"; };
+    nextBtn(s, 1105, 640, 230, 84, "primary", "Next", () => {
+      say("Closing…"); if (!setSL("PretestExit", true)) { try { window.top.close(); } catch (e) {} }
+    }, 34); }
+
+  if (FREE) [["afeel", () => S.k === null ? "kq" : "kfb" + S.k], ["pract", "afeel"], ["finish", "pract", 1]].forEach(([id, to, c]) => {
+    const sc = screens[id], nb = [...sc.querySelectorAll(":scope > .btn.primary")].pop(); if (!nb) return;
+    const L = parseFloat(nb.style.left); if (c) nb.style.left = (L + 130) + "px";
+    nextBtn(sc, (c ? L + 130 : L) - 260, parseFloat(nb.style.top), 230, parseFloat(nb.style.height), "outline back", "Back", () => go(typeof to === "function" ? to() : to), 34); });
+
+  window.__go = go; go("story1");
+})();
+</script>
+<!-- ============ CC + AUDIO + READ-ALOUD (controlled by Storyline, no buttons in this page) ============
+     Storyline Text variables read by this page:
+       CCLang    = "Off" | "English" | "Thai"     (captions)
+       AudioLang = "Off" | "English" | "Thai"     (voice-over and read-aloud)
+     Screen voice-over: audio/en/<clip>.mp3 and audio/th/<clip>.mp3.
+     Read-aloud (when audio is on): every pop-up, revealed card, announcement, keyboard-focused item and tapped text
+     is spoken. Recorded lines live in audio/<lang>/r/<id>.mp3; a line without a recording uses the device's own voice.
+     Testing outside Storyline: add ?cc=th&audio=th to the page address. -->
+<style>
+#mCap { position: fixed; left: 0; right: 0; bottom: 0; z-index: 800; background: #111; color: #fff; display: none; align-items: center; justify-content: center; text-align: center; padding: 0 6vw; font-family: "PJS", "Noto Sans Thai", "Leelawadee UI", "Leelawadee", "Tahoma", Arial, sans-serif; font-weight: 600; line-height: 1.3; box-sizing: border-box; }
+#mCap.on { display: flex; }
+#mCap span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+</style>
+<div id="mCap" aria-hidden="true"><span></span></div>
+<script>
+(function () {
+  const NARR = {"kq": {"en": "What best explains what’s happening to Tilo? A. Tilo has no self-control, so the lost study time is her own fault. B. YouTube is the problem, so Tilo should delete it and study offline. C. Autoplay kept starting new videos, so she had no point to stop.", "th": "Apakah yang paling baik menerangkan apa yang berlaku kepada Tilo? A Tilo tiada kawalan diri, jadi masa belajar yang hilang itu salahnya sendiri. B YouTube ialah masalahnya, jadi Tilo patut memadamnya dan belajar di luar talian. C Main automatik terus memulakan video baharu, jadi tiada titik untuk dia berhenti."}, "kfb0": {"en": "Not quite. Look again at what the app did. Self-control matters, but it’s not the whole story. Tilo chose one revision video; autoplay started the rest.", "th": "Belum tepat Lihat semula apa yang dilakukan oleh aplikasi. Kawalan diri memang penting, tetapi itu bukan keseluruhan ceritanya. Tilo memilih satu video ulang kaji; main automatik memulakan yang selebihnya."}, "kfb1": {"en": "Almost. Look again: is the whole app the problem? YouTube is also where Tilo finds her revision. It’s autoplay that kept her watching, not the whole app.", "th": "Hampir Lihat semula: adakah keseluruhan aplikasi itu masalahnya? YouTube juga tempat Tilo mencari bahan ulang kaji. Main automatik yang membuatnya terus menonton, bukan keseluruhan aplikasi."}, "kfb2": {"en": "That’s right! You spotted the design. Search helped her find the revision video. Autoplay started the next one without asking. The design pulls, but Tilo still chooses when to stop. Spotting the pull makes that choice easier.", "th": "Betul! Kamu nampak reka bentuknya. Carian membantunya menemui video ulang kaji. Main automatik memulakan video seterusnya tanpa bertanya. Reka bentuk itu menarik, tetapi Tilo tetap memilih bila hendak berhenti. Menyedari tarikan itu memudahkan pilihan tersebut."}, "afeel": {"en": "How do these moments make you feel? Tap a sentence, then tap a feeling (or drag a feeling onto it). There are no right or wrong feelings, and you can reuse one. When my feed never runs out and I keep scrolling, I feel… When the next video starts by itself, I feel… When a notification pops up while I’m doing something else, I feel… When a post says “Comment YES if you agree!”, I feel… When unexpected content appears on my For You page, I feel… Feelings: Curious, Interested, Excited, Happy, Calm, Indifferent, Distracted, Overwhelmed, Anxious, Irritated, Tired, Pressured, Not sure.", "th": "Bagaimana perasaan kamu dalam saat-saat ini? Ketik satu ayat, kemudian ketik satu perasaan (atau seret perasaan ke atasnya). Tiada perasaan yang betul atau salah, dan kamu boleh menggunakannya semula. Apabila suapan saya tidak pernah habis dan saya terus skrol, saya rasa… Apabila video seterusnya bermula dengan sendiri, saya rasa… Apabila pemberitahuan muncul semasa saya sedang melakukan perkara lain, saya rasa… Apabila hantaran berkata “Komen YA jika kamu setuju!”, saya rasa… Apabila kandungan yang tidak dijangka muncul di halaman Untuk Anda saya, saya rasa… Perasaan: Ingin tahu, Berminat, Teruja, Gembira, Tenang, Tidak kisah, Terganggu, Terbeban, Cemas, Jengkel, Penat, Rasa tertekan, Tidak pasti"}, "pract": {"en": "Which of these do you usually do to manage your attention on your phone? Choose all that apply. Silence notifications for a while (Do Not Disturb). Turn off autoplay. Tap “Not interested”. Report harmful content. Set a daily screen-time limit. Turn off notifications for one app. Turn on Bedtime mode. I don’t usually do anything.", "th": "Apa yang biasanya kamu lakukan untuk mengurus perhatian pada telefon? Pilih semua yang berkenaan. Senyapkan pemberitahuan buat seketika (Jangan Ganggu) Matikan main automatik Ketik “Tidak berminat” Laporkan kandungan berbahaya Tetapkan had masa skrin harian Matikan pemberitahuan untuk satu aplikasi Hidupkan Mod waktu tidur Saya biasanya tidak buat apa-apa"}, "finish": {"en": "You’ve finished the pre-test. Thanks! Let’s start the lesson.", "th": "Kamu sudah menamatkan ujian awal Terima kasih! Mari kita mulakan pelajaran."}, "story1": {"en": "Tilo, 15, goes to a government secondary school in Tutong. One night she searches YouTube for a chemistry revision video.", "th": "Tilo, 15 tahun, bersekolah di sekolah menengah kerajaan di Tutong. Pada suatu malam, dia mencari video ulang kaji kimia di YouTube."}, "story2": {"en": "The video ends. Before she can put the phone down, a funny cooking clip starts by itself.", "th": "Video itu tamat. Sebelum sempat dia meletakkan telefon, klip masakan yang lucu bermula dengan sendiri."}, "story3": {"en": "Forty minutes later she is still watching. Her chemistry notes haven’t been touched.", "th": "Empat puluh minit kemudian, dia masih menonton. Nota kimianya belum disentuh langsung."}};
+  const FILES = {"en": ["afeel", "finish", "kfb0", "kfb1", "kfb2", "kq", "pract", "story1", "story2", "story3"], "th": []};        // { en: [clips with a file], th: [...] }
+  const RD = {"tr": {}, "vt": {"Authenticity": "Keaslian Diri", "Balance": "Keseimbangan", "Connection": "Hubungan", "Emotional Health": "Kesihatan Emosi", "Gratitude": "Kesyukuran", "Hard Work": "Kerja Keras", "Independence": "Berdikari", "Justice": "Keadilan", "Kindness": "Kebaikan", "Open-Mindedness": "Berfikiran Terbuka", "Physical Health": "Kesihatan Fizikal", "Presence": "Hadir Sepenuhnya", "Privacy": "Privasi", "Spirituality": "Kerohanian"}, "en": {"03376776": 1, "036aaf67": 1, "09194588": 1, "097ae9ed": 1, "0e1ae2ae": 1, "0fb4a63b": 1, "104a408a": 1, "111dda48": 1, "13020caa": 1, "13eb1dac": 1, "13fd4790": 1, "145ba714": 1, "14eb1f3f": 1, "17eb23f8": 1, "18eb258b": 1, "194a3bc9": 1, "19eb271e": 1, "1aeb28b1": 1, "1af84954": 1, "1beb2a44": 1, "1ceb2bd7": 1, "1dc6b21e": 1, "1ddc74e8": 1, "1deb2d6a": 1, "1dfe2fe2": 1, "1e0adda5": 1, "1e752c33": 1, "1eeb2efd": 1, "1fc11c5a": 1, "20dec296": 1, "21b0da10": 1, "22ae8db8": 1, "24cdec8d": 1, "25c72768": 1, "264281a5": 1, "26d1a851": 1, "29268712": 1, "2e1bd3d3": 1, "2f0b17bd": 1, "2fe16de5": 1, "300ca0d0": 1, "310ca263": 1, "3162b551": 1, "31d2ff7f": 1, "320ca3f6": 1, "330ca589": 1, "340ca71c": 1, "350ca8af": 1, "360caa42": 1, "370cabd5": 1, "370f8b23": 1, "3c0cb3b4": 1, "3ce2519d": 1, "3d0cb547": 1, "3ff187c4": 1, "4b1f9f74": 1, "4b2b34b0": 1, "4e8e8aab": 1, "505716fd": 1, "5100c1fa": 1, "53b5a411": 1, "540dc894": 1, "570f1803": 1, "59021f56": 1, "5b290b82": 1, "64be8753": 1, "659d2799": 1, "679d06fa": 1, "698559cb": 1, "6a5041bf": 1, "6f34d25e": 1, "6fedd4b7": 1, "70d4abc1": 1, "71fa7029": 1, "720c3fd5": 1, "72ba176f": 1, "780d309a": 1, "78c089b6": 1, "7b52eefd": 1, "7e231bca": 1, "7fb3660a": 1, "883a0d01": 1, "8df2997f": 1, "8edae5a1": 1, "912c0678": 1, "94584f10": 1, "966e623f": 1, "99863551": 1, "9b86bac4": 1, "9d00bac6": 1, "9d21d5df": 1, "9ed2480b": 1, "a1f33530": 1, "a4a52eb2": 1, "a784a673": 1, "a793c0df": 1, "aa2d7edc": 1, "ac79d0b2": 1, "add5f687": 1, "aeab0d11": 1, "afb4522b": 1, "b2f18316": 1, "b369ca2e": 1, "b6db9706": 1, "b941cb86": 1, "ba09935e": 1, "bdbba778": 1, "bdd6c067": 1, "bde0a724": 1, "beed41b0": 1, "c24a116c": 1, "c485640b": 1, "c4adc675": 1, "c6ebf707": 1, "ca7b7ab9": 1, "cdbe24ad": 1, "d2218c81": 1, "d38abfb0": 1, "d9cf6618": 1, "daca2388": 1, "dad2df64": 1, "db9215fd": 1, "de7a37a0": 1, "df6d6375": 1, "e17d1ac5": 1, "e22f3cc3": 1, "e40c292c": 1, "e60c2c52": 1, "e70c2de5": 1, "ea754502": 1, "ea7b4842": 1, "ec96152d": 1, "f0747bc9": 1, "f0bed8f7": 1, "f352e36f": 1, "f5b925bc": 1, "f611cd3f": 1, "f943cd06": 1, "fb80246c": 1, "feb61de5": 1}, "th": {}};            // { tr: { normalised English line: Thai line }, en: { id: 1 }, th: { id: 1 } }
+  const cap = document.getElementById("mCap"), capT = cap.firstChild;
+  const audio = new Audio(); audio.preload = "auto";
+  const ra = new Audio(); ra.preload = "auto";
+  const norm = v => { v = String(v == null ? "" : v).trim().toLowerCase();
+    return /^(en|eng|english)$/.test(v) ? "en" : /^(th|thai|ไทย|ภาษาไทย|id|indonesian|bahasa indonesia|indonesia|ms|malay|bahasa melayu|melayu|fil|filipino|tagalog|vi|vietnamese|tiếng việt|my|burmese|myanmar|lo|lao|tet|tetum|zh|chinese|中文|km|khmer|ខ្មែរ|ភាសាខ្មែរ)$/.test(v) ? "th" : "off"; };
+  const Q = new URLSearchParams(location.search);
+  let cc = norm(Q.get("cc")), au = norm(Q.get("audio")), key = null, segs = [], seg = -1, t0 = 0, timer = null, screenAt = 0;
+
+  function player() { let w = window; for (let i = 0; i < 6; i++) { try { if (typeof w.GetPlayer === "function") return w.GetPlayer(); } catch (e) {} if (w === w.parent) break; w = w.parent; } return null; }
+  function readVars() { const p = player(); if (!p || typeof p.GetVar !== "function") return;
+    let c, a; try { c = p.GetVar("CCLang"); a = p.GetVar("AudioLang"); } catch (e) { return; }
+    const nc = c === undefined || c === null || c === "" ? cc : norm(c), na = a === undefined || a === null || a === "" ? au : norm(a);
+    if (nc !== cc || na !== au) { const audioChanged = na !== au; cc = nc; au = na; layout(); start(audioChanged); } }
+
+  function capH() { return cc === "off" ? 0 : Math.max(64, Math.round(innerHeight * 0.11)); }
+  function layout() { const h = capH(); if (h !== (window.__capH || 0)) { window.__capH = h; dispatchEvent(new Event("resize")); }
+    cap.style.height = h + "px"; cap.style.fontSize = Math.max(16, Math.round(h * 0.26)) + "px"; cap.classList.toggle("on", cc !== "off"); }
+  addEventListener("resize", () => { if (capH() !== (window.__capH || 0)) layout(); else { cap.style.height = capH() + "px"; } });
+
+  function split(text, lang) { const t = text.replace(/\s+/g, " ").trim(), max = lang === "th" ? 80 : 115, out = [];
+    const bits = lang === "th" ? t.split(" ") : (t.match(/[^.!?]+[.!?]+["”’)]?\s*|[^.!?]+$/g) || [t]);
+    bits.forEach(b => { b = b.trim(); if (!b) return; if (out.length && (out[out.length - 1] + " " + b).length <= max) out[out.length - 1] += " " + b; else out.push(b); });
+    return out; }
+  function show(i) { if (i === seg || i < 0 || i >= segs.length) return; seg = i; capT.textContent = segs[i]; capT.lang = cc === "th" ? (window.TDWI_L2 || "th") : cc; }
+  function progress(f) { if (!segs.length) return; const tot = segs.reduce((a, s) => a + s.length, 0); let acc = 0;
+    for (let i = 0; i < segs.length; i++) { acc += segs[i].length; if (f * tot < acc) return show(Math.max(i, seg)); } show(segs.length - 1); }
+
+  /* ---------- device voice (used only for lines that have no recording yet) ---------- */
+  const SS = window.speechSynthesis; let voices = [];
+  const loadVoices = () => { try { voices = SS ? SS.getVoices() : []; } catch (e) { voices = []; } };
+  loadVoices(); if (SS && "onvoiceschanged" in SS) SS.onvoiceschanged = loadVoices;
+  function voiceFor(lang) { if (lang === "th") lang = window.TDWI_L2 || "th"; if (!voices.length) loadVoices(); const L = voices.filter(v => (v.lang || "").toLowerCase().replace("_", "-").startsWith(lang));
+    return L.find(v => /premium|enhanced|natural|google|neural/i.test(v.name)) || L[0] || null; }
+  function synth(text, lang, done) { if (!SS || !text) { if (done) done(); return; } const v = voiceFor(lang);
+    if (!v) { if (done) done(); return; }
+    try { const u = new SpeechSynthesisUtterance(text); u.voice = v; u.lang = v.lang; u.rate = lang === "th" ? 0.95 : 1;
+      let fin = false; const end = () => { if (fin) return; fin = true; if (done) done(); };
+      u.onend = end; u.onerror = end; SS.speak(u); } catch (e) { if (done) done(); } }
+
+  /* ---------- screen voice-over ---------- */
+  function keyFor(sec) { const id = sec.id; if (sec.dataset.narr) return sec.dataset.narr;
+    if (id === "amsg" && typeof VALUES !== "undefined") { const t = sec.textContent; const v = VALUES.find(v => v.body && (t.includes(v.body) || t.includes((window.TDWI_EXTRA || {})[v.body] || " "))); return v ? "amsg_" + v.key : null; }
+    if (id === "hub") { const n = sec.querySelectorAll(".hbox.done").length; return n === 0 ? "hub" : n < 3 ? "hub2" : "hub3"; }
+    return id; }
+  function hasFile(lang, k) { return (FILES[lang] || []).indexOf(k) >= 0; }
+  let narrSynth = false;
+  function start(restartAudio) { clearInterval(timer); const n = key && NARR[key];
+    segs = []; seg = -1; capT.textContent = "";
+    if (n && cc !== "off" && n[cc]) { segs = split(n[cc], cc); show(0); }
+    if (restartAudio !== false) { stopRead(); audio.pause(); if (narrSynth) { try { SS.cancel(); } catch (e) {} narrSynth = false; }
+      if (n && au !== "off") {
+        if (hasFile(au, key)) { audio.src = "audio/" + au + "/" + key + ".mp3"; audio.currentTime = 0; audio.play().catch(() => {}); }
+        else if (n[au]) { narrSynth = true; synth(n[au], au, () => { narrSynth = false; }); } } }
+    const playing = () => !audio.paused && audio.src.indexOf("/" + key + ".mp3") >= 0 && au === cc;
+    t0 = Date.now(); const est = n && n[cc] ? Math.max(3, n[cc].length / (cc === "th" ? 9 : 14)) * 1000 : 0;
+    timer = setInterval(() => { if (!segs.length) return clearInterval(timer);
+      if (playing() && audio.duration) progress(audio.currentTime / audio.duration); else progress(Math.min(.999, (Date.now() - t0) / est)); }, 200); }
+
+  function check() { const sec = document.querySelector("#stage section.on"); if (!sec) return; const k = keyFor(sec);
+    if (k !== key) { key = k; screenAt = Date.now(); start(true); } }
+  let q = false; new MutationObserver(() => { if (q) return; q = true; requestAnimationFrame(() => { q = false; check(); scanDialogs(); }); })
+    .observe(document.getElementById("stage"), { subtree: true, attributes: true, attributeFilter: ["class", "style", "hidden"], childList: true, characterData: true });
+
+  /* ---------- read-aloud ---------- */
+  const normS = s => String(s || "").replace(/\s+/g, " ").trim().replace(/[\s.!?…:;,]+$/, "").toLowerCase();
+  function h32(s) { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return ("0000000" + h.toString(16)).slice(-8); }
+  const sents = t => String(t).replace(/\s+/g, " ").trim().replace(/([.!?…]["”’)]*)\s+/g, "$1\u0001").split("\u0001").map(x => x.trim()).filter(Boolean);
+  const bits = s => s.replace(/([,:;])\s+/g, "$1\u0001").split("\u0001").map(x => x.trim()).filter(Boolean);
+  let rTok = 0, lastRead = "", lastAt = 0; const MISS = window.__readMiss = [];
+  function stopRead() { rTok++; ra.pause(); try { if (SS && !narrSynth) SS.cancel(); } catch (e) {} }
+  const VT = RD.vt || {}, DT = {"Monday": "Isnin", "Tuesday": "Selasa", "Wednesday": "Rabu", "Thursday": "Khamis", "Friday": "Jumaat"};
+  const vn = x => VT[x] || x, CNT = {"chosen": "dipilih", "found": "ditemui", "placed": "diletakkan", "explored": "diterokai"};
+  const ORD = { first: "pertama", second: "kedua", third: "ketiga", fourth: "keempat", fifth: "kelima" };
+  const PAT = [
+    [/^(.+) is put in the (first|second|third|fourth|fifth) rank$/, m => vn(m[1]) + " diletakkan di kedudukan " + ORD[m[2]]],
+    [/^On (\w+day), (.+)$/, m => { const t = thOne(m[2]); return t ? "Pada hari " + DT[m[1]] + ", " + t : null; }],
+    [/^(.+) chosen$/, m => vn(m[1]) + " dipilih"], [/^(.+) removed$/, m => vn(m[1]) + " dibuang"], [/^(.+) picked up$/, m => vn(m[1]) + " diambil"],
+    [/^(.+) placed at rank (\d)$/, m => vn(m[1]) + " diletakkan di kedudukan " + m[2]], [/^(.+) planned for (\w+day)$/, m => vn(m[1]) + " dirancang untuk hari " + DT[m[2]]],
+    [/^(.+) removed from (\w+day)$/, m => vn(m[1]) + " dibuang dari hari " + DT[m[2]]], [/^(.+) removed from rank (\d)$/, m => vn(m[1]) + " dibuang dari kedudukan " + m[2]],
+    [/^Remove (.+) from (\w+day)$/, m => "Buang " + vn(m[1]) + " dari hari " + DT[m[2]]], [/^Remove (.+) from rank (\d)$/, m => "Buang " + vn(m[1]) + " dari kedudukan " + m[2]],
+    [/^Choose (.+)$/, m => "Pilih " + vn(m[1])], [/^(.+) Rank (\d)$/, m => vn(m[1]) + " kedudukan " + m[2]],
+    [/^(\d+) of (\d+) (chosen|found|placed|explored)$/, m => m[1] + " daripada " + m[2] + " " + CNT[m[3]]], [/^(\d+) of 6 correct$/, m => m[1] + " daripada 6 betul"],
+    [/^You got (\d+) of 6 right$/, m => "Kamu menjawab betul " + m[1] + " daripada 6"], [/^Rank (\d), most important, empty$/, m => "Kedudukan " + m[1] + ", paling penting, kosong"],
+    [/^Rank (\d), empty$/, m => "Kedudukan " + m[1] + ", kosong"], [/^Rank (\d)$/, m => "Kedudukan " + m[1]], [/^rank (\d)$/, m => "kedudukan " + m[1]],
+    [/^Press to place (.+)$/, m => "Tekan untuk meletakkan " + vn(m[1])], [/^Press to plan (.+)$/, m => "Tekan untuk merancang " + vn(m[1])],
+    [/^(\w+day), empty$/, m => "Hari " + DT[m[1]] + ", kosong"], [/^Diamonds: (\d+)$/, m => "Berlian: " + m[1]],
+    [/^You got (\d+) diamonds?$/, m => "Kamu mendapat " + m[1] + " berlian!"], [/^Lesson progress (\d+)%$/, m => "Kemajuan pelajaran " + m[1] + "%"],
+    [/^Card (\d) answer$/, m => "Jawapan kad " + m[1]], [/^Card (\d)$/, m => "Kad " + m[1]],
+    [/^marked (Supports|Challenges)$/, m => "ditanda sebagai " + (m[1] === "Supports" ? "Menyokong" : "Mencabar")], [/^not marked$/, () => "belum ditanda"],
+    [/^(Supports|Challenges)$/, m => m[1] === "Supports" ? "Menyokong" : "Mencabar"], [/^Section$/, () => "Bahagian"]];
+  function thOne(s) { const n = normS(s); if (RD.tr[n]) return RD.tr[n]; const s0 = s.replace(/[\s.!?…:;,]+$/, "").trim();
+    if (VT[s0]) return VT[s0]; if (DT[s0]) return DT[s0]; for (const [rx, f] of PAT) { const m = s0.match(rx); if (m) return f(m); } return null; }
+  function thOf(s) { const one = trTh(s); if (one) return one;
+    const ci = s.indexOf(": "); if (ci > 0) { const a = thOne(s.slice(0, ci)), b = thOne(s.slice(ci + 2)); if (a && b) return a + ": " + b; }
+    const b = bits(s); if (b.length > 1) { const tb = b.map(thOne); if (tb.every(Boolean)) return tb.join(" "); }
+    if (/[\u0E00-\u0E7F]/.test(s)) return s; MISS.push(s); return null; }
+  Object.keys(window.TDWI_EXTRA || {}).forEach(k => { RD.tr[normS(k)] = window.TDWI_EXTRA[k]; });
+  const NQ = s => normS(s).replace(/[“”"’'\[\]]/g, "");
+  const NMAP = {}; Object.values(NARR).forEach(n => { if (n && n.en && n.th) NMAP[NQ(n.en)] = n.th; });
+  const XPAT = (window.TDWI_PAT || []).map(([a, b]) => [new RegExp(a), b]);
+  window.__NARR = NARR;
+  function trTh(s) { const so = window.__secTh && window.__secTh(s); if (so) return so; const s1 = s.replace(/[\s.!?…:;,]+$/, "").trim(); for (const [rx, rp] of XPAT) if (rx.test(s1)) return s1.replace(rx, rp);
+    const one = thOne(s); if (one) return one; const nm = NMAP[NQ(s)]; if (nm) return nm;
+    const ci = s.indexOf(": "); if (ci > 0) { const a = trTh(s.slice(0, ci)), b = trTh(s.slice(ci + 2)); if (a && b) return a + ": " + b; }
+    const ss = sents(s); if (ss.length > 1) { const t = ss.map(trTh); if (t.every(Boolean)) return t.join(" "); }
+    const b = bits(s); if (b.length > 1) { const t = b.map(x => thOne(x)); if (t.every(Boolean)) return t.join(" "); }
+    return null; }
+  const DISP = t => String(t).replace(/อาร์โอวี/g, "ROV").replace(/ติ๊กต็อก/g, "TikTok");   // shown as in the Thai narration; recordings keep the spoken form
+  window.__tr = { th: s => { const t = trTh(s); return t && DISP(t); }, setLang: () => {} };
+  function units(text) { const out = [];
+    sents(text).forEach(s => {
+      if (au === "en") { const id = h32(normS(s)); if (RD.en[id]) { out.push({ f: "audio/en/r/" + id + ".mp3" }); return; }
+        const b = bits(s), ids = b.map(x => h32(normS(x))); if (b.length > 1 && ids.every(i => RD.en[i])) { ids.forEach(i => out.push({ f: "audio/en/r/" + i + ".mp3" })); return; }
+        MISS.push(s); out.push({ t: s, l: "en" }); }
+      else { const th = thOf(s); if (!th) return; const id = h32(normS(th)); if (RD.th[id]) { out.push({ f: "audio/th/r/" + id + ".mp3" }); return; }
+        const k = th.indexOf(", "), ia = k > 0 ? h32(normS(th.slice(0, k))) : "", ib = k > 0 ? h32(normS(th.slice(k + 2))) : "";
+        if (k > 0 && RD.th[ia] && RD.th[ib]) { out.push({ f: "audio/th/r/" + ia + ".mp3" }, { f: "audio/th/r/" + ib + ".mp3" }); return; }
+        out.push({ t: th, l: "th" }); } });
+    return out; }
+  function capRead(text) { if (cc === "off") return; const c = cc === "th" ? DISP(sents(text).map(thOf).filter(Boolean).join(" ")) : text; if (!c) return;
+    clearInterval(timer); segs = split(c, cc); seg = -1; show(0); const est = Math.max(2, c.length / (cc === "th" ? 9 : 14)) * 1000, s0 = Date.now();
+    timer = setInterval(() => progress(Math.min(.999, (Date.now() - s0) / est)), 200); }
+  function inNarr(text) { const n = key && NARR[key]; if (!n || !n.en) return false;
+    if (n.th && /[\u0E00-\u0E7F]/.test(text)) { const c = t => normS(t).replace(/\s/g, ""); return text.length > 6 && c(n.th).indexOf(c(text)) >= 0; } const a = normS(n.en).replace(/[“”"’']/g, ""), b = normS(text).replace(/[“”"’']/g, ""); return b.length > 12 && a.indexOf(b) >= 0; }
+  function speak(text, opt) { text = String(text || "").replace(/\s+/g, " ").trim(); if (!text) return;
+    const covered = () => sents(text).every(x => au === "en" ? (RD.en[h32(normS(x))] || bits(x).every(b => RD.en[h32(normS(b))])) : !!thOf(x));
+    if (inNarr(text) && (opt === "tap" || !covered())) { if (au !== "off" || cc !== "off") start(true); return; }
+    const now = Date.now(); if (text === lastRead && now - lastAt < 1500) return; lastRead = text; lastAt = now;
+    window.__readLog && window.__readLog.push(text);
+    if (opt !== "nocap") capRead(text);
+    if (au === "off") return;
+    stopRead(); audio.pause(); if (narrSynth) { try { SS.cancel(); } catch (e) {} narrSynth = false; }
+    const tok = rTok, list = units(text);
+    (function next() { if (tok !== rTok || !list.length) return; const u = list.shift();
+      if (u.f) { ra.src = u.f; ra.onended = next; ra.onerror = next; ra.play().catch(next); } else synth(u.t, u.l, next); })(); }
+  window.__read = speak;
+  const visible = n => !!(n && n.getClientRects().length) && getComputedStyle(n).visibility !== "hidden";
+  const SYM = /^[\s★!✓✕+→←⟳·○●]+$/;
+  const SRC = x => window.__srcOf ? window.__srcOf(x) : x.textContent;
+  const ATR = (n, a) => window.__srcAttr ? window.__srcAttr(n, a) : n.getAttribute(a);
+  function srcText(n) { let o = ""; const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x; while ((x = w.nextNode())) o += SRC(x); return o.replace(/\s+/g, " ").trim(); }
+  function textOf(n) { const parts = []; let lastP = null; const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x;
+    while ((x = w.nextNode())) { const p = x.parentElement; if (!p || p.closest("button, [aria-hidden='true'], .sr-skip")) continue;
+      const s = SRC(x).replace(/\s+/g, " ").trim(); if (!s || SYM.test(s)) continue;
+      if (parts.length && /^[:;,.!?]/.test(s)) { parts[parts.length - 1] += s; lastP = p; continue; }
+      if (parts.length && p !== lastP && !/[.!?:…]["”’)]*$/.test(parts[parts.length - 1])) parts[parts.length - 1] += ".";
+      parts.push(s); lastP = p; }
+    let t = parts.join(" "); if (!t) t = ATR(n, "aria-label") || ""; return t.replace(/\s+/g, " ").trim(); }
+  function shownName(n) { if (!n || !n.getAttribute) return "";
+    if (n.tagName === "IMG") return ATR(n, "alt") || "";
+    { const al = ATR(n, "aria-label") || "", rk = al.match(/^Rank \d/), sl = n.closest(".slot, [data-idx]");
+      if (n.matches(".slot") && rk) return rk[0];   // keyboard users hear just the rank
+      if (n.matches(".rm")) return sl && sl.dataset.idx !== undefined ? "Rank " + (+sl.dataset.idx + 1) + ". Remove" : "Remove"; }   // its label names a value this screen may not show
+    const parts = []; const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x;
+    while ((x = w.nextNode())) { const p = x.parentElement; if (!p || p.closest("[aria-hidden='true'], .sr") || !p.getClientRects().length || getComputedStyle(p).visibility === "hidden") continue;
+      const t = SRC(x).replace(/\s+/g, " ").trim(); if (!t || SYM.test(t)) continue;
+      if (parts.length && !/[.!?:…]["”’)]*$/.test(parts[parts.length - 1])) parts[parts.length - 1] += ".";
+      parts.push(t); }
+    if (parts.length) return parts.join(" ");
+    const lb = nameOf(n);   // symbol-only control: keep only the words this screen shows
+    return /^Thing \d/.test(lb) ? "Plus" : lb.replace(/^Choose /, "").replace(/, (not marked|marked \w+)$/, ""); }
+  function nameOf(n) { if (!n || !n.getAttribute) return "";
+    const al = ATR(n, "aria-label") || (n.tagName === "IMG" ? ATR(n, "alt") : ""); if (al) return al;
+    const lb = n.getAttribute("aria-labelledby"); if (lb) return lb.split(" ").map(i => { const e = document.getElementById(i); return e ? srcText(e) : ""; }).join(" ");
+    const parts = []; const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x;
+    while ((x = w.nextNode())) { const p = x.parentElement; if (p && p !== n && p.closest("[aria-hidden='true']") && n.contains(p.closest("[aria-hidden='true']"))) continue; const t = SRC(x).trim(); if (t && !SYM.test(t)) parts.push(t); }
+    return parts.join(" ").replace(/\s+/g, " ").replace(/\s+([.,:;!?])/g, "$1").trim(); }
+  // 1. announcements made by the page (what a screen reader would hear)
+  const live = document.getElementById("live");
+  if (live) new MutationObserver(() => { return; }).observe(live, { childList: true, characterData: true, subtree: true });
+  // 2. pop-ups and changing panels: read as soon as they appear or change
+  const dlgText = new WeakMap();
+  function scanDialogs() { document.querySelectorAll("#stage [role=dialog], #stage [aria-live]:not(#live)").forEach(d => {
+      if (!visible(d) || !d.closest("#stage")) { dlgText.delete(d); return; }
+      const t = textOf(d); if (t && dlgText.get(d) !== t) { dlgText.set(d, t); setTimeout(() => { if (visible(d) && textOf(d) === t) speak(t); }, 120); } }); }
+  // 3. keyboard: read whatever gets focus
+  let kb = false;
+  addEventListener("keydown", e => { if (e.key === "Tab" || e.key.indexOf("Arrow") === 0 || /^[wsad]$/i.test(e.key)) kb = true; }, true);
+  addEventListener("pointerdown", () => { kb = false; }, true);
+  document.addEventListener("focusin", e => { const t = e.target; if (!kb || !t || t === document.body) return;
+    if (t.hasAttribute && t.hasAttribute("data-focus") && Date.now() - screenAt < 800) return;
+    speak(shownName(t)); }, true);
+  // tapping a card, option, slot or chip reads what it shows (navigation buttons are left silent)
+  document.addEventListener("click", e => { const c = e.target && e.target.closest && e.target.closest("#stage button, #stage [role=button], #stage [role=radio], #stage label");
+    if (!c || c.matches(".btn, .x, .rm")) return;
+    speak(shownName(c)); }, true);
+  // 4. tapping or clicking any text reads it
+  document.addEventListener("click", e => { const t = e.target; if (!t || !t.closest || !t.closest("#stage")) return;
+    if (t.closest("button, [role=button], a, input, textarea, select, label, svg, .flip")) return;
+    let n = t; while (n && n !== document.body && !(n.matches && n.matches("p, h1, h2, h3, h4, li, blockquote")) && !Array.from(n.childNodes).some(c => c.nodeType === 3 && c.textContent.trim())) n = n.parentElement;
+    if (!n || n === document.body || n.id === "stage" || n.matches("section")) return;
+    const s = srcText(n); if (s && s.length < 900) speak(s, "tap"); }, true);
+
+  readVars(); layout(); check(); setInterval(readVars, 400);
+  window.__media = { get state() { return { cc, au, key, src: audio.src, paused: audio.paused, cap: capT.textContent, read: ra.src }; } };
+})();
+</script>
+<!-- ======================= END CC + AUDIO + READ-ALOUD ======================= -->
+
+<script>(function(){function go(){const L=Object.values(typeof IMG==="object"?IMG:{});let i=0;(function nx(){if(i>=L.length)return;const im=new Image();im.onload=im.onerror=()=>setTimeout(nx,60);im.src=L[i++];})();}addEventListener("load",()=>setTimeout(go,1500));})();</script>
+<script src="addon.js?v=20261228a"></script>
+</body>
+</html>
