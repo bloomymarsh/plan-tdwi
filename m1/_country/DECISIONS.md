@@ -60,6 +60,6 @@ Built with m1/_country/build.py on the aligned Thailand build (m1/th). m0/ is re
 | R5 | Thai narration of the wrap-up unchanged (Thai has no plural); English wrap-up re-recorded (Kokoro af_bella 1.05) | Only the English words changed | m1/th/lesson/audio/en/wrap.mp3 |
 | R6 | New plural question translated by Claude for ms, zh, id, fil, vi, tet, km, lo, my | Drafts; native review flag stands | m1/_country/tr_src/ |
 | R7 | Singapore Chinese: 9 English read-aloud lines that had no recording now recorded | Found by the read-aloud QC | m1/sg/zh/lesson/audio/en/r/ |
+| R8 | Fix: the country add-on now accepts the country language name from the player (ContentLang = "Khmer", "Indonesian" …); it only knew "Thai", so choosing the local language left the screens in English (in the demo shell and in Storyline) | Bug found by the ID lead (Cambodia, Indonesia screenshots) | m1/_country/build.py (LANG_RX, same list as the M0 country add-on); VERSION 20261230c |
 
 QC after the revision: 0 untranslated lines, 0 console errors, 0 404s in all 33 country parts; read-aloud misses are emoji-only labels. All 12 builds repacked (36 zips). VERSION 20261230b.
-| R8 | Fix: the country add-on now accepts the country language name from the player (ContentLang = "Khmer", "Indonesian" …); it only knew "Thai", so choosing the local language left the screens in English (in the demo shell and in Storyline) | Bug found by the ID lead (Cambodia, Indonesia screenshots) | m1/_country/build.py (LANG_RX, same list as the M0 country add-on); VERSION 20261230c |
