@@ -435,4 +435,5 @@ PAT = [
     ["^Lesson progress (\\d+)%$", "Kemajuan pelajaran $1%"],
     ["^(\\d+)% done$", "$1% selesai"],
 ]
-EXTRA = {"No": "Tidak", "No.": "Tidak.", "You": "Anda", "For You": "Untuk Anda", "Video": "Video", "Game": "Game", "[Game]": "[Game]", "v6.0": "v6.0"}
+EXTRA = {"Which tools will you try this week? (Only you see this.)": "Alat apa saja yang akan kamu coba minggu ini? (Hanya kamu yang bisa melihat ini.)", "Which tools will you try this week?": "Alat apa saja yang akan kamu coba minggu ini?",   # 30 Dec: wrap-up allows several tools
+         "No": "Tidak", "No.": "Tidak.", "You": "Anda", "For You": "Untuk Anda", "Video": "Video", "Game": "Game", "[Game]": "[Game]", "v6.0": "v6.0"}

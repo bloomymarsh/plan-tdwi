@@ -997,6 +997,8 @@ window.TDWI_EXTRA = {
 "People, Mum, Dad": "Mọi người, Mẹ, Bố",
 "TikTok": "TikTok",
 "YouTube": "YouTube",
+"Which tools will you try this week? (Only you see this.)": "Tuần này bạn sẽ thử những công cụ nào? (Chỉ mình bạn thấy điều này.)",
+"Which tools will you try this week?": "Tuần này bạn sẽ thử những công cụ nào?",
 "No": "Không",
 "No.": "Không.",
 "You": "Bạn",

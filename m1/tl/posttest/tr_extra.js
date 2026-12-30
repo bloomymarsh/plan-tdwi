@@ -997,6 +997,8 @@ window.TDWI_EXTRA = {
 "People, Mum, Dad": "People, Inan, Aman",
 "TikTok": "TikTok",
 "YouTube": "YouTube",
+"Which tools will you try this week? (Only you see this.)": "Ferramenta sira ne'ebé mak ó sei koko semana ne'e? (Ó de'it mak haree ida-ne'e.)",
+"Which tools will you try this week?": "Ferramenta sira ne'ebé mak ó sei koko semana ne'e?",
 "No": "Lae",
 "No.": "Lae.",
 "You": "You",

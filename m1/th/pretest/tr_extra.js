@@ -599,6 +599,7 @@ window.TDWI_EXTRA = {
 "Myth or fact? 4 of 4.": "เรื่องจริงหรือความเชื่อผิด ๆ? 4 จาก 4.",
 "I build close relationships with friends and family": "ฉันสร้างความสัมพันธ์ที่ใกล้ชิดกับเพื่อนและครอบครัว",
 "By this module, you will be able to: Tell how technology, relationships, environments, and personal values interact to influence digital wellbeing, and tell apart choices that support digital thriving from those that challenge it.": "เมื่อจบบทเรียนนี้ คุณจะสามารถ: อธิบายได้ว่าเทคโนโลยี ความสัมพันธ์ สภาพแวดล้อม และค่านิยมส่วนตัว ส่งผลต่อกันและต่อสุขภาวะดิจิทัลอย่างไร และแยกแยะทางเลือกที่ช่วยให้ชีวิตดิจิทัลเติบโตได้ดี ออกจากทางเลือกที่เป็นความท้าทาย.",
+"Which tools will you try this week? (Only you see this.)": "สัปดาห์นี้เราจะลองใช้เครื่องมือไหน? (เห็นแค่เราคนเดียว)",
 "START: Vibe Checking the Web": "เริ่มต้น: เช็กไวบ์โลกออนไลน์",
 "START: Vibe Checking the Web – Pre Test": "เริ่มต้น: เช็กไวบ์โลกออนไลน์ – แบบทดสอบก่อนเรียน",
 "START: Vibe Checking the Web – Post Test": "เริ่มต้น: เช็กไวบ์โลกออนไลน์ – แบบทดสอบหลังเรียน",

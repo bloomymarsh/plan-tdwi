@@ -48,3 +48,17 @@ Built with m1/_country/build.py on the aligned Thailand build (m1/th). m0/ is re
 | Khmer, Lao, Burmese | Render with the bundled Noto subsets (screenshots checked) |
 | Results JSON | PreResults {K,A,P,Total}, ContentResults {Diamond}, PostResults First/Last/Post Avg. + 12 numbers (Brunei checked end to end; same engine everywhere) |
 | Packages | 33 Storyline zips (pretest/lesson/posttest per build), m0/_country/pack_storyline.py |
+
+## Revision 30 Dec 2026 (user feedback on the lesson)
+
+| # | Decision | Why | Where |
+|---|---|---|---|
+| R1 | Wrap-up "Which tool will you try this week?" now allows several choices; question reads "Which tools will you try this week? (Only you see this.)" | User asked to allow more than one; the singular question no longer fitted | m1/th/_src/align.py (WRAP_Q), tr_src/<lang>.py EXTRA |
+| R2 | The green note ("Nice choice. Try it this week.") sits under the chips, however many rows they wrap to | It overlapped the third row of tools | chips() in align.py; applies to every chips activity |
+| R3 | Notification phone redrawn as a lock screen with alert banners (clock, Chat/Game/Video app/TikTok); the moving card now starts from the same lock screen | The old picture read as a comment thread, not notifications | m1/th/_src/notif_lock.py, anim_notif.py; source photo kept in _src/anim_src/f_notif_orig.webp |
+| R4 | Thai keeps "LINE" on the Thai banners; every other build shows "Chat" | Same rule as the lesson text ([LINE] -> Chat outside Thailand) | notif_lock.py MSG |
+| R5 | Thai narration of the wrap-up unchanged (Thai has no plural); English wrap-up re-recorded (Kokoro af_bella 1.05) | Only the English words changed | m1/th/lesson/audio/en/wrap.mp3 |
+| R6 | New plural question translated by Claude for ms, zh, id, fil, vi, tet, km, lo, my | Drafts; native review flag stands | m1/_country/tr_src/ |
+| R7 | Singapore Chinese: 9 English read-aloud lines that had no recording now recorded | Found by the read-aloud QC | m1/sg/zh/lesson/audio/en/r/ |
+
+QC after the revision: 0 untranslated lines, 0 console errors, 0 404s in all 33 country parts; read-aloud misses are emoji-only labels. All 12 builds repacked (36 zips). VERSION 20261230b.

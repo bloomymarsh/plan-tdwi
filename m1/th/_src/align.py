@@ -8,7 +8,7 @@ sys.dont_write_bytecode = True   # never write caches into m0/
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 SRC = ROOT / "m1/th/_src"
 sys.path[:0] = [str(ROOT / "m0/_country"), str(ROOT / "m0/id/_src")]
-sys.path.insert(0, str(ROOT / "m1/_country"))
+sys.path.append(str(ROOT / "m1/_country"))   # after m0 paths: m1/_country/content_id.py is the Indonesia content, not the M0 helpers
 import stories as ST                   # noqa: E402  (approved M1 stories, 30 Dec 2026)
 import rev1 as R1                      # noqa: E402  (M0 revision 1, read only)
 from content_id import IDC             # noqa: E402  (M0 overlay card helpers, read only)
@@ -26,12 +26,14 @@ LO = ["Differentiate design features built to hold your attention from features 
 LO_TH = ["แยกแยะฟีเจอร์ที่ออกแบบมาเพื่อดึงความสนใจของเรา ออกจากฟีเจอร์ที่ช่วยสุขภาวะของเรา และอนุมานได้ว่าแต่ละฟีเจอร์ส่งผลต่อสิ่งที่เราเห็นและเวลาที่เราอยู่ออนไลน์อย่างไร",
          "เชื่อมโยงสัญญาณสุขภาวะของตัวเองกับสิ่งที่สำคัญกับเรา และวางนิสัยการใช้เทคโนโลยีอย่างตั้งใจหนึ่งอย่างเพื่อตอบสนองต่อสัญญาณเหล่านั้น",
          "ทำตามขั้นตอนเพื่อปรับการตั้งค่าที่ช่วยเรื่องความสนใจบนโทรศัพท์ เช่น การแจ้งเตือน การเล่นอัตโนมัติ และการจำกัดเวลาใช้แอป"]
+WRAP_Q = ("Which tool will you try this week? (Only you see this.)", "Which tools will you try this week? (Only you see this.)")
 KQ = {"pretest": ("What best explains what’s happening to Tilo?", "ข้อใดอธิบายสิ่งที่เกิดขึ้นกับทิโลได้ดีที่สุด?"),
       "posttest": ("What best explains what’s happening to Mopi?", "ข้อใดอธิบายสิ่งที่เกิดขึ้นกับโมปี้ได้ดีที่สุด?")}
 PRE_FINISH = {"head": "You’ve finished the pre-test", "body": "Thanks! Let’s start the lesson."}   # M0 wording
 
 # Thai for every new on-screen line (ID-team draft; native review needed)
 TH = {
+    WRAP_Q[1]: "สัปดาห์นี้เราจะลองใช้เครื่องมือไหน? (เห็นแค่เราคนเดียว)",
     TITLE: TITLE_TH, TITLE + " – Pre Test": TITLE_TH + " – แบบทดสอบก่อนเรียน", TITLE + " – Post Test": TITLE_TH + " – แบบทดสอบหลังเรียน",
     TITLE + " – Introduction": TITLE_TH + " – บทนำ",
     **dict(zip(LO, LO_TH)), **{v[0]: v[1] for v in KQ.values()},
@@ -188,6 +190,12 @@ def lesson(s):
     s = rep(s, ' + " of 2 done). Each one you finish gives +4 diamonds.";', ' + " of 2 done).";')
     s = rep(s, '"Finish 2 to continue. Each extra one = more diamonds!"', '""')
     s = rep(s, "or tap a name and then a phone. +1 diamond for each match.", "or tap a name and then a phone.")
+    # chips: the note sits under the chips however many rows they wrap to (it overlapped the third row of tools)
+    s = rep(s, 'function chips(s, x, y, list, key, multi, msg) { const wrap = el("div", "abs", `left:${x}px;top:${y}px;width:1000px;display:flex;flex-wrap:wrap;gap:14px`); s.appendChild(wrap);\n    const note = txt("p", "abs", `left:${x}px;top:${y + (list.length > 4 ? 150 : 84)}px;margin:0;font-size:22px;font-weight:700;color:var(--ok);display:none`, msg); s.appendChild(note);',
+            'function chips(s, x, y, list, key, multi, msg) { const box = el("div", "abs", `left:${x}px;top:${y}px;width:1000px;display:flex;flex-direction:column;gap:18px`); s.appendChild(box);\n    const wrap = el("div", null, "display:flex;flex-wrap:wrap;gap:14px"); box.appendChild(wrap);\n    const note = txt("p", null, "margin:0;font-size:22px;font-weight:700;color:var(--ok);display:none", msg); box.appendChild(note);')
+    # wrap-up: learners may pick more than one tool
+    s = rep(s, 'chips(w, 0, 0, TOOLS.map(t => t.t), "wrap", false,', 'chips(w, 0, 0, TOOLS.map(t => t.t), "wrap", true,')
+    s = rep(s, '"wrapQ": "' + WRAP_Q[0] + '"', '"wrapQ": "' + WRAP_Q[1] + '"')
     # hub (objectives, smaller boxes, one "Go to" button) and myth/fact screens: M0 revision 1 code, taken as is
     L = R1.LESSON_JS
     js_hub_myth = L[:L.index("  /* ---- story: Back from part 1")] + L[L.index("  Object.values(screens).forEach(sc =>"):]
@@ -240,6 +248,8 @@ def narr_updates(s, part, th):
         hub = {"en": "Vibe Checking the Web. " + R1.T["lo_head"] + " " + " ".join(x + "." for x in LO),
                "th": th("Vibe Checking the Web") + " " + th(R1.T["lo_head"]) + " " + " ".join(LO_TH)}
         new.update({"hub": hub, "hub2": hub, "hub3": hub})
+        w = block_json(s, "const NARR = ")[0]["wrap"]
+        new["wrap"] = {"en": w["en"].replace(WRAP_Q[0], WRAP_Q[1]), "th": w["th"]}   # Thai has no plural: same words
         M = block_json(s, "const MYTH = ")[0]["items"]
         for i, m in enumerate(M, 1):   # same words as rev1.narr_myth; Thai composed from the screen's own parts
             new[f"m{i}"] = {"en": f"{R1.T['mf_q']} {i}{R1.T['of4']}. {m['st']}", "th": th(f"{R1.T['mf_q']} {i} of 4.") + " " + th(m["st"])}

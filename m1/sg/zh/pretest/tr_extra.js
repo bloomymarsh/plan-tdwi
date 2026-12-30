@@ -997,6 +997,8 @@ window.TDWI_EXTRA = {
 "People, Mum, Dad": "联系人，妈妈、爸爸",
 "TikTok": "TikTok",
 "YouTube": "YouTube",
+"Which tools will you try this week? (Only you see this.)": "这周你会试哪些工具？（只有你能看到。）",
+"Which tools will you try this week?": "这周你会试哪些工具？",
 "No": "否",
 "No.": "否。",
 "You": "你",

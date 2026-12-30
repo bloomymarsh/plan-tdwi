@@ -5,17 +5,15 @@ from PIL import Image, ImageDraw, ImageFont
 IMG = pathlib.Path(__file__).resolve().parent.parent / "lesson/img"
 FB = "/usr/share/fonts/opentype/tlwg/Loma-Bold.otf"; FR = "/usr/share/fonts/opentype/tlwg/Loma.otf"
 S = 2                                   # draw at 2x, then downscale
-SHX, SHY = 0.122, 0.045                 # the phone leans: screen edges move 0.122 px right per px down, rows drop 0.045 px per px right
-O = (97, 30)                            # screen top-left in the photo
-SW, SH = 300, 560                       # upright screen size
-APPS = {"game": ((255, 153, 0), "G"), "video": ((229, 57, 53), "▶"), "tiktok": ((20, 20, 20), "♪"), "chat": ((6, 199, 85), "L")}
+from notif_lock import SRC, SW, SH, onto   # same screen geometry as the still lock screen (notif_lock.py, run first)
+APPS = {"game": ((255, 153, 0), "G"), "video": ((229, 57, 53), "▶"), "tiktok": ((20, 20, 20), "♪"), "chat": ((6, 199, 85), "…")}
 MSG = {"en": [("game", "Game", "Your energy is full!"), ("video", "Video app", "Your friend posted"), ("tiktok", "TikTok", "3 new videos"),
-              ("chat", "LINE", "Tilo: Goal!"), ("game", "Game", "12 new alerts"), ("video", "Video app", "New video for you"),
-              ("chat", "LINE", "Mopi sent a sticker"), ("tiktok", "TikTok", "Someone liked your post")],
+              ("chat", "Chat", "Tilo: Goal!"), ("game", "Game", "12 new alerts"), ("video", "Video app", "New video for you"),
+              ("chat", "Chat", "Mopi sent a sticker"), ("tiktok", "TikTok", "Someone liked your post")],
        "th": [("game", "เกม", "พลังงานเต็มแล้ว!"), ("video", "แอปวิดีโอ", "เพื่อนของคุณโพสต์"), ("tiktok", "TikTok", "วิดีโอใหม่ 3 คลิป"),
               ("chat", "LINE", "ทิโล: โกล!"), ("game", "เกม", "การแจ้งเตือนใหม่ 12 รายการ"), ("video", "แอปวิดีโอ", "วิดีโอใหม่สำหรับคุณ"),
               ("chat", "LINE", "โมปี้ส่งสติกเกอร์"), ("tiktok", "TikTok", "มีคนถูกใจโพสต์ของคุณ")]}
-FPS, EVERY, BH, GAP, TOP = 12, 0.42, 66, 8, 34
+FPS, EVERY, BH, GAP, TOP = 12, 0.42, 66, 8, 190
 
 
 def banner(app, name, text):
@@ -29,7 +27,7 @@ def banner(app, name, text):
 
 
 def frames(lang):
-    base = Image.open(IMG / ("f_notif_th.webp" if lang == "th" else "f_notif.webp")).convert("RGBA")
+    base = Image.open(SRC / "anim_src/f_notif_lock.webp").convert("RGBA")
     B = [banner(*m) for m in MSG[lang]]; n = len(B); t_in = 0.6 + n * EVERY; t_hold = t_in + 1.0; t_up = t_hold + 0.6; T = t_up + 1.4
     out = []
     for f in range(int(T * FPS)):
@@ -49,10 +47,7 @@ def frames(lang):
             r = 13 * S; cx, cy = 40 * S, 16 * S
             d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(229, 57, 53)); d.text((cx, cy), str(n + 4), font=ImageFont.truetype(FB, 15 * S), fill="white", anchor="mm")
         lay = lay.resize((SW, SH), Image.LANCZOS)
-        det = 1 - SHX * SHY; (ox, oy) = O   # map photo pixel back to the upright screen layer
-        warp = lay.transform(base.size, Image.AFFINE, (1 / det, -SHX / det, (-ox + SHX * oy) / det, -SHY / det, 1 / det, (SHY * ox - oy) / det), Image.BICUBIC)
-        fr = base.copy(); fr.alpha_composite(warp)
-        out.append(fr.convert("RGB"))
+        out.append(onto(base, lay).convert("RGB"))
     return out
 
 
