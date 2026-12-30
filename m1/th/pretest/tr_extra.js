@@ -647,6 +647,17 @@ window.TDWI_EXTRA = {
 "Amazing skills": "เก่งมาก",
 "Must try this": "ต้องลองบ้างแล้ว",
 "Drag each name onto its phone, or tap a name and then a phone.": "ลากชื่อแต่ละชื่อไปวางบนโทรศัพท์ที่ตรงกัน หรือแตะชื่อแล้วแตะโทรศัพท์",
+"An hour later, her sketchbook is still closed. She came for drawing ideas.": "หนึ่งชั่วโมงต่อมา สมุดวาดรูปของเธอยังปิดอยู่ เธอเข้ามาหาไอเดียวาดรูป",
+"“Still on that phone?” Ta asks. Mopi sighs and puts it down. He feels tired and annoyed, and his homework still isn’t done.": "“ยังเล่นโทรศัพท์อยู่อีกเหรอ?” ตาถาม โมปี้ถอนหายใจแล้ววางโทรศัพท์ลง เขารู้สึกเหนื่อยและหงุดหงิด และการบ้านก็ยังไม่เสร็จ",
+"Self-control matters, but it’s not the whole story.": "การควบคุมตัวเองสำคัญ แต่ก็ไม่ใช่ทั้งหมดของเรื่องนี้",
+"Her For You page learned from a few glow-up videos and kept serving more.": "หน้า For You ของเธอเรียนรู้จากคลิปโกลว์อัปไม่กี่คลิป แล้วก็เสิร์ฟคลิปแบบนั้นมาเรื่อย ๆ",
+"Her feed learns from what she watches.": "ฟีดของเธอเรียนรู้จากสิ่งที่เธอดู",
+"A few glow-up videos brought many more.": "คลิปโกลว์อัปไม่กี่คลิปพาคลิปแบบเดียวกันมาอีกมาก",
+"The design pulls, but Tilo still chooses when to stop.": "การออกแบบดึงเราไว้ แต่ทิโลยังเป็นคนเลือกว่าจะหยุดเมื่อไร",
+"The design pulls, but Mopi still chooses when to stop.": "การออกแบบดึงเราไว้ แต่โมปี้ยังเป็นคนเลือกว่าจะหยุดเมื่อไร",
+"Spotting the pull makes that choice easier.": "การมองให้ทันว่ากำลังถูกดึง ช่วยให้เลือกได้ง่ายขึ้น",
+"The game and video alerts kept calling him back.": "การแจ้งเตือนจากเกมและวิดีโอคอยเรียกเขากลับไปเรื่อย ๆ",
+"Each alert was designed to get him to open the app.": "การแจ้งเตือนแต่ละอันถูกออกแบบมาให้เขาเปิดแอป",
 "Two hours later": "สองชั่วโมงต่อมา",
 "Message buried": "ข้อความจมหายไปแล้ว"
 };

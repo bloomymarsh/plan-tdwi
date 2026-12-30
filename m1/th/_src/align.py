@@ -8,6 +8,8 @@ sys.dont_write_bytecode = True   # never write caches into m0/
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 SRC = ROOT / "m1/th/_src"
 sys.path[:0] = [str(ROOT / "m0/_country"), str(ROOT / "m0/id/_src")]
+sys.path.insert(0, str(ROOT / "m1/_country"))
+import stories as ST                   # noqa: E402  (approved M1 stories, 30 Dec 2026)
 import rev1 as R1                      # noqa: E402  (M0 revision 1, read only)
 from content_id import IDC             # noqa: E402  (M0 overlay card helpers, read only)
 from patch import rep                  # noqa: E402  (M0 rep(): asserts each change lands exactly once)
@@ -47,6 +49,17 @@ TH = {
     "Ta": "ตา", "Still on that phone?": "ยังเล่นโทรศัพท์อยู่อีกเหรอ?", "Class LINE group": "กลุ่ม LINE ของห้อง", "Group project": "งานกลุ่ม",
     "60 seconds": "60 วินาที", "Day in my life": "หนึ่งวันของฉัน", "Amazing skills": "เก่งมาก", "Must try this": "ต้องลองบ้างแล้ว",
     "Drag each name onto its phone, or tap a name and then a phone.": "ลากชื่อแต่ละชื่อไปวางบนโทรศัพท์ที่ตรงกัน หรือแตะชื่อแล้วแตะโทรศัพท์",
+    # approved accountability changes (30 Dec 2026)
+    "An hour later, her sketchbook is still closed. She came for drawing ideas.": "หนึ่งชั่วโมงต่อมา สมุดวาดรูปของเธอยังปิดอยู่ เธอเข้ามาหาไอเดียวาดรูป",
+    "“Still on that phone?” Ta asks. Mopi sighs and puts it down. He feels tired and annoyed, and his homework still isn’t done.": "“ยังเล่นโทรศัพท์อยู่อีกเหรอ?” ตาถาม โมปี้ถอนหายใจแล้ววางโทรศัพท์ลง เขารู้สึกเหนื่อยและหงุดหงิด และการบ้านก็ยังไม่เสร็จ",
+    "Self-control matters, but it’s not the whole story.": "การควบคุมตัวเองสำคัญ แต่ก็ไม่ใช่ทั้งหมดของเรื่องนี้",
+    "Her For You page learned from a few glow-up videos and kept serving more.": "หน้า For You ของเธอเรียนรู้จากคลิปโกลว์อัปไม่กี่คลิป แล้วก็เสิร์ฟคลิปแบบนั้นมาเรื่อย ๆ",
+    "Her feed learns from what she watches.": "ฟีดของเธอเรียนรู้จากสิ่งที่เธอดู", "A few glow-up videos brought many more.": "คลิปโกลว์อัปไม่กี่คลิปพาคลิปแบบเดียวกันมาอีกมาก",
+    "The design pulls, but Tilo still chooses when to stop.": "การออกแบบดึงเราไว้ แต่ทิโลยังเป็นคนเลือกว่าจะหยุดเมื่อไร",
+    "The design pulls, but Mopi still chooses when to stop.": "การออกแบบดึงเราไว้ แต่โมปี้ยังเป็นคนเลือกว่าจะหยุดเมื่อไร",
+    "Spotting the pull makes that choice easier.": "การมองให้ทันว่ากำลังถูกดึง ช่วยให้เลือกได้ง่ายขึ้น",
+    "The game and video alerts kept calling him back.": "การแจ้งเตือนจากเกมและวิดีโอคอยเรียกเขากลับไปเรื่อย ๆ",
+    "Each alert was designed to get him to open the app.": "การแจ้งเตือนแต่ละอันถูกออกแบบมาให้เขาเปิดแอป",
     "Two hours later": "สองชั่วโมงต่อมา", "Message buried": "ข้อความจมหายไปแล้ว",
 }
 
@@ -102,6 +115,9 @@ def prepost(s, part):
     s = rep(s, 'COURSE_TITLE = "Vibe Checking the Web"', f'COURSE_TITLE = "{TITLE} – {"Post" if post else "Pre"} Test"')
     # knowledge question: M0 stem; options in M0 order (scores 0, 1, 2: the correct answer is always C)
     K = block_json(s, "const K = ")[0]; K["question"] = KQ[part][0]; K["options"].sort(key=lambda o: o["score"])
+    ch = ST.TH_CHANGES["post" if post else "pre"]   # approved accountability changes
+    K["feedback"]["0"]["body"] = ch["fb0"]; K["feedback"]["2"]["body"] = ch["fb2"]
+    st = block_json(s, "const STORY = ")[0]; st[3] = ch["story4"]; s = set_json(s, "const STORY = ", st)
     s = set_json(s, "const K = ", K)
     # P: at least one real tool; "I don't usually do anything" completes the item but scores 0
     s = rep(s, "S.p = S.prac.length ? 1 : 0;", "S.p = S.prac.some(i => i !== NONE) ? 1 : 0;")
@@ -213,6 +229,11 @@ def narr_updates(s, part, th):
         K = block_json(s, "const K = ")[0]; en_o = [NB(o["text"]) for o in K["options"]]
         new["kq"] = {"en": K["question"] + " " + " ".join(f"{'ABC'[i]}. {o}" for i, o in enumerate(en_o)),
                      "th": KQ[part][1] + "".join(f" ตัวเลือก {'ABC'[i]}: {th(o)}" for i, o in enumerate(en_o))}
+        st = block_json(s, "const STORY = ")[0]; new["story4"] = {"en": NB(st[3]), "th": th(NB(st[3]))}
+        for k in ("0", "2"):
+            f = K["feedback"][k]; e = f"{f['pill'] if f['pill'][-1] in '.!?' else f['pill'] + '.'} {f['head']} {f['body']}"
+            parts = [f["pill"], f["head"]] + re.split(r"(?<=[.!?])\s+", NB(f["body"]))
+            new["kfb" + k] = {"en": NB(e), "th": " ".join(th(x) or "" for x in parts) if all(th(x) for x in parts) else None}
         if part == "pretest":
             new["finish"] = {"en": PRE_FINISH["head"] + ". " + PRE_FINISH["body"], "th": TH[PRE_FINISH["head"]] + " " + TH[PRE_FINISH["body"]]}
     else:
