@@ -23,6 +23,8 @@ PARTS = ("pretest", "lesson", "posttest")
 
 D0, L = m0dict.m0_dict(LANG)
 DICT = dict(D0)
+LANG_RX = "th|thai|ไทย|ภาษาไทย|id|indonesian|bahasa indonesia|ms|malay|bahasa melayu|fil|filipino|tagalog|vi|vietnamese|tiếng việt|my|burmese|myanmar|lo|lao|tet|tetum|zh|chinese|中文|km|khmer|ខ្មែរ|ភាសាខ្មែរ"   # same list as the M0 country add-on
+
 def _story_tr():
     f = HERE / "tr_src" / f"{CC}_{LANG}.py"; c = HERE / "tr_src" / f"common_{LANG}.py"
     if not f.exists(): return C.LOCAL.get(LANG, {})
@@ -260,7 +262,8 @@ def main():
             s = re.sub(r'font-family: "PJS"(?!; src)(?=[;"])', 'font-family: "PJS", "TDWIL2"', s)
             if hasattr(L, "CSS"): s = rep(s, face(L.FONT[0]), face(L.FONT[0]) + " " + L.CSS)
         (d / "index.html").write_text(s)
-        shutil.copy(TH / part / "addon.js", d / "addon.js")
+        # the player sends ContentLang = the country language name ("Khmer", "Bahasa Indonesia" …): the Thai add-on only knew "Thai"
+        a = (TH / part / "addon.js").read_text(); a = rep(a, 'const norm = v => /^(th|thai|ไทย|ภาษาไทย)$/i', 'const norm = v => /^(' + LANG_RX + ')$/i'); (d / "addon.js").write_text(a)
         (d / "tr_extra.js").write_text(
             f"/* {L.LABEL} for every English line on screen and in the voice-over ({C.COUNTRY}, Module 1; m0/_country/lang_{LANG}.py + m1/_country). Native review needed. */\n"
             "window.TDWI_EXTRA = " + json.dumps(DICT, ensure_ascii=False, indent=0) + ";\n"

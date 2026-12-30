@@ -62,3 +62,4 @@ Built with m1/_country/build.py on the aligned Thailand build (m1/th). m0/ is re
 | R7 | Singapore Chinese: 9 English read-aloud lines that had no recording now recorded | Found by the read-aloud QC | m1/sg/zh/lesson/audio/en/r/ |
 
 QC after the revision: 0 untranslated lines, 0 console errors, 0 404s in all 33 country parts; read-aloud misses are emoji-only labels. All 12 builds repacked (36 zips). VERSION 20261230b.
+| R8 | Fix: the country add-on now accepts the country language name from the player (ContentLang = "Khmer", "Indonesian" …); it only knew "Thai", so choosing the local language left the screens in English (in the demo shell and in Storyline) | Bug found by the ID lead (Cambodia, Indonesia screenshots) | m1/_country/build.py (LANG_RX, same list as the M0 country add-on); VERSION 20261230c |

@@ -11,7 +11,7 @@
   const BR = /\[([^\]\n]{1,60})\]/g;                       // [placeholder] markers are for country teams; show the word only
   const strip = s => s.replace(BR, "$1");
   const HAS_TH = /[\u0E00-\u0E7F]/, HAS_AZ = /[A-Za-z]/;
-  const norm = v => /^(th|thai|ไทย|ภาษาไทย)$/i.test(String(v || "").trim()) ? "th" : "en";
+  const norm = v => /^(th|thai|ไทย|ภาษาไทย|id|indonesian|bahasa indonesia|ms|malay|bahasa melayu|fil|filipino|tagalog|vi|vietnamese|tiếng việt|my|burmese|myanmar|lo|lao|tet|tetum|zh|chinese|中文|km|khmer|ខ្មែរ|ភាសាខ្មែរ)$/i.test(String(v || "").trim()) ? "th" : "en";
   let lang = norm(new URLSearchParams(location.search).get("lang"));
   const MISS = window.__trMiss = new Set();
   { const st = document.createElement("style"); st.textContent = 'html[lang="th"] .tag { width: auto; min-width: 140px; padding: 0 18px; white-space: nowrap; }'   // Thai labels run longer
