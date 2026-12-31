@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <script>window.TDWI_L2 = "fil";</script>
-<script src="tr_extra.js?v=20261230b"></script>
+<script src="tr_extra.js?v=20261231a"></script>
 <script>(function(){const ce=document.createElement.bind(document);document.createElement=function(t,o){const e=ce(t,o);if(String(t).toLowerCase()==="img"){e.loading="lazy";e.decoding="async";}return e;};})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -753,10 +753,18 @@ const IDC = (ov, x, y, w, d, items) => { const c = D(el("div", "ov", `left:${x}p
     const left = (s, k) => { s.appendChild(txt("div", "pill", "left:960px;top:60px;background:var(--P)", k ? "Step " + k + " of 3" : "Tutorial")); };
     { const s = screen(id(0), "grad", t.t); left(s, 0); M1K.phone(s, 160, 40, t.intro, () => {});
       H1(s, t.t, 960, 140, 860); P1(s, t.def, 960, 220, 860, 26);
-      s.appendChild(txt("h2", "abs", "left:960px;top:400px;margin:0;font-size:34px;font-weight:800;color:var(--P)", "When it helps"));
-      P1(s, t.help, 960, 450, 860, 24);
-      t.steps.forEach((st, j) => s.appendChild(txt("p", "abs", `left:960px;top:${730 + j * 50}px;margin:0;font-size:24px;font-weight:700;color:var(--g3)`, (j + 1) + "  " + st.h)));
-      s.appendChild(txt("p", "abs", "left:960px;top:890px;margin:0;font-size:20px;color:var(--g3)", "Screens may look different on your phone."));
+      s.appendChild(txt("h2", "abs", "left:960px;top:330px;margin:0;font-size:34px;font-weight:800;color:var(--P)", "When it helps"));
+      P1(s, t.help, 960, 380, 860, 24);
+      { const acc = el("div", "abs", "left:960px;top:570px;width:860px;display:flex;flex-direction:column;gap:10px"); s.appendChild(acc); const rows = [];
+        const open = n => rows.forEach((r, j) => { const on = j === n; r.b.setAttribute("aria-expanded", String(on)); r.p.style.display = on ? "block" : "none"; r.c.style.transform = on ? "rotate(180deg)" : "none"; r.w.style.boxShadow = on ? "0 0 0 3px var(--P), 0 8px 24px rgba(0,0,0,.08)" : "0 6px 18px rgba(0,0,0,.06)"; });
+        t.steps.forEach((st, j) => { const w = el("div", null, "background:#fff;border-radius:22px;overflow:hidden"); acc.appendChild(w);
+          const b = el("button", null, "display:flex;align-items:center;gap:18px;width:100%;padding:10px 20px;background:none;border:0;font:inherit;text-align:left;cursor:pointer"); w.appendChild(b);
+          b.appendChild(txt("span", null, "flex:none;width:42px;height:42px;border-radius:50%;background:var(--P);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800", String(j + 1)));
+          b.appendChild(txt("span", null, "flex:1;font-size:24px;font-weight:800;color:var(--g1)", st.h));
+          const c = txt("span", null, "flex:none;font-size:22px;color:var(--P);transition:transform .2s", "▾"); b.appendChild(c);
+          const p = txt("p", null, "margin:0;padding:0 24px 16px 80px;font-size:20px;line-height:1.35;color:var(--g3)", st.d); p.id = id(0) + "_s" + j; b.setAttribute("aria-controls", p.id); w.appendChild(p);
+          rows.push({ w, b, p, c }); b.addEventListener("click", () => open(j)); });
+        open(0); acc.appendChild(txt("p", null, "margin:4px 0 0;font-size:20px;color:var(--g3)", "Screens may look different on your phone.")); }
       btn(s, 1330, 950, 230, 84, "outline back", "Back", () => go("thub"), 34); btn(s, 1590, 950, 260, 84, "primary", "Start", () => go(id(1)), 34); }
     t.steps.forEach((st, j) => { const k = j + 1, last = k === t.steps.length; const s = screen(id(k), "grad", t.t + ", step " + k); left(s, k);
       H1(s, st.h, 960, 140, 860); P1(s, st.d, 960, 230, 860, 28);
@@ -1202,6 +1210,6 @@ const IDC = (ov, x, y, w, d, items) => { const c = D(el("div", "ov", `left:${x}p
 <!-- ======================= END CC + AUDIO + READ-ALOUD ======================= -->
 
 <script>(function(){function go(){const L=Object.values(typeof IMG==="object"?IMG:{});let i=0;(function nx(){if(i>=L.length)return;const im=new Image();im.onload=im.onerror=()=>setTimeout(nx,60);im.src=L[i++];})();}addEventListener("load",()=>setTimeout(go,1500));})();</script>
-<script src="addon.js?v=20261230b"></script>
+<script src="addon.js?v=20261231a"></script>
 </body>
 </html>
