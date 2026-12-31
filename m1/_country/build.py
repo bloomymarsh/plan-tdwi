@@ -263,7 +263,8 @@ def main():
             if hasattr(L, "CSS"): s = rep(s, face(L.FONT[0]), face(L.FONT[0]) + " " + L.CSS)
         (d / "index.html").write_text(s)
         # the player sends ContentLang = the country language name ("Khmer", "Bahasa Indonesia" …): the Thai add-on only knew "Thai"
-        a = (TH / part / "addon.js").read_text(); a = rep(a, 'const norm = v => /^(th|thai|ไทย|ภาษาไทย)$/i', 'const norm = v => /^(' + LANG_RX + ')$/i'); (d / "addon.js").write_text(a)
+        a = (TH / part / "addon.js").read_text(); a = rep(a, 'const norm = v => /^(th|thai|ไทย|ภาษาไทย)$/i', 'const norm = v => /^(' + LANG_RX + ')$/i'); a = rep(a, 'endS.textContent = lang === "th" ? "จบหน้าจอนี้" : "End of screen";', 'endS.textContent = lang === "th" ? ((window.TDWI_EXTRA || {})["End of screen"] || "End of screen") : "End of screen";')   # Thai screen-reader text
+        (d / "addon.js").write_text(a)
         (d / "tr_extra.js").write_text(
             f"/* {L.LABEL} for every English line on screen and in the voice-over ({C.COUNTRY}, Module 1; m0/_country/lang_{LANG}.py + m1/_country). Native review needed. */\n"
             "window.TDWI_EXTRA = " + json.dumps(DICT, ensure_ascii=False, indent=0) + ";\n"
@@ -291,7 +292,8 @@ def shell():
     t = re.sub(r'const V = "[^"]*";', f'const V = "{(OUT / "_src/VERSION").read_text().strip() if (OUT / "_src/VERSION").exists() else "1"}";', t)
     t = re.sub(r"filter\(k => /[^/]*/i\.test\(k\)\)", "filter(k => /tdwi_m1y|L1State/i.test(k))", t)
     if not re.search(r'data-au="' + re.escape(L.NAME) + '"', t):   # M0 shell dropped the second-language audio item: device voice reads it now
-        t = t.replace('role="menuitemradio">English</button>', 'role="menuitemradio">English</button><button data-au="' + L.NAME + '" role="menuitemradio">' + L.LABEL + "</button>", 1) if 'data-au="English"' in t else t
+        a = '<button data-au="English" role="menuitemradio">English</button>'   # anchor in the audio menu (the first English item is the language menu)
+        t = t.replace(a, a + '<button data-au="' + L.NAME + '" role="menuitemradio">' + L.LABEL + "</button>", 1)
     (OUT / "index.html").write_text(t)
 
 

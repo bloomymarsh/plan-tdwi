@@ -112,7 +112,7 @@
     return units.flatMap(u => byGroup.get(u));
   }
   const endS = document.createElement("span"); endS.tabIndex = 0; endS.className = "sr"; endS.id = "tabEnd"; document.body.appendChild(endS);
-  const setEnd = () => { endS.textContent = lang === "th" ? "จบหน้าจอนี้" : "End of screen"; }; setEnd(); setInterval(setEnd, 1000);
+  const setEnd = () => { endS.textContent = lang === "th" ? ((window.TDWI_EXTRA || {})["End of screen"] || "End of screen") : "End of screen"; }; setEnd(); setInterval(setEnd, 1000);
   /* Arrow keys and W/A/S/D move focus to the nearest item in that direction (W = up, A = left, S = down, D = right).
      Inside a radio group the keys keep the group's own behaviour. Ignored while typing. */
   const typing = n => n && (n.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(n.tagName));

@@ -61,11 +61,11 @@
   <button id="prev" data-ta="prevPart">◀</button>
   <button id="next" data-ta="nextPart">▶</button>
   <div class="menu"><button id="langBtn" aria-haspopup="true" aria-expanded="false"><span data-t="language">Language</span> <b id="langLbl2">EN</b></button>
-    <div class="pop" id="langPop" role="menu"><button data-lang="English" role="menuitemradio">English</button><button data-au="Tetum" role="menuitemradio">Tetun</button><button data-lang="Tetum" role="menuitemradio">Tetun</button></div></div>
+    <div class="pop" id="langPop" role="menu"><button data-lang="English" role="menuitemradio">English</button><button data-lang="Tetum" role="menuitemradio">Tetun</button></div></div>
   <div class="menu"><button id="ccBtn" aria-haspopup="true" aria-expanded="false"><span data-t="cc">CC</span> <b id="ccLbl">Off</b></button>
     <div class="pop" id="ccPop" role="menu"><button data-cc="Off" role="menuitemradio" data-t="off">Off</button><button data-cc="English" role="menuitemradio">English</button><button data-cc="Tetum" role="menuitemradio">Tetun</button></div></div>
   <div class="menu"><button id="auBtn" aria-haspopup="true" aria-expanded="false"><span data-t="audio">Audio</span> <b id="auLbl">Off</b></button>
-    <div class="pop" id="auPop" role="menu"><button data-au="Off" role="menuitemradio" data-t="off">Off</button><button data-au="English" role="menuitemradio">English</button></div></div>
+    <div class="pop" id="auPop" role="menu"><button data-au="Off" role="menuitemradio" data-t="off">Off</button><button data-au="English" role="menuitemradio">English</button><button data-au="Tetum" role="menuitemradio">Tetun</button></div></div>
   <button id="fs" data-ta="fullscreen">⛶</button>
 </div>
 <div class="sr" role="status" aria-live="polite" id="shellLive"></div>
@@ -77,7 +77,7 @@
     { src: "lesson/index.html",   exit: "LessonExit",   name: "lesson" },
     { src: "posttest/index.html", exit: "PosttestExit", name: "post" }
   ];
-  const V = "20261231a";   // bump V when the parts change, so browsers fetch the new files
+  const V = "20261231b";   // bump V when the parts change, so browsers fetch the new files
   const UI = {
     en: { title: "Digital You · Module 1", intro: "Demo of the full Timor-Leste course: pre-test, lesson and post-test in one run. Language, captions and audio can be changed in the player bar.",
           p1: "1 · Pre-test", p2: "2 · Lesson", p3: "3 · Post-test", language: "Language", start: "Start full screen", audio: "Audio", cc: "CC",
